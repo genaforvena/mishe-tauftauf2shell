@@ -69,6 +69,16 @@ and control behavior instead of raw bytes. Both GDB dumps show
 `RECVPTR=0x5555555724e0` under GDB's default ASLR-disabled setting; that
 address is an observation, not a required constant.
 
+## Clean-archive replay (18:37Z)
+
+`git archive cecd642e | sha256sum` =
+`5738f464604214054ac2299a7682372f58c951f88e350ced748783682363a71d`.
+Extracted to `/tmp/w382-clean`; all four variants rebuilt from the tracked
+tarballs (`BUILD_ALL_OK`) and `bash harness/run-all.sh` returned
+`RUN_ALL_OK 18 PASS / 0 FAIL`, exit 0, with the same fixed/safe/chosen-byte
+outcomes as the live tree. Details in `REPLAY.md`. Author replay, not
+witness acceptance.
+
 ## Failures preserved
 
 1. One-shot fake server before source negotiation → unrelated

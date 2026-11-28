@@ -14,6 +14,10 @@ Harness `lab/frontier/bgpqirr2shell`, commands
 `bash harness/build.sh && bash harness/run-all.sh`, result
 `RUN_ALL_OK 18 PASS / 0 FAIL`. All evidence is in that lab directory;
 the exact build, pins and negative results are in `PROVENANCE.md`.
+Clean `git archive` replay at commit `cecd642e` (archive SHA-256
+`5738f464…`) rebuilt all four variants from the tracked tarballs and
+returned `RUN_ALL_OK 18 PASS / 0 FAIL` at 18:37Z; see `REPLAY.md`. This is an
+author replay, not witness acceptance.
 
 ## Verified ground truth
 

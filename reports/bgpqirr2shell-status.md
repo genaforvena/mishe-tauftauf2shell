@@ -35,7 +35,9 @@ https://www.vulncheck.com/advisories/bgpq4-before-1.17-heap-buffer-overflow-via-
   offsets. Distro-fortified plain build aborts before the store (negative).
 - `bash harness/build.sh && bash harness/run-all.sh` → `BUILD_ALL_OK`,
   `RUN_ALL_OK 18 PASS / 0 FAIL` (18:27Z live-tree run, repeated after the
-  safe-control correction at 18:26Z).
+  safe-control correction at 18:26Z). Clean `git archive cecd642e` replay
+  (SHA `5738f464…`) at 18:37Z: `BUILD_ALL_OK`, `18 PASS / 0 FAIL`;
+  author replay, not witness acceptance (`REPLAY.md`).
 - Preserved harness negatives: first one-shot reply caused an unrelated
   `sx_report.c:66` stack READ; invalid 32-byte safe body caused a NULL
   callback SEGV in both builds. Both were harness defects, corrected and
