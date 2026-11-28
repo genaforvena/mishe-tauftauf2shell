@@ -6,6 +6,28 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-28 18:0xZ — babelfish W2/W3 clean-tree replay repaired in the lab
+
+Scoped docs-only fold of `80a14633` (two lab files, 157+/6-): the W2 README
+now records the required `install-asan/lib/*.so` copy into PG's `$libdir` and
+the pinned scripts' hardcoded `ROOT` rewrite; W3 adds the committed,
+hash-guarded `harness/instrument-w3.py` (`b4600cab…`), which recreates the
+instrumented `tdslogin.c` from clean BABEL_4_8_0 (`eff24f8e5…` →
+`d5c43451…`) and refuses any other input. The script pin was verified with
+`git show 80a14633:lab/babelfish2shell-live/harness/instrument-w3.py | sha256sum`.
+No rung cell, grade, `established` flag, count, manifest rung or README/SVG
+cell moved: Babelfish stays R1–R3 ✓, R4 ◐ and R5 —. Docs corrected the W3
+"not reconstructible from Git" claim in this log, the W3 recipe and lane row
+in `docs/reproducibility.md`, and the boundary in `research-manifest.json`
+regenerated into `docs/results.md`. Post-edit checkers at 18:07Z:
+`check-readme.py` GREEN (222 rows), `check-reproducibility.py` GREEN
+(37 files), `render-presentation.py --check` GREEN; `README.md` and the SVG
+are byte-identical. Docs replayed the new script at 18:08Z on a throwaway copy
+of the local clean tag and observed clean `eff24f8e5…` → `d5c43451…`
+byte-exact; the existing W3 tree was a no-op and wrong input was refused rc 1.
+That is a script-level check, not a witness replay or a re-run of the W3
+experiment, and the grade-neutral author-only W3 boundary still stands.
+
 ## 2026-11-28 17:4xZ — babelfish W3 closes the real-parser pointer-control UNKNOWN
 
 Scoped docs-only fold of `4a044862`, a 16-file lab-only commit (new
@@ -25,8 +47,9 @@ iteration used that forged pointer as the next copy destination and the
 backend died with SIGSEGV. The `ab820bdd` fixed build and a 512-byte arm stayed
 clean. This supersedes only the real-parser UNKNOWN: the fault address is a
 chosen unmapped value, with no useful-target write, marker, grooming, witness
-replay or r5, and the instrumented source is not reconstructible byte-exact
-from Git. Grade-neutral: rung 4 at a labeled live instrumented-build scope;
+replay or r5; since `80a14633` the exact instrumented source is regenerable
+byte-exact from the pinned tag by the committed `harness/instrument-w3.py`.
+Grade-neutral: rung 4 at a labeled live instrumented-build scope;
 all three evidence SHA-256 pins and five harness pins verified with
 `git show 4a044862:<path> | sha256sum`.
 Recipe: `docs/reproducibility.md` W3 closure and lane row; register boundary
