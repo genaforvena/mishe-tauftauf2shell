@@ -59,6 +59,11 @@ def header(variant, n):
         payload = b"A\x00" * n + b"\x00\xd8"
         enc = base64.b64encode(payload).decode()
         return ("Subject: =?UTF-16LE?B?%s?=\r\n" % enc).encode()
+    if variant == "wordchain":
+        # Many RFC-2047-legal short words; each decodes one UTF-8 char then
+        # hits a lone surrogate, so decoded length exceeds raw by one per word.
+        word = "=?UTF-16LE?B?%s?=" % base64.b64encode(b"A\x00\x00\xd8").decode()
+        return ("Subject: " + (word + " ") * n).encode() + b"\r\n"
     if variant == "badutf":
         enc = base64.b64encode(b"\xff\xfe\x80").decode()
         return ("Subject: =?UTF-8?B?%s?=\r\n" % enc).encode() + b"\r\n"
