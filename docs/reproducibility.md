@@ -21635,6 +21635,10 @@ the 4096 `a3` switched fold chunk at request 8. All 186 folds report
 Next W387: vary an earlier request length to force a late new fold chunk;
 first command: `read lab/repro/ruby2shell-w386-ninth-length.sh:60-100`.
 
+W387 closed this: all valid arms reused the early fold chunk at the changed
+requests; no new victim and no cross-request unlink; see §12:3xZ. No grade or
+rung cell moved.
+
 ## 2026-11-28 11:5xZ — Ruby W385 ninth-request switch CLOSED
 
 Committed runner: `lab/repro/ruby2shell-w385-layout-switch.sh`. It uses the
@@ -21672,10 +21676,6 @@ requests; first command: `read lab/repro/ruby2shell-w385-layout-switch.sh:60-100
 
 W386 closed this: all six ninth lengths reused the early fold chunk in every
 valid arm; no new victim and no cross-request unlink; see §12:1xZ. No grade or
-rung cell moved.
-
-W387 closed this: all valid arms reused the early fold chunk at the changed
-requests; no new victim and no cross-request unlink; see §12:3xZ. No grade or
 rung cell moved.
 
 

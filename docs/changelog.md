@@ -47,6 +47,10 @@ witness-COMPLETE / harness R5 witness-ESTABLISHED / full stock R5 NOT
 ACHIEVED. Next W387: vary an earlier request's length to force a late new fold
 chunk.
 
+W387 closed this: 6/20 valid arms served nine 404s reusing the fold chunk
+selected by fold 2 or 3 through the changed requests; no new victim and no
+cross-request unlink; see §12:3xZ.
+
 ## 2026-11-28 11:5xZ — Ruby W385 ninth-request switch CLOSED
 
 Operator #7301's named experiment ran with the new committed runner
