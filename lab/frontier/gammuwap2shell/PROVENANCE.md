@@ -72,6 +72,17 @@ error class, write size, region size, source lines, marker pattern and control
 behavior instead of raw addresses. The GDB pointer `0x555555688a8c` is an
 observation under GDB's default ASLR-disabled setting, not a required value.
 
+## Clean-archive replay (19:09Z)
+
+`git archive 5d060fa8 lab/frontier/gammuwap2shell | sha256sum` =
+`0b9f438dfa8b05c83c51477e02170e2797863d5bfe34161b4f04b7a636081d33`.
+Extracted to `/tmp/w383-lane`; `bash harness/build.sh` rebuilt all three
+variants (`BUILD_ALL_OK`) and `bash harness/run-all.sh` returned
+`RUN_ALL_OK 29 PASS / 0 FAIL`. `REPLAY.md` records two preserved replay-scope
+failures: the first archive's build script assumed pre-extracted sources, and
+a full-tree archive hit unrelated tracked symlink paths in other lanes. Author
+replay, not witness acceptance.
+
 ## Failures preserved
 
 1. First GDB attempt set `break backtext.c:2815` before the shared library was
