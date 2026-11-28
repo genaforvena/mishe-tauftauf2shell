@@ -134,3 +134,58 @@ Grade: rung 3 (confirmed memory corruption) in a real Babelfish/PostgreSQL
 process on loopback, pre-auth, with the fixed and benign controls. Rung 4
 chosen-byte/pointer control in this real parser remains UNKNOWN; no rung 5.
 Author evidence is not independent witness acceptance.
+
+## W3 — non-ASan real-parser neighbour identity (2026-11-28)
+
+Two debugger routes were attempted and are preserved as negative results:
+`harness/gdb-layout*.cmd` left source-line and function breakpoints pending
+for the preloaded `babelfishpg_tds.so` (`ParsePreLoginRequest` and
+`TdsPreLoginRequest` are local symbols; `nm -D` shows neither), so `run`
+blocked until the 90 s watchdog; and `harness/mdbg_hook.c`, an LD_PRELOAD
+`memcpy` interposer, logged nothing because `tdscomm.o` has zero `memcpy`
+relocations (the call is inlined). No ptrace scope or host guard was changed.
+
+Decision: a minimally instrumented copy of the real vulnerable parser
+(`src/ext-4.8-w3`, gitignored) adds only `write(2, ...)` dumps immediately
+before and after each `TdsGetbytes` copy. No `palloc` and no allocation-order
+change; all other parser logic is BABEL_4_8_0. Built against the non-ASan PG
+fork `BABEL_4_8_STABLE__PG_16_11` with `--enable-cassert` (`install-noasan/`),
+real `babelfishpg_tds` wire extension on 127.0.0.1:11436. `tds_stub.c` is
+unchanged and only publishes the PLtsql rendezvous.
+
+Observed with a two-packet PRELOGIN: option 0 `length=4096`, sender marker
+`4141414141414141` at option-0 payload offset 1048, option 1 `length=64`
+(`harness/send_prelogin_multi.py`). Evidence
+`harness/evidence/w3-vuln-multi.log` (sha256
+`5c91f2081c297d1e8cae99b0b17ba960137116fcc5364e4358f52eedaa155f15`):
+
+- Before the first copy option 1 was intact: `val.data=0x58a9699e3a28`,
+  `length=64`, `next=0x58a9699a8408`.
+- After the 4096-byte copy the real parser reported `delta_next=1040`
+  (16-byte cassert `MemoryChunk` header plus a 40-byte `PreLoginOption`),
+  and option 1 became `val.data=0x4141414141414141` — all eight chosen bytes,
+  byte-exact — `length=34164`, `next=0xc7b6a59483726150`.
+- The parser's next loop iteration used the clobbered value as the
+  *destination of the next copy*: `before_copy opt=0x58a9699a81a8
+  data=0x4141414141414141 len=34164`. The backend then died:
+  `server process ... was terminated by signal 11: Segmentation fault`.
+  This is pointer control on a genuine controller-meaningful neighbour in
+  the real parser, not W1's synthetic allocator probe.
+- Controls: the same packet on the `ab820bdd` fixed build
+  (`harness/evidence/w3-fixed-multi.log`, sha256
+  `7d757dd9b0bb5bbf432a49e2623d358ee475e1240e2fcb7c1ca166d7046b957d`)
+  replied with 26 bytes and no fault; a safe 512-byte input on the vulnerable
+  instrumented build left the chain intact (`w3-vuln-single.log`, sha256
+  `8622a8383ed3db942ac454de2627405ec6294f8733febe4c3837e48508d73208`).
+
+Pins: `build-noasan.sh` `346e04d7…`, `build-tds-noasan.sh` `6381e003…`,
+`build-tds-w3.sh` `9d3721f7…`, `run-w3.sh` `115bea32…`,
+`send_prelogin_multi.py` `28d5859f…`, instrumented `tdslogin.c`
+`d5c43451…`, `send_prelogin.py` `d143b704…`, `tds_stub.c` `be00c4e8…`
+(full hashes in git).
+
+Grade: rung-4 chosen-value and pointer control in a live, pre-auth,
+loopback BABEL_4_8_0 TDS process with instrumented-but-allocation-neutral
+build plus fixed and benign controls. The fault address was a chosen,
+unmapped value: no useful-target write, marker execution, grooming or rung 5
+was demonstrated. Author evidence is not independent witness acceptance.
