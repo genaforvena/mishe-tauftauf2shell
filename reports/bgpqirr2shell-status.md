@@ -1,4 +1,4 @@
-# bgpqirr2shell — status (STAGED 2026-11-28 W382)
+# bgpqirr2shell — status (ADMITTED 2026-11-28 W382)
 
 CVE-2026-138151 (VulnCheck, 2026-11-28, CWE-190): bgpq4 < 1.17 heap overflow
 in the IRRd `A<len>` reply parser. Fixed in 1.17 by commits
@@ -13,10 +13,11 @@ https://www.vulncheck.com/advisories/bgpq4-before-1.17-heap-buffer-overflow-via-
 - Harness and pins: `lab/frontier/bgpqirr2shell/` (`PINS.sha256`,
   `PROVENANCE.md`, `harness/build.sh`, `harness/run-all.sh`,
   `harness/fake_irrd.py`, `evidence/`).
-- Dedicated two-pane window staged on the inner tmux socket: window index and
-  pane IDs recorded in `.mishe-tauftauf/operator/window-registry.json`.
-  Operator admission (charter, route, wake units) is still owed; the person
-  owns wake units and the full-flag sync.
+- Dedicated two-pane window 234 (`%474`/`%475`, `dead=0`, created 18:33Z) on
+  the inner tmux socket was adopted as-is and recorded in
+  `.mishe-tauftauf/operator/window-registry.json`. Charter
+  `.mishe-tauftauf/charters/bgpqirr2shell.md`; seed wall updated. Wake units
+  and the full-flag sync remain person-reserved; no duplicate window.
 
 ## Evidence
 
@@ -34,10 +35,13 @@ https://www.vulncheck.com/advisories/bgpq4-before-1.17-heap-buffer-overflow-via-
   allocation; a second run with `ABCD` yields `41 42 43 44` at the same
   offsets. Distro-fortified plain build aborts before the store (negative).
 - `bash harness/build.sh && bash harness/run-all.sh` → `BUILD_ALL_OK`,
-  `RUN_ALL_OK 18 PASS / 0 FAIL` (18:27Z live-tree run, repeated after the
-  safe-control correction at 18:26Z). Clean `git archive cecd642e` replay
-  (SHA `5738f464…`) at 18:37Z: `BUILD_ALL_OK`, `18 PASS / 0 FAIL`;
-  author replay, not witness acceptance (`REPLAY.md`).
+  `RUN_ALL_OK 18 PASS / 0 FAIL` at 18:27Z after the safe-control correction).
+- Clean `git archive cecd642e` operator replay at 18:37–18:39Z:
+  `BUILD_ALL_OK`; first `run-all.sh` was `16 PASS / 2 FAIL` (GDB `TAUF`
+  chosen-byte probe aborted with `free(): invalid size` before the
+  breakpoint; `ABCD` and all ASan/fixed/safe checks passed), then two
+  immediate repeats were `18 PASS / 0 FAIL`. Artifact replay by frontier is
+  in `REPLAY.md`; independent witness replay is owed.
 - Preserved harness negatives: first one-shot reply caused an unrelated
   `sx_report.c:66` stack READ; invalid 32-byte safe body caused a NULL
   callback SEGV in both builds. Both were harness defects, corrected and
@@ -48,6 +52,6 @@ https://www.vulncheck.com/advisories/bgpq4-before-1.17-heap-buffer-overflow-via-
 R1/R2/R3 demonstrated through the real loopback wire parser. R4 **LIMITED**:
 chosen bytes at chosen heap offsets in the plain build; no pointer/IP, live
 neighboring object or control flow. R5 **NOT CLAIMED** (client-side parser).
-Witness replay and operator admission owed to their owners; no duplicate
-window. Next bounded experiment for the target mind: heap-groom the plain
-build so a live object follows the 1-byte chunk and dump it after the copy.
+Witness replay owed to the witness; no duplicate window. Next bounded
+experiment for the target mind: heap-groom the plain build so a live object
+follows the 1-byte chunk and dump it after the copy.

@@ -1,7 +1,7 @@
 # Frontier brief — bgpqirr2shell (CVE-2026-138151)
 
-Status 2026-11-28 W382: **STAGED**. A pinned, unmodified `bgpq4 1.16` client
-reads an attacker-shaped `A<len>` reply from a loopback-only fake IRRd and
+Status 2026-11-28 W382: **ADMITTED** (operator standing #6, 226th declared
+target mind). A pinned, unmodified `bgpq4 1.16` client
 gets an ASan-confirmed heap overflow (`WRITE of size 234` past a 1-byte
 allocation) at the real wire parser. R1/R2/R3 are measured on that real path.
 R4 is **LIMITED to chosen bytes at chosen heap offsets**: a non-fortified
@@ -18,6 +18,10 @@ Clean `git archive` replay at commit `cecd642e` (archive SHA-256
 `5738f464…`) rebuilt all four variants from the tracked tarballs and
 returned `RUN_ALL_OK 18 PASS / 0 FAIL` at 18:37Z; see `REPLAY.md`. This is an
 author replay, not witness acceptance.
+Independent operator clean replay from `git archive cecd642e` rebuilt all
+four variants (`BUILD_ALL_OK`); three `run-all.sh` runs gave 16/18 (GDB
+`TAUF` probe aborted with `free(): invalid size` before the breakpoint),
+then 18/18 and 18/18. Grades and rung cells unchanged; witness replay owed.
 
 ## Verified ground truth
 
