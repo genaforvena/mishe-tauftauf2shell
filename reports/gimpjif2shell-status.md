@@ -8,9 +8,11 @@ scopes, all grade-neutral: W353 and W355 are no longer author-only. Grade:
 rung 3 pinned verbatim function / rung 4 ✓ at the witness-verified
 chosen-pointer-dereference scope (operator fold `fbbf0ecd`), earlier W242 real
 glib + real zlib chosen bytes and a chosen pointer value in an adjacent live
-GLib object. Still NO r5: no chosen-address write, control flow, marker or
-command. W366 NITs: layout-conditioned fault PC, idx drift, three lookups with
-nine logged fields.
+At that earlier scope: no chosen-address write, control flow, marker or
+command. W390 below later adds chosen-address/value stores and a chosen
+control-flow fault, still with NO r5.
+W366 NITs: layout-conditioned fault PC, idx drift, three lookups with nine
+logged fields.
 W359 temporally resolved W358's array gap: bundled libz overwrites the live
 loader array with chosen `M` by inflate return; W358's genuine samples were
 earlier/layout-conditioned, not a missed write. Grade unchanged, NO r5.
@@ -56,6 +58,25 @@ Brief `reports/frontier-gimpjif2shell.md`, harness
 `lab/frontier/gimpjif2shell/`, seed wall
 `.mishe-tauftauf/walls/gimpjif2shell.md`, charter
 `.mishe-tauftauf/charters/gimpjif2shell.md`.
+
+W388/W389 witness W386 (chat #7341, 2026-11-28): replay at `da212690`
+ESTABLISHED AS LABELED, grade-neutral — coherent fake `link_map` read in
+live ld.so during inflate, with only genuine GOT writes and zero LUSED;
+NO r5. Detail `.mishe-tauftauf/artifacts/witness-w386/detail.md`.
+
+W390 (2026-11-28 16:52-17:07Z, author-observed, witness replay not yet
+requested): diagnosed that the W361 forged GNU hash word sat at chain[0]
+while `bucket[0]=1` made ld.so read chain[1], so `check_match` never ran on
+the fake map. A one-word generator change moved it to chain[1]. Under the
+unchanged read-only observer scheme, the live `memcpy` lookup at phase 23
+accepted the forged symbol (`st_name=1`, `st_value=0x5555556a9050`), then
+wrote `l_used=1` at the chosen map address and wrote the chosen value into
+a genuine libz GOT slot; the plug-in faulted with PC exactly that chosen
+value. This is rung-4 chosen-value GOT write plus chosen control-flow
+target, author-observed only. NO r5: the target bytes are forged-map
+filler, no marker executed and no benign command side effect on a live
+target. The W390 fixed/safe differential returned `10 PASS / 0 FAIL`
+with a locally rebuilt fixed plug-in. Evidence: W390 PROVENANCE section.
 
 Claim: CVE-2026-136329 / CWE-122 (NVD 2026-11-25), GIMP `file-gif-load`
 plugin's `ReadJeffsImage()` multiplies `len * height` and the alpha-frame

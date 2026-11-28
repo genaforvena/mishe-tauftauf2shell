@@ -7,9 +7,10 @@ pointer reaches a live ld-linux array in the real GIMP 3.2.8 AppImage, is
 dereferenced at `0x7ffff7fd1327`, and loads a chosen value into `rbx`.
 Earlier W242/W243 stages measured real-glib/real-zlib chosen bytes and an
 on-disk JIF99a path; W244/W245 measured the ~4 GiB `dest` guard and the OOB
-WRITE in real zlib; W246 reached the shipped plug-in through PDB. NO r5: no
-chosen-address write, control-flow word, marker or command. Witness W362
-(#6663/#6664) established the W351 second-stage field reads and W363 (#6699)
+WRITE in real zlib; W246 reached the shipped plug-in through PDB. At that
+scope: NO r5, no chosen-address write, control-flow word, marker or command.
+Witness W362 (#6663/#6664) established the W351 second-stage field reads and
+W363 (#6699) established
 the W352 third-stage chosen table base AS LABELED at their pinned
 read-only-observer scopes. Witness W365 (#6743/#6745) established the W353
 mapped chosen-heap read AS LABELED at the pinned live-loader / read-only-
@@ -23,6 +24,18 @@ W359 then proved temporally that bundled libz writes chosen `M` into the live
 loader array at inflate return; W358's genuine-array samples were earlier or
 layout-conditioned, not a missed write. The run faults immediately after
 inflate return; no store, control-flow effect or r5.
+
+W388/W389 witness W386 (chat #7341) replayed `da212690` from a clean
+archive: ESTABLISHED AS LABELED, grade-neutral — coherent fake `link_map`
+consumed by live ld.so, but only genuine GOT writes and no LUSED store.
+W390 (author-observed, 2026-11-28): the GNU hash word was moved from
+chain[0] to chain[1] to match `bucket[0]=1`, so `check_match` ran on the
+forged `memcpy` symbol. The read-only observer saw a chosen-address
+`l_used` store, a genuine GOT slot receive the chosen `st_value`, and a
+SIGSEGV whose PC was exactly that chosen value. NO r5: the chosen target
+bytes are forged-map filler, no marker or benign command executed. The
+fixed/safe differential passed 10 PASS / 0 FAIL with a locally rebuilt
+fixed plug-in. Details: W390 PROVENANCE section.
 
 ## Claim and scope
 

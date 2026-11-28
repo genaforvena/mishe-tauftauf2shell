@@ -4162,3 +4162,114 @@ and no `INFLATE_RETURN` line. The added sink breakpoints reproduce the
 chosen-map reader but do not carry it to a chosen-address store, `l_used`
 write, marker or command. Grade unchanged: rung 3 pinned verbatim / rung 4
 chosen-pointer and coherent-map read, NO r5.
+
+## W390 chain[1] repair: chosen GOT value and chosen control-flow fault (2026-11-28, 16:52-17:07Z wake)
+
+DM #7341 closed W388/W389 at `da212690` ESTABLISHED AS LABELED, grade-neutral,
+NO r5; no replay was owed. DM #7354 asked for one bounded attempt to steer a
+GOT store with a chosen `st_name` or version index in the coherent fake map.
+
+### Diagnosis before the edit
+
+`objdump -d` of the AppImage ld.so: at `0xa540` the GNU-hash bit-hit reads
+`bucket = buckets[hash % nbuckets]`; `0xa551` skips the map when `bucket==0`;
+`0xa56a` sets `hasharr = l_gnu_chain_zero + bucket*4`; `0xa5ad` compares
+`*hasharr` with `new_hash`; `0xa5c5` computes `symidx = (hasharr -
+l_gnu_chain_zero)/4`. W361 wrote `new_hash("memcpy")|1` at `mk+0x4c0`
+(chain[0]) while `bucket[0]=1` made the loader read chain[1] at `mk+0x4c4`,
+which held `0x40` filler. `check_match` was therefore never called on the
+forged map in W388/W389. A first hypothesis (`bucket[0]=0` plus
+`symtab[0]=sym`) was rejected without running, because `0xa551` skips a zero
+bucket. Version is not the blocker: glibc 2.41
+`/tmp/glibc241-src/elf_dl-lookup.c:98` accepts the symbol when
+`map->l_versyms == NULL` even if a version is requested. The single repair:
+keep `bucket[0]=1`, `DT_SYMTAB=mk+0x520`, sym at `mk+0x538`, and place the
+hash word at `mk+0x4c4`.
+
+### Files and JIF
+
+- `live/w390-chainfix.py` SHA-256
+  `70700c14ee23bb61432f7756d553c358e8ffb2b0e0a29e64074321e4f4fb84e5`.
+  Uncompressed-payload diff against `w361-hybrid.py` output: exactly 392
+  bytes differ, 8 at offsets `0x4c0..0x4c7` in each of the 49 phase maps;
+  `9175820d40404040` becomes `404040409175820d`.
+- `live/evidence/w390-chainfix.jif` SHA-256
+  `a14f5e4b55d421da8b489759b3b665044b31ea9087bed6273751b530fb047dbd`,
+  generated with `noise=0 K=0x30 spacing=0x600 idx_nom=0x5555556790b0
+  delta=0x46fa0 M=0x5555556a0050 arr=0x45000..0x49000 LEN=38020
+  HEIGHT=56483 plain=0xc0000`; `plain_sha256=44a9ccb3…`, `zlen=2721`,
+  `file=2766`. Copied to the exactly 101-char
+  `/tmp/w390-map-<83 x>.jif` path for every run.
+- `live/gdb-w390-steer.cmd` SHA-256
+  `b0e251a95dba3ecd3eabb1237e08f77404f551a46360e4d6d116c4ac18b6951c`:
+  W389's terminal, LUSED and GOT software breakpoints plus a
+  `check_match`-accept breakpoint at `base+0xa4d0` (accepted `ElfW(Sym)*` in
+  `rcx`, map in `rbx`) and `do_lookup_x` entry logging at `base+0xa220`.
+  Read-only: no signal handler, hardware watchpoint, target write or
+  register write.
+
+First run (`w390-steer-run.log` SHA
+`dd45ef05f58e3aed45bdcaa0763734ec20d17fd4ed4799db617c23ce4697eefb`) is a
+preserved tooling negative: the observer was passed as a repo-relative path
+while the GDB wrapper's cwd is squashfs-root, so GDB reported
+`gdb-w390-steer.cmd: No such file or directory`; no observer log was opened
+and the runner printed `FAIL: no pinned inflate`. The same JIF still faulted
+the plug-in.
+
+### Live observer result
+
+Logs `live/evidence/w390-steer2-run.log` SHA
+`9ce17c77c1cf0b04fdc4931d89f0a25e8853b18d68789947298a350d39db62ba` and
+`w390-steer2-gdb.log` SHA
+`aca4a83c46e5fff695c6fce2c906b2666fc5148888961f6e8722885017b9bce7`.
+PRE `avail=0x8000000c idx=0x555555679220`, ld base `0x7ffff7fc7000`,
+phase 23 (`(idx-idx_nom)/16=23`), `mk=0x5555556a8a50`.
+`do_lookup_x` entries: `adler32`/`0x1fb025d2` and
+`adler32_z`/`0xcc50ef0b` resolved genuinely (GOT values
+`0x7ffff7a87ae0`/`0x7ffff7a87400` at `rel_addr=0x7ffff7aa30f0/0x3178`);
+entry 3 was `memcpy`/`0xd827590`. Then:
+
+```
+W390 TERM_CHOSEN n=1 pc=0x7ffff7fd133e rax=0x5555556a0050 rbx=0x5555556a8a50 off=0x2f830 flag356=0x0 returned=False
+W390 MATCH n=1 pc=0x7ffff7fd14d0 map=0x5555556a8a50 sym=0x5555556a8f88 st_name=0x1 st_info=0x12 st_shndx=0x1 st_value=0x5555556a9050 st_size=0x8 name=memcpy
+W390 LUSED n=1 pc=0x7ffff7fd2200 r15=0x5555556a8a50 chosen=True before=0x0
+W390 GOT n=3 pc=0x7ffff7fd8257 rel_addr=0x7ffff7aa30d8 value=0x5555556a9050 rel_chosen=False value_chosen=True
+Thread 1 "file-gif-load" received signal SIGSEGV, Segmentation fault.
+0x00005555556a9050 in ?? ()
+```
+
+The accepted symbol is the file-chosen one at `mk+0x538` (`st_name=1`
+indexes `\0memcpy\0`, `st_value=mk+0x600=0x5555556a9050`, which is the next
+phase's forged map, not executable bytes). `l_used` was written at the
+chosen address `mk+0x414`; the genuine libz GOT slot `0x7ffff7aa30d8`
+received the chosen value; the subsequent PLT call faulted with PC exactly
+the chosen value. No `INFLATE_RETURN` after the hit, no marker, no benign
+command, no chosen-address-and-chosen-value store at one site. Runner RC is
+observation-only (the script greps `W361 PRE`, so its `FAIL: no pinned
+inflate` remains the known grep-tag tooling negative).
+
+### Fixed/safe differential
+
+`fixedctl/run-fixed-control.sh` with `GIMPJIF_FIXEDCTL_TAG=w390` and
+`GIMPJIF_FIXEDCTL_ATTACK` set to the same 101-char JIF reused the
+SHA-verified work root and the provisioned build root
+`/tmp/gimpjif-fixedctl-build-JEcMhZ`: `TOTAL: 10 PASS / 0 FAIL`. Both safe
+arms `batch command executed successfully`; vulnerable attack
+`Plug-in crashed` (rc 124); fixed attack `Error reading image data` (rc
+137), no fault; no `SHIM_PATCH`. rc values are timeout/session observations,
+not assertions. Logs `fixedctl/evidence/w390-{vuln,fixed}-{safe,attack}.log`
+SHA-256 `33d6205e8e…`, `f06a177e31…`, `162209c1c5…`, `18bfbcecf0…`;
+`w390-binaries.sha256` file SHA `62108b1cfd…` (its contents name rebuilt
+binaries whose bytes are run-specific). The script's trailing CEILING line
+describes the no-GDB control path only; it does not negate the observer run.
+
+### Grade and limits
+
+Author-observed: rung 3 pinned verbatim, rung 4 with a chosen GOT value
+written to a genuine relocation slot, a chosen-address `l_used` store and a
+chosen control-flow target reached at a fault. NO r5: the target bytes at
+the chosen PC are forged-map filler, no marker was executed and no
+attacker-chosen benign command ran on a live target. The fixed build is
+locally rebuilt, not vendor-shipped. `idx` phase, `mk`, `rel_addr` and the
+fault PC are layout-conditioned for this run. No witness replay of W390 has
+been requested or returned yet.

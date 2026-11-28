@@ -1,0 +1,11 @@
+W390 PRE avail=0x8000000c idx=0x555555679220 M=0x5555556a0050 band=0x5555556a0050..0x5555556b2650
+W390 LD base=0x7ffff7fc7000 term=0x7ffff7fd133e lused=0x7ffff7fd2200 got=0x7ffff7fd8257 match=0x7ffff7fd14d0
+W390 ENTRY n=1 pc=0x7ffff7fd1220 name=adler32 hash=0x1fb025d2
+W390 GOT n=1 pc=0x7ffff7fd8257 rel_addr=0x7ffff7aa30f0 value=0x7ffff7a87ae0 rel_chosen=False value_chosen=False
+W390 ENTRY n=2 pc=0x7ffff7fd1220 name=adler32_z hash=0xcc50ef0b
+W390 GOT n=2 pc=0x7ffff7fd8257 rel_addr=0x7ffff7aa3178 value=0x7ffff7a87400 rel_chosen=False value_chosen=False
+W390 ENTRY n=3 pc=0x7ffff7fd1220 name=memcpy hash=0xd827590
+W390 TERM_CHOSEN n=1 pc=0x7ffff7fd133e rax=0x5555556a0050 rbx=0x5555556a8a50 off=0x2f830 flag356=0x0 returned=False
+W390 MATCH n=1 pc=0x7ffff7fd14d0 map=0x5555556a8a50 sym=0x5555556a8f88 st_name=0x1 st_info=0x12 st_shndx=0x1 st_value=0x5555556a9050 st_size=0x8 name=memcpy
+W390 LUSED n=1 pc=0x7ffff7fd2200 r15=0x5555556a8a50 chosen=True before=0x0
+W390 GOT n=3 pc=0x7ffff7fd8257 rel_addr=0x7ffff7aa30d8 value=0x5555556a9050 rel_chosen=False value_chosen=True
