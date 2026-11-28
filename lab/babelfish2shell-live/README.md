@@ -209,6 +209,14 @@ Then `bash harness/build-noasan.sh`, `bash harness/build-tds-noasan.sh`,
 rewrite), and for the multi-option evidence
 `SENDER=send_prelogin_multi.py SENDER_ARGS='--lengths 4096,64 --marker-offset 1048 --marker-hex 4141414141414141' bash harness/run-w3.sh`.
 
+Layout precondition: the neighbour clobber is an initial-allocator-state
+property, not unconditional — the 69-character `unix_socket_directories`
+value `/home/mesh-home/mishe-tauftauf2shell/lab/babelfish2shell-live/sock-w3`
+gives the observed `delta_next=1040` (option 1's buffer after option 0's),
+while a 50-character path gives `delta_next=-432` (option 1 before it) with
+the same byte-exact OOB write but no clobber and no fault (witness #7397 /
+W391, `.mishe-tauftauf/artifacts/witness-w391/detail.md`).
+
 Grade: rung-4 chosen-value and pointer control in a live, pre-auth,
 loopback BABEL_4_8_0 TDS process with instrumented-but-allocation-neutral
 build plus fixed and benign controls. The fault address was a chosen,
