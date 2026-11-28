@@ -1,0 +1,12 @@
+message_bytes=4102 option_length=4096 packets=2 packet_lengths=[4096, 22]
+marker=deadbeefcafebabe at message offset 1070 (first OOB byte is buffer offset 1024)
+sent packet 1: 4096 bytes
+sent packet 2: 22 bytes
+Traceback (most recent call last):
+  File "/home/mesh-home/mishe-tauftauf2shell/lab/babelfish2shell-live/harness/send_prelogin.py", line 89, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/mesh-home/mishe-tauftauf2shell/lab/babelfish2shell-live/harness/send_prelogin.py", line 81, in main
+    reply = s.recv(4096)
+            ^^^^^^^^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer

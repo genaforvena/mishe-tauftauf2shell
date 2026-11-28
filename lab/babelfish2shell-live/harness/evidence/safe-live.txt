@@ -1,0 +1,4 @@
+message_bytes=518 option_length=512 packets=1 packet_lengths=[526]
+marker=deadbeefcafebabe at message offset 6 (first OOB byte is buffer offset 1024)
+sent packet 1: 526 bytes
+reply_bytes=20 reply_head=04010014000000000000060006ff0c0007d00000

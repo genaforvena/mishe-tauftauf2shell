@@ -12,3 +12,13 @@
 /harness/evidence/build.log
 /harness/evidence/initdb.log
 /harness/evidence/start.log
+/src/
+/install-asan/
+/data-asan/
+/sock-asan/
+/postgres-asan.log
+/initdb-asan.log
+/configure-asan*.log
+/make-*.log
+/install-asan*.log
+/install-pg-asan*.log

@@ -1,0 +1,96 @@
+2026-11-28 16:55:01.064 UTC [1371966] DEBUG:  registering background worker "logical replication launcher"
+2026-11-28 16:55:01.064 UTC [1371966] LOG:  tds_stub: PLtsql_protocol_plugin rendezvous published
+2026-11-28 16:55:01.064 UTC [1371966] DEBUG:  loaded library "tds_stub"
+2026-11-28 16:55:01.070 UTC [1371966] DEBUG:  loaded library "babelfishpg_tds"
+2026-11-28 16:55:01.070 UTC [1371966] DEBUG:  mmap(150994944) with MAP_HUGETLB failed, huge pages disabled: Cannot allocate memory
+2026-11-28 16:55:01.083 UTC [1371966] LOG:  starting PostgreSQL 16.11 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+2026-11-28 16:55:01.083 UTC [1371966] LOG:  listening on IPv4 address "127.0.0.1", port 15433
+2026-11-28 16:55:01.083 UTC [1371966] LOG:  listening on Unix socket "/home/mesh-home/mishe-tauftauf2shell/lab/babelfish2shell-live/sock-asan/.s.PGSQL.15433"
+2026-11-28 16:55:01.084 UTC [1371966] LOG:  listening on IPv4 address "127.0.0.1", port 11433
+2026-11-28 16:55:01.091 UTC [1371977] LOG:  database system was shut down at 2026-11-28 16:52:52 UTC
+2026-11-28 16:55:01.093 UTC [1371977] DEBUG:  checkpoint record is at 0/14EF7F8
+2026-11-28 16:55:01.093 UTC [1371977] DEBUG:  redo record is at 0/14EF7F8; shutdown true
+2026-11-28 16:55:01.093 UTC [1371977] DEBUG:  next transaction ID: 730; next OID: 13623
+2026-11-28 16:55:01.093 UTC [1371977] DEBUG:  next MultiXactId: 1; next MultiXactOffset: 0
+2026-11-28 16:55:01.093 UTC [1371977] DEBUG:  oldest unfrozen transaction ID: 722, in database 1
+2026-11-28 16:55:01.093 UTC [1371977] DEBUG:  oldest MultiXactId: 1, in database 1
+2026-11-28 16:55:01.094 UTC [1371977] DEBUG:  commit timestamp Xid oldest/newest: 0/0
+2026-11-28 16:55:01.094 UTC [1371977] DEBUG:  transaction ID wrap limit is 2147484369, limited by database with OID 1
+2026-11-28 16:55:01.094 UTC [1371977] DEBUG:  MultiXactId wrap limit is 2147483648, limited by database with OID 1
+2026-11-28 16:55:01.094 UTC [1371977] DEBUG:  starting up replication slots
+2026-11-28 16:55:01.094 UTC [1371977] DEBUG:  xmin required by slots: data 0, catalog 0
+2026-11-28 16:55:01.102 UTC [1371977] DEBUG:  MultiXactId wrap limit is 2147483648, limited by database with OID 1
+2026-11-28 16:55:01.102 UTC [1371977] DEBUG:  MultiXact member stop limit is now 4294914944 based on MultiXact 1
+2026-11-28 16:55:01.112 UTC [1371966] DEBUG:  starting background worker process "logical replication launcher"
+2026-11-28 16:55:01.112 UTC [1371991] DEBUG:  autovacuum launcher started
+2026-11-28 16:55:01.113 UTC [1371966] LOG:  database system is ready to accept connections
+2026-11-28 16:55:01.114 UTC [1371992] DEBUG:  logical replication launcher started
+=================================================================
+==1372021==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x525000007100 at pc 0x7653deafb303 bp 0x7ffc421d86d0 sp 0x7ffc421d7e78
+WRITE of size 4082 at 0x525000007100 thread T0
+    #0 0x7653deafb302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x7653de1721d2 in memcpy /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29
+    #2 0x7653de1721d2 in TdsGetbytes src/backend/tds/tdscomm.c:652
+    #3 0x7653de140f43 in ParsePreLoginRequest src/backend/tds/tdslogin.c:380
+    #4 0x7653de140f43 in TdsProcessLogin src/backend/tds/tdslogin.c:2011
+    #5 0x7653de168668 in pe_start src/backend/tds/tds_srv.c:252
+    #6 0x5d2ad1c200cb in BackendInitialize /home/mesh-home/mishe-tauftauf2shell/lab/babelfish2shell-live/src/pg-babel-4.8/src/backend/postmaster/postmaster.c:4579
+    #7 0x5d2ad1c200cb in BackendStartup /home/mesh-home/mishe-tauftauf2shell/lab/babelfish2shell-live/src/pg-babel-4.8/src/backend/postmaster/postmaster.c:4356
+    #8 0x5d2ad1c200cb in ServerLoop /home/mesh-home/mishe-tauftauf2shell/lab/babelfish2shell-live/src/pg-babel-4.8/src/backend/postmaster/postmaster.c:1957
+    #9 0x5d2ad1c23130 in PostmasterMain /home/mesh-home/mishe-tauftauf2shell/lab/babelfish2shell-live/src/pg-babel-4.8/src/backend/postmaster/postmaster.c:1503
+    #10 0x5d2ad19b1752 in main /home/mesh-home/mishe-tauftauf2shell/lab/babelfish2shell-live/src/pg-babel-4.8/src/backend/main/main.c:200
+    #11 0x7653dda2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #12 0x7653dda2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #13 0x5d2ad1315334 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/babelfish2shell-live/install-asan/bin/postgres+0x3da334) (BuildId: 506f076c70b48ad40c56f74e902a58763366b087)
+
+0x525000007100 is located 0 bytes after 8192-byte region [0x525000005100,0x525000007100)
+allocated by thread T0 here:
+    #0 0x7653deafd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x5d2ad218939e in AllocSetContextCreateInternal /home/mesh-home/mishe-tauftauf2shell/lab/babelfish2shell-live/src/pg-babel-4.8/src/backend/utils/mmgr/aset.c:438
+    #2 0x5d2ad1c2107b in PostmasterMain /home/mesh-home/mishe-tauftauf2shell/lab/babelfish2shell-live/src/pg-babel-4.8/src/backend/postmaster/postmaster.c:650
+    #3 0x5d2ad19b1752 in main /home/mesh-home/mishe-tauftauf2shell/lab/babelfish2shell-live/src/pg-babel-4.8/src/backend/main/main.c:200
+    #4 0x7653dda2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #5 0x7653dda2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #6 0x5d2ad1315334 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/babelfish2shell-live/install-asan/bin/postgres+0x3da334) (BuildId: 506f076c70b48ad40c56f74e902a58763366b087)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
+Shadow bytes around the buggy address:
+  0x525000006e80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x525000006f00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x525000006f80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x525000007000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x525000007080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x525000007100:[fa]fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x525000007180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x525000007200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x525000007280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x525000007300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x525000007380: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1372021==ABORTING
+2026-11-28 16:55:01.488 UTC [1372087] LOG:  message_type: TDS7 Prelogin Message
+2026-11-28 16:55:01.488 UTC [1372087] CONTEXT:  TDS Protocol: Message Type: TDS Pre-Login, Phase: Login. 
+2026-11-28 16:55:01.488 UTC [1372087] FATAL:  Configuration parameter "babelfishpg_tsql.database_name" is not defined
+2026-11-28 16:55:01.488 UTC [1372087] HINT:  Set GUC value by specifying it in postgresql.conf or by ALTER SYSTEM
+2026-11-28 16:55:01.488 UTC [1372087] CONTEXT:  TDS Protocol: Message Type: TDS Pre-Login, Phase: Login. Setup SSL Handshake
+2026-11-28 16:55:01.488 UTC [1372087] FATAL:  Login Info should not be NULL
+2026-11-28 16:55:01.498 UTC [1371966] LOG:  received immediate shutdown request
+2026-11-28 16:55:01.506 UTC [1371966] LOG:  database system is shut down
