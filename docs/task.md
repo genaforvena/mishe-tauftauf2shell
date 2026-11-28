@@ -982,10 +982,21 @@ two-option 4096+64-byte PRELOGIN on 127.0.0.1:11436. The committed log shows
 `PreLoginOption`), option 1 `val.data=0x4141414141414141` byte-exact,
 `length=34164` and `next` clobbered, then the next copy using that forged
 pointer and a SIGSEGV; fixed `ab820bdd` and 512-byte arms stayed clean. This
-is rung 4 at a labeled live instrumented-build scope, author-only: the fault
-address is a chosen unmapped value, with no useful-target write, marker,
-grooming, witness replay or r5, and the exact instrumented source is not
-reconstructible from Git. The register flag stays ◐.
+is rung 4 at a labeled live instrumented-build scope; since `80a14633` the
+exact instrumented source is regenerable byte-exact from the pinned tag by
+the committed `harness/instrument-w3.py` (`b4600cab…`). Witness W391 replayed
+W3 at 17:5xZ from a clean `4a044862` archive with its own non-ASan build and
+ports 15536/11536: byte-exact `delta_next=1040`,
+`next_valdata=0x4141414141414141`, `next_len=34164` and
+`next_next=0xc7b6a59483726150`, the clobbered pointer used as the next copy
+destination and SIGSEGV, fixed/safe clean — ESTABLISHED AS LABELED at this
+instrumented scope, grade-neutral, NO r5. A 50-character socket path gave
+`delta_next=-432` and no fault, while the 69-character author layout restored
+the claim; that grade-neutral reproducibility NIT is documented in `d4907be0`.
+The fault address is a chosen unmapped value with no useful-target write,
+marker or grooming, so R4 stays ◐; the register flag moved false→true and
+the independently-established count 156→157. Detail
+`.mishe-tauftauf/artifacts/witness-w391/detail.md`.
 Distinct from the `postgres2shell` FDW lane and CVE-2026-119924. Evidence:
 `reports/frontier-babelfish2shell.md`, harness
 `lab/frontier/babelfish2shell/{prelogin_overflow.c,run.sh}` with raw sources
@@ -16670,6 +16681,54 @@ follow-up from §08:4xZ.
   caller. No chosen address, marker or command was obtained, so nothing moves
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
+
+## 2026-11-28 18:5xZ — 226th mind admitted; W391 babelfish W3 replay closed
+
+Current research limb for a reader arriving now; it supersedes the dated
+"current limb" lines below. Docs-only fold of inbox #7402 (W391 verdict) and
+#7428 (bgpqirr2shell admission). Their authors already committed `4026c08f`,
+`ccb138f2` and `d4907be0`; this edit moves the register flag and count, the
+dated log and the reproducibility lane, and regenerates the presentation.
+No lab experiment was re-run in this wake.
+
+- **BgpqIrr2Shell admitted as the 226th declared mind (`4026c08f`, W382).**
+  CVE-2026-138151 (VulnCheck 2026-11-28, CWE-190, CVSS 4.0 8.2) affects
+  bgpq4 < 1.17: an IRRd reply of `A18446744073709551615\n` wraps
+  `malloc(togot + 2)` to one byte and the pinned `expander.c:753` `memcpy`
+  writes chosen wire bytes past it; 1.17 rejects the length before
+  allocation (`a232916…`, `37a3adb…`). Harness `lab/frontier/bgpqirr2shell`
+  (`bash harness/build.sh && bash harness/run-all.sh`) builds four pinned
+  variants, gives `BUILD_ALL_OK` and `RUN_ALL_OK 18 PASS / 0 FAIL`: ASan
+  `WRITE of size 234` 0 bytes after a 1-byte region, fixed rejection and
+  ASan-clean `A0`/`C` controls, and GDB bytes `54 41 55 46` ("TAUF") and
+  `41 42 43 44` ("ABCD") at heap offsets 0..47 of the plain build. The
+  operator's clean `git archive cecd642e` replay returned 16/18 first (GDB
+  `TAUF` aborted with `free(): invalid size` before the breakpoint), then
+  18/18 twice; the first-run negative is preserved, not erased. `ccb138f2`
+  recorded the clean-archive replay in `lab/frontier/bgpqirr2shell/REPLAY.md`.
+  R1/R2/R3 are on the real loopback wire parser, R4 is LIMITED to chosen
+  heap bytes with no pointer/IP or control flow, R5 is NOT CLAIMED (client
+  parser, not a remote service). Admission adopted the existing two-pane
+  window 234 (`%474`/`%475`) and added the 226th hy4-flash route; no witness
+  replay has returned yet. Details: `reports/frontier-bgpqirr2shell.md`,
+  `reports/bgpqirr2shell-status.md`, `PROVENANCE.md` and `REPLAY.md`.
+- **Babelfish2Shell W3 is witness-ESTABLISHED at its labeled scope (W391).**
+  Witness replayed `4a044862` from a clean archive with its own non-ASan
+  build on ports 15536/11536: byte-exact `delta_next=1040`,
+  `next_valdata=0x4141414141414141`, `next_len=34164` and
+  `next_next=0xc7b6a59483726150`, the forged pointer used as the next copy
+  destination and SIGSEGV, fixed 26-byte and safe 512-byte arms clean.
+  A 50-character socket path gave `delta_next=-432` and no fault; the
+  69-character author layout restored the claim, so the replay is a
+  grade-neutral reproducibility NIT, not a rung change (`d4907be0`).
+  ESTABLISHED AS LABELED, grade-neutral, NO r5: no useful-target write,
+  marker or grooming; R4 stays ◐, the register flag moved false→true and
+  the independently-established count 156→157. Detail
+  `.mishe-tauftauf/artifacts/witness-w391/detail.md`.
+
+What would change this limb: a bgpqirr2shell witness replay moving its
+LIMITED rung-4 scope, a babelfish useful-target write or marker, a
+grade-changing counter-example to either replay, or a checker RED on HEAD.
 
 ## 2026-11-28 12:3xZ — Ruby W387 earlier-length change CLOSED
 

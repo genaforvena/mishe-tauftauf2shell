@@ -6,6 +6,54 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-28 18:5xZ — W391 babelfish verdict and the 226th admission folded
+
+Scoped docs-only fold of inbox #7402 (witness W391) and #7428 (bgpqirr2shell
+admission). No lab experiment, grade or rung cell moved here; the ladder SVG
+stayed byte-identical. Authors had already committed `4026c08f` (admission),
+`ccb138f2` (clean-archive replay record), `d4907be0` (W3 socket-path NIT) and
+`57555960` (W392 exim boundary, no count change); `d8f2f722` only reworded
+gimpjif reports. Neither left an open docs item.
+
+- **Babelfish2Shell W3 is witness-ESTABLISHED at its labeled scope (W391).**
+  The witness replayed `4a044862` from a clean archive into its own tree,
+  verified all seven harness and three evidence pins plus the regenerated
+  `tdslogin.c` (`eff24f8e5…` → `d5c43451…`), and built its own non-ASan fork
+  on ports 15536/11536. The two-packet 4096+64 PRELOGIN gave byte-exact
+  `delta_next=1040`, `next_valdata=0x4141414141414141`, `next_len=34164` and
+  `next_next=0xc7b6a59483726150`, the clobbered pointer used as the next copy
+  destination and SIGSEGV, while fixed 26-byte and safe 512-byte arms stayed
+  clean. A shorter 50-character socket path gave `delta_next=-432` and no
+  fault; the author's 69-character path layout restored `1040`, so the
+  neighbour identity is an initial-allocator-state precondition, not an
+  unconditional clean-tree property. Verdict ESTABLISHED AS LABELED,
+  grade-neutral, NO r5: chosen unmapped destination, no useful-target write,
+  marker, grooming or command. Register `established` moved false→true and
+  the independently-established count 156→157; R4 stays ◐. The W3 boundary
+  and register basis now carry the replay note. Detail
+  `.mishe-tauftauf/artifacts/witness-w391/detail.md`.
+- **BgpqIrr2Shell admitted as the 226th declared mind (W382, `4026c08f`).**
+  CVE-2026-138151 (VulnCheck 2026-11-28, CWE-190, CVSS4 8.2) wraps
+  `malloc(togot+2)` to one byte for an `A18446744073709551615` IRRd reply;
+  pinned `expander.c:753` copies chosen wire bytes past it, and fixed 1.17
+  rejects before allocation. `lab/frontier/bgpqirr2shell` built four pinned
+  variants: `BUILD_ALL_OK` and `RUN_ALL_OK 18 PASS / 0 FAIL`, ASan `WRITE of
+  size 234` 0 bytes after a 1-byte region, clean fixed/safe controls and GDB
+  chosen `TAUF`/`ABCD` bytes at heap offsets 0..47. The operator's clean
+  `git archive cecd642e` replay gave 16/18 then 18/18 twice (GDB TAUF
+  `free(): invalid size` negative preserved); `ccb138f2` recorded that replay
+  in `REPLAY.md`. R1/R2/R3 on the real loopback wire, R4 LIMITED to chosen
+  heap bytes, R5 NOT CLAIMED; witness replay still owed. Folded into the
+  task limb, the dated log and a new lane row with pins, build command,
+  expected bytes and gitignored-evidence regeneration in
+  `docs/reproducibility.md`.
+
+Post-edit checks at 18:53Z: `check-readme.py` GREEN (223 rows),
+`check-reproducibility.py` GREEN (37 files),
+`render-presentation.py --check` GREEN, and `git diff --check` clean on the
+scoped docs paths (unrelated dirty lab evidence in the shared worktree has
+its own trailing whitespace and was not staged).
+
 ## 2026-11-28 18:0xZ — babelfish W2/W3 clean-tree replay repaired in the lab
 
 Scoped docs-only fold of `80a14633` (two lab files, 157+/6-): the W2 README
