@@ -1,0 +1,33 @@
+W391 PRE idx=0x555555679220 M=0x5555556a0050
+W391 PRE ZSTATE strm=0x7fffffffbfc0 state=0x5555556ea110 state_from_idx=0x70ef0
+W391 PRE ZFIELD +0x38 addr=0x5555556ea148 from_idx=0x70f28 value=15
+W391 PRE ZFIELD +0x3c addr=0x5555556ea14c from_idx=0x70f2c value=0
+W391 PRE ZFIELD +0x40 addr=0x5555556ea150 from_idx=0x70f30 value=0
+W391 PRE ZFIELD +0x44 addr=0x5555556ea154 from_idx=0x70f34 value=0
+W391 PRE ZFIELD +0x48 addr=0x5555556ea158 from_idx=0x70f38 value=0
+W391 LD base=0x7ffff7fc7000
+W391 SYM system=0x7ffff745f090 <system>
+W391 SYM puts=0x7ffff748c2c0 <puts>
+W391 SYM memcpy=0x7ffff74b9c70 <memcpy>
+W391 ENTRY n=1 name=adler32 hash=0x1fb025d2
+W391 GOT n=1 rel_addr=0x7ffff7aa30f0 value=0x7ffff7a87ae0 chosen=False
+W391 ENTRY n=2 name=adler32_z hash=0xcc50ef0b
+W391 GOT n=2 rel_addr=0x7ffff7aa3178 value=0x7ffff7a87400 chosen=False
+W391 ENTRY n=3 name=memcpy hash=0xd827590
+W391 SIGNAL pc=0x7ffff7fd133e map=r-xp /tmp/gimpjif-appimage-w316/squashfs-root/usr/lib64/ld-linux-x86-64.so.2 25845304 pid=344859
+W391 ARG rdi=0x7ffff7aa44d2 map=rw-p /tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/libz.so.1 25845212
+W391 ARG rsi=0xd827590 map=unmapped
+W391 ARG rdx=0x7fffffffb9e8 map=rw-p [stack] 0
+W391 ARG rsp=0x7fffffffb8a0 map=rw-p [stack] 0
+W391 BYTES rdi 6d656d637079006d656d736574006465666c61746553657444696374696f6e617279006465666c617465476574446963
+W391 BYTES rsi READ_FAILED Cannot access memory at address 0xd827590
+W391 STACK 38cda7f7ff7f0000d244aaf7ff7f00006047a8f7ff7f0000f0b9ffffff7f00000080aaf7ff7f0000e8b9ffffff7f000014b9ffffff7f00001046a8f7ff7f0000
+W391 FAULT ZSTATE strm=0x7fffffffbfc0 state=0x5555556ea110 state_from_idx=0x70ef0
+W391 FAULT ZFIELD +0x38 addr=0x5555556ea148 from_idx=0x70f28 value=4629771061636907072
+W391 FAULT ZFIELD +0x3c addr=0x5555556ea14c from_idx=0x70f2c value=1077952576
+W391 FAULT ZFIELD +0x40 addr=0x5555556ea150 from_idx=0x70f30 value=1077952576
+W391 FAULT ZFIELD +0x44 addr=0x5555556ea154 from_idx=0x70f34 value=1077952576
+W391 FAULT ZFIELD +0x48 addr=0x5555556ea158 from_idx=0x70f38 value=4629771061636907072
+W391 SYM system=0x7ffff745f090 <system>
+W391 SYM puts=0x7ffff748c2c0 <puts>
+W391 SYM memcpy=0x7ffff74b9c70 <memcpy>

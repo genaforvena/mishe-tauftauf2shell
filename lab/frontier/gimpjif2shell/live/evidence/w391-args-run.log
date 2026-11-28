@@ -1,0 +1,55 @@
+Running without type2-runtime. AppDir is /tmp/gimpjif-appimage-w316/squashfs-root
+GLib-GIO-Message: 18:50:46.999: Adding GResources overlay '/org/gtk/libgtk=/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gtk/libgtk'
+GLib-GIO-Message: 18:50:46.999: Adding GResources overlay '/org/gnome/gjs=/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs'
+GLib-GIO-Message: 18:51:00.551: Adding GResources overlay '/org/gtk/libgtk=/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gtk/libgtk'
+GLib-GIO-Message: 18:51:00.551: Adding GResources overlay '/org/gnome/gjs=/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs'
+GLib-GIO-Message: 18:51:00.552: Mapped file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/script/_bootstrap/default.js' as a resource overlay
+GLib-GIO-Message: 18:51:00.555: Mapped file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/internal/loader.js' as a resource overlay
+GLib-GIO-Message: 18:51:00.556: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/esm/_bootstrap/default.js' as a resource overlay
+GLib-GIO-Message: 18:51:00.558: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/esm/_encoding/encoding.js' as a resource overlay
+GLib-GIO-Message: 18:51:00.558: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/esm/_encoding/encodingMap.js' as a resource overlay
+GLib-GIO-Message: 18:51:00.559: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/esm/_encoding/util.js' as a resource overlay
+GLib-GIO-Message: 18:51:00.559: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/esm/console.js' as a resource overlay
+GLib-GIO-Message: 18:51:00.561: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/esm/_timers.js' as a resource overlay
+GLib-GIO-Message: 18:51:00.569: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/script/_legacy.js' as a resource overlay
+GLib-GIO-Message: 18:51:00.575: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/script/signals.js' as a resource overlay
+GLib-GIO-Message: 18:51:00.576: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/script/lang.js' as a resource overlay
+Breakpoint 1 at 0x2240
+warning: Unable to find libthread_db matching inferior's thread library, thread debugging will not be available.
+W391 PRE idx=0x555555679250 M=0x5555556a0050
+W391 LD base=0x7ffff7fc7000
+W391 SYM system=0x7ffff745f090 <system>
+W391 SYM puts=0x7ffff748c2c0 <puts>
+W391 SYM memcpy=0x7ffff74b9c70 <memcpy>
+W391 ENTRY n=1 name=adler32 hash=0x1fb025d2
+W391 GOT n=1 rel_addr=0x7ffff7aa30f0 value=0x7ffff7a87ae0 chosen=False
+W391 ENTRY n=2 name=adler32_z hash=0xcc50ef0b
+W391 GOT n=2 rel_addr=0x7ffff7aa3178 value=0x7ffff7a87400 chosen=False
+W391 ENTRY n=3 name=memcpy hash=0xd827590
+W391 MATCH n=1 map=0x5555556a9c50 sym=0x5555556aa188 st_value=0x5555556aa250 name=None
+W391 LUSED n=1 r15=0x5555556a9c50
+W391 GOT n=3 rel_addr=0x7ffff7aa30d8 value=0x5555556aa250 chosen=True
+
+Thread 1 "file-gif-load" received signal SIGSEGV, Segmentation fault.
+0x00005555556aa250 in ?? ()
+W391 SIGNAL pc=0x5555556aa250 map=rw-p [heap] 0 pid=4117600
+W391 ARG rdi=0x4040404080808080 map=unmapped
+W391 ARG rsi=0x555555679250 map=rw-p [heap] 0
+W391 ARG rdx=0x0 map=unmapped
+W391 ARG rsp=0x7fffffffbe98 map=rw-p [stack] 0
+W391 BYTES rdi READ_FAILED Cannot access memory at address 0x4040404080808080
+W391 BYTES rsi 404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040
+W391 STACK e604a9f7ff7f0000380a0000000000000300000000000000820000200000000040a16e5555550000c0bfffffff7f00006c0fa9f7ff7f000050a76e5555550000
+W391 SYM system=0x7ffff745f090 <system>
+W391 SYM puts=0x7ffff748c2c0 <puts>
+W391 SYM memcpy=0x7ffff74b9c70 <memcpy>
+GIMP-Error: Plug-in crashed: "file-gif-load"
+(/tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/gimp/3.0/plug-ins/file-gif-load/file-gif-load)
+
+The dying plug-in may have messed up GIMP's internal state. You may want to save your images and restart GIMP to be on the safe side.
+
+batch command experienced an execution error:
+Error: Procedure execution of gimp-file-load failed on invalid input arguments: Procedure 'file-jif-load' returned no return values 
+Stopping at failing batch command [0]: (let* ((img (car (gimp-file-load RUN-NONINTERACTIVE "/tmp/w390-map-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.jif" "w390-map-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.jif")))) (gimp-message (number->string (car (gimp-image-get-width img)))))
+/tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/gimp/3.0/plug-ins/script-fu/script-fu terminated: Terminated
+/tmp/gimpjif-appimage-w316/squashfs-root/usr/bin/org.gimp.GIMP.Stable: terminated: Terminated

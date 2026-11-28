@@ -89,6 +89,18 @@ rebuilt, addresses are layout-conditioned, runner `FAIL: no pinned
 inflate` is the known grep-tag tooling negative. Detail
 `.mishe-tauftauf/artifacts/witness-w390/detail.md`.
 
+W391 (2026-11-28 18:43-19:11Z, grade-neutral negative): a read-only
+observer measured the W390 chosen-address fault arguments (`rdi` unmapped
+`0x4040404080808080`, `rsi=idx`, `rdx=0`) and the live `inflate_state`
+fields; the bundled libz `memcpy@plt` call takes RDI from `state+0x48` and
+adds `state+0x44`, so a chosen `window` word can set the argument. Four
+input-driven JIFs (st_value=system with a `touch` string, re-centered
+phase, target-only, and l_addr-delta) all faulted at ld.so `0x133e`
+before the chosen map was consumed; no marker file appeared. Changing any
+forged-map word changes the deflate stream (`zlen` 2721 -> 2464/2525/2820)
+and moves the lazy lookup ahead of map installation. NO r5; full negative
+and hashes in the W391 section of `lab/frontier/gimpjif2shell/PROVENANCE.md`.
+
 Claim: CVE-2026-136329 / CWE-122 (NVD 2026-11-25), GIMP `file-gif-load`
 plugin's `ReadJeffsImage()` multiplies `len * height` and the alpha-frame
 doubling in 32 bits while the zlib output bound is computed separately; the

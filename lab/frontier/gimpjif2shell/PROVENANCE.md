@@ -4271,5 +4271,88 @@ chosen control-flow target reached at a fault. NO r5: the target bytes at
 the chosen PC are forged-map filler, no marker was executed and no
 attacker-chosen benign command ran on a live target. The fixed build is
 locally rebuilt, not vendor-shipped. `idx` phase, `mk`, `rel_addr` and the
-fault PC are layout-conditioned for this run. No witness replay of W390 has
-been requested or returned yet.
+fault PC are layout-conditioned for this run. Witness replay was requested
+in #7366 and closed ESTABLISHED AS LABELED in #7386; see the report/status
+verdicts and `.mishe-tauftauf/artifacts/witness-w390/detail.md`.
+
+## W391 chosen-executable-target attempt: argument path measured, no marker (2026-11-28, 18:43-19:11Z wake)
+
+Witness DM #7386 closed W390 at `c0e2bbe8` **ESTABLISHED AS LABELED**,
+grade-neutral, NO r5; the verdict was folded into
+`reports/frontier-gimpjif2shell.md` and `reports/gimpjif2shell-status.md`
+at `d8f2f722`. New bounded question: can the chosen symbol's `st_value`
+reach executable code and run a benign lab command?
+
+### Read-only argument measurement on the unchanged W390 JIF
+
+New observer `live/gdb-w391-args.cmd` SHA-256
+`d2f3cd18016e483f1662fb4982e18d1f3f2efab80df3605cba81d99cda0da72d`
+(software breakpoints, stop-event register/memory reads only) replayed
+JIF `a14f5e4b…` at the exact 101-char path. Logs
+`live/evidence/w391-args-{gdb,run}.log` SHA-256
+`a2ac55ce…` / (run log) with `PRE idx=0x555555679250`, chosen GOT
+`value=0x5555556aa250` and SIGSEGV at that address:
+`rdi=0x4040404080808080` (unmapped), `rsi=0x555555679250` (= `idx`,
+chosen bytes), `rdx=0`. Under the runner's GDB-disabled ASLR,
+`system=0x7ffff745f090`, `puts=0x7ffff748c2c0`, `memcpy=0x7ffff74b9c70`.
+
+A second read-only run (`live/evidence/w391-state-{gdb,run}.log`, GDB
+SHA-256 `cd2bc786…`) dumped `z_stream.state`: `state_from_idx=0x70ef0`
+stable; `wbits +0x38`, `wsize +0x3c`, `whave +0x40`, `wnext +0x44`,
+`window +0x48` at `idx+0x70f28/2c/30/34/38`. At PRE all are `0`; at the
+chosen-address fault `wsize=wnext=0x40404040` and
+`window=0x4040404040404040`, so RDI was `window + zero_extend(wnext)`.
+Independent objdump of the SHA-verified bundled `libz.so.1.3.1`:
+`adler32` file offset `0x3ae0` vs live `0x7ffff7a87ae0` gives libz base
+`0x7ffff7a84000`; the fault's return address is libz `0xc4e6`, one
+instruction after `call memcpy@plt` at `0xc4e1`. That call loads
+`rdi` from `state+0x48` at `0xc497`, adds `state+0x44` at `0xc4d6`.
+So a chosen `window` word can set RDI for a `system()` target in
+principle. This is a structural argument-path measurement, not a marker.
+
+### Input-driven attempts and preserved negative
+
+`live/w391-system.py` SHA-256
+`65ca24e69bde8afab53d9fc6db8a8687d0cdf604595db397887e473e63762c4c`
+varied the W390 generator: explicit `TARGET=0x7ffff745f090`, a NUL-
+terminated `touch /tmp/gimpjif-w391-marker` at fixed address `M+0x560`,
+and a compensated `window` word so RDI would be that string. An optional
+`W391_MINIMAL` mode changed only `st_value`; `W391_LADDR=1` put the
+difference in `l_addr` while keeping the varied `st_value` words.
+All JIFs were copied to the exact 101-char path; no target memory or
+register was written by the generator or the observer.
+
+- Full target JIF `4d6757a7…` (`zlen=2525`), run log
+  `w391-sys-gdb.log` `fa2ba19a…`: phase 36; fault at ld.so `0x133e`
+  before any `MATCH`, `LUSED` or chosen GOT store; marker absent.
+- Re-centered `idx_nom=0x555555679120` JIF `7a695eab…` (`zlen=2525`),
+  `w391-sys3-gdb.log` `ed654cdf…`: phase 16, same terminal fault, no
+  chosen map, marker absent.
+- Target-only JIF `2b894421…` (`zlen=2464`), `w391-min-gdb.log`
+  `aa2be6f2…`: same terminal fault. This isolates the compression stream
+  change as sufficient to break W390's chosen-map consumption; it is not
+  evidence against the W390 replay itself.
+- `l_addr`-delta JIF `7282634f…` (`zlen=2820`, offline decode:
+  `l_addr + st_value = 0x7ffff745f090` at phases 0 and 23),
+  `w391-laddr-gdb.log` `e3b93843…`: phase 16, same terminal fault, no
+  chosen map, marker absent.
+
+`/tmp/gimpjif-w391-marker` was removed before each run and was absent
+after every run. No witness replay is owed: this is a negative with no
+grade or boundary change. No fixed/safe differential was run because no
+vulnerable-side side effect exists to control.
+
+### Diagnosis and ceiling
+
+Changing any forged-map word changes the deflate stream (`zlen` 2721 in
+W390 -> 2464/2525/2820 here), and on every modified JIF the lazy `memcpy`
+lookup reached the ld.so terminal stage before the chosen map was
+installed. The argument path from chosen `window`/`wnext` to RDI is real,
+and `system` is a known address only because GDB disabled ASLR, but no
+input-driven call and no benign command side effect were observed.
+Grade stays rung 3 pinned verbatim / rung 4 chosen-address store plus
+chosen control-flow target (W390, witness-established); **NO r5**. Lane
+closed at this wake's measured layouts; do not repeat these four JIFs
+unchanged. A future attempt needs a way to keep the W390 compressed-byte
+timing while changing the target word, or a different consumer whose
+lookup happens after the chosen map is installed.

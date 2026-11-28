@@ -40,6 +40,15 @@ NO r5: the chosen target bytes are forged-map filler, no marker or benign
 command executed. Details: W390 PROVENANCE section and
 `.mishe-tauftauf/artifacts/witness-w390/detail.md`.
 
+W391 (2026-11-28, grade-neutral negative): a read-only observer measured
+the W390 fault arguments and the live `inflate_state` fields, showing a
+chosen `window` word could set RDI for the libz `memcpy@plt` call. Four
+input-driven variants that set the target to `system()` with a benign
+`touch` string all faulted before the chosen map was installed; no marker
+appeared. Any forged-map word change alters the deflate stream and the
+lazy-lookup timing. NO r5; details in the W391 PROVENANCE section.
+
+
 ## Claim and scope
 
 - CVE-2026-136329, CWE-122, NVD published 2026-11-25T17:17:48Z:

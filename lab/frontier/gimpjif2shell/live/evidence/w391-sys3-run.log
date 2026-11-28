@@ -1,0 +1,69 @@
+Running without type2-runtime. AppDir is /tmp/gimpjif-appimage-w316/squashfs-root
+GLib-GIO-Message: 19:02:12.053: Adding GResources overlay '/org/gtk/libgtk=/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gtk/libgtk'
+GLib-GIO-Message: 19:02:12.053: Adding GResources overlay '/org/gnome/gjs=/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs'
+GLib-GIO-Message: 19:02:26.099: Adding GResources overlay '/org/gtk/libgtk=/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gtk/libgtk'
+GLib-GIO-Message: 19:02:26.099: Adding GResources overlay '/org/gnome/gjs=/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs'
+GLib-GIO-Message: 19:02:26.099: Mapped file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/script/_bootstrap/default.js' as a resource overlay
+GLib-GIO-Message: 19:02:26.101: Mapped file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/internal/loader.js' as a resource overlay
+GLib-GIO-Message: 19:02:26.102: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/esm/_bootstrap/default.js' as a resource overlay
+GLib-GIO-Message: 19:02:26.105: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/esm/_encoding/encoding.js' as a resource overlay
+GLib-GIO-Message: 19:02:26.105: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/esm/_encoding/encodingMap.js' as a resource overlay
+GLib-GIO-Message: 19:02:26.106: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/esm/_encoding/util.js' as a resource overlay
+GLib-GIO-Message: 19:02:26.107: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/esm/console.js' as a resource overlay
+GLib-GIO-Message: 19:02:26.109: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/esm/_timers.js' as a resource overlay
+GLib-GIO-Message: 19:02:26.116: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/script/_legacy.js' as a resource overlay
+GLib-GIO-Message: 19:02:26.127: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/script/signals.js' as a resource overlay
+GLib-GIO-Message: 19:02:26.127: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/script/lang.js' as a resource overlay
+Breakpoint 1 at 0x2240
+warning: Unable to find libthread_db matching inferior's thread library, thread debugging will not be available.
+W391 PRE idx=0x555555679220 M=0x5555556a0050
+W391 PRE ZSTATE strm=0x7fffffffbfc0 state=0x5555556ea110 state_from_idx=0x70ef0
+W391 PRE ZFIELD +0x38 addr=0x5555556ea148 from_idx=0x70f28 value=15
+W391 PRE ZFIELD +0x3c addr=0x5555556ea14c from_idx=0x70f2c value=0
+W391 PRE ZFIELD +0x40 addr=0x5555556ea150 from_idx=0x70f30 value=0
+W391 PRE ZFIELD +0x44 addr=0x5555556ea154 from_idx=0x70f34 value=0
+W391 PRE ZFIELD +0x48 addr=0x5555556ea158 from_idx=0x70f38 value=0
+W391 LD base=0x7ffff7fc7000
+W391 SYM system=0x7ffff745f090 <system>
+W391 SYM puts=0x7ffff748c2c0 <puts>
+W391 SYM memcpy=0x7ffff74b9c70 <memcpy>
+W391 ENTRY n=1 name=adler32 hash=0x1fb025d2
+W391 GOT n=1 rel_addr=0x7ffff7aa30f0 value=0x7ffff7a87ae0 chosen=False
+W391 ENTRY n=2 name=adler32_z hash=0xcc50ef0b
+W391 GOT n=2 rel_addr=0x7ffff7aa3178 value=0x7ffff7a87400 chosen=False
+W391 ENTRY n=3 name=memcpy hash=0xd827590
+
+Thread 1 "file-gif-load" received signal SIGSEGV, Segmentation fault.
+0x00007ffff7fd133e in ?? () from .//usr/lib64/ld-linux-x86-64.so.2
+W391 SIGNAL pc=0x7ffff7fd133e map=r-xp /tmp/gimpjif-appimage-w316/squashfs-root/usr/lib64/ld-linux-x86-64.so.2 25845304 pid=194836
+W391 ARG rdi=0x7ffff7aa44d2 map=rw-p /tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/libz.so.1 25845212
+W391 ARG rsi=0xd827590 map=unmapped
+W391 ARG rdx=0x7fffffffb9e8 map=rw-p [stack] 0
+W391 ARG rsp=0x7fffffffb8a0 map=rw-p [stack] 0
+W391 BYTES rdi 6d656d637079006d656d736574006465666c61746553657444696374696f6e617279006465666c617465476574446963
+W391 BYTES rsi READ_FAILED Cannot access memory at address 0xd827590
+W391 STACK 38cda7f7ff7f0000d244aaf7ff7f00006047a8f7ff7f0000f0b9ffffff7f00000080aaf7ff7f0000e8b9ffffff7f000014b9ffffff7f00001046a8f7ff7f0000
+W391 FAULT ZSTATE strm=0x7fffffffbfc0 state=0x5555556ea110 state_from_idx=0x70ef0
+W391 FAULT ZFIELD +0x38 addr=0x5555556ea148 from_idx=0x70f28 value=4629771061636907072
+W391 FAULT ZFIELD +0x3c addr=0x5555556ea14c from_idx=0x70f2c value=1077952576
+W391 FAULT ZFIELD +0x40 addr=0x5555556ea150 from_idx=0x70f30 value=1077952576
+W391 FAULT ZFIELD +0x44 addr=0x5555556ea154 from_idx=0x70f34 value=1077952576
+W391 FAULT ZFIELD +0x48 addr=0x5555556ea158 from_idx=0x70f38 value=4629771061636907072
+W391 SYM system=0x7ffff745f090 <system>
+W391 SYM puts=0x7ffff748c2c0 <puts>
+W391 SYM memcpy=0x7ffff74b9c70 <memcpy>
+GIMP-Error: Plug-in crashed: "file-gif-load"
+(/tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/gimp/3.0/plug-ins/file-gif-load/file-gif-load)
+
+The dying plug-in may have messed up GIMP's internal state. You may want to save your images and restart GIMP to be on the safe side.
+
+batch command experienced an execution error:
+Error: Procedure execution of gimp-file-load failed on invalid input arguments: Procedure 'file-jif-load' returned no return values 
+Stopping at failing batch command [0]: (let* ((img (car (gimp-file-load RUN-NONINTERACTIVE "/tmp/w391-sys-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.jif" "w391-sys-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.jif")))) (gimp-message (number->string (car (gimp-image-get-width img)))))
+/tmp/gimpjif-appimage-w316/squashfs-root/usr/bin/org.gimp.GIMP.Stable: terminated: Terminated
+/tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/gimp/3.0/plug-ins/script-fu/script-fu terminated: Terminated
+
+== INFO ==
+GIMP is now running as a background process. You can quit anytime with Ctrl-C (SIGINT).
+
+If you wanted to quit immediately instead, call GIMP with --quit.
