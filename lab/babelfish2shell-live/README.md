@@ -117,10 +117,23 @@ so the OOB bytes land at the end of the AllocSet block, **not** on the next
 execution was observed; W1's pointer control remains a parser-faithful
 allocator probe, not this endpoint.
 
-Reproduce: `bash harness/build-tds.sh`, `bash harness/build-fixed.sh`, then
-`bash harness/run-live.sh` (vulnerable) and
-`TDS_LIB=babelfishpg_tds_fixed bash harness/run-live.sh`. Logs land in
-`harness/evidence/`; `postgres-asan.log` is overwritten on each run.
+Reproduce from a clean tree (the pinned scripts hardcode
+`ROOT=/home/mesh-home/mishe-tauftauf2shell/lab/babelfish2shell-live`; rewrite
+ROOT in `build-tds.sh`, `build-fixed.sh` and `run-live.sh` to the replay
+tree's absolute path. The pins above still refer to the unmodified scripts):
+
+```sh
+bash harness/build-tds.sh
+bash harness/build-fixed.sh
+# shared_preload_libraries resolves from PG's $libdir, not install-asan/lib/:
+cp install-asan/lib/tds_stub.so install-asan/lib/postgresql/
+cp install-asan/lib/babelfishpg_tds_fixed.so install-asan/lib/postgresql/
+bash harness/run-live.sh                                # vulnerable
+TDS_LIB=babelfishpg_tds_fixed bash harness/run-live.sh   # fixed control
+```
+Logs land in `harness/evidence/`; `postgres-asan.log` is overwritten on each
+run. The two `cp` lines are required: witness replay on 2026-11-28 got
+`could not access file "tds_stub"` without them.
 
 Pins: `send_prelogin.py` `d143b704…`, `tds_stub.c` `be00c4e8…`,
 `build-tds.sh` `bcd012bc…`, `build-fixed.sh` `01aea74b…`, `run-live.sh`
@@ -146,7 +159,8 @@ blocked until the 90 s watchdog; and `harness/mdbg_hook.c`, an LD_PRELOAD
 relocations (the call is inlined). No ptrace scope or host guard was changed.
 
 Decision: a minimally instrumented copy of the real vulnerable parser
-(`src/ext-4.8-w3`, gitignored) adds only `write(2, ...)` dumps immediately
+(`src/ext-4.8-w3`, gitignored but recreatable from the pinned tag by
+`harness/instrument-w3.py`) adds only `write(2, ...)` dumps immediately
 before and after each `TdsGetbytes` copy. No `palloc` and no allocation-order
 change; all other parser logic is BABEL_4_8_0. Built against the non-ASan PG
 fork `BABEL_4_8_STABLE__PG_16_11` with `--enable-cassert` (`install-noasan/`),
@@ -181,8 +195,19 @@ Observed with a two-packet PRELOGIN: option 0 `length=4096`, sender marker
 Pins: `build-noasan.sh` `346e04d7…`, `build-tds-noasan.sh` `6381e003…`,
 `build-tds-w3.sh` `9d3721f7…`, `run-w3.sh` `115bea32…`,
 `send_prelogin_multi.py` `28d5859f…`, instrumented `tdslogin.c`
-`d5c43451…`, `send_prelogin.py` `d143b704…`, `tds_stub.c` `be00c4e8…`
+`d5c43451…`, `send_prelogin.py` `d143b704…`, `tds_stub.c` `be00c4e8…`,
+`instrument-w3.py` `b4600cab6f0d8a757bc20c9689ebd50408ce5e3096968d7868ab1987660a779e`
 (full hashes in git).
+
+Reproduce the instrumented build from a clean tree: copy the pinned
+BABEL_4_8_0 extensions tree to `src/ext-4.8-w3`, then run
+`python3 harness/instrument-w3.py src/ext-4.8-w3`. It checks the clean tag's
+`tdslogin.c` hash `eff24f8e5…`, inserts only the fd-2 dumps, and refuses to
+write unless the result matches the evidence pin `d5c43451…` byte-exactly.
+Then `bash harness/build-noasan.sh`, `bash harness/build-tds-noasan.sh`,
+`bash harness/build-tds-w3.sh`, `bash harness/run-w3.sh` (with the same ROOT
+rewrite), and for the multi-option evidence
+`SENDER=send_prelogin_multi.py SENDER_ARGS='--lengths 4096,64 --marker-offset 1048 --marker-hex 4141414141414141' bash harness/run-w3.sh`.
 
 Grade: rung-4 chosen-value and pointer control in a live, pre-auth,
 loopback BABEL_4_8_0 TDS process with instrumented-but-allocation-neutral
