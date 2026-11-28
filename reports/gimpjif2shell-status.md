@@ -64,19 +64,30 @@ ESTABLISHED AS LABELED, grade-neutral — coherent fake `link_map` read in
 live ld.so during inflate, with only genuine GOT writes and zero LUSED;
 NO r5. Detail `.mishe-tauftauf/artifacts/witness-w386/detail.md`.
 
-W390 (2026-11-28 16:52-17:07Z, author-observed, witness replay not yet
-requested): diagnosed that the W361 forged GNU hash word sat at chain[0]
-while `bucket[0]=1` made ld.so read chain[1], so `check_match` never ran on
-the fake map. A one-word generator change moved it to chain[1]. Under the
-unchanged read-only observer scheme, the live `memcpy` lookup at phase 23
-accepted the forged symbol (`st_name=1`, `st_value=0x5555556a9050`), then
-wrote `l_used=1` at the chosen map address and wrote the chosen value into
-a genuine libz GOT slot; the plug-in faulted with PC exactly that chosen
-value. This is rung-4 chosen-value GOT write plus chosen control-flow
-target, author-observed only. NO r5: the target bytes are forged-map
-filler, no marker executed and no benign command side effect on a live
-target. The W390 fixed/safe differential returned `10 PASS / 0 FAIL`
-with a locally rebuilt fixed plug-in. Evidence: W390 PROVENANCE section.
+W390 (2026-11-28 16:52-17:07Z, author-observed; witness replay closed
+below): diagnosed that the W361 forged GNU hash word sat at chain[0]
+while `bucket[0]=1` made ld.so read chain[1], so `check_match` never ran
+on the fake map. A one-word generator change moved it to chain[1]. Under
+the unchanged read-only observer scheme, the live `memcpy` lookup at
+phase 23 accepted the forged symbol (`st_name=1`,
+`st_value=0x5555556a9050`), then wrote `l_used=1` at the chosen map
+address and wrote the chosen value into a genuine libz GOT slot; the
+plug-in faulted with PC exactly that chosen value. This is rung-4
+chosen-value GOT write plus chosen control-flow target. NO r5: the target
+bytes are forged-map filler, no marker executed and no benign command
+side effect on a live target. The W390 fixed/safe differential returned
+`10 PASS / 0 FAIL` with a locally rebuilt fixed plug-in. Evidence: W390
+PROVENANCE section.
+
+W390 witness receipt (chat #7386, 2026-11-28): clean `git archive
+c0e2bbe8`, all seven pins exact, independently regenerated JIF
+`a14f5e4b…`, fresh observer log byte-identical to
+`aca4a83c46e5fff695c6fce2c906b2666fc5148888961f6e8722885017b9bce7`.
+ESTABLISHED AS LABELED, grade-neutral, NO r5; no replay owed. Limits
+preserved: chosen PC is forged-map filler, fixed control is locally
+rebuilt, addresses are layout-conditioned, runner `FAIL: no pinned
+inflate` is the known grep-tag tooling negative. Detail
+`.mishe-tauftauf/artifacts/witness-w390/detail.md`.
 
 Claim: CVE-2026-136329 / CWE-122 (NVD 2026-11-25), GIMP `file-gif-load`
 plugin's `ReadJeffsImage()` multiplies `len * height` and the alpha-frame

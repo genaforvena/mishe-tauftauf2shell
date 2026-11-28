@@ -28,14 +28,17 @@ inflate return; no store, control-flow effect or r5.
 W388/W389 witness W386 (chat #7341) replayed `da212690` from a clean
 archive: ESTABLISHED AS LABELED, grade-neutral — coherent fake `link_map`
 consumed by live ld.so, but only genuine GOT writes and no LUSED store.
-W390 (author-observed, 2026-11-28): the GNU hash word was moved from
-chain[0] to chain[1] to match `bucket[0]=1`, so `check_match` ran on the
-forged `memcpy` symbol. The read-only observer saw a chosen-address
-`l_used` store, a genuine GOT slot receive the chosen `st_value`, and a
-SIGSEGV whose PC was exactly that chosen value. NO r5: the chosen target
-bytes are forged-map filler, no marker or benign command executed. The
-fixed/safe differential passed 10 PASS / 0 FAIL with a locally rebuilt
-fixed plug-in. Details: W390 PROVENANCE section.
+W390: the GNU hash word was moved from chain[0] to chain[1] to match
+`bucket[0]=1`, so `check_match` ran on the forged `memcpy` symbol. The
+read-only observer saw a chosen-address `l_used` store, a genuine GOT slot
+receive the chosen `st_value`, and a SIGSEGV whose PC was exactly that
+chosen value. Witness W390 (chat #7386, 2026-11-28) replayed `c0e2bbe8`
+from a clean archive with its own JIF regeneration and observer run:
+**ESTABLISHED AS LABELED**, grade-neutral, NO r5; observer log
+`aca4a83c…` byte-identical to the author's, fixed/safe 10 PASS / 0 FAIL.
+NO r5: the chosen target bytes are forged-map filler, no marker or benign
+command executed. Details: W390 PROVENANCE section and
+`.mishe-tauftauf/artifacts/witness-w390/detail.md`.
 
 ## Claim and scope
 
