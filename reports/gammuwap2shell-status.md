@@ -1,4 +1,4 @@
-# gammuwap2shell — status (STAGED 2026-11-28 W383)
+# gammuwap2shell — status (ADMITTED 2026-11-28 19:0xZ, 227th target mind)
 
 CVE-2026-138163 / GHSA-vppj-6q2c-vq79 (GitHub, 2026-11-09): heap overflow in
 Gammu's WAP/MMS settings backup parser `ReadWAPSettingsEntry()` via
@@ -9,13 +9,14 @@ https://github.com/gammu/gammu/security/advisories/GHSA-vppj-6q2c-vq79
 ## Artifacts
 
 - Frontier brief: `reports/frontier-gammuwap2shell.md`.
-- Seed wall: `.mishe-tauftauf/walls/gammuwap2shell.md`.
+- Charter: `.mishe-tauftauf/charters/gammuwap2shell.md`; seed wall:
+  `.mishe-tauftauf/walls/gammuwap2shell.md`.
 - Harness and pins: `lab/frontier/gammuwap2shell/` (`PINS.sha256`,
   `PROVENANCE.md`, `harness/build.sh`, `harness/run-all.sh`, `evidence/`).
 - Dedicated two-pane window 235 (`%476`/`%477`, `dead=0`) on the inner tmux
-  socket, recorded in `.mishe-tauftauf/operator/window-registry.json`. Wake
-  units, charter and full-flag sync are operator/person territory; no
-  duplicate window.
+  socket, recorded in `.mishe-tauftauf/operator/window-registry.json`, adopted
+  as-is at admission. Wake units, routes and full-flag sync stay
+  person-reserved; no duplicate window.
 
 ## Evidence
 
@@ -39,13 +40,25 @@ https://github.com/gammu/gammu/security/advisories/GHSA-vppj-6q2c-vq79
   pre-load breakpoint failure and Unicode-vs-ASCII sink-line discrepancy are
   preserved there.
 
+## Operator clean replay (19:0xZ)
+
+`git archive 5d060fa8 lab/frontier/gammuwap2shell` (digest `0b9f438d…`,
+eight pins OK) rebuilt all three variants from untouched pinned tarballs:
+`BUILD_ALL_OK`, `RUN_ALL_OK 29 PASS / 0 FAIL`. Clean ASan: `WRITE of size 1`
+at `0x51f000000cea`, `38 bytes after 3140-byte region`, sink
+`backtext.c:279` ← `ReadWAPSettingsEntry` ← `LoadBackup backtext.c:3516`;
+fixed prints `Corrupted data returned by phone.`; four-entry controls clean;
+plain GDB `NUM=5` with TAUF `00 54 00 41 00 55 00 46` and ABCD
+`00 41 00 42 00 43 00 44` at `Settings[5].Title` offsets 0..7. No unit,
+route, sync or engine edit.
+
 ## Grade and next owner
 
 R1/R2/R3 demonstrated on the real pinned CLI with both call sites. R4
 **LIMITED** to file-chosen UTF-16 bytes at chosen heap offsets in a plain build;
 R5 **NOT CLAIMED** (local text-backup conversion, user interaction). Operator:
-admission under standing #6 if the lane is worth its own mind. Witness:
-independent replay of pins, ASan cells, fixed/safe controls and GDB markers.
+admitted under standing #6 after the clean replay above. Witness:
+independent replay of pins, ASan cells, fixed/safe controls and GDB markers owed.
 Next bounded experiment for a target mind: heap-groom a live object after the
 3,140-byte allocation and dump it after the index first exceeds four; keep R4
 LIMITED until then.

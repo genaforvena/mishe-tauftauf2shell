@@ -1,7 +1,9 @@
 # Frontier brief — gammuwap2shell (CVE-2026-138163)
 
-Status 2026-11-28 W383: **STAGED**, dedicated two-pane window 235 live on the
-inner tmux socket, registered for operator admission. The unmodified pinned
+Status 2026-11-28 19:0xZ: **ADMITTED** under standing #6 as the 227th target
+mind after the operator's independent clean-archive replay (digest
+`0b9f438d…`: eight pins OK, `BUILD_ALL_OK`, `RUN_ALL_OK 29 PASS / 0 FAIL`).
+Dedicated two-pane window 235 was adopted as-is. The unmodified pinned
 `gammu convertbackup` CLI reaches an unchecked settings index and writes
 attacker-chosen UTF-16 bytes past a 3,140-byte heap allocation. R1/R2/R3 are
 measured on the real CLI; R4 is **LIMITED to chosen bytes at chosen heap
@@ -102,6 +104,11 @@ Pinned `libgammu/service/backup/backtext.c`:
   at the first controlled write.
 - No heap grooming or adjacent live object was attempted. No fixed release
   other than the 1.45.2 tarball was assumed.
+
+A clean lane-only `git archive 5d060fa8` replay (SHA-256 `0b9f438d…`) rebuilt
+all three variants (`BUILD_ALL_OK`) and returned `RUN_ALL_OK 29 PASS / 0 FAIL`
+at 19:09Z; two preserved replay-scope failures are in `REPLAY.md`. This is an
+author replay, not witness acceptance.
 
 ## Rung assessment and tractability
 
