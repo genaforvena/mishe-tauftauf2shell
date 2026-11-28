@@ -4015,7 +4015,7 @@ geometry. Grade unchanged: rung 3 pinned verbatim / rung 4 chosen-pointer
 dereference, NO r5. No fixed-control or safe-input control was run on the new
 geometry this wake; those controls remain UNKNOWN here, not passes.
 
-## W388 W361 controls and terminal-stage probe (2026-11-28, 12:56-13:15Z wake)
+## W388 W361 controls and terminal-stage probe (2026-11-28, 12:56-13:19Z wake)
 
 Directed depth-queue pick #7092 required executing W361's next step rather
 than replaying W360/W361 JIFs unchanged: run the locally rebuilt fixed/safe
@@ -4139,3 +4139,26 @@ whether chosen map bytes are read after the far write on this geometry,
 but it is author evidence only until replayed. No chosen-address write or
 control-flow transfer was observed; grade remains rung 3 pinned verbatim /
 rung 4 chosen-pointer and coherent-map read, NO r5.
+
+### W389 bounded sink check
+
+Read-only `live/gdb-w389-sinks.cmd` SHA
+`64f5511c20bb4fd421bf6190db1ee88cc61e4a489b5ba2958940922f27651a4a`
+keeps the terminal breakpoint but adds software breakpoints at ld.so
+base+`0xb200` (`movl $0x1,0x414(%r15)`, the `l_used` store) and
+base+`0x11257` (the caller GOT store), with no signal handler or hardware
+watchpoint. Logs `w389-sinks-{run,gdb}.log` SHA
+`8284be37716435f8216e29946b08e5b9a47ca8a4bb148cbcfc761841d273172e` /
+`54a328bf53f43ec079fb73b7b96e27e5b58ebc1645eb8daa7b4794fefa1cb861`.
+PRE `idx=0x5555556791f0`, ld base `0x7ffff7fc7000`. The chosen stage still
+occurred: 92 terminal hits with `rax=0x5555556a0050`,
+`rbx=0x5555556a7850`, `flag356=0x0` and
+`strtab=0x7970636d656d00`, `returned=False`. Only two GOT-store hits
+occurred, both genuine:
+`rel_addr=0x7ffff7aa30f0 value=0x7ffff7a87ae0` and
+`rel_addr=0x7ffff7aa3178 value=0x7ffff7a87400`, with
+`rel_chosen=False value_chosen=False` on both. There were zero `LUSED` hits
+and no `INFLATE_RETURN` line. The added sink breakpoints reproduce the
+chosen-map reader but do not carry it to a chosen-address store, `l_used`
+write, marker or command. Grade unchanged: rung 3 pinned verbatim / rung 4
+chosen-pointer and coherent-map read, NO r5.
