@@ -1,0 +1,59 @@
+=================================================================
+==162482==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x51f000000cea at pc 0x78bea6158a4f bp 0x7fff663e1710 sp 0x7fff663e1700
+WRITE of size 1 at 0x51f000000cea thread T0
+    #0 0x78bea6158a4e in ReadBackupTextLen /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c:279
+    #1 0x78bea6161786 in ReadWAPSettingsEntry /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c:2848
+    #2 0x78bea6173375 in LoadBackup /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c:3516
+    #3 0x78bea614e894 in GSM_ReadBackupFile /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/gsmback.c:212
+    #4 0x5fbf5bda1246 in ConvertBackup /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/gammu/backup.c:28
+    #5 0x5fbf5bd9fba3 in ProcessParameters /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/gammu/gammu.c:1033
+    #6 0x5fbf5bda0fca in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/gammu/gammu.c:1249
+    #7 0x78bea5c2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #8 0x78bea5c2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #9 0x5fbf5bd56c24 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/vuln-asan/gammu/gammu+0x43c24) (BuildId: 0a8d76256f29bee68471b7c1edfe36dfa24cf375)
+
+0x51f000000cea is located 38 bytes after 3140-byte region [0x51f000000080,0x51f000000cc4)
+allocated by thread T0 here:
+    #0 0x78bea66fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x78bea617326c in LoadBackup /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c:3505
+    #2 0x78bea614e894 in GSM_ReadBackupFile /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/gsmback.c:212
+    #3 0x5fbf5bda1246 in ConvertBackup /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/gammu/backup.c:28
+    #4 0x5fbf5bd9fba3 in ProcessParameters /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/gammu/gammu.c:1033
+    #5 0x5fbf5bda0fca in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/gammu/gammu.c:1249
+    #6 0x78bea5c2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #7 0x78bea5c2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #8 0x5fbf5bd56c24 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/vuln-asan/gammu/gammu+0x43c24) (BuildId: 0a8d76256f29bee68471b7c1edfe36dfa24cf375)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c:279 in ReadBackupTextLen
+Shadow bytes around the buggy address:
+  0x51f000000a00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x51f000000a80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x51f000000b00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x51f000000b80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x51f000000c00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x51f000000c80: 00 00 00 00 00 00 00 00 04 fa fa fa fa[fa]fa fa
+  0x51f000000d00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x51f000000d80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x51f000000e00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x51f000000e80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x51f000000f00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==162482==ABORTING

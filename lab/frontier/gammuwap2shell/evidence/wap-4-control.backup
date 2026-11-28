@@ -1,0 +1,23 @@
+; Gammu text backup test input
+[Backup]
+Format = 1.04
+Creator = Deus Rex local validation
+
+[WAPSettings001]
+Bearer = GPRS
+Title00 = "TITLE00"
+HomePage00 = "http://example.invalid/0"
+Bearer00 = GPRS
+IP00 = "127.0.0.1"
+Title01 = "TITLE01"
+HomePage01 = "http://example.invalid/1"
+Bearer01 = GPRS
+IP01 = "127.0.0.1"
+Title02 = "TITLE02"
+HomePage02 = "http://example.invalid/2"
+Bearer02 = GPRS
+IP02 = "127.0.0.1"
+Title03 = "TITLE03"
+HomePage03 = "http://example.invalid/3"
+Bearer03 = GPRS
+IP03 = "127.0.0.1"

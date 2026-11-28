@@ -1,0 +1,17 @@
+No source file named /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c.
+Breakpoint 1 (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c:2815 if settings->Number >= 5) pending.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, ReadWAPSettingsEntry (file_info=0x555555686a80, section=0x555555686b70 "WAPSettings001", settings=0x555555687d50, UseUnicode=UseUnicode@entry=0) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c:2815
+2815				sprintf(buffer,"HomePage%02i",num);
+NUM=5 TITLEPTR=0x555555688a8c
+0x555555688a8c:	0x00	0x41	0x00	0x42	0x00	0x43	0x00	0x44
+0x555555688a94:	0x00	0x30	0x00	0x35	0x00	0x41	0x00	0x42
+0x555555688a9c:	0x00	0x43	0x00	0x44	0x00	0x30	0x00	0x35
+0x555555688aa4:	0x00	0x00	0x00	0x00	0x20	0x0c	0xa3	0xf7
+0x555555688aac:	0xff	0x7f	0x00	0x00	0x00	0x00	0x00	0x00
+0x555555688ab4:	0x00	0x00	0x00	0x00	0x00	0x00	0x00	0x00
+#0  ReadWAPSettingsEntry (file_info=0x555555686a80, section=0x555555686b70 "WAPSettings001", settings=0x555555687d50, UseUnicode=UseUnicode@entry=0) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c:2815
+#1  0x00007ffff7ea85b2 in LoadBackup (FileName=FileName@entry=0x7fffffffe69c "evidence/wap-20-abcd.backup", backup=backup@entry=0x7fffffff6990) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c:3516
+#2  0x00007ffff7e98ff3 in GSM_ReadBackupFile (FileName=0x7fffffffe69c "evidence/wap-20-abcd.backup", backup=backup@entry=0x7fffffff6990, Format=GSM_Backup_Gammu) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/gsmback.c:212
