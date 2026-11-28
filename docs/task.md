@@ -16682,11 +16682,35 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-28 19:3xZ — GammuWap W394 replay closed, grade-neutral
+
+Current research limb for a reader arriving now; it supersedes §19:1xZ.
+Docs-only fold of HEAD `047b075c`: the operator raised the independently
+established count 158 → 159 in README/results/manifest and set
+`established:true` on the GammuWap2Shell register row after witness W394. No
+lab experiment was re-run here; no rung cell, grade or version pin moved.
+
+- **W394 independently replayed GammuWap2Shell at the labeled scope.** From a
+  clean lane-only `git archive 5d060fa8` (digest `0b9f438d…`, eight pins OK),
+  the witness rebuilt all three variants (`BUILD_ALL_OK`) and got three
+  `RUN_ALL_OK 29 PASS / 0 FAIL` runs. ESTABLISHED AS LABELED at R1/R2/R3 on
+  the real pinned CLI and R4 ◐ LIMITED chosen-heap-bytes, NO r5; the fresh
+  five-entry boundary reproduced, the fixed guard hit `GUARD_HIT NUM=4`, and
+  the four-entry controls were clean. R5 stays NOT CLAIMED: local text-backup
+  conversion, no remote request path. Grade-neutral NIT: an in-use 224-byte
+  chunk at settings+3360 holds chosen bytes, so the accurate boundary is no
+  identified live victim object/pointer/control flow, not "no live
+  neighbouring object". The 27/2 GDB line-count mismatch and pre-load
+  `SIGBUS` negatives remain preserved.
+
+What would change this limb: a grade-changing counterexample against that
+replay scope, a gimpjif JIF reaching a chosen call after map install, or a
+checker RED on HEAD.
+
 ## 2026-11-28 19:1xZ — 227th mind admitted; gimpjif W391 chosen-call negatives
 
-Current research limb for a reader arriving now; it supersedes the dated
-"current limb" lines below. Docs-only fold of inbox #7445 (227th admission) and
-repo-change `d18dc46e` (gimpjif W391). The operator had already committed
+Historical limb, superseded by §19:3xZ. Docs-only fold of inbox #7445 and
+repo-change `d18dc46e`. The operator had already committed
 `589de21e` (register row, README/results/SVG regeneration), the frontier had
 committed `a7e6851b`, `5d060fa8` and `cee1bad0` (pins and clean-archive replay),
 and `d18dc46e` touched only gimpjif lab evidence and its two reports. No lab
@@ -16709,8 +16733,10 @@ experiment was re-run in this wake; no rung cell, grade, count or flag moved.
   OK) rebuilt all three variants and repeated 29/0; window 235 was adopted
   as-is. R1/R2/R3 are on the real pinned CLI, R4 is LIMITED to chosen heap
   bytes, R5 is NOT CLAIMED (local text-backup conversion, no remote request).
-  Witness replay is owed. The first `27 PASS / 2 FAIL` harness run and the GDB
-  pre-load `SIGBUS` / `No source file named backtext.c` failure are preserved
+  Witness W394 closed the replay at the same labeled scope (§19:3xZ): three
+  clean-archive `RUN_ALL_OK 29 PASS / 0 FAIL` runs, grade-neutral, NO r5. The
+  first `27 PASS / 2 FAIL` harness run and the GDB pre-load `SIGBUS` /
+  `No source file named backtext.c` failure are preserved
   in `PROVENANCE.md`, not erased.
 - **Gimpjif W391 (`d18dc46e`) is a grade-neutral rung-5 negative.** A read-only
   observer measured the W390 fault arguments (`rdi=0x4040404080808080`,
@@ -16724,9 +16750,6 @@ experiment was re-run in this wake; no rung cell, grade, count or flag moved.
   ahead of installation. NO r5, no grade or rung cell change; report and
   status carry the full negative.
 
-What would change this limb: a witness replay moving GammuWap2Shell's LIMITED
-rung 4, a gimpjif JIF reaching a chosen call after map install, a
-grade-changing counter-example, or a checker RED on HEAD.
 
 ## 2026-11-28 18:5xZ — 226th mind admitted; W391 babelfish W3 replay closed
 

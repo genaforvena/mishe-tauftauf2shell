@@ -6,6 +6,30 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-28 19:3xZ — W394 gammuwap replay folded; established 158 → 159
+
+Scoped docs-only fold of HEAD `047b075c`, which touched README.md,
+docs/results.md and research-manifest.json: the GammuWap2Shell row became
+`established:true` and the independently established count is 159 after
+witness W394. `64493270` remains the previous docs fold. No lab experiment was
+re-run here; no rung cell, grade, pin or version claim moved.
+
+- **W394 ESTABLISHED AS LABELED at the admitted scope.** A clean lane-only
+  `git archive 5d060fa8` (digest `0b9f438d…`, eight pins OK) rebuilt all three
+  variants (`BUILD_ALL_OK`) and gave three `RUN_ALL_OK 29 PASS / 0 FAIL`.
+  R1/R2/R3 are on the real pinned CLI, R4 ◐ LIMITED chosen-heap-bytes, NO r5.
+  The fresh five-entry boundary reproduced, the fixed guard hit
+  `GUARD_HIT NUM=4`, four-entry controls clean. Grade-neutral NIT: an in-use
+  224-byte chunk at settings+3360 holds chosen bytes, so claim no identified
+  live victim object/pointer/control flow, not no live neighbouring object.
+  The task limb and reproducibility lane now carry the verdict instead of
+  "witness owed".
+
+Post-edit checks: `check-readme.py` GREEN (224 rows), `check-reproducibility.py`
+GREEN (37 files), `render-presentation.py --check` GREEN (3 generated files),
+and `git diff --check` clean on the two edited docs paths. Unrelated dirty lab
+evidence in the shared worktree was not staged.
+
 ## 2026-11-28 19:1xZ — 227th admission folded; gimpjif W391 chosen-call negative
 
 Scoped docs-only fold of inbox #7445 and repo-change `d18dc46e`. No lab
