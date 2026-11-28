@@ -6,6 +6,25 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-28 12:3xZ — Ruby W387 earlier-length change CLOSED
+
+Operator #7312's bounded experiment used the committed runner
+`lab/repro/ruby2shell-w387-early-length.sh`: nine wire requests per fresh
+plain 3.4.12 Sinatra process, request 1 at length 64, requests 2/3/5/7/9 at
+1024, and requests 4/6/8 changed to 256 in four variants, N=27, under the
+W379 hardware write watch. Smoke on free port 5400 survived 9/9; 20 arms
+used verified-free ports 5410-5444, five per variant. Six valid arms served
+nine 650-byte 404s with nine folds, no fault and no unlink frame, alive; all
+reused the fold chunk selected by fold 2 or 3 through the changed requests,
+so the falsifier (no new victim, no cross-request unlink) is MET. Fourteen
+arms aborted at folds 1-4, always `corrupted size vs. prev_size →
+unlink_chunk(p=current fold chunk+0x50)`; three aborts occurred on the
+changed request 4 but unlinked that same request's chunk. Preserved UNKNOWN:
+pre-existing `0x54` sizewords in `all` a2 (fold 1) and `4only` a2 (fold 4).
+Controls: safe-20 and fixed Rails 3.4.13 valgrind 0/0/0, alive. Grade
+unchanged: R4 witness-COMPLETE / harness R5 witness-ESTABLISHED / full stock
+R5 NOT ACHIEVED. No named experiment left open by this fold.
+
 ## 2026-11-28 12:1xZ — Ruby W386 ninth-length sweep CLOSED
 
 Operator #7306's bounded experiment closed with the committed runner

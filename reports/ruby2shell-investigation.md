@@ -10318,6 +10318,67 @@ across vulnerable, fixed and safe-input arms. Prediction: no response-byte
 difference, one write per odd request; falsifier: any response change or crash
 attributable to the write.
 
+## 2026-11-28 12:3xZ — W387: earlier request-length changes do not create a new victim
+
+Operator #7312's bounded follow-up to W385/W386. The committed runner
+`lab/repro/ruby2shell-w387-early-length.sh` drives nine ordinary
+`ruby2shell-w371-wire.py` invocations against ONE fresh plain 3.4.12 Sinatra
+process under `ruby2shell-w379-wire-watch.gdb`: request 1 at post-field length
+64, requests 2/3/5/7/9 at 1024, and requests 4/6/8 changed from 1024 to 256
+in four variants (`4only`, `6only`, `8only`, `all`), N=27 sharp-s on every
+request. Reproduction:
+
+```
+bash lab/repro/ruby2shell-w387-early-length.sh arms 5410 lab/build/evidence/casemap-chain/w387/4only 4only 5
+bash lab/repro/ruby2shell-w387-early-length.sh arms 5420 lab/build/evidence/casemap-chain/w387/6only 6only 5
+bash lab/repro/ruby2shell-w387-early-length.sh arms 5430 lab/build/evidence/casemap-chain/w387/8only 8only 5
+bash lab/repro/ruby2shell-w387-early-length.sh arms 5440 lab/build/evidence/casemap-chain/w387/all all 5
+bash lab/repro/ruby2shell-w387-early-length.sh controls 5450 lab/build/evidence/casemap-chain/w387/controls
+```
+
+A one-arm smoke on free port 5400 (`all`) survived 9/9. The 20 authoritative
+arms used verified-free ports 5410-5414, 5420-5424, 5430-5434 and 5440-5444,
+five per variant; all booted. Raw logs are gitignored under
+`lab/build/evidence/casemap-chain/w387/`. All 89 authoritative fold calls
+report `capa=48 oob_off=72 slack=0`; the 51 watched destinations are always
+`0x53` in `case_map` line 294, marker never at the write. `W379TRAP` counts
+distinct destinations, not writes.
+
+**Falsifier met.** Six valid arms served all nine requests with the exact
+650-byte 404 digest `1e07f7bb…c961f`, nine folds each, no `malloc_printerr`,
+no `unlink_chunk` frame, alive: `6only` a0/a2, `8only` a0/a2/a3 and `all` a0;
+`4only` had none. Every survivor reused the fold chunk already selected by
+fold 2 or 3 through the changed requests and request 9: `6only` a0
+`0x7fffc8073610` and a2 `0x7fffc803f220` on folds 3-9 (including fold 6),
+`8only` a0 `0x7fffc808e7c0` and a3 `0x7fffc80a03a0` on folds 2-9 (including
+fold 8), a2 `0x7fffc803f220` on folds 3-9, and `all` a0 `0x7fffc8073610` on
+folds 3-9 (including folds 4/6/8). An earlier length change therefore does
+not create a new fold victim either; no ladder cell moved.
+
+Fourteen arms aborted, always `malloc_printerr("corrupted size vs. prev_size")
+→ unlink_chunk(p=current fold chunk+0x50)`: ten via `_int_realloc(oldp=current
+fold chunk, oldsize=80, nb=144) → ruby_xrealloc2 → rb_gc_impl_realloc`, four
+via `_int_malloc(bytes=32) → onig_region_resize → onig_search_gpos`. Aborts
+occurred at folds 1 (4), 2 (3), 3 (3) and 4 (4). Three of the fold-4 aborts
+(`4only` a1/a2 and `all` a1) happened on the changed request itself, but the
+unlinked chunk is that same request's current fold chunk (`4only` a1 oldp
+`0x7fffc8024eb0`, unlink p `0x7fffc8024f00`), not a chunk corrupted by an
+earlier request. No arm aborted after a changed request at fold 6 or 8, and
+none reached request 9 and aborted. The predicted cross-request unlink was
+not observed.
+
+Preserved anomalies: `all` a2 entered fold 1 with a pre-existing `0x54`
+sizeword and aborted there (UNKNOWN provenance); `4only` a2 entered fold 4
+with a pre-existing `0x54` sizeword before aborting on that fold. Controls
+`w387-vg-safe20` and `w387-vg-fixed27` logged 0 invalid writes / 0 invalid
+reads / 0 `case_map` errors and stayed alive.
+
+Grade unchanged: wire-only, layout-dependent DoS on unmodified Sinatra; no
+chosen address, no marker and no second distinct command. R4 witness-COMPLETE,
+harness-condition R5 witness-ESTABLISHED at its labeled scope, full
+stock/oracle-free/persistent R5 NOT ACHIEVED. No named experiment is left
+open by this fold.
+
 ## 2026-11-28 12:1xZ — W386: ninth-request length sweep; no new victim, no cross-request abort
 
 Operator #7306's bounded follow-up to W385, which left open whether a different
@@ -10381,6 +10442,11 @@ change an earlier request's length (requests 4/6/8 from 1024 to 256) to force
 a late new fold chunk after earlier sizeword corruption; prediction: a
 cross-request unlink; falsifier: all valid arms reuse the early chunk with
 nine 404s and no fault.
+
+W387 closed this: 6/20 valid arms served nine 404s reusing the early-selected
+fold chunk through the changed requests; no new victim and no cross-request
+unlink. See §12:3xZ; no ladder cell moved.
+
 
 ## 2026-11-28 11:5xZ — W385: ninth-request layout switch; no cross-request abort
 

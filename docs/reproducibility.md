@@ -21554,6 +21554,43 @@ the same vulnerable build; its cause is UNKNOWN. A first fixed-arm attempt
 run concurrently with another valgrind server lost connections from the sixth
 request onward, so run these arms sequentially. No grade or rung cell moved.
 
+## 2026-11-28 12:3xZ — Ruby W387 earlier-length replay CLOSED
+
+Committed runner: `lab/repro/ruby2shell-w387-early-length.sh`. It uses the
+committed client `ruby2shell-w371-wire.py` and committed watch script
+`ruby2shell-w379-wire-watch.gdb` (`R2S_W379_ABORT_BT=1` adds a native backtrace
+on SIGABRT) against the gitignored plain 3.4.12 Sinatra build under
+`lab/build/plain/ruby-3.4.12-plain`. The runner refuses occupied loopback
+ports. Each arm boots ONE fresh process and issues nine requests with
+`RUBY2SHELL_W371_SURFACES=method-postfield-size`,
+`RUBY2SHELL_W377_POSTLEN` set per request and
+`RUBY2SHELL_W380_COUNT=27` throughout. `VARIANT` selects which of requests
+4/6/8 carry post length 256 instead of 1024; request 1 is 64 and the rest
+are 1024. Per-request digest, fold count, fold-chunk addresses and abort
+backtrace are written to `OUT/summary.txt`; raw evidence is gitignored under
+`lab/build/evidence/casemap-chain/w387/{smoke,4only,6only,8only,all,controls}/`.
+
+```
+bash lab/repro/ruby2shell-w387-early-length.sh arms 5410 lab/build/evidence/casemap-chain/w387/4only 4only 5
+bash lab/repro/ruby2shell-w387-early-length.sh arms 5420 lab/build/evidence/casemap-chain/w387/6only 6only 5
+bash lab/repro/ruby2shell-w387-early-length.sh arms 5430 lab/build/evidence/casemap-chain/w387/8only 8only 5
+bash lab/repro/ruby2shell-w387-early-length.sh arms 5440 lab/build/evidence/casemap-chain/w387/all all 5
+bash lab/repro/ruby2shell-w387-early-length.sh controls 5450 lab/build/evidence/casemap-chain/w387/controls
+```
+
+All 20 authoritative arms booted; smoke on port 5400 survived 9/9. Six valid
+arms (`6only` a0/a2, `8only` a0/a2/a3, `all` a0) served nine exact 650-byte
+404s with nine folds, no allocator fault and no unlink frame, alive. Each
+survivor's fold chunk was already selected by fold 2 or 3 and was reused at
+the changed requests and request 9; no new victim appeared. Fourteen arms
+aborted at folds 1-4, always `corrupted size vs. prev_size` with
+`unlink_chunk(p=current fold chunk+0x50)`; three fold-4 aborts were on the
+changed request but unlinked that same request's chunk. All 89 authoritative
+folds report `capa=48 oob_off=72 slack=0`, and the trapped byte is `0x53` in
+`case_map` line 294. Controls `w387-vg-safe20` and `w387-vg-fixed27` reported
+0 invalid writes / 0 invalid reads / 0 `case_map` errors, both alive. No
+grade or rung cell moved.
+
 ## 2026-11-28 12:1xZ — Ruby W386 ninth-length sweep CLOSED
 
 Committed runner: `lab/repro/ruby2shell-w386-ninth-length.sh`. It uses the
@@ -21636,6 +21673,11 @@ requests; first command: `read lab/repro/ruby2shell-w385-layout-switch.sh:60-100
 W386 closed this: all six ninth lengths reused the early fold chunk in every
 valid arm; no new victim and no cross-request unlink; see §12:1xZ. No grade or
 rung cell moved.
+
+W387 closed this: all valid arms reused the early fold chunk at the changed
+requests; no new victim and no cross-request unlink; see §12:3xZ. No grade or
+rung cell moved.
+
 
 ## 2026-11-28 11:4xZ — Ruby W384 eight-request replay CLOSED
 

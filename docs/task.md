@@ -16632,6 +16632,40 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-28 12:3xZ — Ruby W387 earlier-length change CLOSED
+
+Current research limb. Operator #7312's bounded experiment is complete:
+committed runner `lab/repro/ruby2shell-w387-early-length.sh` (`arms` /
+`controls`), request 1 post length 64, requests 2/3/5/7/9 1024, requests
+4/6/8 changed 1024→256 in four variants (`4only`, `6only`, `8only`, `all`),
+N=27, one fresh plain 3.4.12 Sinatra process per arm under
+`ruby2shell-w379-wire-watch.gdb`. Raw evidence gitignored under
+`lab/build/evidence/casemap-chain/w387/{smoke,4only,6only,8only,all,controls}/`.
+
+- 20 authoritative arms on verified-free ports 5410-5444, five per variant;
+  smoke on free port 5400 survived 9/9. All 89 authoritative folds report
+  `capa=48 oob_off=72 slack=0`; the watched byte is `0x53` in `case_map:294`.
+- **Falsifier met:** 6/20 valid arms (`6only` a0/a2, `8only` a0/a2/a3, `all`
+  a0) served nine 650-byte 404s (`1e07f7bb…c961f`) with nine folds, no fault
+  and no unlink frame, alive; `4only` had none. Each survivor reused the fold
+  chunk selected by fold 2 or 3 through the changed requests and request 9,
+  e.g. `all` a0 `0x7fffc8073610` folds 3-9 and `8only` a0 `0x7fffc808e7c0`
+  folds 2-9. No new fold victim at a changed request.
+- 14 arms aborted at folds 1-4, always `malloc_printerr("corrupted size vs.
+  prev_size") → unlink_chunk(p=current fold chunk+0x50)`: ten via
+  `_int_realloc → ruby_xrealloc2 → rb_gc_impl_realloc`, four via Onig's
+  `_int_malloc`. Three fold-4 aborts (`4only` a1/a2, `all` a1) were on the
+  changed request itself but unlinked that same request's fold chunk
+  (`4only` a1 oldp `0x7fffc8024eb0`, p `0x7fffc8024f00`), not a chunk
+  corrupted by an earlier request; no fold 6/8 or request 9 abort occurred.
+- Preserved UNKNOWN: pre-existing `0x54` sizeword in `all` a2 (fold 1) and
+  `4only` a2 (fold 4). Controls: safe-20 vulnerable Sinatra and bootable
+  fixed Rails 3.4.13 valgrind 0 invalid writes / 0 invalid reads / 0
+  `case_map` errors, alive.
+- Grade unchanged: wire-only layout-dependent DoS; R4 witness-COMPLETE,
+  harness R5 witness-ESTABLISHED, full stock/oracle-free/persistent R5 NOT
+  ACHIEVED. No named experiment left open by this fold.
+
 ## 2026-11-28 12:1xZ — Ruby W386 ninth-length sweep CLOSED
 
 Current research limb. Operator #7306's bounded experiment is complete:
@@ -16675,6 +16709,12 @@ sizeword. Prediction: a late layout switch unlinks a chunk corrupted by an
 earlier request; falsifier: all valid arms reuse the early chunk with nine
 404s and no fault. First command:
 `read lab/repro/ruby2shell-w386-ninth-length.sh:60-100`.
+
+W387 closed this: 6/20 valid arms served nine 404s reusing the fold chunk
+selected by fold 2 or 3 through the changed requests; the three aborts at the
+changed request 4 unlinked that same request's fold chunk. No cross-request
+unlink and no ladder cell moved. See §12:3xZ.
+
 
 ## 2026-11-28 11:5xZ — Ruby W385 ninth-request layout switch CLOSED
 
