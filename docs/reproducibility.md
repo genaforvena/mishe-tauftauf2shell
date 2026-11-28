@@ -1299,13 +1299,15 @@ plain FIXED arm `final_maxlen=8192` with `total_changed=0`, SAFE 512 clean.
 Committed evidence `harness/evidence/real-palloc-probe.txt` SHA-256
 `66888b92c535f35e189e3006344dc4183afc3a5155627c009329afa2d473ee0e`;
 docs replayed the runner from a throwaway harness copy with a symlinked
-`install` tree and got the same 13 PASS lines and byte values, log SHA-256
-`590ac8e6bf91830b7ce34d3da6317f16e2b6138c2fe335bfc17a722271e44f80f`
-(only ASLR addresses differ). Grade unchanged (harness rungs 1-4, R4 ◐),
+`install` tree and got the same 13 PASS lines and byte values; its log is
+gitignored at `lab/build/evidence/w1-babelfish-real-palloc/
+real-palloc-probe.txt` with SHA-256
+`590ac8e6bf91830b7ce34d3da6317f16e2b6138c2fe335bfc17a722271e44f80`
+(only ASLR addresses differ).
+Grade unchanged (harness rungs 1-4, R4 ◐),
 NO r5. The allocator and consumer are real; the caller is synthetic, so no
 live TDS endpoint, real parser neighbour, 4096-byte packet-cap measurement
 or witness replay exists. Author evidence, not independent acceptance.
-
 
 Bzfs2Shell was handed off from frontier on 2026-11-21 ~00:2xZ (commit
 `3063973`) and admitted by the operator ~00:5xZ under standing approval #6.

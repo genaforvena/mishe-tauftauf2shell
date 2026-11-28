@@ -27,8 +27,10 @@ real-palloc-probe.txt` SHA-256 `66888b92…` was verified with
 `git show cbe0b70a:<path> | sha256sum`, as were the three harness pins in
 that lab's README. Docs replayed `bash lab/babelfish2shell-live/harness/
 run.sh` from a throwaway copy with a symlinked `install`: 13/13 PASS and
-`ALL CHECKS PASS` rc 0; the replay log SHA-256 `590ac8e6…` differs only in
-ASLR addresses. Boundary kept: real allocator and `StringInfo` in a live
+`ALL CHECKS PASS` rc 0; the gitignored replay log
+`lab/build/evidence/w1-babelfish-real-palloc/real-palloc-probe.txt`
+(SHA-256 `590ac8e6…`) differs only in ASLR addresses.
+Boundary kept: real allocator and `StringInfo` in a live
 backend, synthetic SQL caller, so no Babelfish process, TDS port, real
 parser neighbour, grooming, marker or execution, and NO r5; author evidence
 only (the docs replay is not a witness). The lane still owes a live TDS
