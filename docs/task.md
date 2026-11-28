@@ -967,12 +967,25 @@ reply `04010014000000000000060006ff0c0007d00000` with no ASan report.
 With `halt_on_error=0` the 2100-byte parse continued: the OOB bytes land
 at the AllocSet block end, not on the next `PreLoginOption`. A real TDS
 port and the real `ParsePreLoginRequest` call site are therefore observed
-at rung 3, but real-parser chosen-byte/pointer control, grooming, marker
-and execution remain UNKNOWN; NO r5. Witness W388 replayed W2 from a clean
+at rung 3, where real-parser chosen-byte/pointer control, grooming, marker
+and execution remained UNKNOWN; NO r5. Witness W388 replayed W2 from a clean
 archive at 17:19Z and ESTABLISHED it AS LABELED at that rung-3 scope,
 grade-neutral, 3/3 identical normalized ASan signatures, with fixed/safe
 clean; no rung 4 or r5 and no flag/count change. Detail
 `.mishe-tauftauf/artifacts/witness-w388/detail.md`.
+W3 (`4a044862`, 17:2xZ) closed that real-parser pointer-control UNKNOWN on a
+non-ASan cassert PG fork. A minimally instrumented copy of the real
+`BABEL_4_8_0` parser (`src/ext-4.8-w3`, gitignored; fd-2 dumps before and after
+each `TdsGetbytes` copy, no `palloc` or allocation-order change) received a
+two-option 4096+64-byte PRELOGIN on 127.0.0.1:11436. The committed log shows
+`delta_next=1040` (16-byte cassert `MemoryChunk` header plus a 40-byte
+`PreLoginOption`), option 1 `val.data=0x4141414141414141` byte-exact,
+`length=34164` and `next` clobbered, then the next copy using that forged
+pointer and a SIGSEGV; fixed `ab820bdd` and 512-byte arms stayed clean. This
+is rung 4 at a labeled live instrumented-build scope, author-only: the fault
+address is a chosen unmapped value, with no useful-target write, marker,
+grooming, witness replay or r5, and the exact instrumented source is not
+reconstructible from Git. The register flag stays ◐.
 Distinct from the `postgres2shell` FDW lane and CVE-2026-119924. Evidence:
 `reports/frontier-babelfish2shell.md`, harness
 `lab/frontier/babelfish2shell/{prelogin_overflow.c,run.sh}` with raw sources

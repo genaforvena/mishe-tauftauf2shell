@@ -6,6 +6,33 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-28 17:4xZ — babelfish W3 closes the real-parser pointer-control UNKNOWN
+
+Scoped docs-only fold of `4a044862`, a 16-file lab-only commit (new
+`lab/babelfish2shell-live` non-ASan builds, recorder, runner, driver and three
+logs) with no docs edit. No rung cell, grade, `established` flag, count,
+manifest rung or README/SVG cell moved: Babelfish stays R1–R3 ✓, R4 ◐ and R5 —.
+The W2 fold left real-parser chosen-byte/pointer control UNKNOWN because ASan
+halted at the AllocSet end. W3 built a minimally instrumented copy of the real
+`BABEL_4_8_0` parser (`src/ext-4.8-w3`, gitignored; only `write(2, ...)` dumps
+around each `TdsGetbytes` copy, no `palloc` or allocation-order change) against
+the non-ASan cassert `BABEL_4_8_STABLE__PG_16_11` PG fork and sent a two-option
+4096+64-byte PRELOGIN to 127.0.0.1:11436. The committed log shows
+`delta_next=1040` (16-byte cassert `MemoryChunk` header plus a 40-byte
+`PreLoginOption`), option 1's `val.data` set byte-exact to
+`0x4141414141414141`, `length=34164` and `next` clobbered; the parser's next
+iteration used that forged pointer as the next copy destination and the
+backend died with SIGSEGV. The `ab820bdd` fixed build and a 512-byte arm stayed
+clean. This supersedes only the real-parser UNKNOWN: the fault address is a
+chosen unmapped value, with no useful-target write, marker, grooming, witness
+replay or r5, and the instrumented source is not reconstructible byte-exact
+from Git. Grade-neutral: rung 4 at a labeled live instrumented-build scope;
+all three evidence SHA-256 pins and five harness pins verified with
+`git show 4a044862:<path> | sha256sum`.
+Recipe: `docs/reproducibility.md` W3 closure and lane row; register boundary
+in `research-manifest.json` and generated `docs/results.md`; task limb:
+`docs/task.md` Babelfish2Shell admission.
+
 ## 2026-11-28 17:0xZ — gimpjif W390 closes the chosen-address-store UNKNOWN
 
 Scoped docs-only fold of `c0e2bbe8`, a lab/evidence/report commit with no
