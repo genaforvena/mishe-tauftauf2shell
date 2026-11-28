@@ -1,0 +1,29 @@
+# exim2shell lab build: 4.100.2, GnuTLS + ASan (CVE-2026-137702 fixed)
+BIN_DIRECTORY=/home/mesh-home/mishe-tauftauf2shell/lab/frontier/exim2shell/build-4.100.2/bin
+CONFIGURE_FILE=/home/mesh-home/mishe-tauftauf2shell/lab/frontier/exim2shell/build-4.100.2/configure
+EXIM_USER=mesh-home
+SPOOL_DIRECTORY=/home/mesh-home/mishe-tauftauf2shell/lab/frontier/exim2shell/build-4.100.2/spool
+LOG_FILE_PATH=/home/mesh-home/mishe-tauftauf2shell/lab/frontier/exim2shell/build-4.100.2/log/%slog
+PID_FILE_PATH=/home/mesh-home/mishe-tauftauf2shell/lab/frontier/exim2shell/build-4.100.2/exim.pid
+USE_GNUTLS=yes
+USE_GNUTLS_PC=gnutls
+AVOID_GNUTLS_PKCS11=yes
+CFLAGS += -O1 -g -fno-omit-frame-pointer -fsanitize=address -fno-stack-protector
+EXTRALIBS_EXIM += -fsanitize=address
+LFLAGS += -fsanitize=address
+ROUTER_ACCEPT=yes
+ROUTER_DNSLOOKUP=yes
+ROUTER_IPLITERAL=yes
+ROUTER_MANUALROUTE=yes
+ROUTER_QUERYPROGRAM=yes
+ROUTER_REDIRECT=yes
+TRANSPORT_APPENDFILE=yes
+TRANSPORT_AUTOREPLY=yes
+TRANSPORT_PIPE=yes
+TRANSPORT_SMTP=yes
+LOOKUP_DBM=yes
+LOOKUP_LSEARCH=yes
+LOOKUP_DNSDB=yes
+FIXED_NEVER_USERS=root
+HEADERS_CHARSET="UTF-8"
+EXIM_TMPDIR="/tmp"
