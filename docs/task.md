@@ -17311,10 +17311,15 @@ artifacts and the two gimpjif reports moved; no grade, rung cell,
   unchanged: rung 3 pinned verbatim / rung 4 chosen-pointer dereference,
   NO r5.
 
-Next: a post-write consumer that survives the terminal fault, with
-fixed/safe controls on the new geometry; a witness replay of the W361
-negatives; or a chosen-address store. The admitted Tasmota mind still owns
-its ESP/newlib, heap-adjacency and released-fix lanes.
+W388 closed half of that Next: the fixed/safe differential ran 10 PASS / 0
+FAIL on this geometry (vulnerable/fixed safe rc 0; vulnerable attack rc 124,
+fixed attack rc 137; no SHIM_PATCH), and a read-only observer saw coherent
+fake `link_map` field reads at 8 of 40 terminal hits (`pc=0x7ffff7fd133e`,
+`off_from_logged_base=0xa33e`) — author-only, no chosen-address store, marker
+or command, NO r5; see `docs/reproducibility.md` §00:0xZ W388 closure. Still
+open: a consumer after `inflate` returns, an independent replay of the W361
+negatives and W388 observer, or a chosen-address store. The admitted Tasmota
+mind still owns its ESP/newlib, heap-adjacency and released-fix lanes.
 
 ## 2026-11-27 23:3x–23:4xZ — Tasmota Device Groups admitted; W382 replay closed
 

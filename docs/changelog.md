@@ -6,6 +6,29 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-28 13:1xZ — gimpjif W388 closes W361 control and observer UNKNOWNs
+
+Scoped docs-only fold of `86b16bd6`: it changed only
+`lab/frontier/gimpjif2shell/PROVENANCE.md` and evidence, so no rung cell,
+grade, `established` flag, count, manifest entry, README/results/SVG or report
+moved here. The §00:0xZ W361 fold left the new geometry's fixed/safe controls,
+terminal PC and post-write consumer UNKNOWN. W388 ran the locally rebuilt
+differential on that geometry (`TOTAL: 10 PASS / 0 FAIL`: vulnerable and fixed
+safe rc 0, vulnerable attack rc 124 "Plug-in crashed", fixed attack rc 137
+"Error reading image data", no SHIM_PATCH), then armed a read-only terminal
+observer. It logged 40 terminal hits at `pc=0x7ffff7fd133e`
+(`off_from_logged_base=0xa33e`), 8 with `rbx` in the phase-20 chosen map band;
+read-only field dumps there are self-consistent file-chosen bytes
+(`new_hash("memcpy")|1 = 0xd827591`, strtab `\x00memcpy\x00`, `l_real = mk`).
+Coherent fake `link_map` consumption in live ld.so is therefore author-observed
+on this geometry. No chosen-address store, `l_used` write, GOT value, marker,
+command or `INFLATE_RETURN` was logged; grade unchanged (rung 3 pinned verbatim
+/ rung 4 chosen-pointer plus coherent-map read), NO r5, author evidence only
+until replayed. A missing `__init__` in the first observer and the runner's
+`FAIL: no pinned inflate` grep-tag mismatch are preserved tooling negatives.
+Recipe and verified hash pins: `docs/reproducibility.md` §00:0xZ W388 closure;
+task limb: `docs/task.md` §00:0xZ.
+
 ## 2026-11-28 12:3xZ — Ruby W387 earlier-length change CLOSED
 
 Operator #7312's bounded experiment used the committed runner
@@ -532,6 +555,10 @@ stays rung 3 pinned verbatim / rung 4 chosen-pointer dereference, NO r5.
 W359's post-write chosen-`M` dereference is neither refuted nor extended.
 Recipe and hashes: `docs/reproducibility.md` §00:0xZ; task limb:
 `docs/task.md` §00:0xZ.
+W388 closed those UNKNOWNs: the fixed/safe differential scored 10 PASS / 0 FAIL
+on this geometry, the terminal PC logged at `0x7ffff7fd133e`
+(`off_from_logged_base=0xa33e`), and a read-only observer saw a coherent fake
+`link_map` read at 8 of 40 hits — author-only, no store or r5; see §13:1xZ.
 
 ## 2026-11-27 23:4xZ — Tasmota Device Groups admitted as the 225th mind
 
