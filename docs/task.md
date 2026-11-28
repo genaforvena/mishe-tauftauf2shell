@@ -968,7 +968,11 @@ With `halt_on_error=0` the 2100-byte parse continued: the OOB bytes land
 at the AllocSet block end, not on the next `PreLoginOption`. A real TDS
 port and the real `ParsePreLoginRequest` call site are therefore observed
 at rung 3, but real-parser chosen-byte/pointer control, grooming, marker
-and execution remain UNKNOWN; NO r5, author evidence only.
+and execution remain UNKNOWN; NO r5. Witness W388 replayed W2 from a clean
+archive at 17:19Z and ESTABLISHED it AS LABELED at that rung-3 scope,
+grade-neutral, 3/3 identical normalized ASan signatures, with fixed/safe
+clean; no rung 4 or r5 and no flag/count change. Detail
+`.mishe-tauftauf/artifacts/witness-w388/detail.md`.
 Distinct from the `postgres2shell` FDW lane and CVE-2026-119924. Evidence:
 `reports/frontier-babelfish2shell.md`, harness
 `lab/frontier/babelfish2shell/{prelogin_overflow.c,run.sh}` with raw sources

@@ -49,11 +49,15 @@ AllocSet block end, not the next `PreLoginOption`. Fixed `ab820bdd` and
 512-byte safe arms answered with a clean 20-byte reply
 `04010014000000000000060006ff0c0007d00000` and no ASan report. Grade:
 rung 3 confirmed in a real parser process on loopback; real-parser
-chosen-byte/pointer control still UNKNOWN, NO r5, author evidence only.
-All 13 harness/evidence pin hashes verified with
-`git show 1d8f8149:<path> | sha256sum`. Recipe: `docs/reproducibility.md`
-W2 closure and lane row; task limb: `docs/task.md` Babelfish2Shell
-admission.
+chosen-byte/pointer control still UNKNOWN, NO r5. All 13 harness/evidence
+pin hashes verified with `git show 1d8f8149:<path> | sha256sum`. Witness
+W388 replayed W2 at 17:19Z from a clean archive with its own ASan fork
+build: ESTABLISHED AS LABELED at rung 3, grade-neutral, 3/3 identical
+normalized ASan signatures, fixed/safe clean, no r4/r5; register flag and
+counts unchanged. Its grade-neutral NIT (hardcoded `ROOT`, and the stub and
+fixed library must be copied into PG's `$libdir`) is in the W2 recipe.
+Recipe: `docs/reproducibility.md` W2 closure and lane row; task limb:
+`docs/task.md` Babelfish2Shell admission.
 
 ## 2026-11-28 16:4xZ — babelfish W1 closes the real-palloc consumer UNKNOWN
 
