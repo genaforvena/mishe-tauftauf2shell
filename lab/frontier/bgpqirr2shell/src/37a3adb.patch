@@ -1,0 +1,54 @@
+From 37a3adb76f18a800efa6bb02848fbfd6458512e5 Mon Sep 17 00:00:00 2001
+From: Dickson Wu <dickson.wu@certik.com>
+Date: Thu, 19 Nov 2026 03:23:52 -0500
+Subject: [PATCH] Check errno after parsing the A<len> length
+
+Treat a strtoul range error as an invalid length in both paths.
+---
+ expander.c | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
+
+diff --git a/expander.c b/expander.c
+index 83fe32a..5701a34 100644
+--- a/expander.c
++++ b/expander.c
+@@ -744,12 +744,14 @@ bgpq_read(struct bgpq_expander *b)
+ 		if (response[0] == 'A') {
+ 			char		*eon, *c;
+ 			unsigned long	 offset = 0;
+-			unsigned long 	 togot = strtoul(response + 1, &eon, 10);
++			unsigned long 	 togot;
+ 			char 		*recvbuffer;
+ 
+-			if (togot > BGPQ_MAX_REPLY_LEN) {
+-				sx_report(SX_ERROR, "A-code length %lu too "
+-				    "large (max %lu)\n", togot,
++			errno = 0;
++			togot = strtoul(response + 1, &eon, 10);
++			if (errno != 0 || togot > BGPQ_MAX_REPLY_LEN) {
++				sx_report(SX_ERROR, "A-code length %lu invalid "
++				    "or too large (max %lu)\n", togot,
+ 				    BGPQ_MAX_REPLY_LEN);
+ 				exit(1);
+ 			}
+@@ -946,14 +948,16 @@ bgpq_expand_irrd(struct bgpq_expander *b,
+ 
+ 	if (response[0] == 'A') {
+ 		char	*eon, *c;
+-		unsigned long len = strtoul(response + 1, &eon, 10);
++		unsigned long len;
+ 		long 	 togot;
+ 		char 	*recvbuffer;
+ 		int 	 offset = 0;
+ 
+-		if (len > BGPQ_MAX_REPLY_LEN) {
+-			sx_report(SX_ERROR, "A-code length %lu too large "
+-			    "(max %lu)\n", len, BGPQ_MAX_REPLY_LEN);
++		errno = 0;
++		len = strtoul(response + 1, &eon, 10);
++		if (errno != 0 || len > BGPQ_MAX_REPLY_LEN) {
++			sx_report(SX_ERROR, "A-code length %lu invalid or too "
++			    "large (max %lu)\n", len, BGPQ_MAX_REPLY_LEN);
+ 			exit(1);
+ 		}
+ 		togot = (long)len;

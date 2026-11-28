@@ -1,0 +1,77 @@
+From a232916868d1422edfc7fd5e0a00edd02c80c79a Mon Sep 17 00:00:00 2001
+From: Dickson Wu <dickson.wu@certik.com>
+Date: Thu, 19 Nov 2026 02:26:37 -0500
+Subject: [PATCH] Bound the length in IRRd A<len> replies
+
+The length announced in an "A<len>" reply comes straight from the IRR
+server. In the pipelined path malloc(togot + 2) wraps for a length near
+ULONG_MAX and the reply is copied into a tiny buffer. In the non-pipelined
+path togot is a signed long, so a large value goes negative and the copy
+runs with a huge size.
+
+Reject lengths above 256 MiB in both paths before allocating, and parse
+the non-pipelined length as unsigned before the check.
+---
+ expander.c | 32 +++++++++++++++++++++++++++-----
+ 1 file changed, 27 insertions(+), 5 deletions(-)
+
+diff --git a/expander.c b/expander.c
+index 1d9c0f4..83fe32a 100644
+--- a/expander.c
++++ b/expander.c
+@@ -53,6 +53,13 @@ int debug_expander = 0;
+ int pipelining = 1;
+ int expand_special_asn = 0;
+ 
++/*
++ * Upper bound for the length announced in an IRRd "A<len>" reply. It keeps
++ * malloc(togot + 2) from wrapping and the int offset below from overflowing,
++ * while leaving plenty of room for large AS-SET expansions.
++ */
++#define BGPQ_MAX_REPLY_LEN (256UL * 1024UL * 1024UL)
++
+ static inline int
+ tentry_cmp(struct sx_tentry *a, struct sx_tentry *b)
+ {
+@@ -738,9 +745,16 @@ bgpq_read(struct bgpq_expander *b)
+ 			char		*eon, *c;
+ 			unsigned long	 offset = 0;
+ 			unsigned long 	 togot = strtoul(response + 1, &eon, 10);
+-			char 		*recvbuffer = malloc(togot + 2);
++			char 		*recvbuffer;
+ 
+-			if (recvbuffer == NULL)
++			if (togot > BGPQ_MAX_REPLY_LEN) {
++				sx_report(SX_ERROR, "A-code length %lu too "
++				    "large (max %lu)\n", togot,
++				    BGPQ_MAX_REPLY_LEN);
++				exit(1);
++			}
++
++			if ((recvbuffer = malloc(togot + 2)) == NULL)
+ 				err(1, NULL);
+ 
+ 			memset(recvbuffer, 0, togot + 2);
+@@ -932,11 +946,19 @@ bgpq_expand_irrd(struct bgpq_expander *b,
+ 
+ 	if (response[0] == 'A') {
+ 		char	*eon, *c;
+-		long 	 togot = strtoul(response + 1, &eon, 10);
+-		char 	*recvbuffer = malloc(togot + 2);
++		unsigned long len = strtoul(response + 1, &eon, 10);
++		long 	 togot;
++		char 	*recvbuffer;
+ 		int 	 offset = 0;
+ 
+-		if (!recvbuffer) {
++		if (len > BGPQ_MAX_REPLY_LEN) {
++			sx_report(SX_ERROR, "A-code length %lu too large "
++			    "(max %lu)\n", len, BGPQ_MAX_REPLY_LEN);
++			exit(1);
++		}
++		togot = (long)len;
++
++		if (!(recvbuffer = malloc(togot + 2))) {
+ 			sx_report(SX_FATAL, "Error allocating %lu bytes: %s\n",
+ 			    togot + 2, strerror(errno));
+ 		}
