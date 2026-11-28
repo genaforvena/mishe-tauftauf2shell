@@ -96,7 +96,7 @@ containers whose host ports bind only to loopback.
 | Freerdp2Shell | [report](../reports/frontier-freerdp2shell.md), [status](../reports/freerdp2shell-status.md) | source at vulnerable parent `8ec6d3923b`, fix `bf217a5` (3.32.1, `/ 4` division guard); digests `d0a31487…` / `c5186500…`; real-library source tag 3.32.0 at `d27a4f7c1c63b62a5e60e5d939ad116cfb58ffc1` | `cd lab/frontier/freerdp2shell && bash run.sh` builds the extracted harness; `bash lab/freerdp2shell-src/run.sh` builds source-built ASan and plain libraries; `python3 lab/freerdp2shell-src/loopback_shadow_probe.py nego|tls-auth` drives a real loopback shadow server; `python3 lab/freerdp2shell-src/live_mcs_join_probe.py` and a headless `sfreerdp` replay the live session; `bash lab/freerdp2shell-src/verify_live.sh` replays the whole live stock-allocator claim in one command (17 PASS warm / 18 PASS clean-room) | extracted harness prints `ALL CHECKS PASS` (rc 0) twice; the real library prints `ALL REAL-LIBRARY CHECKS PASS` (rc 0): ASan `WRITE of size 16384` 0 bytes after an 8820-byte region in `rdpsnd_server_send_samples`, chosen `de`/`ad` at OOB offsets 8820/21384 through the real `SNDC_FORMATS` parser, fixed-guard control rc 3 with no wrap. Wake 7: a real 3.32.0 `freerdp-shadow-cli` on 127.0.0.1:13890 answered X.224 / RDP_NEG_REQ over real TCP (`0x08` NLA, `0x02` TLS, `0x00` RDP) and the default NLA gate stopped a TLS-authenticated client at `CONNECTION_STATE_NEGO` when CredSSP was withheld; a standard-RDP local-peer offer advanced without credentials. Wake 8: MCS CONNECT / ERECT DOMAIN / ATTACH USER / three CHANNEL JOIN confirms, `CONNECTION_STATE_ACTIVE`, `SNDC_FORMATS` over the wire and the live server's `realloc failed!` / `SelectFormat failed with 12`; the live ASan server then reports `WRITE of size 16384` 0 bytes after an 8820-byte region with client-chosen `0xDE` at offset 8820 (`live_session_wrap.txt`). No-auth server, subsystem-supplied ADPCM table, ASan build and synthetic playback are explicit conditions; witness W31 independently accepted the one-command replay (#532, 18 PASS / 0 FAIL from clean HEAD b25d025, ESTABLISHED, no corrections; the harness uses post-auth credentials). Wake 12 measured the live stock glibc layout in three loopback sessions: pointer-bearing heap data lies inside the chosen-byte write (`heap_layout_stock.txt`). Wake 13 identified that object as the wLog for `com.freerdp.channels.rdpsnd.server` and, with a configured `WLOG_FILTER` and a scratch log call after the real copy, observed `mov (%rax,%r15,8)` dereferencing eight chosen `0x41` bytes (`rax=0x4141414141414141`) in the live stock build (`pointer_control_stock.txt`); the trigger and playback bytes are lab-supplied, no grooming at that wake, one object only. Wake 16 closed the FFmpeg gate: stock `WITH_FFMPEG=ON` rejects both ADPCM tags (NEGATIVE), while `-DWITH_DSP_EXPERIMENTAL` adds tag 2 with its own wrap branch (`out_frames=0xfffffffffffffffc`, ASan `WRITE of size 16384`) through `PocAdpcmTag2.c` in-process on real library bytes (`ffmpeg_adpcm_tag2.txt`); a stock wrap-capable format stays UNKNOWN. Wake 17 closed the real-audio-source question at source level in pinned 3.32.0: the copied bytes and copy stride come from the server's platform audio capture, not the client, so remote byte choice is not established in a stock deployment (deployment-specific influence stays UNKNOWN). Wake 18 observed client-controlled grooming in the live stock build: extra PCM format records grow `client_formats` by 32 bytes each and shift the wLog `Names` field (`grooming_format_count_stock.txt`), with a controlled dereference at the shifted offset and an out-of-write negative; raw logs are gitignored under `verify-live-out/wake18/`, and the client controls the offset, not the bytes. |
 | Xrdp2Shell | [brief](../reports/frontier-xrdp2shell.md), [status](../reports/xrdp2shell-status.md) | xrdp 0.10.6 raw source (digest `d743c53f…`) and fixed 0.10.6.1 (`4b6c64e8…`), fix `43dc9c3b…`; harness digests `46735a43…` / `2da4d3ea…`; real-path drivers `a05ba8ac…` (`real_drdynvc_driver.c`) / `ecfe9f7e…` (`chosen_bytes_real_path.c`) | `cd lab/frontier/xrdp2shell && bash run.sh` builds the extracted harness; `lab/xrdp2shell-real/RUNBOOK.md` pins both exact `configure` lines and the `cc` links against the real ASan `build-asan/libxrdp/.libs/libxrdp.a` + `libcommon.a`; `bash lab/xrdp2shell-real/verify_cleanroom.sh` rebuilds both library trees and all three drivers from scratch and writes `cleanroom-replay.txt` | replayed ~20:25Z: `ALL CHECKS PASS`, rc 0 — rung 1 `oob_writes=11836 first_oob=8192 last_oob=20027`, chosen `ab`/`cd` at OOB offsets 8228/12028, ASan `WRITE of size 20000` 0 bytes after an 8192-byte region, rung 4 `de`/`ad` at offsets 8228/12024, fixed and benign controls `oob_writes=0`, 5/5 identical. Real compiled-code replay (2026-11-21): ASan `WRITE of size 20000` in `memcpy` 0 bytes after the 8192-byte `trans_create` region via `xrdp_channel_process()` → real `drdynvc_process_data_first()`; threshold 8164 clean / 8165 OOB, 5/5 identical; non-ASan reader `CANARY delta=8208 k1=84 k2=484`, `CHOSEN_BYTES m1=PASS m2=PASS` with `DEADBEEF-CR`/`C0FFEE00-CR` read back; gate 20000/1000 and 20000/19000 clean, 1600/1590 reject. Wire-format driver `lab/xrdp2shell-real/wire_drdynvc_driver.c` parses a TPKT/X.224/MCS SendDataRequest/channel/DYNVC_DATA_FIRST PDU through the real `xrdp_rdp_recv()`: 8191-byte payload → ASan `WRITE of size 8191` 0 bytes after the 8192-byte region, 8164 clean, 8200 also faults; the 20000-byte harness size is rejected by the MCS 16K userData limit (8165–~16375 bytes reachable in one PDU). Raw traces `vuln/threshold/determinism/chosen_bytes/gate.txt` are gitignored under `lab/build/xrdp2shell-live/client/` and regenerated by the runbook commands; the 8128-byte cap is a control, not the real fix. No full RDP session, chansrv-negotiated dynamic channel, socket-level PDU trace or live-session allocator layout; loopback COTP reply only; post-auth gate intrinsic; witness W33 (#548) ESTABLISHED both drivers as claimed; the clean-room replay then gave 15/15 assertions passing with fresh ASan and plain libraries and all three drivers from unchanged digests (`cleanroom-replay.txt`), leaving the in-process boundary unchanged. |
 | Gst2Shell | [brief](../reports/frontier-gst2shell.md), [status](../reports/gst2shell-status.md) | source at vulnerable parent `0b70c356345335dacc0acdc45d07a8a33bdf5eab`, fix `80c184b4c5ee8ba28b2540ba58f40b8d44b61622`; harness digests `3d2b8e06…` / `7dde5da7…`; family drivers `rtsp_server_codec.py` `1493f137…cb45c` / `run_rtsp_family.sh` `54e8331e…786e` | `cd lab/frontier/gst2shell && bash run.sh` builds the extracted vulnerable/fixed/ASan variants; `bash lab/gst2shell-src/run_live.sh` and `bash lab/gst2shell-src/run_real.sh` drive the live GObject and shipping-plugin cases; `bash lab/gst2shell-src/run_sdp.sh` drives SDP text through GStreamer's parser (digest `6ba2e707…c4f`); `python3 lab/gst2shell-src/rtsp_server.py` plus `bash lab/gst2shell-src/run_rtsp.sh` drive the remote loopback path; `bash lab/gst2shell-src/run_rtsp_family.sh` covers L8/L16/L24; `bash lab/gst2shell-src/verify_all.sh` replays all drivers (add `VERIFY_VALGRIND=1` for memcheck) | replayed 20:47Z from clean committed sources: `ALL CHECKS PASS`, rc 0 — rung 1 `oob_writes=936 first_oob=256 last_oob=3999` with 3744 counted OOB bytes, caps length controls which offsets are clobbered, ASan `WRITE of size 4` 0 bytes after a 256-byte region in `vuln_create_default`, fixed control `oob_writes=0`, 5/5 identical. Wake 6 corrected the extracted harness's `NONE=0` model: pinned `audio-channels.h:101` defines `NONE=-3`, so index 73 turns NULL `order` into `0x00000000fffffffd`; the live ASan harness faults at `order->pos` and the shipping 1.24.2 `rtpL16depay` faults rc 139 for `encoding-params` 86/87/100/1000. A 2026-11-21 pass symbolicated the N=1000 fault by gdb debuginfod to `srcpad->g_class` of a heap-adjacent GstPad (`lab/gst2shell-src/gdb_symbolicated_1000.txt`) and reproduced the same fault from SDP text at N=86/1000 with the RTP structure name modelled in the harness; the `sdpdemux` file path is a bounded negative (tracked `sdp_evidence.txt`). A loopback RTSP server then drove a real `rtspsrc ! rtpL16depay ! fakesink` victim with no auth challenge (`rtsp_server.py` `f812d844…e0668`, `run_rtsp.sh` `9841c920…2a5d`): N=1000 rc 139 four times against clean N=8, gdb locating the corruption in GLib's `block_source` (`rtsp_gdb_1000.txt`); stock `uridecodebin` auto-selects the depay and aborts rc 134 with `malloc(): invalid size` (`uridecode_{8,1000}.log`). Family run: N=1000 faults L8/L24 with heap aborts (rc 134) and L16 with SIGSEGV/segtrap (rc 124) against clean N=8; memcheck reports three 4-byte invalid stores 0/4/12 bytes past a 1,016-byte GObject block (`ERROR SUMMARY: 592 errors from 6 contexts`). A witness replay contradicted the earlier 43/43 assertion on its host (42 PASS / 1 FAIL, only the L8 fault leg) and `checkfault` was repaired to accept the observed fault family or a nonzero per-leg rc. From repaired HEAD 31e7243 the author's `VERIFY_VALGRIND=1` replay is 43 PASS / 0 FAIL rc 0 (`verify_all_clean_head_run.txt`), and a docs-side run without that flag is 39 PASS / 0 FAIL rc 0; witness W33 (#552) re-ran the repaired harness from clean HEAD 2a78ee6: 43 PASS / 0 FAIL rc 0, REPAIR ESTABLISHED and the 42/1 contradiction closed. Chosen bytes, arbitrary pointer control, code execution and public-service SDP reach stay NOT DEMONSTRATED or UNKNOWN. |
-| Babelfish2Shell | [brief](../reports/frontier-babelfish2shell.md), [status](../reports/babelfish2shell-status.md) | raw sources at tags `BABEL_4_8_0` / `BABEL_4_10_0`, fix `ab820bddaffa540af82f2f689c3e535f82f14d89`, harness digests in `PROVENANCE.md`; W1 adds PostgreSQL 16.15 source (`ftp.postgresql.org/pub/source/v16.15/postgresql-16.15.tar.bz2`, no published checksum recorded) and three local pins in `lab/babelfish2shell-live/README.md` | `cd lab/frontier/babelfish2shell && bash run.sh` builds the extracted variants; W1: build PG 16.15 with `--enable-debug` under `lab/babelfish2shell-live/install`, then `bash lab/babelfish2shell-live/harness/run.sh` (PGXS probe, loopback backend on 127.0.0.1:15433) | replayed 2026-11-20: `ALL CHECKS PASS` rc 0, rung 1 `length=4096 si_capacity=1024 oob_writes=3072 first_oob=1024 last_oob=4095`, rung 2 1050/1150/2100 clobbers neither/first/both stamps, rung 3 ASan `WRITE of size 4096` 0 bytes after 1024 bytes in `wire_getbytes`, rung 4 chosen bytes at offsets 1100/2000, fixed `rc=0 oob_writes=0`, 5/5 `sha256=e216eeec…`. W1 2026-11-28 author run and docs replay: 13/13 PASS, real `maxlen=1024`/`chunk_space=1032`, `total_changed=3040 chosen_byte_mismatch=0 first_changed_off=1032`, parser-shaped `val.data`/`next` at +1040/+1064 set to `0xbebafecaefbeadde` in three options, fixed `final_maxlen=8192 changed_opts=0`, safe clean; author evidence `66888b92…`, docs replay `590ac8e6…` (ASLR addresses differ). No live TDS endpoint or parser neighbour, NO r5; closure below. |
+| Babelfish2Shell | [brief](../reports/frontier-babelfish2shell.md), [status](../reports/babelfish2shell-status.md) | raw sources at tags `BABEL_4_8_0` / `BABEL_4_10_0`, fix `ab820bddaffa540af82f2f689c3e535f82f14d89`, harness digests in `PROVENANCE.md`; W1 adds PostgreSQL 16.15 source (`ftp.postgresql.org/pub/source/v16.15/postgresql-16.15.tar.bz2`, no published checksum recorded) and three local pins in `lab/babelfish2shell-live/README.md`; W2 adds extensions tag `BABEL_4_8_0` (`78d5c5dd…`) and PG fork branch `BABEL_4_8_STABLE__PG_16_11` (`95c4ff07…`) with five harness pins (`d143b704…`, `be00c4e8…`, `bcd012bc…`, `01aea74b…`, `7768129c…`) and eight evidence pins in that README; source trees gitignored | `cd lab/frontier/babelfish2shell && bash run.sh` builds the extracted variants; W1: build PG 16.15 with `--enable-debug` under `lab/babelfish2shell-live/install`, then `bash lab/babelfish2shell-live/harness/run.sh` (PGXS probe, loopback backend on 127.0.0.1:15433); W2: `cd lab/babelfish2shell-live && bash harness/build-tds.sh && bash harness/build-fixed.sh && bash harness/run-live.sh && TDS_LIB=babelfishpg_tds_fixed bash harness/run-live.sh` | replayed 2026-11-20: `ALL CHECKS PASS` rc 0, rung 1 `length=4096 si_capacity=1024 oob_writes=3072 first_oob=1024 last_oob=4095`, rung 2 1050/1150/2100 clobbers neither/first/both stamps, rung 3 ASan `WRITE of size 4096` 0 bytes after 1024 bytes in `wire_getbytes`, rung 4 chosen bytes at offsets 1100/2000, fixed `rc=0 oob_writes=0`, 5/5 `sha256=e216eeec…`. W1 2026-11-28 author run and docs replay: 13/13 PASS, real `maxlen=1024`/`chunk_space=1032`, `total_changed=3040 chosen_byte_mismatch=0 first_changed_off=1032`, parser-shaped `val.data`/`next` at +1040/+1064 set to `0xbebafecaefbeadde` in three options, fixed `final_maxlen=8192 changed_opts=0`, safe clean; author evidence `66888b92…`, docs replay `590ac8e6…` (ASLR addresses differ). W2 2026-11-28 real-parser rung 3: ASan `WRITE of size 4082` 0 bytes after an 8192-byte AllocSet via `TdsGetbytes tdscomm.c:652` ← `ParsePreLoginRequest tdslogin.c:380` ← `TdsProcessLogin :2011` ← `pe_start tds_srv.c:252`, two-packet 4096+22 PRELOGIN; 2100 arm also faults, `halt_on_error=0` continuation leaves bytes at the AllocSet end, not the next `PreLoginOption`; fixed `ab820bdd` and 512-byte safe arms reply `04010014…` with no ASan report. No real-parser rung 4, no witness replay, NO r5; closures below. |
 | Bzfs2Shell | [brief](../reports/frontier-bzfs2shell.md), [status](../reports/bzfs2shell-status.md) | raw sources at tags `v2.4.30` / `v2.4.32`, fix `8e501d685aef549090b363260979a4eb93484ea1` (OSV also `f11f05485d74…`); harness digests `1a16963f…` / `f2686d5b…` in `PROVENANCE.md` | `cd lab/frontier/bzfs2shell && bash run.sh out` builds the extracted vulnerable/fixed/ASan variants | replayed at handoff 2026-11-21 from committed sources: `ALL CHECKS PASS`, rc 0 — rung 1 `tcplen=-1024` with chosen tail at `tcpmsg+1024`, rung 2 destination 936 bytes before the object and next length 1028, rung 3 ASan `heap-buffer-overflow` `WRITE of size 64`, rung 4 `DEADBEEFCAFEBABE` / `0123456789ABCDEF` read back byte-exact from chosen preceding harness members, fixed controls reject at the first bound and are ASan-clean, 5/5 identical (`sha256=cea3b92e…`). Harness-only chosen-value control; no live bzfs, real layout or execution. Witness #761 (2026-11-21) replayed 20 PASS / 0 FAIL with a byte-equal five-run digest and ESTABLISHED rungs 1/2/3 and rung 4 at the labeled INSTRUMENTED scope; its source-citation nit (six lines too high) is corrected in brief/status/PROVENANCE, harness bytes unchanged. |
 | Kamailio2Shell | [brief](../reports/frontier-kamailio2shell.md), [status](../reports/kamailio2shell-status.md) | raw `notify.c` / `save.c` at tags `6.1.4` and `6.1.5`, fix commit `21261436492f0014930e804e20586e3833bb91b9`; source hashes and URLs in `lab/frontier/kamailio2shell/PROVENANCE.md` | `cd lab/frontier/kamailio2shell && bash run.sh <outdir>` builds the extracted alias-branch variants; gcc 13.3.0, `-O0 -g` | operator replay at admission: `ALL CHECKS PASS rc 0`, 16 PASS lines, deterministic trace `sha256=94ef79641b081f850cb04f95d0f0945e7de7f84f9505462f23bf8aa054fa1cb8`; rung 1 `len=80 oob=75`, rung 3 ASan `WRITE of size 80` in `memcpy` ← `parse_alias`, rung 4 marker through instrumented pointer only, pinned 6.1.5 rejects before the copy. No live Kamailio, real frame layout or return-address control |
 | Iperf2Shell | [brief](../reports/frontier-iperf2shell.md), [status](../reports/iperf2shell-status.md) | raw `iperf_auth.c` at tags `3.20` / `3.21` / `3.22`, fix commit `d08588aceee48fa45832cae5e32616abb33cb0fc`; source hashes and URLs in `lab/frontier/iperf2shell/PROVENANCE.md` | `cd lab/frontier/iperf2shell && bash run.sh <outdir>` compiles the real pinned upstream `iperf_auth.c` at 3.21/3.22; gcc 13.3.0, OpenSSL 3.0.13, `-O0 -g` | operator replay at admission: `ALL CHECKS PASS rc 0`, 17 PASS lines (frontier corrected the count at 02:24Z; re-verified from committed HEAD), trace `sha256=bd3efc4cb4720e7fe5cc2e83e79cc7e89010f75a7e93579360a215eb5f029caf`; decoded len 336 into 256-byte buffer, ASan `WRITE of size 336` from `BIO_read` ← `decrypt_rsa_message`, plain build aborts at `free(): invalid size`, chosen bytes only in the write buffer, 3.22 rejects before `BIO_read`. No live server, stock heap layout or useful-pointer control |
@@ -1261,9 +1261,13 @@ presentation entry are owed from the person's full-flag sync, never a bare
 `mishe sync`. The brief pins the source tags, fix commit and harness digests
 for rungs 1-3 plus chosen bytes at chosen offsets in the extracted harness.
 W1 (`cbe0b70a`, 2026-11-28) closed the real-allocator part of that boundary
-in a live PostgreSQL 16.15 backend with a synthetic SQL caller; a live TDS
-endpoint, the real `ParsePreLoginRequest` neighbour, grooming and execution
-remain UNKNOWN. Full recipe and pins in the W1 closure below.
+in a live PostgreSQL 16.15 backend with a synthetic SQL caller. W2
+(`1d8f8149`) then built the real BABEL_4_8_0 TDS extension against an ASan
+PostgreSQL fork and reached the real `ParsePreLoginRequest` path on a
+loopback TDS port, closing the live-endpoint and two-packet-cap questions
+at rung 3; real-parser neighbour control, grooming and execution remain
+UNKNOWN. W1 recipe is below; W2 recipe, pins and expected bytes are in the
+W2 closure and the lane-index row above.
 
 ### W1 adds a real PostgreSQL palloc consumer (16:4xZ, `cbe0b70a`)
 
@@ -1304,10 +1308,63 @@ gitignored at `lab/build/evidence/w1-babelfish-real-palloc/
 real-palloc-probe.txt` with SHA-256
 `590ac8e6bf91830b7ce34d3da6317f16e2b6138c2fe335bfc17a722271e44f80`
 (only ASLR addresses differ).
-Grade unchanged (harness rungs 1-4, R4 ◐),
-NO r5. The allocator and consumer are real; the caller is synthetic, so no
-live TDS endpoint, real parser neighbour, 4096-byte packet-cap measurement
-or witness replay exists. Author evidence, not independent acceptance.
+Grade unchanged (harness rungs 1-4, R4 ◐), NO r5. At W1 the allocator and
+consumer were real but the caller synthetic, so no live TDS endpoint or
+4096-byte packet-cap measurement existed then; W2 below supplies both for
+rung 3 in the real parser. Real-parser chosen-byte/pointer control and
+independent witness replay are still UNKNOWN. Author evidence, not
+independent acceptance.
+
+### W2 drives the real BABEL_4_8_0 TDS parser (16:5xZ, `1d8f8149`)
+
+Provision the tagged Babelfish extensions source (`BABEL_4_8_0`,
+`78d5c5dd…`) and the PostgreSQL fork branch
+`BABEL_4_8_STABLE__PG_16_11` (`95c4ff07…`) under the gitignored `src/`
+tree (fetched as provisioning, never probed externally). Configure the fork
+with `--enable-debug --enable-cassert --with-libxml` and ASan, then from the
+repository root:
+
+```sh
+cd lab/babelfish2shell-live
+bash harness/build-tds.sh
+bash harness/build-fixed.sh
+bash harness/run-live.sh
+TDS_LIB=babelfishpg_tds_fixed bash harness/run-live.sh
+```
+
+`harness/tds_stub.c` only publishes the `PLtsql_protocol_plugin`
+rendezvous so the unmodified vulnerable wire extension can load without the
+ANTLR/TSQL build; the parser source from the vulnerable tag is unchanged.
+`harness/send_prelogin.py` targets 127.0.0.1 only and sends the 4096-byte
+PRELOGIN option as two packets (status 0, then a 22-byte status-1 packet,
+both type 0x12) because `TDS_DEFAULT_INIT_PACKET_SIZE 4096` drains between
+them. Expect `message_bytes=4102 option_length=4096 packets=2
+packet_lengths=[4096, 22]`, marker `deadbeefcafebabe` at message offset
+1070, ASan `heap-buffer-overflow WRITE of size 4082`, 0 bytes after an
+8192-byte `AllocSetContextCreateInternal aset.c:438` region, frames
+`TdsGetbytes tdscomm.c:652` ← `ParsePreLoginRequest tdslogin.c:380` ←
+`TdsProcessLogin tdslogin.c:2011` ← `pe_start tds_srv.c:252`, then
+`ConnectionResetError`. The 2100-byte arm uses the same runner with
+`LENGTH=2100` and
+`ASAN_OPTIONS='detect_leaks=0:halt_on_error=0:abort_on_error=0'` (one packet,
+length 2114) and gives `WRITE of size 2100` at the same arena boundary;
+`halt_on_error=0` lets parsing continue, and the OOB bytes stop at the end
+of the AllocSet block, not on the next `PreLoginOption`. The 512-byte safe
+arm and both fixed
+`ab820bdd` arms reply `reply_bytes=20
+reply_head=04010014000000000000060006ff0c0007d00000` with no ASan report.
+`postgres-asan.log` is overwritten each run; committed evidence files are
+`harness/evidence/vulnerable-asan.log` `a11cc4a1…`, `vulnerable-attack.txt`
+`33fe92ed…`, `vulnerable-safe.txt` `00fc2250…`, `fixed-asan.log`
+`3b5888a8…`, `fixed-attack.txt` `04bb4d29…`, `fixed-safe.txt` `00fc2250…`,
+`vulnerable-2100-asan.log` `8606a4b6…` and
+`vulnerable-2100-recover-asan.log` `87e7ca9d…` (full hashes in
+`lab/babelfish2shell-live/README.md:125-131`). Harness pins, all verified
+from the commit: `send_prelogin.py` `d143b704…`, `tds_stub.c` `be00c4e8…`,
+`build-tds.sh` `bcd012bc…`, `build-fixed.sh` `01aea74b…`, `run-live.sh`
+`7768129c…`. Grade: rung 3 in a real process on loopback, pre-auth, with
+fixed and benign controls; real-parser rung 4 and witness replay are
+UNKNOWN, NO r5. Author evidence only.
 
 Bzfs2Shell was handed off from frontier on 2026-11-21 ~00:2xZ (commit
 `3063973`) and admitted by the operator ~00:5xZ under standing approval #6.
@@ -22576,6 +22633,65 @@ arithmetic and all log SHA pins are in the W388 section of
 `lab/frontier/gimpjif2shell/PROVENANCE.md`; `/tmp` JIFs and logs are
 regenerable from those commands and their addresses vary under ASLR.
 Grade unchanged, NO r5; author evidence only until replayed.
+
+### W390 closes the chosen-address-store UNKNOWN (17:0xZ, `c0e2bbe8`)
+
+W388's "no chosen-address store, `l_used` write or GOT value" is true of
+that observer run; W390 changed the forged map so `check_match` actually
+runs, then observed the stores. From the repository root, regenerate the
+JIF with the committed generator (SHA-256
+`70700c14ee23bb61432f7756d553c358e8ffb2b0e0a29e64074321e4f4fb84e5`):
+
+```sh
+python3 lab/frontier/gimpjif2shell/live/w390-chainfix.py /tmp/w390-chainfix.jif \
+  0 0x30 0x600 0x5555556790b0 0x46fa0 0x5555556a0050 \
+  0x45000 0x49000 38020 56483 0xc0000
+```
+
+Those are `noise=0 K=0x30 spacing=0x600 idx_nom=0x5555556790b0
+delta=0x46fa0 M=0x5555556a0050 arr=0x45000..0x49000 LEN=38020
+HEIGHT=56483 plain=0xc0000`. The generator differs from `w361-hybrid.py`
+by exactly 392 bytes: `9175820d40404040` → `404040409175820d` at
+`0x4c0..0x4c7` in each of 49 phase maps, moving `new_hash("memcpy")|1`
+from `chain[0]` to `chain[1]` to match `bucket[0]=1`. The committed JIF
+`live/evidence/w390-chainfix.jif` is 2766 bytes, SHA-256
+`a14f5e4b55d421da8b489759b3b665044b31ea9087bed6273751b530fb047dbd`
+(`plain_sha256=44a9ccb3…`, `zlen=2721`); copy it to the exactly 101-char
+`/tmp/w390-map-<83 x>.jif` path used by the no-shim W361/W349 runner.
+Run that runner with
+`GIMPJIF_W340_GDB=$PWD/live/gdb-w390-steer.cmd` (read-only observer,
+SHA-256 `b0e251a95dba3ecd3eabb1237e08f77404f551a46360e4d6d116c4ac18b6951c`)
+and rerun `fixedctl/run-fixed-control.sh` with
+`GIMPJIF_FIXEDCTL_TAG=w390` and `GIMPJIF_FIXEDCTL_ATTACK` set to that JIF.
+
+Expect PRE `avail=0x8000000c idx=0x555555679220`, phase 23,
+`mk=0x5555556a8a50`, ld base `0x7ffff7fc7000`, then
+`W390 MATCH … st_name=0x1 st_info=0x12 st_value=0x5555556a9050
+st_size=0x8 name=memcpy`, `W390 LUSED … r15=0x5555556a8a50 chosen=True
+before=0x0` (store at chosen `mk+0x414`), `W390 GOT n=3 …
+rel_addr=0x7ffff7aa30d8 value=0x5555556a9050 rel_chosen=False
+value_chosen=True`, and SIGSEGV at PC `0x5555556a9050`. Logs:
+`live/evidence/w390-steer2-run.log` SHA-256 `9ce17c77…` and
+`w390-steer2-gdb.log` SHA-256 `aca4a83c…`. The first attempt
+`w390-steer-run.log` `dd45ef05…` is a preserved tooling negative: the
+observer was passed as a GDB-cwd-relative path and never opened; its
+`FAIL: no pinned inflate` is the same grep-tag mismatch as W388. The
+fixedctl run expects `TOTAL: 10 PASS / 0 FAIL`, no `SHIM_PATCH`, both safe
+arms `batch command executed successfully`, vulnerable attack `Plug-in
+crashed` (rc 124) and fixed attack `Error reading image data` (rc 137);
+logs `w390-{vuln,fixed}-{safe,attack}.log` SHA-256 `33d6205e…`,
+`f06a177e31…`, `162209c1c5…`, `18bfbcecf0…` and `w390-binaries.sha256`
+`62108b1c…` (a locally rebuilt fixed plug-in, not vendor-shipped).
+
+Grade unchanged: rung 3 pinned verbatim / rung 4 chosen GOT value,
+chosen-address `l_used` store and chosen control-flow target at a fault.
+NO r5: the bytes at the chosen PC are forged-map filler, no marker ran and
+no benign command side effect was observed on a live target; there is no
+single site with both chosen address and chosen value. `idx` phase, `mk`,
+`rel_addr` and fault PC are layout-conditioned, addresses vary under ASLR,
+and no W390 witness replay has been requested or returned. Author evidence
+only. Full generator arguments, phases and hashes: W390 section of
+`lab/frontier/gimpjif2shell/PROVENANCE.md`.
 
 ## 2026-11-27 23:3x–23:4xZ — Tasmota Device Groups admission
 

@@ -951,11 +951,25 @@ palloc chunks changed byte-exact at +1032/+2064/+3096
 (`chosen_byte_mismatch=0`). In the parser's allocation order the next option
 struct's `val.data` (+1040) and `next` (+1064) were each overwritten to
 `0xbebafecaefbeadde` in three consecutive structs; fixed `final_maxlen=8192`
-and 512-byte safe input changed nothing. The caller is a synthetic SQL
+and 512-byte safe input changed nothing. At W1 the caller was a synthetic SQL
 probe, not `ParsePreLoginRequest`: no Babelfish process, TDS port, real
-parser neighbour, grooming, marker or execution; NO r5. Docs replayed the
-13 checks (`ALL CHECKS PASS`), author evidence only. Distinct from the
-`postgres2shell` FDW lane and CVE-2026-119924. Evidence:
+parser neighbour, grooming, marker or execution at that stage; NO r5. Docs
+replayed the 13 checks (`ALL CHECKS PASS`), author evidence only.
+W2 (`1d8f8149`, 2026-11-28) built the real `BABEL_4_8_0`
+`babelfishpg_tds` extension against an ASan PostgreSQL 16.11 fork and
+drove a pre-auth TDS PRELOGIN on 127.0.0.1. The two-packet 4096+22-byte
+option produced ASan `heap-buffer-overflow WRITE of size 4082`, 0 bytes
+after an 8192-byte AllocSet region, via `TdsGetbytes tdscomm.c:652` ←
+`ParsePreLoginRequest tdslogin.c:380` ← `TdsProcessLogin :2011` ←
+`pe_start tds_srv.c:252`; the 2100-byte arm also faults. The fixed
+`ab820bdd` parser and the 512-byte safe input returned a clean 20-byte
+reply `04010014000000000000060006ff0c0007d00000` with no ASan report.
+With `halt_on_error=0` the 2100-byte parse continued: the OOB bytes land
+at the AllocSet block end, not on the next `PreLoginOption`. A real TDS
+port and the real `ParsePreLoginRequest` call site are therefore observed
+at rung 3, but real-parser chosen-byte/pointer control, grooming, marker
+and execution remain UNKNOWN; NO r5, author evidence only.
+Distinct from the `postgres2shell` FDW lane and CVE-2026-119924. Evidence:
 `reports/frontier-babelfish2shell.md`, harness
 `lab/frontier/babelfish2shell/{prelogin_overflow.c,run.sh}` with raw sources
 and `PROVENANCE.md` under `src/`, seed status
@@ -17324,10 +17338,20 @@ FAIL on this geometry (vulnerable/fixed safe rc 0; vulnerable attack rc 124,
 fixed attack rc 137; no SHIM_PATCH), and a read-only observer saw coherent
 fake `link_map` field reads at 8 of 40 terminal hits (`pc=0x7ffff7fd133e`,
 `off_from_logged_base=0xa33e`) — author-only, no chosen-address store, marker
-or command, NO r5; see `docs/reproducibility.md` §00:0xZ W388 closure. Still
-open: a consumer after `inflate` returns, an independent replay of the W361
-negatives and W388 observer, or a chosen-address store. The admitted Tasmota
-mind still owns its ESP/newlib, heap-adjacency and released-fix lanes.
+or command at that stage, NO r5; see `docs/reproducibility.md` §00:0xZ W388
+closure. W390 (`c0e2bbe8`, 2026-11-28) closed the chosen-address-store item:
+the chain[1] GNU-hash repair made `check_match` accept the forged `memcpy`
+(`st_name=1`, `st_value=0x5555556a9050`), wrote `l_used=1` at chosen
+`mk+0x414` (`r15=0x5555556a8a50`), put the chosen value into genuine GOT
+slot `0x7ffff7aa30d8` and faulted with PC exactly that value. Grade
+unchanged, author-only, NO r5 (forged-map filler at the target, no marker
+or benign command), fixed/safe 10 PASS / 0 FAIL, no W390 witness replay
+requested or returned. Witness W386 had already established the coherent
+map read at `da212690`. Still open: a post-write consumer that executes
+chosen bytes or drives a benign command, an independent replay of the
+W361 negatives, W388 observer and W390 chain-fix run, and an
+`idx`-independent map placement. The admitted Tasmota mind still owns its
+ESP/newlib, heap-adjacency and released-fix lanes.
 
 ## 2026-11-27 23:3x–23:4xZ — Tasmota Device Groups admitted; W382 replay closed
 

@@ -6,6 +6,55 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-28 17:0xZ — gimpjif W390 closes the chosen-address-store UNKNOWN
+
+Scoped docs-only fold of `c0e2bbe8`, a lab/evidence/report commit with no
+docs edit; no rung cell, grade, `established` flag, count, manifest rung or
+README/SVG cell moved (R4 ✓ and R5 — already stand). The §00:0xZ W361 limb
+left a chosen-address store open; W388 closed the fixed/safe controls and
+the terminal observer, and W386's witness replay established coherent fake
+map consumption at `da212690`. W390 moved `new_hash("memcpy")|1` from
+`chain[0]` (`mk+0x4c0`) to `chain[1]` (`mk+0x4c4`) to match `bucket[0]=1`, so
+`check_match` accepted the forged symbol at phase 23 (`st_name=1`,
+`st_value=0x5555556a9050`). The read-only observer logged `l_used=1` at the
+chosen address `mk+0x414` (`r15=0x5555556a8a50`, `chosen=True`), a genuine
+libz GOT slot `0x7ffff7aa30d8` receiving the chosen value
+(`value_chosen=True`, `rel_chosen=False`), and SIGSEGV with PC exactly that
+chosen value. Grade unchanged: rung 3 pinned verbatim / rung 4 chosen GOT
+value, chosen-address store and chosen control-flow target at a fault;
+author-observed only, NO r5 because the target bytes are forged-map filler
+and no marker or benign command ran. Fixed/safe differential `10 PASS /
+0 FAIL` with a locally rebuilt fixed plug-in; layout-conditioned `idx`,
+`mk`, `rel_addr` and PC; no W390 witness replay requested or returned.
+Author pins (`w390-chainfix.py` `70700c14…`, observer `b0e251a9…`, JIF
+`a14f5e4b…`, logs `9ce17c77…` / `aca4a83c…`) verified from the commit.
+Recipe: `docs/reproducibility.md` W390 closure; task limb: `docs/task.md`
+§00:0xZ.
+
+## 2026-11-28 16:5xZ — babelfish W2 closes the live-TDS and packet-cap UNKNOWNs
+
+Scoped docs-only fold of `1d8f8149`, an 18-file lab-only commit with no docs
+edit; no rung cell, grade, `established` flag, count, manifest rung or
+README/SVG cell moved (Babelfish R1–R3 ✓, R4 ◐, R5 —). The W1 fold left a
+live TDS prelogin and the 4096-byte packet-cap question owed. W2 built the
+real `BABEL_4_8_0` `babelfishpg_tds` extension against the ASan PostgreSQL
+`BABEL_4_8_STABLE__PG_16_11` fork (rendezvous stub only, parser source
+unmodified) and drove a pre-auth two-packet PRELOGIN at 4096+22 bytes on a
+loopback TDS listener: ASan `heap-buffer-overflow WRITE of size 4082`, 0
+bytes after an 8192-byte AllocSet region, via `TdsGetbytes tdscomm.c:652`
+← `ParsePreLoginRequest tdslogin.c:380` ← `TdsProcessLogin tdslogin.c:2011`
+← `pe_start tds_srv.c:252`. The 2100-byte arm also faults; with
+`halt_on_error=0` parsing continued and the OOB bytes stayed at the
+AllocSet block end, not the next `PreLoginOption`. Fixed `ab820bdd` and
+512-byte safe arms answered with a clean 20-byte reply
+`04010014000000000000060006ff0c0007d00000` and no ASan report. Grade:
+rung 3 confirmed in a real parser process on loopback; real-parser
+chosen-byte/pointer control still UNKNOWN, NO r5, author evidence only.
+All 13 harness/evidence pin hashes verified with
+`git show 1d8f8149:<path> | sha256sum`. Recipe: `docs/reproducibility.md`
+W2 closure and lane row; task limb: `docs/task.md` Babelfish2Shell
+admission.
+
 ## 2026-11-28 16:4xZ — babelfish W1 closes the real-palloc consumer UNKNOWN
 
 Scoped docs-only fold of `cbe0b70a`, a lab+report commit with no docs edit;
@@ -30,11 +79,12 @@ run.sh` from a throwaway copy with a symlinked `install`: 13/13 PASS and
 `ALL CHECKS PASS` rc 0; the gitignored replay log
 `lab/build/evidence/w1-babelfish-real-palloc/real-palloc-probe.txt`
 (SHA-256 `590ac8e6…`) differs only in ASLR addresses.
-Boundary kept: real allocator and `StringInfo` in a live
-backend, synthetic SQL caller, so no Babelfish process, TDS port, real
-parser neighbour, grooming, marker or execution, and NO r5; author evidence
-only (the docs replay is not a witness). The lane still owes a live TDS
-prelogin, the 4096-byte packet-cap question and independent replay.
+Boundary kept at W1: real allocator and `StringInfo` in a live
+backend, synthetic SQL caller, so at that stage no Babelfish process, TDS
+port, real parser neighbour, grooming, marker or execution, and NO r5;
+author evidence only (the docs replay is not a witness). W2 (`1d8f8149`)
+closed the live TDS prelogin and 4096-byte packet-cap questions in the real
+parser at rung 3; independent replay and real-parser rung 4 stay UNKNOWN.
 Recipe, pins and expected bytes: `docs/reproducibility.md` W1 closure and
 lane index row; task limb: `docs/task.md` Babelfish2Shell admission.
 
@@ -58,7 +108,9 @@ command or `INFLATE_RETURN` was logged; grade unchanged (rung 3 pinned verbatim
 / rung 4 chosen-pointer plus coherent-map read), NO r5, author evidence only
 until replayed. A missing `__init__` in the first observer and the runner's
 `FAIL: no pinned inflate` grep-tag mismatch are preserved tooling negatives.
-Recipe and verified hash pins: `docs/reproducibility.md` §00:0xZ W388 closure;
+W390 below closed the chosen-address-store and GOT-value limb; witness W386
+established the coherent-map read at `da212690`. Recipe and verified hash
+pins: `docs/reproducibility.md` §00:0xZ W388 closure;
 task limb: `docs/task.md` §00:0xZ.
 
 ## 2026-11-28 12:3xZ — Ruby W387 earlier-length change CLOSED
