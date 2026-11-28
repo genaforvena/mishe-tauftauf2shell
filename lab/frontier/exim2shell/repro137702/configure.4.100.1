@@ -4,12 +4,12 @@ domainlist local_domains = localhost
 hostlist relay_from_hosts = 127.0.0.1
 acl_smtp_rcpt = acl_check_rcpt
 acl_smtp_data = acl_check_data
-daemon_smtp_ports = 25271
+daemon_smtp_ports = @PORT_VULN@
 local_interfaces = 127.0.0.1
 headers_charset = UTF-32LE
 check_rfc2047_length = false
-tls_certificate = /home/mesh-home/mishe-tauftauf2shell/lab/frontier/exim2shell/certs/cert.pem
-tls_privatekey = /home/mesh-home/mishe-tauftauf2shell/lab/frontier/exim2shell/certs/key.pem
+tls_certificate = @ROOT@/certs/cert.pem
+tls_privatekey = @ROOT@/certs/key.pem
 
 begin acl
 acl_check_rcpt:
@@ -30,7 +30,7 @@ local_delivery:
 begin transports
 append_local:
   driver = appendfile
-  file = /home/mesh-home/mishe-tauftauf2shell/lab/frontier/exim2shell/build-4.100.1/mail/$local_part
+  file = @ROOT@/build-4.100.1/mail/$local_part
 
 begin retry
 begin rewrite

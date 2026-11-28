@@ -1,10 +1,10 @@
 # exim2shell lab build: 4.100.1, GnuTLS + ASan (CVE-2026-137702 vulnerable)
-BIN_DIRECTORY=/home/mesh-home/mishe-tauftauf2shell/lab/frontier/exim2shell/build-4.100.1/bin
-CONFIGURE_FILE=/home/mesh-home/mishe-tauftauf2shell/lab/frontier/exim2shell/build-4.100.1/configure
+BIN_DIRECTORY=@ROOT@/build-4.100.1/bin
+CONFIGURE_FILE=@ROOT@/build-4.100.1/configure
 EXIM_USER=mesh-home
-SPOOL_DIRECTORY=/home/mesh-home/mishe-tauftauf2shell/lab/frontier/exim2shell/build-4.100.1/spool
-LOG_FILE_PATH=/home/mesh-home/mishe-tauftauf2shell/lab/frontier/exim2shell/build-4.100.1/log/%slog
-PID_FILE_PATH=/home/mesh-home/mishe-tauftauf2shell/lab/frontier/exim2shell/build-4.100.1/exim.pid
+SPOOL_DIRECTORY=@ROOT@/build-4.100.1/spool
+LOG_FILE_PATH=@ROOT@/build-4.100.1/log/%slog
+PID_FILE_PATH=@ROOT@/build-4.100.1/exim.pid
 USE_GNUTLS=yes
 USE_GNUTLS_PC=gnutls
 AVOID_GNUTLS_PKCS11=yes
