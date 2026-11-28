@@ -1,0 +1,14 @@
+/postgresql-16.15.tar.bz2
+/postgresql-16.15/
+/install/
+/data/
+/sock/
+/postgres.log
+/configure.log
+/make.log
+/install.log
+/harness/*.o
+/harness/*.so
+/harness/evidence/build.log
+/harness/evidence/initdb.log
+/harness/evidence/start.log
