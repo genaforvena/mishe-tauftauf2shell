@@ -16698,6 +16698,10 @@ and a cross-request unlink; falsifier: every length serves nine 404s while
 reusing the early-selected chunk. First command:
 `read lab/repro/ruby2shell-w385-layout-switch.sh:60-100`.
 
+W386 closed this: 11/24 valid arms served nine fault-free 404s at all six
+ninth lengths, but every survivor reused the early-selected fold chunk; no
+new fold address and no cross-request unlink. See §12:1xZ; no ladder cell moved.
+
 ## 2026-11-28 11:4xZ — Ruby W384 eight-request depth falsifier MET
 
 Current research limb. Operator #7295's bounded experiment is complete:

@@ -21633,6 +21633,10 @@ and `w385-vg-fixed27` each reported 0 invalid writes / 0 invalid reads /
 Next W386: sweep the ninth post length 1/8/64/256/1024/4096 after eight 1024
 requests; first command: `read lab/repro/ruby2shell-w385-layout-switch.sh:60-100`.
 
+W386 closed this: all six ninth lengths reused the early fold chunk in every
+valid arm; no new victim and no cross-request unlink; see §12:1xZ. No grade or
+rung cell moved.
+
 ## 2026-11-28 11:4xZ — Ruby W384 eight-request replay CLOSED
 
 Committed runner: `lab/repro/ruby2shell-w384-depth.sh`. It uses the committed

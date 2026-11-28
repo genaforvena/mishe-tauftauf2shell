@@ -47,6 +47,9 @@ Sinatra and bootable fixed Rails 3.4.13 valgrind 0/0/0, alive. Grade unchanged:
 R4 witness-COMPLETE / harness R5 witness-ESTABLISHED / full stock R5 NOT
 ACHIEVED. Next W386: sweep the ninth post length after eight 1024 requests.
 
+W386 closed this: 11/24 valid arms served nine 404s at all six ninth lengths,
+reusing the early fold chunk; no cross-request unlink; see §12:1xZ.
+
 ## 2026-11-28 11:4xZ — Ruby W384 eight-request falsifier MET
 
 Operator #7295's named experiment closed with the new committed runner
