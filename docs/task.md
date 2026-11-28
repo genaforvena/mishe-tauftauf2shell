@@ -943,10 +943,18 @@ neighbour stamps; rung 3 ASan `WRITE of size 4096`, `0 bytes after
 ba be` and `41 42 43 44` land byte-exact at OOB offsets 1100/2000; the fixed
 control gives `rc=0 oob_writes=0`, clean under ASan, and 5/5 traces are
 byte-identical. Rungs 1/2/3 are established only in the extracted harness;
-rung 4 shows chosen bytes at chosen offsets there, **not** in a live
-process. No real Babelfish/PostgreSQL process, TDS endpoint, `palloc`/heap
-layout, real neighbouring object, pointer control or marker execution was
-observed — the consumer-reality check is still owed. Distinct from the
+rung 4 shows chosen bytes at chosen offsets there, **not** in a live TDS
+process. W1 (`cbe0b70a`, 2026-11-28) closed the consumer-reality check in a
+live PostgreSQL 16.15 backend: real `initStringInfo` `maxlen=1024`, live
+`chunk_space=1032`, and 3040 sender-chosen bytes of six following real
+palloc chunks changed byte-exact at +1032/+2064/+3096
+(`chosen_byte_mismatch=0`). In the parser's allocation order the next option
+struct's `val.data` (+1040) and `next` (+1064) were each overwritten to
+`0xbebafecaefbeadde` in three consecutive structs; fixed `final_maxlen=8192`
+and 512-byte safe input changed nothing. The caller is a synthetic SQL
+probe, not `ParsePreLoginRequest`: no Babelfish process, TDS port, real
+parser neighbour, grooming, marker or execution; NO r5. Docs replayed the
+13 checks (`ALL CHECKS PASS`), author evidence only. Distinct from the
 `postgres2shell` FDW lane and CVE-2026-119924. Evidence:
 `reports/frontier-babelfish2shell.md`, harness
 `lab/frontier/babelfish2shell/{prelogin_overflow.c,run.sh}` with raw sources

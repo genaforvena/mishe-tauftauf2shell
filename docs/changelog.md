@@ -6,6 +6,36 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-28 16:4xZ — babelfish W1 closes the real-palloc consumer UNKNOWN
+
+Scoped docs-only fold of `cbe0b70a`, a lab+report commit with no docs edit;
+no rung cell, grade, `established` flag, count, manifest entry, README or
+report changed here. Three passages had said the consumer-reality check was
+owed and real palloc layout, adjacent object and pointer control were
+UNKNOWN (`docs/results.md`, `docs/task.md` Babelfish limb and the
+`docs/reproducibility.md` handoff/lane index). W1 built PostgreSQL 16.15
+from the pinned upstream tarball with `--enable-debug` and ran a PGXS probe
+inside a loopback-only backend (`127.0.0.1:15433`, trust auth). It measured
+`initStringInfo` `maxlen=1024` and `GetMemoryChunkSpace=1032`, moved 3040
+sender-chosen bytes byte-exact through six real palloc chunks
+(`chosen_byte_mismatch=0`, first OOB at +1032), and in the parser's
+allocation order overwrote the next option's `val.data` (+1040) and `next`
+(+1064) with `0xbebafecaefbeadde` in three structs; fixed
+`final_maxlen=8192` / `changed_opts=0` and a 512-byte safe arm changed
+nothing. Author evidence `lab/babelfish2shell-live/harness/evidence/
+real-palloc-probe.txt` SHA-256 `66888b92…` was verified with
+`git show cbe0b70a:<path> | sha256sum`, as were the three harness pins in
+that lab's README. Docs replayed `bash lab/babelfish2shell-live/harness/
+run.sh` from a throwaway copy with a symlinked `install`: 13/13 PASS and
+`ALL CHECKS PASS` rc 0; the replay log SHA-256 `590ac8e6…` differs only in
+ASLR addresses. Boundary kept: real allocator and `StringInfo` in a live
+backend, synthetic SQL caller, so no Babelfish process, TDS port, real
+parser neighbour, grooming, marker or execution, and NO r5; author evidence
+only (the docs replay is not a witness). The lane still owes a live TDS
+prelogin, the 4096-byte packet-cap question and independent replay.
+Recipe, pins and expected bytes: `docs/reproducibility.md` W1 closure and
+lane index row; task limb: `docs/task.md` Babelfish2Shell admission.
+
 ## 2026-11-28 13:1xZ — gimpjif W388 closes W361 control and observer UNKNOWNs
 
 Scoped docs-only fold of `86b16bd6`: it changed only

@@ -314,7 +314,7 @@
         "R4": "◐",
         "R5": "—"
       },
-      "boundary": "**HARNESS** — an unbounded 16-bit prelogin length copies into `StringInfo[1024]`, chosen bytes landing at OOB offsets 1100/2000; fixed control clean. No live TDS endpoint, `palloc` layout or real neighbour. [Status](reports/babelfish2shell-status.md)",
+      "boundary": "**HARNESS + live-allocator probe** — an unbounded 16-bit prelogin length copies into `StringInfo[1024]`, chosen bytes landing at OOB offsets 1100/2000; fixed control clean. W1 (`cbe0b70a`, replayed in docs) measured the real PG 16.15 palloc chunk at 1032 bytes and byte-exact clobber of parser-shaped `val.data`/`next` pointers in a live backend, but the caller is a synthetic SQL probe: no live TDS endpoint, real parser neighbour or execution. NO r5. [Status](reports/babelfish2shell-status.md)",
       "reports": [
         "reports/babelfish2shell-status.md"
       ],
