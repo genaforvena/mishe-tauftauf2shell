@@ -1,0 +1,522 @@
+W388 PRE avail=0x8000000c idx=0x5555556791f0 ret=0x555555557778 M=0x5555556a0050 M_minus_idx=0x26e60
+W388 LD base=0x7ffff7fc7000 term_off=0xa33e term_addr=0x7ffff7fd133e
+W388 TERM n=1 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7ffe5f0 rbx=0x7ffff7ffe5f0 r14=0x5555556c0190 rb_minus_idx=0x2aaaa2985400 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7ffe946 value=0x48
+W388 READ l_addr addr=0x7ffff7ffe5f0 value=0x555555554000
+W388 READ l_real28 addr=0x7ffff7ffe618 value=0x7ffff7ffe5f0
+W388 READ nbuckets32c addr=0x7ffff7ffe91c value=0x3
+W388 READ bitmask338 addr=0x7ffff7ffe928 value=0x55555556c078
+W388 READ buckets340 addr=0x7ffff7ffe930 value=0x55555556c080
+W388 READ chain348 addr=0x7ffff7ffe938 value=0x55555556bf40
+W388 READ mask4a0 addr=0x7ffff7ffea90 value=0x6d40
+W388 READ chain4c0 addr=0x7ffff7ffeab0 value=0x0
+W388 READ strtab500 addr=0x7ffff7ffeaf0 value=0x0
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=2 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7fb48e0 rbx=0x7ffff7fb48e0 r14=0x5555556c0190 rb_minus_idx=0x2aaaa293b6f0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7fb4c36 value=0xc8
+W388 READ l_addr addr=0x7ffff7fb48e0 value=0x7ffff7e67000
+W388 READ l_real28 addr=0x7ffff7fb4908 value=0x7ffff7fb48e0
+W388 READ nbuckets32c addr=0x7ffff7fb4c0c value=0x43
+W388 READ bitmask338 addr=0x7ffff7fb4c18 value=0x7ffff7fb0038
+W388 READ buckets340 addr=0x7ffff7fb4c20 value=0x7ffff7fb0078
+W388 READ chain348 addr=0x7ffff7fb4c28 value=0x7ffff7fb003c
+W388 READ mask4a0 addr=0x7ffff7fb4d80 value=0x85ab0
+W388 READ chain4c0 addr=0x7ffff7fb4da0 value=0xf7fb4db8
+W388 READ strtab500 addr=0x7ffff7fb4de0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=3 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7e65000 rbx=0x7ffff7e65000 r14=0x5555556c0190 rb_minus_idx=0x2aaaa27ebe10 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7e65356 value=0x48
+W388 READ l_addr addr=0x7ffff7e65000 value=0x7ffff7d57000
+W388 READ l_real28 addr=0x7ffff7e65028 value=0x7ffff7e65000
+W388 READ nbuckets32c addr=0x7ffff7e6532c value=0x209
+W388 READ bitmask338 addr=0x7ffff7e65338 value=0x7ffff7e59038
+W388 READ buckets340 addr=0x7ffff7e65340 value=0x7ffff7e59438
+W388 READ chain348 addr=0x7ffff7e65348 value=0x7ffff7e595ac
+W388 READ mask4a0 addr=0x7ffff7e654a0 value=0xf8f50
+W388 READ chain4c0 addr=0x7ffff7e654c0 value=0xf7e654d8
+W388 READ strtab500 addr=0x7ffff7e65500 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=4 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7e656e0 rbx=0x7ffff7e656e0 r14=0x5555556c0190 rb_minus_idx=0x2aaaa27ec4f0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7e65a36 value=0x48
+W388 READ l_addr addr=0x7ffff7e656e0 value=0x7ffff7d4b000
+W388 READ l_real28 addr=0x7ffff7e65708 value=0x7ffff7e656e0
+W388 READ nbuckets32c addr=0x7ffff7e65a0c value=0x25
+W388 READ bitmask338 addr=0x7ffff7e65a18 value=0x7ffff7d54038
+W388 READ buckets340 addr=0x7ffff7e65a20 value=0x7ffff7d54058
+W388 READ chain348 addr=0x7ffff7e65a28 value=0x7ffff7d5404c
+W388 READ mask4a0 addr=0x7ffff7e65b80 value=0x7d78
+W388 READ chain4c0 addr=0x7ffff7e65ba0 value=0xf7e65bb8
+W388 READ strtab500 addr=0x7ffff7e65be0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=5 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7e65cd0 rbx=0x7ffff7e65cd0 r14=0x5555556c0190 rb_minus_idx=0x2aaaa27ecae0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7e66026 value=0x48
+W388 READ l_addr addr=0x7ffff7e65cd0 value=0x7ffff7d28000
+W388 READ l_real28 addr=0x7ffff7e65cf8 value=0x7ffff7e65cd0
+W388 READ nbuckets32c addr=0x7ffff7e65ffc value=0x107
+W388 READ bitmask338 addr=0x7ffff7e66008 value=0x7ffff7d46038
+W388 READ buckets340 addr=0x7ffff7e66010 value=0x7ffff7d46138
+W388 READ chain348 addr=0x7ffff7e66018 value=0x7ffff7d463f8
+W388 READ mask4a0 addr=0x7ffff7e66170 value=0x1cd58
+W388 READ chain4c0 addr=0x7ffff7e66190 value=0xf7e661a8
+W388 READ strtab500 addr=0x7ffff7e661d0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=6 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7e662c0 rbx=0x7ffff7e662c0 r14=0x5555556c0190 rb_minus_idx=0x2aaaa27ed0d0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7e66616 value=0x48
+W388 READ l_addr addr=0x7ffff7e662c0 value=0x7ffff7c88000
+W388 READ l_real28 addr=0x7ffff7e662e8 value=0x7ffff7e662c0
+W388 READ nbuckets32c addr=0x7ffff7e665ec value=0x407
+W388 READ bitmask338 addr=0x7ffff7e665f8 value=0x7ffff7d18038
+W388 READ buckets340 addr=0x7ffff7e66600 value=0x7ffff7d18438
+W388 READ chain348 addr=0x7ffff7e66608 value=0x7ffff7d18bf0
+W388 READ mask4a0 addr=0x7ffff7e66760 value=0x8b250
+W388 READ chain4c0 addr=0x7ffff7e66780 value=0xf7e66798
+W388 READ strtab500 addr=0x7ffff7e667c0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=7 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7e669a0 rbx=0x7ffff7e669a0 r14=0x5555556c0190 rb_minus_idx=0x2aaaa27ed7b0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7e66cf6 value=0x48
+W388 READ l_addr addr=0x7ffff7e669a0 value=0x7ffff7c42000
+W388 READ l_real28 addr=0x7ffff7e669c8 value=0x7ffff7e669a0
+W388 READ nbuckets32c addr=0x7ffff7e66ccc value=0xc5
+W388 READ bitmask338 addr=0x7ffff7e66cd8 value=0x7ffff7c82038
+W388 READ buckets340 addr=0x7ffff7e66ce0 value=0x7ffff7c82138
+W388 READ chain348 addr=0x7ffff7e66ce8 value=0x7ffff7c81d08
+W388 READ mask4a0 addr=0x7ffff7e66e40 value=0x3a770
+W388 READ chain4c0 addr=0x7ffff7e66e60 value=0xf7e66e78
+W388 READ strtab500 addr=0x7ffff7e66ea0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=8 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7c400e0 rbx=0x7ffff7c400e0 r14=0x5555556c0190 rb_minus_idx=0x2aaaa25c6ef0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7c40436 value=0x48
+W388 READ l_addr addr=0x7ffff7c400e0 value=0x7ffff7c00000
+W388 READ l_real28 addr=0x7ffff7c40108 value=0x7ffff7c400e0
+W388 READ nbuckets32c addr=0x7ffff7c4040c value=0x107
+W388 READ bitmask338 addr=0x7ffff7c40418 value=0x7ffff7c3a038
+W388 READ buckets340 addr=0x7ffff7c40420 value=0x7ffff7c3a138
+W388 READ chain348 addr=0x7ffff7c40428 value=0x7ffff7c3a0d4
+W388 READ mask4a0 addr=0x7ffff7c40580 value=0x338b0
+W388 READ chain4c0 addr=0x7ffff7c405a0 value=0xf7c405b8
+W388 READ strtab500 addr=0x7ffff7c405e0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=9 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7c407c0 rbx=0x7ffff7c407c0 r14=0x5555556c0190 rb_minus_idx=0x2aaaa25c75d0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7c40b16 value=0x48
+W388 READ l_addr addr=0x7ffff7c407c0 value=0x7ffff7be5000
+W388 READ l_real28 addr=0x7ffff7c407e8 value=0x7ffff7c407c0
+W388 READ nbuckets32c addr=0x7ffff7c40aec value=0x43
+W388 READ bitmask338 addr=0x7ffff7c40af8 value=0x7ffff7bfc038
+W388 READ buckets340 addr=0x7ffff7c40b00 value=0x7ffff7bfc078
+W388 READ chain348 addr=0x7ffff7c40b08 value=0x7ffff7bfbebc
+W388 READ mask4a0 addr=0x7ffff7c40c60 value=0x153d0
+W388 READ chain4c0 addr=0x7ffff7c40c80 value=0xf7c40c98
+W388 READ strtab500 addr=0x7ffff7c40cc0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=10 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7c40ea0 rbx=0x7ffff7c40ea0 r14=0x5555556c0190 rb_minus_idx=0x2aaaa25c7cb0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7c411f6 value=0x48
+W388 READ l_addr addr=0x7ffff7c40ea0 value=0x7ffff7bc2000
+W388 READ l_real28 addr=0x7ffff7c40ec8 value=0x7ffff7c40ea0
+W388 READ nbuckets32c addr=0x7ffff7c411cc value=0x61
+W388 READ bitmask338 addr=0x7ffff7c411d8 value=0x7ffff7be0038
+W388 READ buckets340 addr=0x7ffff7c411e0 value=0x7ffff7be00b8
+W388 READ chain348 addr=0x7ffff7c411e8 value=0x7ffff7bdfd94
+W388 READ mask4a0 addr=0x7ffff7c41340 value=0x1caf0
+W388 READ chain4c0 addr=0x7ffff7c41360 value=0xf7c41378
+W388 READ strtab500 addr=0x7ffff7c413a0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=11 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7c41590 rbx=0x7ffff7c41590 r14=0x5555556c0190 rb_minus_idx=0x2aaaa25c83a0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7c418e6 value=0x48
+W388 READ l_addr addr=0x7ffff7c41590 value=0x7ffff7bb7000
+W388 READ l_real28 addr=0x7ffff7c415b8 value=0x7ffff7c41590
+W388 READ nbuckets32c addr=0x7ffff7c418bc value=0x43
+W388 READ bitmask338 addr=0x7ffff7c418c8 value=0x7ffff7bbf038
+W388 READ buckets340 addr=0x7ffff7c418d0 value=0x7ffff7bbf078
+W388 READ chain348 addr=0x7ffff7c418d8 value=0x7ffff7bbf134
+W388 READ mask4a0 addr=0x7ffff7c41a30 value=0x6cf0
+W388 READ chain4c0 addr=0x7ffff7c41a50 value=0xf7c41a68
+W388 READ strtab500 addr=0x7ffff7c41a90 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=12 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7bb5000 rbx=0x7ffff7bb5000 r14=0x5555556c0190 rb_minus_idx=0x2aaaa253be10 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7bb5356 value=0x48
+W388 READ l_addr addr=0x7ffff7bb5000 value=0x7ffff7bab000
+W388 READ l_real28 addr=0x7ffff7bb5028 value=0x7ffff7bb5000
+W388 READ nbuckets32c addr=0x7ffff7bb532c value=0x11
+W388 READ bitmask338 addr=0x7ffff7bb5338 value=0x7ffff7bb2038
+W388 READ buckets340 addr=0x7ffff7bb5340 value=0x7ffff7bb2048
+W388 READ chain348 addr=0x7ffff7bb5348 value=0x7ffff7bb1f9c
+W388 READ mask4a0 addr=0x7ffff7bb54a0 value=0x5d58
+W388 READ chain4c0 addr=0x7ffff7bb54c0 value=0xf7bb54d8
+W388 READ strtab500 addr=0x7ffff7bb5500 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=13 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7bb56f0 rbx=0x7ffff7bb56f0 r14=0x5555556c0190 rb_minus_idx=0x2aaaa253c500 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7bb5a46 value=0x48
+W388 READ l_addr addr=0x7ffff7bb56f0 value=0x7ffff7b9d000
+W388 READ l_real28 addr=0x7ffff7bb5718 value=0x7ffff7bb56f0
+W388 READ nbuckets32c addr=0x7ffff7bb5a1c value=0x11
+W388 READ bitmask338 addr=0x7ffff7bb5a28 value=0x7ffff7ba8038
+W388 READ buckets340 addr=0x7ffff7bb5a30 value=0x7ffff7ba8058
+W388 READ chain348 addr=0x7ffff7bb5a38 value=0x7ffff7ba7f4c
+W388 READ mask4a0 addr=0x7ffff7bb5b90 value=0x9bb0
+W388 READ chain4c0 addr=0x7ffff7bb5bb0 value=0xf7bb5bc8
+W388 READ strtab500 addr=0x7ffff7bb5bf0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=14 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7bb5dd0 rbx=0x7ffff7bb5dd0 r14=0x5555556c0190 rb_minus_idx=0x2aaaa253cbe0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7bb6126 value=0x48
+W388 READ l_addr addr=0x7ffff7bb5dd0 value=0x7ffff7b62000
+W388 READ l_real28 addr=0x7ffff7bb5df8 value=0x7ffff7bb5dd0
+W388 READ nbuckets32c addr=0x7ffff7bb60fc value=0x61
+W388 READ bitmask338 addr=0x7ffff7bb6108 value=0x7ffff7b96038
+W388 READ buckets340 addr=0x7ffff7bb6110 value=0x7ffff7b960b8
+W388 READ chain348 addr=0x7ffff7bb6118 value=0x7ffff7b95808
+W388 READ mask4a0 addr=0x7ffff7bb6270 value=0x31af0
+W388 READ chain4c0 addr=0x7ffff7bb6290 value=0xf7bb62a8
+W388 READ strtab500 addr=0x7ffff7bb62d0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=15 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7bb64b0 rbx=0x7ffff7bb64b0 r14=0x5555556c0190 rb_minus_idx=0x2aaaa253d2c0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7bb6806 value=0x48
+W388 READ l_addr addr=0x7ffff7bb64b0 value=0x7ffff7aaa000
+W388 READ l_real28 addr=0x7ffff7bb64d8 value=0x7ffff7bb64b0
+W388 READ nbuckets32c addr=0x7ffff7bb67dc value=0x209
+W388 READ bitmask338 addr=0x7ffff7bb67e8 value=0x7ffff7b55038
+W388 READ buckets340 addr=0x7ffff7bb67f0 value=0x7ffff7b55238
+W388 READ chain348 addr=0x7ffff7bb67f8 value=0x7ffff7b54b3c
+W388 READ mask4a0 addr=0x7ffff7bb6950 value=0xa5f38
+W388 READ chain4c0 addr=0x7ffff7bb6970 value=0xf7bb6988
+W388 READ strtab500 addr=0x7ffff7bb69b0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=16 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7aa8000 rbx=0x7ffff7aa8000 r14=0x5555556c0190 rb_minus_idx=0x2aaaa242ee10 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7aa8356 value=0x48
+W388 READ l_addr addr=0x7ffff7aa8000 value=0x7ffff7a84000
+W388 READ l_real28 addr=0x7ffff7aa8028 value=0x7ffff7aa8000
+W388 READ nbuckets32c addr=0x7ffff7aa832c value=0x61
+W388 READ bitmask338 addr=0x7ffff7aa8338 value=0x7ffff7aa4038
+W388 READ buckets340 addr=0x7ffff7aa8340 value=0x7ffff7aa40b8
+W388 READ chain348 addr=0x7ffff7aa8348 value=0x7ffff7aa41e0
+W388 READ mask4a0 addr=0x7ffff7aa84a0 value=0x1ec50
+W388 READ chain4c0 addr=0x7ffff7aa84c0 value=0xf7aa84d8
+W388 READ strtab500 addr=0x7ffff7aa8500 value=0x33772d6567616d69
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=17 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7ffe5f0 rbx=0x7ffff7ffe5f0 r14=0x5555556c0190 rb_minus_idx=0x2aaaa2985400 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7ffe946 value=0x48
+W388 READ l_addr addr=0x7ffff7ffe5f0 value=0x555555554000
+W388 READ l_real28 addr=0x7ffff7ffe618 value=0x7ffff7ffe5f0
+W388 READ nbuckets32c addr=0x7ffff7ffe91c value=0x3
+W388 READ bitmask338 addr=0x7ffff7ffe928 value=0x55555556c078
+W388 READ buckets340 addr=0x7ffff7ffe930 value=0x55555556c080
+W388 READ chain348 addr=0x7ffff7ffe938 value=0x55555556bf40
+W388 READ mask4a0 addr=0x7ffff7ffea90 value=0x6d40
+W388 READ chain4c0 addr=0x7ffff7ffeab0 value=0x0
+W388 READ strtab500 addr=0x7ffff7ffeaf0 value=0x0
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=18 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7fb48e0 rbx=0x7ffff7fb48e0 r14=0x5555556c0190 rb_minus_idx=0x2aaaa293b6f0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7fb4c36 value=0xc8
+W388 READ l_addr addr=0x7ffff7fb48e0 value=0x7ffff7e67000
+W388 READ l_real28 addr=0x7ffff7fb4908 value=0x7ffff7fb48e0
+W388 READ nbuckets32c addr=0x7ffff7fb4c0c value=0x43
+W388 READ bitmask338 addr=0x7ffff7fb4c18 value=0x7ffff7fb0038
+W388 READ buckets340 addr=0x7ffff7fb4c20 value=0x7ffff7fb0078
+W388 READ chain348 addr=0x7ffff7fb4c28 value=0x7ffff7fb003c
+W388 READ mask4a0 addr=0x7ffff7fb4d80 value=0x85ab0
+W388 READ chain4c0 addr=0x7ffff7fb4da0 value=0xf7fb4db8
+W388 READ strtab500 addr=0x7ffff7fb4de0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=19 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7e65000 rbx=0x7ffff7e65000 r14=0x5555556c0190 rb_minus_idx=0x2aaaa27ebe10 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7e65356 value=0x48
+W388 READ l_addr addr=0x7ffff7e65000 value=0x7ffff7d57000
+W388 READ l_real28 addr=0x7ffff7e65028 value=0x7ffff7e65000
+W388 READ nbuckets32c addr=0x7ffff7e6532c value=0x209
+W388 READ bitmask338 addr=0x7ffff7e65338 value=0x7ffff7e59038
+W388 READ buckets340 addr=0x7ffff7e65340 value=0x7ffff7e59438
+W388 READ chain348 addr=0x7ffff7e65348 value=0x7ffff7e595ac
+W388 READ mask4a0 addr=0x7ffff7e654a0 value=0xf8f50
+W388 READ chain4c0 addr=0x7ffff7e654c0 value=0xf7e654d8
+W388 READ strtab500 addr=0x7ffff7e65500 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=20 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7e656e0 rbx=0x7ffff7e656e0 r14=0x5555556c0190 rb_minus_idx=0x2aaaa27ec4f0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7e65a36 value=0x48
+W388 READ l_addr addr=0x7ffff7e656e0 value=0x7ffff7d4b000
+W388 READ l_real28 addr=0x7ffff7e65708 value=0x7ffff7e656e0
+W388 READ nbuckets32c addr=0x7ffff7e65a0c value=0x25
+W388 READ bitmask338 addr=0x7ffff7e65a18 value=0x7ffff7d54038
+W388 READ buckets340 addr=0x7ffff7e65a20 value=0x7ffff7d54058
+W388 READ chain348 addr=0x7ffff7e65a28 value=0x7ffff7d5404c
+W388 READ mask4a0 addr=0x7ffff7e65b80 value=0x7d78
+W388 READ chain4c0 addr=0x7ffff7e65ba0 value=0xf7e65bb8
+W388 READ strtab500 addr=0x7ffff7e65be0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=21 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7e65cd0 rbx=0x7ffff7e65cd0 r14=0x5555556c0190 rb_minus_idx=0x2aaaa27ecae0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7e66026 value=0x48
+W388 READ l_addr addr=0x7ffff7e65cd0 value=0x7ffff7d28000
+W388 READ l_real28 addr=0x7ffff7e65cf8 value=0x7ffff7e65cd0
+W388 READ nbuckets32c addr=0x7ffff7e65ffc value=0x107
+W388 READ bitmask338 addr=0x7ffff7e66008 value=0x7ffff7d46038
+W388 READ buckets340 addr=0x7ffff7e66010 value=0x7ffff7d46138
+W388 READ chain348 addr=0x7ffff7e66018 value=0x7ffff7d463f8
+W388 READ mask4a0 addr=0x7ffff7e66170 value=0x1cd58
+W388 READ chain4c0 addr=0x7ffff7e66190 value=0xf7e661a8
+W388 READ strtab500 addr=0x7ffff7e661d0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=22 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7e662c0 rbx=0x7ffff7e662c0 r14=0x5555556c0190 rb_minus_idx=0x2aaaa27ed0d0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7e66616 value=0x48
+W388 READ l_addr addr=0x7ffff7e662c0 value=0x7ffff7c88000
+W388 READ l_real28 addr=0x7ffff7e662e8 value=0x7ffff7e662c0
+W388 READ nbuckets32c addr=0x7ffff7e665ec value=0x407
+W388 READ bitmask338 addr=0x7ffff7e665f8 value=0x7ffff7d18038
+W388 READ buckets340 addr=0x7ffff7e66600 value=0x7ffff7d18438
+W388 READ chain348 addr=0x7ffff7e66608 value=0x7ffff7d18bf0
+W388 READ mask4a0 addr=0x7ffff7e66760 value=0x8b250
+W388 READ chain4c0 addr=0x7ffff7e66780 value=0xf7e66798
+W388 READ strtab500 addr=0x7ffff7e667c0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=23 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7e669a0 rbx=0x7ffff7e669a0 r14=0x5555556c0190 rb_minus_idx=0x2aaaa27ed7b0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7e66cf6 value=0x48
+W388 READ l_addr addr=0x7ffff7e669a0 value=0x7ffff7c42000
+W388 READ l_real28 addr=0x7ffff7e669c8 value=0x7ffff7e669a0
+W388 READ nbuckets32c addr=0x7ffff7e66ccc value=0xc5
+W388 READ bitmask338 addr=0x7ffff7e66cd8 value=0x7ffff7c82038
+W388 READ buckets340 addr=0x7ffff7e66ce0 value=0x7ffff7c82138
+W388 READ chain348 addr=0x7ffff7e66ce8 value=0x7ffff7c81d08
+W388 READ mask4a0 addr=0x7ffff7e66e40 value=0x3a770
+W388 READ chain4c0 addr=0x7ffff7e66e60 value=0xf7e66e78
+W388 READ strtab500 addr=0x7ffff7e66ea0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=24 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7c400e0 rbx=0x7ffff7c400e0 r14=0x5555556c0190 rb_minus_idx=0x2aaaa25c6ef0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7c40436 value=0x48
+W388 READ l_addr addr=0x7ffff7c400e0 value=0x7ffff7c00000
+W388 READ l_real28 addr=0x7ffff7c40108 value=0x7ffff7c400e0
+W388 READ nbuckets32c addr=0x7ffff7c4040c value=0x107
+W388 READ bitmask338 addr=0x7ffff7c40418 value=0x7ffff7c3a038
+W388 READ buckets340 addr=0x7ffff7c40420 value=0x7ffff7c3a138
+W388 READ chain348 addr=0x7ffff7c40428 value=0x7ffff7c3a0d4
+W388 READ mask4a0 addr=0x7ffff7c40580 value=0x338b0
+W388 READ chain4c0 addr=0x7ffff7c405a0 value=0xf7c405b8
+W388 READ strtab500 addr=0x7ffff7c405e0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=25 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7c407c0 rbx=0x7ffff7c407c0 r14=0x5555556c0190 rb_minus_idx=0x2aaaa25c75d0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7c40b16 value=0x48
+W388 READ l_addr addr=0x7ffff7c407c0 value=0x7ffff7be5000
+W388 READ l_real28 addr=0x7ffff7c407e8 value=0x7ffff7c407c0
+W388 READ nbuckets32c addr=0x7ffff7c40aec value=0x43
+W388 READ bitmask338 addr=0x7ffff7c40af8 value=0x7ffff7bfc038
+W388 READ buckets340 addr=0x7ffff7c40b00 value=0x7ffff7bfc078
+W388 READ chain348 addr=0x7ffff7c40b08 value=0x7ffff7bfbebc
+W388 READ mask4a0 addr=0x7ffff7c40c60 value=0x153d0
+W388 READ chain4c0 addr=0x7ffff7c40c80 value=0xf7c40c98
+W388 READ strtab500 addr=0x7ffff7c40cc0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=26 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7c40ea0 rbx=0x7ffff7c40ea0 r14=0x5555556c0190 rb_minus_idx=0x2aaaa25c7cb0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7c411f6 value=0x48
+W388 READ l_addr addr=0x7ffff7c40ea0 value=0x7ffff7bc2000
+W388 READ l_real28 addr=0x7ffff7c40ec8 value=0x7ffff7c40ea0
+W388 READ nbuckets32c addr=0x7ffff7c411cc value=0x61
+W388 READ bitmask338 addr=0x7ffff7c411d8 value=0x7ffff7be0038
+W388 READ buckets340 addr=0x7ffff7c411e0 value=0x7ffff7be00b8
+W388 READ chain348 addr=0x7ffff7c411e8 value=0x7ffff7bdfd94
+W388 READ mask4a0 addr=0x7ffff7c41340 value=0x1caf0
+W388 READ chain4c0 addr=0x7ffff7c41360 value=0xf7c41378
+W388 READ strtab500 addr=0x7ffff7c413a0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=27 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7c41590 rbx=0x7ffff7c41590 r14=0x5555556c0190 rb_minus_idx=0x2aaaa25c83a0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7c418e6 value=0x48
+W388 READ l_addr addr=0x7ffff7c41590 value=0x7ffff7bb7000
+W388 READ l_real28 addr=0x7ffff7c415b8 value=0x7ffff7c41590
+W388 READ nbuckets32c addr=0x7ffff7c418bc value=0x43
+W388 READ bitmask338 addr=0x7ffff7c418c8 value=0x7ffff7bbf038
+W388 READ buckets340 addr=0x7ffff7c418d0 value=0x7ffff7bbf078
+W388 READ chain348 addr=0x7ffff7c418d8 value=0x7ffff7bbf134
+W388 READ mask4a0 addr=0x7ffff7c41a30 value=0x6cf0
+W388 READ chain4c0 addr=0x7ffff7c41a50 value=0xf7c41a68
+W388 READ strtab500 addr=0x7ffff7c41a90 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=28 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7bb5000 rbx=0x7ffff7bb5000 r14=0x5555556c0190 rb_minus_idx=0x2aaaa253be10 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7bb5356 value=0x48
+W388 READ l_addr addr=0x7ffff7bb5000 value=0x7ffff7bab000
+W388 READ l_real28 addr=0x7ffff7bb5028 value=0x7ffff7bb5000
+W388 READ nbuckets32c addr=0x7ffff7bb532c value=0x11
+W388 READ bitmask338 addr=0x7ffff7bb5338 value=0x7ffff7bb2038
+W388 READ buckets340 addr=0x7ffff7bb5340 value=0x7ffff7bb2048
+W388 READ chain348 addr=0x7ffff7bb5348 value=0x7ffff7bb1f9c
+W388 READ mask4a0 addr=0x7ffff7bb54a0 value=0x5d58
+W388 READ chain4c0 addr=0x7ffff7bb54c0 value=0xf7bb54d8
+W388 READ strtab500 addr=0x7ffff7bb5500 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=29 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7bb56f0 rbx=0x7ffff7bb56f0 r14=0x5555556c0190 rb_minus_idx=0x2aaaa253c500 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7bb5a46 value=0x48
+W388 READ l_addr addr=0x7ffff7bb56f0 value=0x7ffff7b9d000
+W388 READ l_real28 addr=0x7ffff7bb5718 value=0x7ffff7bb56f0
+W388 READ nbuckets32c addr=0x7ffff7bb5a1c value=0x11
+W388 READ bitmask338 addr=0x7ffff7bb5a28 value=0x7ffff7ba8038
+W388 READ buckets340 addr=0x7ffff7bb5a30 value=0x7ffff7ba8058
+W388 READ chain348 addr=0x7ffff7bb5a38 value=0x7ffff7ba7f4c
+W388 READ mask4a0 addr=0x7ffff7bb5b90 value=0x9bb0
+W388 READ chain4c0 addr=0x7ffff7bb5bb0 value=0xf7bb5bc8
+W388 READ strtab500 addr=0x7ffff7bb5bf0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=30 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7bb5dd0 rbx=0x7ffff7bb5dd0 r14=0x5555556c0190 rb_minus_idx=0x2aaaa253cbe0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7bb6126 value=0x48
+W388 READ l_addr addr=0x7ffff7bb5dd0 value=0x7ffff7b62000
+W388 READ l_real28 addr=0x7ffff7bb5df8 value=0x7ffff7bb5dd0
+W388 READ nbuckets32c addr=0x7ffff7bb60fc value=0x61
+W388 READ bitmask338 addr=0x7ffff7bb6108 value=0x7ffff7b96038
+W388 READ buckets340 addr=0x7ffff7bb6110 value=0x7ffff7b960b8
+W388 READ chain348 addr=0x7ffff7bb6118 value=0x7ffff7b95808
+W388 READ mask4a0 addr=0x7ffff7bb6270 value=0x31af0
+W388 READ chain4c0 addr=0x7ffff7bb6290 value=0xf7bb62a8
+W388 READ strtab500 addr=0x7ffff7bb62d0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=31 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7bb64b0 rbx=0x7ffff7bb64b0 r14=0x5555556c0190 rb_minus_idx=0x2aaaa253d2c0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7bb6806 value=0x48
+W388 READ l_addr addr=0x7ffff7bb64b0 value=0x7ffff7aaa000
+W388 READ l_real28 addr=0x7ffff7bb64d8 value=0x7ffff7bb64b0
+W388 READ nbuckets32c addr=0x7ffff7bb67dc value=0x209
+W388 READ bitmask338 addr=0x7ffff7bb67e8 value=0x7ffff7b55038
+W388 READ buckets340 addr=0x7ffff7bb67f0 value=0x7ffff7b55238
+W388 READ chain348 addr=0x7ffff7bb67f8 value=0x7ffff7b54b3c
+W388 READ mask4a0 addr=0x7ffff7bb6950 value=0xa5f38
+W388 READ chain4c0 addr=0x7ffff7bb6970 value=0xf7bb6988
+W388 READ strtab500 addr=0x7ffff7bb69b0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=32 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7aa8000 rbx=0x7ffff7aa8000 r14=0x5555556c0190 rb_minus_idx=0x2aaaa242ee10 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7aa8356 value=0x48
+W388 READ l_addr addr=0x7ffff7aa8000 value=0x7ffff7a84000
+W388 READ l_real28 addr=0x7ffff7aa8028 value=0x7ffff7aa8000
+W388 READ nbuckets32c addr=0x7ffff7aa832c value=0x61
+W388 READ bitmask338 addr=0x7ffff7aa8338 value=0x7ffff7aa4038
+W388 READ buckets340 addr=0x7ffff7aa8340 value=0x7ffff7aa40b8
+W388 READ chain348 addr=0x7ffff7aa8348 value=0x7ffff7aa41e0
+W388 READ mask4a0 addr=0x7ffff7aa84a0 value=0x1ec50
+W388 READ chain4c0 addr=0x7ffff7aa84c0 value=0xf7aa84d8
+W388 READ strtab500 addr=0x7ffff7aa8500 value=0x33772d6567616d69
+W388 READ M addr=0x5555556a0050 value=0x9ad39af
+W388 TERM n=33 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x5555556a0050 rbx=0x5555556a7850 r14=0x5555556c0190 rb_minus_idx=0x2e660 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x5555556a7ba6 value=0x0
+W388 READ l_addr addr=0x5555556a7850 value=0x0
+W388 READ l_real28 addr=0x5555556a7878 value=0x5555556a7850
+W388 READ nbuckets32c addr=0x5555556a7b7c value=0x1
+W388 READ bitmask338 addr=0x5555556a7b88 value=0x5555556a7cf0
+W388 READ buckets340 addr=0x5555556a7b90 value=0x5555556a7d00
+W388 READ chain348 addr=0x5555556a7b98 value=0x5555556a7d10
+W388 READ mask4a0 addr=0x5555556a7cf0 value=0x10000
+W388 READ chain4c0 addr=0x5555556a7d10 value=0xd827591
+W388 READ strtab500 addr=0x5555556a7d50 value=0x7970636d656d00
+W388 READ M addr=0x5555556a0050 value=0x4040404040404040
+W388 TERM n=34 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x5555556a0050 rbx=0x5555556a7850 r14=0x5555556c0190 rb_minus_idx=0x2e660 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x5555556a7ba6 value=0x0
+W388 READ l_addr addr=0x5555556a7850 value=0x0
+W388 READ l_real28 addr=0x5555556a7878 value=0x5555556a7850
+W388 READ nbuckets32c addr=0x5555556a7b7c value=0x1
+W388 READ bitmask338 addr=0x5555556a7b88 value=0x5555556a7cf0
+W388 READ buckets340 addr=0x5555556a7b90 value=0x5555556a7d00
+W388 READ chain348 addr=0x5555556a7b98 value=0x5555556a7d10
+W388 READ mask4a0 addr=0x5555556a7cf0 value=0x10000
+W388 READ chain4c0 addr=0x5555556a7d10 value=0xd827591
+W388 READ strtab500 addr=0x5555556a7d50 value=0x7970636d656d00
+W388 READ M addr=0x5555556a0050 value=0x4040404040404040
+W388 TERM n=35 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x5555556a0050 rbx=0x5555556a7850 r14=0x5555556c0190 rb_minus_idx=0x2e660 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x5555556a7ba6 value=0x0
+W388 READ l_addr addr=0x5555556a7850 value=0x0
+W388 READ l_real28 addr=0x5555556a7878 value=0x5555556a7850
+W388 READ nbuckets32c addr=0x5555556a7b7c value=0x1
+W388 READ bitmask338 addr=0x5555556a7b88 value=0x5555556a7cf0
+W388 READ buckets340 addr=0x5555556a7b90 value=0x5555556a7d00
+W388 READ chain348 addr=0x5555556a7b98 value=0x5555556a7d10
+W388 READ mask4a0 addr=0x5555556a7cf0 value=0x10000
+W388 READ chain4c0 addr=0x5555556a7d10 value=0xd827591
+W388 READ strtab500 addr=0x5555556a7d50 value=0x7970636d656d00
+W388 READ M addr=0x5555556a0050 value=0x4040404040404040
+W388 TERM n=36 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x5555556a0050 rbx=0x5555556a7850 r14=0x5555556c0190 rb_minus_idx=0x2e660 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x5555556a7ba6 value=0x0
+W388 READ l_addr addr=0x5555556a7850 value=0x0
+W388 READ l_real28 addr=0x5555556a7878 value=0x5555556a7850
+W388 READ nbuckets32c addr=0x5555556a7b7c value=0x1
+W388 READ bitmask338 addr=0x5555556a7b88 value=0x5555556a7cf0
+W388 READ buckets340 addr=0x5555556a7b90 value=0x5555556a7d00
+W388 READ chain348 addr=0x5555556a7b98 value=0x5555556a7d10
+W388 READ mask4a0 addr=0x5555556a7cf0 value=0x10000
+W388 READ chain4c0 addr=0x5555556a7d10 value=0xd827591
+W388 READ strtab500 addr=0x5555556a7d50 value=0x7970636d656d00
+W388 READ M addr=0x5555556a0050 value=0x4040404040404040
+W388 TERM n=37 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x5555556a0050 rbx=0x5555556a7850 r14=0x5555556c0190 rb_minus_idx=0x2e660 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x5555556a7ba6 value=0x0
+W388 READ l_addr addr=0x5555556a7850 value=0x0
+W388 READ l_real28 addr=0x5555556a7878 value=0x5555556a7850
+W388 READ nbuckets32c addr=0x5555556a7b7c value=0x1
+W388 READ bitmask338 addr=0x5555556a7b88 value=0x5555556a7cf0
+W388 READ buckets340 addr=0x5555556a7b90 value=0x5555556a7d00
+W388 READ chain348 addr=0x5555556a7b98 value=0x5555556a7d10
+W388 READ mask4a0 addr=0x5555556a7cf0 value=0x10000
+W388 READ chain4c0 addr=0x5555556a7d10 value=0xd827591
+W388 READ strtab500 addr=0x5555556a7d50 value=0x7970636d656d00
+W388 READ M addr=0x5555556a0050 value=0x4040404040404040
+W388 TERM n=38 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x5555556a0050 rbx=0x5555556a7850 r14=0x5555556c0190 rb_minus_idx=0x2e660 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x5555556a7ba6 value=0x0
+W388 READ l_addr addr=0x5555556a7850 value=0x0
+W388 READ l_real28 addr=0x5555556a7878 value=0x5555556a7850
+W388 READ nbuckets32c addr=0x5555556a7b7c value=0x1
+W388 READ bitmask338 addr=0x5555556a7b88 value=0x5555556a7cf0
+W388 READ buckets340 addr=0x5555556a7b90 value=0x5555556a7d00
+W388 READ chain348 addr=0x5555556a7b98 value=0x5555556a7d10
+W388 READ mask4a0 addr=0x5555556a7cf0 value=0x10000
+W388 READ chain4c0 addr=0x5555556a7d10 value=0xd827591
+W388 READ strtab500 addr=0x5555556a7d50 value=0x7970636d656d00
+W388 READ M addr=0x5555556a0050 value=0x4040404040404040
+W388 TERM n=39 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x5555556a0050 rbx=0x5555556a7850 r14=0x5555556c0190 rb_minus_idx=0x2e660 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x5555556a7ba6 value=0x0
+W388 READ l_addr addr=0x5555556a7850 value=0x0
+W388 READ l_real28 addr=0x5555556a7878 value=0x5555556a7850
+W388 READ nbuckets32c addr=0x5555556a7b7c value=0x1
+W388 READ bitmask338 addr=0x5555556a7b88 value=0x5555556a7cf0
+W388 READ buckets340 addr=0x5555556a7b90 value=0x5555556a7d00
+W388 READ chain348 addr=0x5555556a7b98 value=0x5555556a7d10
+W388 READ mask4a0 addr=0x5555556a7cf0 value=0x10000
+W388 READ chain4c0 addr=0x5555556a7d10 value=0xd827591
+W388 READ strtab500 addr=0x5555556a7d50 value=0x7970636d656d00
+W388 READ M addr=0x5555556a0050 value=0x4040404040404040
+W388 TERM n=40 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x5555556a0050 rbx=0x5555556a7850 r14=0x5555556c0190 rb_minus_idx=0x2e660 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x5555556a7ba6 value=0x0
+W388 READ l_addr addr=0x5555556a7850 value=0x0
+W388 READ l_real28 addr=0x5555556a7878 value=0x5555556a7850
+W388 READ nbuckets32c addr=0x5555556a7b7c value=0x1
+W388 READ bitmask338 addr=0x5555556a7b88 value=0x5555556a7cf0
+W388 READ buckets340 addr=0x5555556a7b90 value=0x5555556a7d00
+W388 READ chain348 addr=0x5555556a7b98 value=0x5555556a7d10
+W388 READ mask4a0 addr=0x5555556a7cf0 value=0x10000
+W388 READ chain4c0 addr=0x5555556a7d10 value=0xd827591
+W388 READ strtab500 addr=0x5555556a7d50 value=0x7970636d656d00
+W388 READ M addr=0x5555556a0050 value=0x4040404040404040

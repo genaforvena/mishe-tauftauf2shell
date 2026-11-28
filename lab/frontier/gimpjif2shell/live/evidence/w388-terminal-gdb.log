@@ -1,0 +1,3 @@
+W388 PRE avail=0x8000000c idx=0x5555556791f0 ret=0x555555557778 M=0x5555556a0050 M_minus_idx=0x26e60
+W388 LD base=0x7ffff7fc7000 term_off=0xa33e term_addr=0x7ffff7fd133e
+W388 INFLATE_ERROR argument 1 must be str, not int

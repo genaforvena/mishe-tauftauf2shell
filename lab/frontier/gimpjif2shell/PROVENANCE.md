@@ -3898,9 +3898,16 @@ produced the different `idx` values. No coherent fake-map table hit,
 The canonical locally rebuilt differential used JIF `d73241af…` and returned
 `TOTAL: 10 PASS / 0 FAIL`: both safe controls rc 0; vulnerable attack
 `Plug-in crashed`; fixed attack `Error reading image data` with no segmentation
-fault; no shim line. Summary `fixedctl/evidence/w360-fixedctl-*`: binary hashes
-`c09f0c81…`, fixed attack `57f6f862…`, fixed safe `c78e65b7…`, vulnerable
-attack `72da74e5…`, vulnerable safe `e4aab1e2…`. This is not a vendor-shipped
+fault; no shim line. Logs `fixedctl/evidence/w360-fixedctl-*.log` SHA-256:
+fixed attack `57f6f8625518a1599728df0d09047bc1cea2273b74241676710de052c7b6830f`,
+fixed safe `c78e65b78867a035be699fd5383da4e4e111ee6e99e2ee7ee002c059f2c74057`,
+vulnerable attack `72da74e5ad020d30d0013af7ff829a6db2f023b0ad72d4424b82ed315e854ed4`,
+vulnerable safe `e4aab1e2580cd937ca55973e232caebc768cbdfc5fb60aa8042b14efdd401e7b`.
+`fixedctl/evidence/w360-fixedctl-binaries.sha256` (`c09f0c81…`) is a stale
+historical copy of the older baseline manifest: byte-identical to
+`fixedctl/evidence/fixedctl-binaries.sha256`, with old
+`/tmp/gimpjif-fixedctl-build-JEcMhZ/` paths and hashes, not a W360 rebuild
+manifest. No W360 binary manifest exists. This is not a vendor-shipped
 fixed build. Attack rc 124/137 remain timeout/session-kill observations.
 
 Conclusion: W353's full `0x40` output repairs W359's immediate post-inflate
@@ -4007,3 +4014,128 @@ dereference — it fails to extend it to a chosen map or store on this
 geometry. Grade unchanged: rung 3 pinned verbatim / rung 4 chosen-pointer
 dereference, NO r5. No fixed-control or safe-input control was run on the new
 geometry this wake; those controls remain UNKNOWN here, not passes.
+
+## W388 W361 controls and terminal-stage probe (2026-11-28, 12:56-13:15Z wake)
+
+Directed depth-queue pick #7092 required executing W361's next step rather
+than replaying W360/W361 JIFs unchanged: run the locally rebuilt fixed/safe
+differential on the new geometry, then, if both controls behaved, add a
+minimal read-only terminal-stage observer.
+
+The W361 attack JIF `94c64856…` was copied to the exact 101-character path
+`/tmp/w361-49map-<81 x>.jif` (`len=101` checked in the shell; SHA-256
+`94c6485654508c723b40d55b458245b2f79c9448483743c8c51c38db938aabdd`).
+Command from the repository root:
+
+```bash
+GIMPJIF_APPIMAGE_WORK=/tmp/gimpjif-appimage-w316 \
+GIMPJIF_FIXEDCTL_BUILD=/tmp/gimpjif-fixedctl-build-JEcMhZ \
+GIMPJIF_FIXEDCTL_TAG=w361 \
+GIMPJIF_FIXEDCTL_ATTACK=/tmp/w361-49map-<81x>.jif \
+bash lab/frontier/gimpjif2shell/fixedctl/run-fixed-control.sh
+```
+
+Result `TOTAL: 10 PASS / 0 FAIL`, rc 0, no early failure and no rerun.
+Per-case lines: `vuln safe rc=0 batch command executed successfully`,
+`fixed safe rc=0 batch command executed successfully`,
+`vuln attack rc=124 Plug-in crashed`,
+`fixed attack rc=137 image data`; the rc values remain timeout/session-kill
+observations, not behavior assertions. Quoted log lines:
+`GIMP-Error: Plug-in crashed: "file-gif-load"` in the vulnerable attack,
+`Jeff's Image Format-Warning: Error reading image data. Image may be corrupt!`
+in the fixed attack, `script-fu-Warning: 4 ... batch command executed
+successfully` in both safe logs, and no `SHIM_PATCH` in any log.
+Logs in `fixedctl/evidence/` (names follow `$TAG-$v-$kind`, so TAG=w361 gives
+`w361-*`, not `w360-fixedctl-*`):
+
+- `w361-vuln-safe.log` SHA
+  `8dc078a02501ab87d7992802029bda6069efe946a6978ed41a6397a8f89350ae`
+- `w361-fixed-safe.log` SHA
+  `0ba52b8eb49d49d8761aaf4b98a7158b71a63c5ae12a7c79a6248edf37ca35a2`
+- `w361-vuln-attack.log` SHA
+  `d8c1c35d34abc3b7257ccd4e64b17693be01a5872c533a44b7e7e50281d0bb81`
+- `w361-fixed-attack.log` SHA
+  `5b30ef927a22da064edb7a2473f71ebf8f62a7db963b445561b59d6bde7a2d08`
+- `w361-binaries.sha256` SHA
+  `62108b1cfdd25bfa0440f01228b84bec8e48a7332504cc09fa50899be2fb3118`
+
+This is a locally rebuilt fix, not a vendor-shipped fixed build. Both W361
+controls are now observed; the previously UNKNOWN fixed/safe state on this
+geometry is closed by this differential. Grade unchanged and NO r5.
+
+Read-only `live/gdb-w388-terminal.cmd` (final SHA
+`07f627f622a30d283f723d85f4d01929157eecbc5f01c25a7261aeb3ee2f62f5`)
+arms only at pinned inflate (`avail=0x8000000c`) and sets one software
+breakpoint at the terminal loader instruction plus an inflate-return
+breakpoint; no signal handler, hardware watchpoint or target write.
+Offset evidence: `objdump -d` of the AppImage's
+`usr/lib64/ld-linux-x86-64.so.2` shows `testb $0x4,0x356(%rbx)` at file
+offset `0xa33e`, while W359 and W381 both logged the r--p mapping base
+`0x7ffff7fc7000` and terminal PCs `0x7ffff7fd133e` / `0x7ffff7fd1327`.
+The pick's `base+0x933e` is the same instruction when the mapping base is
+`0x1000` higher; the observer parameterizes `W388_TERM_OFF` and prints the
+actual PC-to-base delta.
+
+### Terminal-stage observer runs
+
+First run (observer SHA `7121b3db…`, logs `w388-terminal-{run,gdb}.log`
+SHA `f62921c04967e9e1a52f24339b9d5e0b5870946e192c7ce699ef15f044d1a21b` /
+`02c09baaa3c91d35501abbbd75d2f05cd86106397b21b846268101fad1268b38`)
+is a preserved tooling negative: `TerminalBP` lacked an `__init__`, so GDB
+reported `INFLATE_ERROR argument 1 must be str, not int`, no terminal
+breakpoint was armed and the run only logged PRE and ld.so base. No target
+result is claimed from it.
+
+Second run (observer SHA `07f627f6…`, logs `w388-terminal2-{run,gdb}.log`
+SHA `56e1698363b21f3ac52ea20d3c12232e059b6efd09f081c3ab6ad2b4feee923f` /
+`a5ef98d442aa37882412b46419e8d0664c9a895baa5a3e1391c2679d903df2ea`):
+PRE `idx=0x555555679230`, ld base `0x7ffff7fc7000`, terminal breakpoint hit
+eight times at `pc=0x7ffff7fd133e` with `off_from_logged_base=0xa33e` and
+`x/i` showing `testb $0x4,0x356(%rbx)`. All eight `rbx` values were genuine
+loader maps (`0x7ffff7…`); `M` held `0x6d4bdea62aa6731b`; `returned=False`
+at every hit. The eight-hit cap ended the observer before later lookups.
+
+Third run (final observer SHA
+`e633bfdf55816c2ba176db8cd19b2cf5943fd3382bad1a9c6a7510a670a0b454`,
+logs `w388-terminal3-{run,gdb}.log` SHA
+`91b1979a7d7e13e7509090545d38a123fccf9dd667197d652a91be4fe27d53e6` /
+`689c16703733d198fd87ba5c2e0a9844eb2f0d533fd87db7bdc5ac142f3dd389`):
+40 hits, 8 with `rbx` in the chosen map band. PRE `idx=0x5555556791f0`,
+`idx_nom=0x5555556790b0`, so the live phase is
+`(idx-idx_nom)/16 = 0x140/16 = 20`; the generator's phase-20 map is
+`mk = M + 0x600*20 = 0x5555556a7850`, exactly the `rbx` at hits 33-40.
+Read-only field dumps at those hits:
+
+```
+W388 READ l_addr addr=0x5555556a7850 value=0x0
+W388 READ l_real28 addr=0x5555556a7878 value=0x5555556a7850
+W388 READ nbuckets32c addr=0x5555556a7b7c value=0x1
+W388 READ bitmask338 addr=0x5555556a7b88 value=0x5555556a7cf0
+W388 READ buckets340 addr=0x5555556a7b90 value=0x5555556a7d00
+W388 READ chain348 addr=0x5555556a7b98 value=0x5555556a7d10
+W388 READ mask4a0 addr=0x5555556a7cf0 value=0x10000
+W388 READ chain4c0 addr=0x5555556a7d10 value=0xd827591
+W388 READ strtab500 addr=0x5555556a7d50 value=0x7970636d656d00
+W388 READ flag356 addr=0x5555556a7ba6 value=0x0
+W388 READ M addr=0x5555556a0050 value=0x4040404040404040
+```
+
+`0xd827591` is the generator's `new_hash("memcpy") | 1` and
+`0x7970636d656d00` is `\x00memcpy\x00`; the pointers are self-consistent
+(`mk+0x4a0/0x4b0/0x4c0`) and `l_real` is `mk`. These are file-chosen bytes
+from the inflated output, not genuine loader objects. Hits 1-32 were genuine
+maps. No `INFLATE_RETURN` line was logged and `returned=False` at all 40
+hits, so this stage is a lazy ld.so lookup during `inflate`, after the
+corresponding chosen map bytes had been written but before `inflate`
+returned. The observer has no sink breakpoints: no chosen-address store,
+`l_used` write, GOT value, marker or command is claimed from this run.
+The runner prints `FAIL: no pinned inflate` because it greps `W361 PRE`
+while this observer emits `W388 PRE`; PRE is present, so that line is a
+grep-tag tooling negative, not a failed target probe.
+
+Author-observed scope: coherent fake `link_map` consumption in live ld.so,
+phase-selected by the runtime `idx` drift. This closes W361's question about
+whether chosen map bytes are read after the far write on this geometry,
+but it is author evidence only until replayed. No chosen-address write or
+control-flow transfer was observed; grade remains rung 3 pinned verbatim /
+rung 4 chosen-pointer and coherent-map read, NO r5.

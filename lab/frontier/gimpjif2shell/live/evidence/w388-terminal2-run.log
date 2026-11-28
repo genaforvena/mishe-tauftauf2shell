@@ -1,0 +1,156 @@
+Running without type2-runtime. AppDir is /tmp/gimpjif-appimage-w316/squashfs-root
+GLib-GIO-Message: 13:09:30.408: Adding GResources overlay '/org/gtk/libgtk=/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gtk/libgtk'
+GLib-GIO-Message: 13:09:30.408: Adding GResources overlay '/org/gnome/gjs=/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs'
+GLib-GIO-Message: 13:09:44.150: Adding GResources overlay '/org/gtk/libgtk=/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gtk/libgtk'
+GLib-GIO-Message: 13:09:44.151: Adding GResources overlay '/org/gnome/gjs=/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs'
+GLib-GIO-Message: 13:09:44.151: Mapped file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/script/_bootstrap/default.js' as a resource overlay
+GLib-GIO-Message: 13:09:44.151: Mapped file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/internal/loader.js' as a resource overlay
+GLib-GIO-Message: 13:09:44.151: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/esm/_bootstrap/default.js' as a resource overlay
+GLib-GIO-Message: 13:09:44.152: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/esm/_encoding/encoding.js' as a resource overlay
+GLib-GIO-Message: 13:09:44.152: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/esm/_encoding/encodingMap.js' as a resource overlay
+GLib-GIO-Message: 13:09:44.152: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/esm/_encoding/util.js' as a resource overlay
+GLib-GIO-Message: 13:09:44.153: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/esm/console.js' as a resource overlay
+GLib-GIO-Message: 13:09:44.153: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/esm/_timers.js' as a resource overlay
+GLib-GIO-Message: 13:09:44.156: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/script/_legacy.js' as a resource overlay
+GLib-GIO-Message: 13:09:44.159: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/script/signals.js' as a resource overlay
+GLib-GIO-Message: 13:09:44.159: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/script/lang.js' as a resource overlay
+Breakpoint 1 at 0x2240
+warning: Unable to find libthread_db matching inferior's thread library, thread debugging will not be available.
+W388 PRE avail=0x8000000c idx=0x555555679230 ret=0x555555557778 M=0x5555556a0050 M_minus_idx=0x26e20
+W388 LD base=0x7ffff7fc7000 term_off=0xa33e term_addr=0x7ffff7fd133e
+W388 TERM n=1 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7ffe5f0 rbx=0x7ffff7ffe5f0 r14=0x5555556c01d0 rb_minus_idx=0x2aaaa29853c0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7ffe946 value=0x48
+W388 READ l_addr addr=0x7ffff7ffe5f0 value=0x555555554000
+W388 READ l_real28 addr=0x7ffff7ffe618 value=0x7ffff7ffe5f0
+W388 READ nbuckets32c addr=0x7ffff7ffe91c value=0x3
+W388 READ bitmask338 addr=0x7ffff7ffe928 value=0x55555556c078
+W388 READ buckets340 addr=0x7ffff7ffe930 value=0x55555556c080
+W388 READ chain348 addr=0x7ffff7ffe938 value=0x55555556bf40
+W388 READ mask4a0 addr=0x7ffff7ffea90 value=0x6d40
+W388 READ chain4c0 addr=0x7ffff7ffeab0 value=0x0
+W388 READ strtab500 addr=0x7ffff7ffeaf0 value=0x0
+W388 READ M addr=0x5555556a0050 value=0x6d4bdea62aa6731b
+W388 TERM n=2 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7fb48e0 rbx=0x7ffff7fb48e0 r14=0x5555556c01d0 rb_minus_idx=0x2aaaa293b6b0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7fb4c36 value=0xc8
+W388 READ l_addr addr=0x7ffff7fb48e0 value=0x7ffff7e67000
+W388 READ l_real28 addr=0x7ffff7fb4908 value=0x7ffff7fb48e0
+W388 READ nbuckets32c addr=0x7ffff7fb4c0c value=0x43
+W388 READ bitmask338 addr=0x7ffff7fb4c18 value=0x7ffff7fb0038
+W388 READ buckets340 addr=0x7ffff7fb4c20 value=0x7ffff7fb0078
+W388 READ chain348 addr=0x7ffff7fb4c28 value=0x7ffff7fb003c
+W388 READ mask4a0 addr=0x7ffff7fb4d80 value=0x85ab0
+W388 READ chain4c0 addr=0x7ffff7fb4da0 value=0xf7fb4db8
+W388 READ strtab500 addr=0x7ffff7fb4de0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x6d4bdea62aa6731b
+W388 TERM n=3 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7e65000 rbx=0x7ffff7e65000 r14=0x5555556c01d0 rb_minus_idx=0x2aaaa27ebdd0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7e65356 value=0x48
+W388 READ l_addr addr=0x7ffff7e65000 value=0x7ffff7d57000
+W388 READ l_real28 addr=0x7ffff7e65028 value=0x7ffff7e65000
+W388 READ nbuckets32c addr=0x7ffff7e6532c value=0x209
+W388 READ bitmask338 addr=0x7ffff7e65338 value=0x7ffff7e59038
+W388 READ buckets340 addr=0x7ffff7e65340 value=0x7ffff7e59438
+W388 READ chain348 addr=0x7ffff7e65348 value=0x7ffff7e595ac
+W388 READ mask4a0 addr=0x7ffff7e654a0 value=0xf8f50
+W388 READ chain4c0 addr=0x7ffff7e654c0 value=0xf7e654d8
+W388 READ strtab500 addr=0x7ffff7e65500 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x6d4bdea62aa6731b
+W388 TERM n=4 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7e656e0 rbx=0x7ffff7e656e0 r14=0x5555556c01d0 rb_minus_idx=0x2aaaa27ec4b0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7e65a36 value=0x48
+W388 READ l_addr addr=0x7ffff7e656e0 value=0x7ffff7d4b000
+W388 READ l_real28 addr=0x7ffff7e65708 value=0x7ffff7e656e0
+W388 READ nbuckets32c addr=0x7ffff7e65a0c value=0x25
+W388 READ bitmask338 addr=0x7ffff7e65a18 value=0x7ffff7d54038
+W388 READ buckets340 addr=0x7ffff7e65a20 value=0x7ffff7d54058
+W388 READ chain348 addr=0x7ffff7e65a28 value=0x7ffff7d5404c
+W388 READ mask4a0 addr=0x7ffff7e65b80 value=0x7d78
+W388 READ chain4c0 addr=0x7ffff7e65ba0 value=0xf7e65bb8
+W388 READ strtab500 addr=0x7ffff7e65be0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x6d4bdea62aa6731b
+W388 TERM n=5 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7e65cd0 rbx=0x7ffff7e65cd0 r14=0x5555556c01d0 rb_minus_idx=0x2aaaa27ecaa0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7e66026 value=0x48
+W388 READ l_addr addr=0x7ffff7e65cd0 value=0x7ffff7d28000
+W388 READ l_real28 addr=0x7ffff7e65cf8 value=0x7ffff7e65cd0
+W388 READ nbuckets32c addr=0x7ffff7e65ffc value=0x107
+W388 READ bitmask338 addr=0x7ffff7e66008 value=0x7ffff7d46038
+W388 READ buckets340 addr=0x7ffff7e66010 value=0x7ffff7d46138
+W388 READ chain348 addr=0x7ffff7e66018 value=0x7ffff7d463f8
+W388 READ mask4a0 addr=0x7ffff7e66170 value=0x1cd58
+W388 READ chain4c0 addr=0x7ffff7e66190 value=0xf7e661a8
+W388 READ strtab500 addr=0x7ffff7e661d0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x6d4bdea62aa6731b
+W388 TERM n=6 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7e662c0 rbx=0x7ffff7e662c0 r14=0x5555556c01d0 rb_minus_idx=0x2aaaa27ed090 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7e66616 value=0x48
+W388 READ l_addr addr=0x7ffff7e662c0 value=0x7ffff7c88000
+W388 READ l_real28 addr=0x7ffff7e662e8 value=0x7ffff7e662c0
+W388 READ nbuckets32c addr=0x7ffff7e665ec value=0x407
+W388 READ bitmask338 addr=0x7ffff7e665f8 value=0x7ffff7d18038
+W388 READ buckets340 addr=0x7ffff7e66600 value=0x7ffff7d18438
+W388 READ chain348 addr=0x7ffff7e66608 value=0x7ffff7d18bf0
+W388 READ mask4a0 addr=0x7ffff7e66760 value=0x8b250
+W388 READ chain4c0 addr=0x7ffff7e66780 value=0xf7e66798
+W388 READ strtab500 addr=0x7ffff7e667c0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x6d4bdea62aa6731b
+W388 TERM n=7 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7e669a0 rbx=0x7ffff7e669a0 r14=0x5555556c01d0 rb_minus_idx=0x2aaaa27ed770 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7e66cf6 value=0x48
+W388 READ l_addr addr=0x7ffff7e669a0 value=0x7ffff7c42000
+W388 READ l_real28 addr=0x7ffff7e669c8 value=0x7ffff7e669a0
+W388 READ nbuckets32c addr=0x7ffff7e66ccc value=0xc5
+W388 READ bitmask338 addr=0x7ffff7e66cd8 value=0x7ffff7c82038
+W388 READ buckets340 addr=0x7ffff7e66ce0 value=0x7ffff7c82138
+W388 READ chain348 addr=0x7ffff7e66ce8 value=0x7ffff7c81d08
+W388 READ mask4a0 addr=0x7ffff7e66e40 value=0x3a770
+W388 READ chain4c0 addr=0x7ffff7e66e60 value=0xf7e66e78
+W388 READ strtab500 addr=0x7ffff7e66ea0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x6d4bdea62aa6731b
+W388 TERM n=8 pc=0x7ffff7fd133e off_from_logged_base=0xa33e rax=0x7ffff7c400e0 rbx=0x7ffff7c400e0 r14=0x5555556c01d0 rb_minus_idx=0x2aaaa25c6eb0 returned=False
+W388 TERM_INS => 0x7ffff7fd133e:	testb  $0x4,0x356(%rbx)
+W388 READ flag356 addr=0x7ffff7c40436 value=0x48
+W388 READ l_addr addr=0x7ffff7c400e0 value=0x7ffff7c00000
+W388 READ l_real28 addr=0x7ffff7c40108 value=0x7ffff7c400e0
+W388 READ nbuckets32c addr=0x7ffff7c4040c value=0x107
+W388 READ bitmask338 addr=0x7ffff7c40418 value=0x7ffff7c3a038
+W388 READ buckets340 addr=0x7ffff7c40420 value=0x7ffff7c3a138
+W388 READ chain348 addr=0x7ffff7c40428 value=0x7ffff7c3a0d4
+W388 READ mask4a0 addr=0x7ffff7c40580 value=0x338b0
+W388 READ chain4c0 addr=0x7ffff7c405a0 value=0xf7c405b8
+W388 READ strtab500 addr=0x7ffff7c405e0 value=0x62696c2f7273752f
+W388 READ M addr=0x5555556a0050 value=0x6d4bdea62aa6731b
+
+
+Fatal signal: Segmentation fault
+----- Backtrace -----
+0x4d3574 ???
+0x5cb4f9 ???
+0x5cb68a ???
+0x7f6484e4532f ???
+	./signal/../sysdeps/unix/sysv/linux/x86_64/libc_sigaction.c:0
+0x0 ???
+---------------------
+A fatal error internal to GDB has been detected, further
+debugging is not possible.  GDB will now terminate.
+
+This is a bug, please report it.  For instructions, see:
+<https://www.gnu.org/software/gdb/bugs/>.
+
+GIMP-Error: Plug-in crashed: "file-gif-load"
+(/tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/gimp/3.0/plug-ins/file-gif-load/file-gif-load)
+
+The dying plug-in may have messed up GIMP's internal state. You may want to save your images and restart GIMP to be on the safe side.
+
+batch command experienced an execution error:
+Error: Procedure execution of gimp-file-load failed on invalid input arguments: Procedure 'file-jif-load' returned no return values 
+Stopping at failing batch command [0]: (let* ((img (car (gimp-file-load RUN-NONINTERACTIVE "/tmp/w361-49map-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.jif" "w361-49map-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.jif")))) (gimp-message (number->string (car (gimp-image-get-width img)))))
+/tmp/gimpjif-appimage-w316/squashfs-root/usr/bin/org.gimp.GIMP.Stable: terminated: Terminated
+/tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/gimp/3.0/plug-ins/script-fu/script-fu terminated: Terminated
+
+== INFO ==
+GIMP is now running as a background process. You can quit anytime with Ctrl-C (SIGINT).
+
+If you wanted to quit immediately instead, call GIMP with --quit.
