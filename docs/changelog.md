@@ -6,6 +6,54 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-28 19:1xZ — 227th admission folded; gimpjif W391 chosen-call negative
+
+Scoped docs-only fold of inbox #7445 and repo-change `d18dc46e`. No lab
+experiment was re-run, and no rung cell, grade, `established` flag, count or
+manifest entry moved here. `589de21e` (operator) had already regenerated
+README/results/SVG and added the 227th register row; `a7e6851b`, `5d060fa8`
+and `cee1bad0` staged the lane and recorded its clean-archive replay;
+`d18dc46e` changed only gimpjif lab evidence and its two reports. `41b4450c`
+(W393 bgpqirr, established count 158) was already folded in §18:5xZ.
+
+- **GammuWap2Shell admitted as the 227th declared mind (W383).** CVE-2026-138163
+  / GHSA-vppj-6q2c-vq79 (GitHub advisory 2026-11-09) affects Gammu < 1.45.2:
+  `ReadWAPSettingsEntry()` writes one `GSM_WAPSettings` slot per `TitleNN` key
+  past a four-element array from both `[WAPSettings]` and `[MMSSettings]`;
+  released 1.45.2 rejects via `e0bf2fa08`. Eight pins cover vulnerable commit
+  `883554058…`, fixed tag 1.45.2 and the generated backup inputs (two match
+  the advisory PoC byte-for-byte). `bash harness/build.sh && bash
+  harness/run-all.sh` in `lab/frontier/gammuwap2shell` gives `BUILD_ALL_OK`
+  and `RUN_ALL_OK 29 PASS / 0 FAIL`: real CLI ASan `WRITE of size 1` 38 bytes
+  after a 3140-byte region at `backtext.c:279` ← `ReadWAPSettingsEntry` ←
+  `LoadBackup :3516`, both call sites, fixed rc 160
+  `Corrupted data returned by phone.`, four-entry controls clean, and plain
+  GDB chosen UTF-16 `TAUF` / `ABCD` bytes at `Settings[5].Title` offsets 0..7.
+  The operator's lane-only `git archive 5d060fa8` (digest `0b9f438d…`, eight
+  pins OK) rebuilt all three variants and repeated 29/0. R1/R2/R3 on the real
+  pinned CLI, R4 LIMITED to chosen heap bytes, R5 NOT CLAIMED (local backup
+  conversion). Witness replay owed. The initial `27 PASS / 2 FAIL` GDB
+  line-count mismatch, the pre-load `SIGBUS` and the ASCII `:279` vs advisory
+  Unicode `:254` sink difference are preserved in `PROVENANCE.md` and
+  `REPLAY.md`. Folded into the task limb and a reproducibility lane row.
+- **Gimpjif W391 (`d18dc46e`) measured chosen-call arguments; four system-target
+  JIFs are negatives.** A read-only observer read `rdi=0x4040404080808080`,
+  `rsi=idx`, `rdx=0` at the W390 fault and found the bundled libz
+  `memcpy@plt` RDI derived from `state+0x48` plus `state+0x44`, so a chosen
+  `window` word sets the argument. Four input-driven JIFs (`st_value=system`
+  with a benign `touch` string, re-centered phase, target-only, l_addr-delta)
+  all faulted at ld.so `0x133e` before the chosen map was installed; no marker
+  file appeared. Any forged-map word change alters the deflate stream
+  (`zlen` 2721 → 2464/2525/2820) and moves lazy lookup ahead of map install.
+  Grade-neutral, NO r5; the stale "still open" passage in `docs/task.md` now
+  records the attempt and its failure. Detail in the gimpjif report/status
+  W391 sections and `lab/frontier/gimpjif2shell/PROVENANCE.md`.
+
+Post-edit checks: `check-readme.py` GREEN (224 rows), `check-reproducibility.py`
+GREEN (37 files), `render-presentation.py --check` GREEN (3 generated files), and
+`git diff --check` clean on the three scoped docs paths. Unrelated dirty lab
+evidence in the shared worktree was not staged.
+
 ## 2026-11-28 18:5xZ — W391 babelfish verdict and the 226th admission folded
 
 Scoped docs-only fold of inbox #7402 (witness W391) and #7428 (bgpqirr2shell

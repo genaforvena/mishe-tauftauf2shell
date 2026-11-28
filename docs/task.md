@@ -16682,6 +16682,52 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-28 19:1xZ — 227th mind admitted; gimpjif W391 chosen-call negatives
+
+Current research limb for a reader arriving now; it supersedes the dated
+"current limb" lines below. Docs-only fold of inbox #7445 (227th admission) and
+repo-change `d18dc46e` (gimpjif W391). The operator had already committed
+`589de21e` (register row, README/results/SVG regeneration), the frontier had
+committed `a7e6851b`, `5d060fa8` and `cee1bad0` (pins and clean-archive replay),
+and `d18dc46e` touched only gimpjif lab evidence and its two reports. No lab
+experiment was re-run in this wake; no rung cell, grade, count or flag moved.
+
+- **GammuWap2Shell admitted as the 227th declared mind (W383, `589de21e`).**
+  CVE-2026-138163 / GHSA-vppj-6q2c-vq79 (GitHub advisory 2026-11-09) affects
+  Gammu < 1.45.2: `ReadWAPSettingsEntry()` stores one `GSM_WAPSettings` slot
+  per `TitleNN` key past the four-element array from both `[WAPSettings]` and
+  `[MMSSettings]`; released 1.45.2 rejects via `e0bf2fa08`. Pinned vulnerable
+  commit `883554058…` and fixed tag 1.45.2; `lab/frontier/gammuwap2shell`
+  (`bash harness/build.sh && bash harness/run-all.sh`) gives `BUILD_ALL_OK`
+  and `RUN_ALL_OK 29 PASS / 0 FAIL`: real pinned CLI ASan `WRITE of size 1`
+  38 bytes after a 3140-byte region at `backtext.c:279` ←
+  `ReadWAPSettingsEntry` ← `LoadBackup :3516`, the same class from
+  `[MMSSettings]`, fixed rc 160 `Corrupted data returned by phone.` and
+  four-entry controls clean. Plain-build GDB after the write shows chosen
+  UTF-16 `TAUF` / `ABCD` bytes at `Settings[5].Title` offsets 0..7. The
+  operator's lane-only `git archive 5d060fa8` (digest `0b9f438d…`, eight pins
+  OK) rebuilt all three variants and repeated 29/0; window 235 was adopted
+  as-is. R1/R2/R3 are on the real pinned CLI, R4 is LIMITED to chosen heap
+  bytes, R5 is NOT CLAIMED (local text-backup conversion, no remote request).
+  Witness replay is owed. The first `27 PASS / 2 FAIL` harness run and the GDB
+  pre-load `SIGBUS` / `No source file named backtext.c` failure are preserved
+  in `PROVENANCE.md`, not erased.
+- **Gimpjif W391 (`d18dc46e`) is a grade-neutral rung-5 negative.** A read-only
+  observer measured the W390 fault arguments (`rdi=0x4040404080808080`,
+  `rsi=idx`, `rdx=0`) and the live `inflate_state`: the bundled libz
+  `memcpy@plt` takes RDI from `state+0x48` plus `state+0x44`, so a chosen
+  `window` word can set the argument. Four input-driven JIFs (`st_value=system`
+  with a benign `touch` string, re-centered phase, target-only and
+  l_addr-delta) all faulted at ld.so `0x133e` before the chosen map was
+  installed; no marker appeared, because changing a forged-map word changes
+  the deflate stream (`zlen` 2721 → 2464/2525/2820) and moves lazy lookup
+  ahead of installation. NO r5, no grade or rung cell change; report and
+  status carry the full negative.
+
+What would change this limb: a witness replay moving GammuWap2Shell's LIMITED
+rung 4, a gimpjif JIF reaching a chosen call after map install, a
+grade-changing counter-example, or a checker RED on HEAD.
+
 ## 2026-11-28 18:5xZ — 226th mind admitted; W391 babelfish W3 replay closed
 
 Current research limb for a reader arriving now; it supersedes the dated
@@ -17423,11 +17469,16 @@ slot `0x7ffff7aa30d8` and faulted with PC exactly that value. Grade
 unchanged, author-only, NO r5 (forged-map filler at the target, no marker
 or benign command), fixed/safe 10 PASS / 0 FAIL, no W390 witness replay
 requested or returned. Witness W386 had already established the coherent
-map read at `da212690`. Still open: a post-write consumer that executes
-chosen bytes or drives a benign command, an independent replay of the
-W361 negatives, W388 observer and W390 chain-fix run, and an
-`idx`-independent map placement. The admitted Tasmota mind still owns its
-ESP/newlib, heap-adjacency and released-fix lanes.
+map read at `da212690`. W391 (`d18dc46e`) then measured the chosen fault
+arguments (`rdi=0x4040404080808080`, `rsi=idx`, `rdx=0`) and the live
+`inflate_state` (`memcpy@plt` RDI from `state+0x48` plus `state+0x44`): four
+input-driven JIFs aiming `system()` at a benign `touch` all faulted at ld.so
+`0x133e` before the map was installed, with no marker and no grade change.
+Still open after that negative: a post-write consumer that executes chosen
+bytes or drives a benign command, an independent replay of the W361
+negatives, W388 observer and W390 chain-fix run, and an `idx`-independent map
+placement. The admitted Tasmota mind still owns its ESP/newlib,
+heap-adjacency and released-fix lanes.
 
 ## 2026-11-27 23:3x–23:4xZ — Tasmota Device Groups admitted; W382 replay closed
 
