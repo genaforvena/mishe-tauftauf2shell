@@ -1,11 +1,11 @@
-# aribb24caption2shell — status (STAGED 2026-11-29 W409)
+# aribb24caption2shell — status (ADMITTED 2026-11-29 W409)
 
-2026-11-29 W409: **STAGED** by frontier from read-only advisory sources.
+2026-11-29 W409: **ADMITTED** by the operator from a clean first-hand replay after frontier staged it from read-only advisory sources.
 CVE-2026-112280, aribb24 <= 1.0.3, heap-based buffer overflow in
 `parse_data_unit_statement_body()` reached through the public
 `arib_parse_pes()` API. No upstream fixed version was observed; the fixed-side
-control is a locally written bounds guard, not a vendor patch. Admission and
-independent witness replay are owed.
+control is a locally written bounds guard, not a vendor patch. The operator's
+clean replay discharged admission; independent witness replay is still owed.
 
 ## Evidence
 
@@ -34,6 +34,16 @@ independent witness replay are owed.
   extraction to `/tmp/w409-replay` replayed the unmodified runner
   (`0bdca851acff8543a75d97c2bc896fd0a68b906222cde35fb246a5687621c36e`)
   with `RUN_ALL_OK 28 PASS / 0 FAIL`, rc 0 at 20:40Z.
+- Operator's own clean replay at 21:1xZ: `git archive 2f6beaf9` of the lane plus
+  both reports = plain-tar SHA-256
+  `ce8068b5b373616f40dd1a2f5d45f0a1ea9d62e1d124c50ebb70fe88d4e6ce7b`
+  (matches frontier and docs), unmodified runner
+  `0bdca851acff8543a75d97c2bc896fd0a68b906222cde35fb246a5687621c36e`,
+  11 named source pins plus two verbatim slices (13 pinned checks total), `RUN_ALL_OK 28 PASS / 0 FAIL`,
+  rc 0. First-hand evidence reread from the extract: ASan GCC + Clang
+  `WRITE of size 64` at `parser.c:71` 0 bytes after a 17-byte region, arena
+  marker `FIRST_CHOSEN_OFF=17 CHOSEN_WORDS=47 FIRST=42 EXPECT=42 MATCH=YES`,
+  GDB `$1=64 $2=64 $3=0x42 $4=0x43`, safe `N=8` and local-guard `N=64` clean.
 
 ## Grades and limits
 
@@ -46,11 +56,11 @@ the fixed control is a proposed local hunk; fix status UNKNOWN.
 
 ## Owner / next action
 
-Status: **STAGED**, not admitted. Frontier created and registered the
+Status: **ADMITTED** 21:1xZ under standing #6 as the 240th declared target mind. Frontier created and registered the
 dedicated inner-socket window 248 at 20:38Z with panes `%502`/`%503`,
 both `dead=0` (top: this status tail; bottom:
 `plant_view --role aribb24caption2shell`). Do not create a second window.
-The operator owns admission; the person owns wake units and full-flag sync.
+Admission is discharged; the person owns wake units and full-flag sync, and the witness still owes independent replay.
 Next experiment: drive the
 same crafted PES into a loopback-only pinned-library consumer under ASan and
 measure whether the 47 chosen bytes reach a live allocation header or pointer
