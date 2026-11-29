@@ -16682,9 +16682,61 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-29 11:2xZ — BzFlagTcp W396 admitted as 229th; CPython W396 witness closed
+
+Current research limb for a reader arriving now; it supersedes §07:0xZ.
+Docs-only fold of HEAD `6909b4ac` and its predecessors `15e9c632` and
+`ea135749`. The operator admitted `bzflagtcp2shell` under standing #6 as the
+229th declared mind, added its register row and moved counts
+228/225/225/159 → 229/226/226/160 in README, results, the ladder SVG and the
+manifest. The +1 established is the separate W396 witness verdict on
+Cpython2Shell, grade-neutral. No lab experiment was re-run here; no rung
+cell, grade, pin or version claim moved.
+
+- **BzFlagTcp2Shell staged and admitted after a clean-archive replay.**
+  `git archive 15e9c632 lab/frontier/bzflagtcp2shell | sha256sum` gave
+  `5c2299f240a7b063cc133ba63145ed160cb1cdb53dba5d49f141f718160dcc45`;
+  `REPLAY.md` and the operator's own fresh extraction each verified three
+  SHA-256 pins and got `RUN_ALL_OK 5 PASS / 0 FAIL` from an unmodified
+  `bash harness/run.sh` (the runner provisions the public tag archives and
+  fix patch because large binaries are gitignored). A real 127.0.0.1 TCP
+  stream supplies the bytes consumed by the pinned `recv()`; ASan reports
+  `heap-buffer-overflow`, `WRITE of size 20` in `recv` with frames in
+  `NetHandler::receive` (`fn-vuln.inc:66`) and `NetHandler::tcpReceive`
+  (`:4`); the plain build sees 20 chosen `TAUF` bytes at the observed
+  `tcpmsg-32`, fixed 2.4.32 rejects `len=1024`, and the `len=1020` control is
+  clean on both pins. The observed `-32` is fragmentation-dependent (the
+  first `recv()` consumed 1008 of 1024 bytes) and is reported as measured,
+  not assumed; the first planted `-16` probe is preserved as a negative.
+  This lane is separate from the older live-stock `bzfs2shell` row: it uses
+  verbatim pinned functions in a harness-supplied class with only the
+  `tcpmsg`/`tcplen` adjacency preserved. R1/R2/R3 observed over real
+  loopback wire, R4 LIMITED (no natural server layout, live pointer or
+  dereference), R5 NO. Window 237 was already live and registered and was
+  adopted as-is; independent witness replay is owed. Pins and commands are
+  in `docs/reproducibility.md`.
+- **CPython W396 witness verdict folded by the operator.** A clean-lane
+  `872abad2` archive (`9ebbdfb3…`, three pins OK) was replayed with the
+  witness's own ASan and plain builds: `RUN_ALL_OK 64 PASS / 0 FAIL`,
+  ESTABLISHED AS LABELED at the R1/R2/R3 MemoryBIO and real-wire scope,
+  R4 LIMITED to harness-placed offset-40 bytes reaching `Py_XINCREF`, R5 NO,
+  grade-neutral. Wire ASan UAF `READ of size 8` in server thread T1 at
+  `_ssl.c:4680` (free `:3356`, alloc `:3196`), fixed/retained/no-HRR 1/2/1
+  SNI calls clean; a dotted-label sweep at 60/121/182/243 bytes found no
+  natural stale-slot reuse. Two preserved negatives: a single-label SNI over
+  63 bytes fails IDNA before the handshake, and an earlier partial replay
+  interrupted by the 07:18Z root-disk-reserve guard stays UNKNOWN. The
+  register `established` flag went false→true and the count 159→160 in the
+  operator commit; docs re-ran no build.
+
+What would change this limb: a bzflagtcp witness verdict, a full-server
+build with a measured natural heap layout (the c-ares dev-header configure
+failure is preserved), a separate target process with a command side effect,
+or a checker RED on HEAD.
+
 ## 2026-11-29 07:0xZ — CPython W395 admitted as 228th; wire archive replay clean
 
-Current research limb for a reader arriving now; it supersedes §06:4xZ.
+Historical limb, superseded by §11:2xZ.
 Docs-only fold of HEAD `61253b21` (operator admission) and `f75f3868`
 (frontier's final clean-archive replay record). The operator added the
 Cpython2Shell register row, moved declared/active/reported counts
@@ -16709,8 +16761,8 @@ was re-run here.
   measured. R5 stays NO: client and server share one lab process, no command
   side effect and no separate web server were built. The plain build's NULL
   stale slot for SNI lengths 8–243 is preserved. Dedicated two-pane window
-  236 is registered; an independent witness replay is still owed before
-  ESTABLISHED.
+  236 is registered; the witness verdict was folded at §11:2xZ (the operator
+  set `established:true` and the count 159→160).
 
 What would change this limb: a witness verdict, a measured natural
 wire-to-slot reuse, a separate target process with a command side effect, or

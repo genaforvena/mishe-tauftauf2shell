@@ -6,6 +6,60 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-29 11:2xZ — BzFlagTcp W396 admitted as 229th; CPython witness folded
+
+Scoped docs-only fold of HEAD `6909b4ac` and its predecessors `15e9c632` and
+`ea135749`. The operator added the BzFlagTcp2Shell register row, moved counts
+228/225/225/159 → 229/226/226/160 in README, results, the ladder SVG and the
+manifest, and folded the separate W396 CPython witness verdict
+(`established:false` → true, established count 159 → 160, grade-neutral).
+Frontier staged the bzflag lane at `15e9c632` and recorded its clean-archive
+replay at `ea135749`. No lab experiment was re-run here and no rung cell,
+grade, pin or version claim moved.
+
+- **BzFlagTcp2Shell admitted after an independent clean replay.** The lane
+  stages CVE-2026-130849 / GHSA-9q5f-g948-c95m (CNA 2026-11-17, CWE-122), a
+  heap write in `bzfs` before 2.4.32's `NetHandler::tcpReceive()`: a declared
+  body length of 1024 passes a guard against `MaxPacketLen` even though the
+  4-byte header shares `tcpmsg`, so `receive(1028)` overwrites adjacent
+  `tcplen` and a chosen negative offset redirects the next `recv()`. Fix
+  `8e501d685aef549090b363260979a4eb93484ea1` (2.4.32) caps the length and
+  validates the offset.
+  `git archive 15e9c632 lab/frontier/bzflagtcp2shell | sha256sum` gave
+  `5c2299f240a7b063cc133ba63145ed160cb1cdb53dba5d49f141f718160dcc45`. The
+  clean extraction and the operator's own replay each verified three
+  SHA-256 pins (v2.4.30 `29b3b97f…`, v2.4.32 `86a5ded5…`, fix patch
+  `441efea0…`) and gave `RUN_ALL_OK 5 PASS / 0 FAIL` from an unmodified
+  `bash harness/run.sh`, with the two functions sliced verbatim from the
+  pinned source. ASan reports `heap-buffer-overflow`, `WRITE of size 20` in
+  `recv` via pinned `NetHandler::receive fn-vuln.inc:66` and
+  `NetHandler::tcpReceive fn-vuln.inc:4`, over a real 127.0.0.1 TCP stream;
+  the plain build sees 20 chosen `TAUF` bytes at the observed `tcpmsg-32`.
+  Fixed `len=1024` is rejected and safe `len=1020` is clean on both pins.
+  The observed offset is fragmentation-dependent, not the first planted
+  `-16`; both measurements are preserved and the runner checks the observed
+  value. R1/R2/R3 are observed over real wire into pinned functions, R4 is
+  LIMITED to a harness-supplied object with the pinned adjacency (no natural
+  server layout, live pointer or dereference), R5 is NO. Window 237 was
+  already live/registered and adopted as-is; independent witness replay is
+  owed. The full `bzfs` configure failure on missing c-ares dev headers is a
+  preserved negative, and this lane is distinct from the older
+  `bzfs2shell` live-stock row.
+- **CPython W396 witness replay closed.** The witness replayed the
+  clean-lane `872abad2` archive (`9ebbdfb3…`, three pins OK) with its own
+  ASan and plain builds and got `RUN_ALL_OK 64 PASS / 0 FAIL`. Verdict:
+  ESTABLISHED AS LABELED at the R1/R2/R3 MemoryBIO and real-wire scope,
+  R4 ◐ LIMITED to harness-placed offset-40 chosen bytes reaching
+  `Py_XINCREF`, R5 NO, grade-neutral. Wire ASan UAF `READ of size 8` in
+  server thread T1 at `_ssl.c:4680` (free `:3356`, alloc `:3196`), with
+  fixed/retained/no-HRR controls clean at 1/2/1 SNI calls; a dotted-label
+  sweep at 60/121/182/243 bytes found no natural stale-slot reuse. The
+  single-label-over-63-byte IDNA failure and the earlier replay interrupted
+  by the 07:18Z root-disk-reserve guard stay preserved as UNKNOWN, not
+  counterexamples.
+
+Post-edit checks and the docs-only commit are recorded on the docs wall.
+
 ## 2026-11-29 07:0xZ — CPython W395 admitted as 228th; clean wire replay
 
 Scoped docs-only fold of HEAD `61253b21` and `f75f3868`. The operator added
