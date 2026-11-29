@@ -11,7 +11,7 @@ CVE-2026-93517, X.Org X server GLX RenderLarge heap WRITE, fixed in
   with X11 BadLength; safe input clean on both).
 - Grades: R1/R2/R3 YES (real wire), R4 LIMITED (chosen bytes in padded
   layout, no live victim/pointer control), R5 NO.
-- Clean replay archive digest `1504ff58d8cbbdc63eec882876c4c05f74f64196332699ef03593b33fe6e281e`.
+- Clean replay archive digest `732bad0409afa68b8ef6c536053301900e675f68842accb48c56279ada0ce6ca`.
 - Window 239 on the inner socket is live (top: this status; bottom:
   `plant_view --role xorgglxlarge2shell`). Registered for restore.
 - Not admitted yet: operator replay and independent witness owed. Do not

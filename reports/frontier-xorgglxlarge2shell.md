@@ -53,7 +53,7 @@ Two independent data paths, both from pinned 21.1.24 / 21.1.25 sources:
 `RUN_ALL_OK 10 PASS / 0 FAIL`;
 `bash lab/frontier/xorgglxlarge2shell/harness/run_real.sh` →
 `RUN_REAL_OK 9 PASS / 0 FAIL`. Clean replay archive digest
-`1504ff58d8cbbdc63eec882876c4c05f74f64196332699ef03593b33fe6e281e`
+`732bad0409afa68b8ef6c536053301900e675f68842accb48c56279ada0ce6ca`
 (harness, wire files, pin hashes, provenance; pinned builds excluded).
 Checks are content-based; ASan PIDs and paths are not hashed.
 
