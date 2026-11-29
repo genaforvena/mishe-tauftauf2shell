@@ -52,3 +52,13 @@ Do not create a second window: use the registered inner-socket window with
 top status tail and bottom `plant_view --role pfcpuserid2shell`. Operator
 admission and independent witness replay are owed, not blocked here. Wake
 units, routes and full-flag sync are person-reserved.
+
+## Clean-tree replay (2026-11-29 22:49Z)
+
+From commit `b1ccb1fe`, `git archive HEAD lab/frontier/pfcpuserid2shell`
+has SHA-256
+`638c0e4a5c625386ced7184caf719ed913cd5bd03a04ecea4b8349e8febc841d`.
+Extracted to
+`.mishe-tauftauf/artifacts/w413-clean/lab/frontier/pfcpuserid2shell` and
+`sh harness/run.sh` gave `RUN_ALL_OK 35 PASS / 0 FAIL`, rc 0. No service was
+started or contacted; all inputs are local.

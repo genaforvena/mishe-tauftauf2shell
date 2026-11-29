@@ -114,3 +114,11 @@ than `std::istringstream`, then sweep the chosen bytes across the
 `std::string` internal pointer slots to see whether a live control target is
 reachable. Keep R4 LIMITED and R5 NO until a chosen pointer or command side
 effect is observed. No off-loopback probing.
+
+## Clean-tree replay
+
+From commit `b1ccb1fe`, `git archive HEAD lab/frontier/pfcpuserid2shell`
+has SHA-256
+`638c0e4a5c625386ced7184caf719ed913cd5bd03a04ecea4b8349e8febc841d`; the
+extracted snapshot replayed `RUN_ALL_OK 35 PASS / 0 FAIL` in
+`.mishe-tauftauf/artifacts/w413-clean/`.
