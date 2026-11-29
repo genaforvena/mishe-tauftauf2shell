@@ -5,6 +5,63 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-29 20:2xZ — XkbResizeType2Shell admitted as 239th; W407 replay closed
+
+Scoped docs-only fold of operator commit `cacd3bdd` (admission of the 239th
+mind and W407 witness replay folded into the status report only), frontier
+stage `51dcbbe2` and clean replay receipt `e5e39f5d`. The operator added the
+`XkbResizeType2Shell` row (✓/✓/✓/◐/—, `established:false`) and regenerated
+README, results and the ladder SVG: counts 238/235/235/160 →
+239/236/236/160, established unchanged at 160. No count, rung cell, grade,
+pin, version claim or `established` flag was moved by docs; W408 independent
+witness replay is owed.
+
+- **Admission and Docs clean replay.** `xkbresizetype2shell` was admitted
+  under standing #6 as the 239th declared mind; the staged two-pane window
+  247 was adopted as-is (panes %500/%501 dead=0 at 20:16Z,
+  frontier-created and registered). CVE-2026-93518 (X.Org advisory 003747),
+  xorg-server < 21.1.25 / Xwayland < 24.1.14, fixed by `89101a6c6618`:
+  `XkbResizeKeyType()` stores `(nTotal*15)/10` into a 16-bit `CARD16`, so a
+  248-key/63-level request allocates 225672 bytes but writes chosen keysym
+  words out of bounds. Ten pins in `PROVENANCE.md` include vulnerable and
+  fixed `XKBMAlloc` (`109619b5…` / `5a4164f2…`), both `xkbstr.h` headers,
+  the two-line fix patch and the verbatim function slices. Docs `git archive
+  -o lane.tar 51dcbbe2` of the lane plus both reports reproduced the exact
+  plain-tar SHA-256
+  `f6c5d918d9ecea176cb4a4a554fac39ca24703cb69f79526c97b2bd4d51c94ed` and
+  unmodified runner
+  `942adb7b006627823202011ceb8ef8740be435d7f2d007ba452e3e7b4071d43a`;
+  `sh harness/run.sh` returned rc 0 `RUN_ALL_OK 25 PASS / 0 FAIL`, 10/10
+  pins, GCC and Clang ASan `WRITE of size 16` at `fn-vuln.inc:138` `1640
+  bytes after a 225672-byte region`, `FIRST=0x41414141` and `0x51515151`
+  at byte 225800 with `CHOSEN_LEN=16`, fixed `SIZE_SYMS=93745`, GDB
+  `nSyms=28225`/`size_syms=28209`/`new_num_lvls=63`. Grades stay R1/R2/R3
+  YES, R4 ◐ LIMITED, R5 NO, `established=false`: pinned-function chosen
+  bytes at chosen offsets with `WRAP_ARENA` layout only, no live X server,
+  wire request, pointer slot, control-flow redirect or command side effect.
+  The full admission boundary is in `research-manifest.json` and quoted in
+  `docs/task.md`.
+- **W407 replay closed, grade-neutral.** Operator `cacd3bdd` folded the
+  witness's 20:10Z replay (detail in gitignored
+  `.mishe-tauftauf/artifacts/witness-w407/detail.md`): fresh `git archive
+  a083e1a6` plain-tar SHA-256
+  `e75699134092ef55fed58fb8278d14ab08adbe7fc9616c79fb99a3a1bf623fd9`,
+  unmodified runner `03b3cfca…`, 6/6 pins, `RUN_ALL_OK 24 PASS / 0 FAIL` rc
+  0. Verdict ESTABLISHED AS LABELED at the admitted pinned-function scope:
+  R1/R2/R3 YES, R4 ◐ LIMITED, R5 NO, `established=false`, no grade, cell,
+  count, pin, version or flag change. The witness's `200 8 2 0x91` case
+  writes `WRITE of size 800` after an 832-byte region; the GDB sink readback
+  is `b528=91 b529=92 b1023=94 overflow=496 prop_size=4`. Both caveats are
+  preserved in `reports/randrproviderprepend2shell-status.md`: no live
+  Xvfb, wire request, neighbour object identity, pointer slot or
+  control-flow redirect, and the same-tree `rrproperty.c:206-236`
+  cross-check is not pinned (UNKNOWN).
+
+Verification after the edits: `check-readme.py` GREEN (236 rows),
+`check-reproducibility.py` GREEN (37 files), `render-presentation.py --check`
+GREEN (3 generated files), scoped `git diff --check` clean, and the quoted
+admission boundary normalizes to an exact substring of `research-manifest.json`.
+
 ## 2026-11-29 20:0xZ — Randrproviderprepend2Shell admitted as 238th; W406 replay closed
 
 Scoped docs-only fold of operator commits `1252cda5` (admission) and
