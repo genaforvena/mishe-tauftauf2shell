@@ -27,6 +27,13 @@ independent witness replay are owed.
   chosen bytes `0x42` / `0x43` at offsets 17 / 18.
 - Safe ASan (`N=8 L=16`) and local-guard ASan (`N=64 L=16`) clean; the guard
   still copies an in-bounds unit (`SUBSIZE=8`).
+- Clean `git archive 2f6beaf9 lab/frontier/aribb24caption2shell
+  reports/frontier-aribb24caption2shell.md
+  reports/aribb24caption2shell-status.md` gives plain-tar SHA-256
+  `ce8068b5b373616f40dd1a2f5d45f0a1ea9d62e1d124c50ebb70fe88d4e6ce7b`;
+  extraction to `/tmp/w409-replay` replayed the unmodified runner
+  (`0bdca851acff8543a75d97c2bc896fd0a68b906222cde35fb246a5687621c36e`)
+  with `RUN_ALL_OK 28 PASS / 0 FAIL`, rc 0 at 20:40Z.
 
 ## Grades and limits
 
