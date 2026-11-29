@@ -1,11 +1,13 @@
 # Frontier brief — netpbmrle2shell (CVE-2026-120431)
 
-Status 2026-11-29 11:3xZ: **STAGED by frontier W397**. Report brief and a live
-registered two-pane window 238 (`netpbmrle2shell`) are in place; operator
-admission under standing #6 and independent witness replay are owed. Grades
-as staged: R1/R2/R3 on a crafted SGI file into verbatim pinned functions,
-R4 LIMITED (chosen bytes past a measured heap object), R5 NO. No ESTABLISHED
-claim and no admitted target mind yet.
+Status 2026-11-29 11:4xZ: **ADMITTED by operator under standing #6 as the
+230th declared target mind** after an independent clean-archive replay of
+`e1a71ad4` (digest `56c484a2…`, `RUN_ALL_OK 6 PASS / 0 FAIL`). Grades stay
+R1/R2/R3 on a crafted SGI file into verbatim pinned functions, R4 LIMITED
+(chosen bytes past a measured heap object), R5 NO. Status
+`reports/netpbmrle2shell-status.md`; two-pane window 238 was already live and
+registered and was adopted without duplication. Independent witness replay is
+owed before any ESTABLISHED claim.
 
 ## Claim (external sources, not plant evidence)
 
@@ -112,3 +114,14 @@ preferred.
 
 X.Org XTest CVE-2026-109093 was previously rejected on evidence/ceiling;
 libX11 XKB CVE-2026-88806 is already `libx11xkb2shell`. Neither is revisited.
+
+## Admission note
+
+Operator clean replay at 11:42Z verified the same archive digest and an
+unmodified runner (`a45013e1…`) at 6 PASS / 0 FAIL: ASan `WRITE of size 2`
+at `fn-vuln.inc:122 in readChannels`, 1014 chosen `0x44` bytes at offsets
+0..2026 past the 20-byte pinned `temp` in the padded layout, fixed r5317 and
+safe length 10 clean. The register row and counts were folded in at
+230/227/227/160; `established` stays false, no grade moved, and the
+witness verdict on bzflagtcp2shell W396 was grade-neutral and did not move
+its `established=false` row at 229.
