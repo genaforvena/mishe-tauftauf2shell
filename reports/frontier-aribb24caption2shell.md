@@ -5,9 +5,10 @@ parser (`src/parser.c`) reached through the public `arib_parse_pes()` API,
 ASan under GCC and Clang, a chosen-byte arena observation, safe and fixed
 controls and a GDB sink readback. `sh
 lab/frontier/aribb24caption2shell/harness/run.sh` → `RUN_ALL_OK 28 PASS /
-0 FAIL`, 13 pins and two verbatim slices. Grades R1/R2/R3 YES (real-parser
+0 FAIL`, 11 named source pins and two verbatim slices (13 pinned checks
+total). Grades R1/R2/R3 YES (real-parser
 scope), R4 LIMITED, R5 NO. No upstream fixed version was observed; admission
-and independent witness replay are owed.
+and independent witness replay are closed as of W409 (replay grade-neutral).
 
 ## Claim (external sources, not plant evidence)
 
