@@ -430,3 +430,20 @@ was real and the shipped harness picks a safe offset at c420. Replay request
 
 Ceiling unchanged: `setarch -R` ASLR-off, object address derived per parent
 environment, marker conditional on a shell-safe derived name.
+
+## Claim provenance update (2026-11-29, operator advisory intake)
+
+The admission claim's CVE record changed after this lane was staged.
+`https://cveawg.mitre.org/api/cve/CVE-2026-121997` now reports `state:
+REJECTED`, `dateRejected: 2026-11-23T17:25:16.715Z`, reason: "Red Hat Product
+Security has come to the conclusion that this CVE is not needed. After
+discussion with engineering and upstream, these issues are not considered
+security vulnerabilities." The HIGH 8.1 / CWE-122 figures in the Claim line
+are the historical published values, not a current security designation;
+neither the CVE nor GHSA-jq36-9pw3-8r4v should be cited as a live advisory.
+This moves no rung, cell, pin, hash, `established` flag or witness verdict:
+those rest on the pinned `633ae02` source pair and the observed bytes above,
+not on the CNA's designation. The `thread_db` overwrite and `qGetTLSAddr` RIP
+chain stay unverified claims. No replacement CVE for this sink was found on
+the 2026-11-29 advisory read; the fix remains a posted, unmerged patch, so
+the fixed version stays UNKNOWN.
