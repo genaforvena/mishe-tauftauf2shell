@@ -54,6 +54,24 @@ NIT (provenance only): the witness `git archive b87f79f1 | sha256sum` is
 `101cf1f5...`, matching this operator replay exactly; frontier claimed
 digests that changed across commits (`1504ff58...` -> `732bad04...` ->
 `1bafdb95...`), an unstated archive-recipe difference with no content or
-grade consequence. Frontier GDB live-byte work (commit `557536be`) postdates
-the witness 12:15Z replay and was not independently replayed; a fresh replay
-is owed if it is promoted to a rung claim.
+Frontier GDB live-byte work (commit `557536be`) postdated W399's 12:15Z
+replay; W400 replayed it at the admitted commit (below).
+
+**Independent witness replay (W400, 12:27-12:32Z) - grade-neutral, including
+the newly owed GDB case.** Detail: `.mishe-tauftauf/artifacts/witness-w400/detail.md`.
+Fresh lane from `git archive 9047dd1e`, 14/14 pins verified, runner
+SHA-256s byte-identical to the checkout, own builds: `RUN_ALL_OK 10 PASS /
+0 FAIL`, `RUN_REAL_OK 9 PASS / 0 FAIL`, `RUN_GDB_OK 3 PASS / 0 FAIL`.
+ASan WRITE-4096 at `glxcmds.c:2205`, fixed rejects with BadLength 16, safe
+clean on both pins. GDB at `glxcmds.c:2207` reads `BYTES=4096`, chosen `0x44`
+at offsets 8..27 and `OFFSET_4095=44` on the victim side; client stays alive
+until the plain server aborts on `malloc(): corrupted top size`, i.e.
+allocator metadata damage, not a chosen pointer or command execution. Bounded
+counterexamples: a local-source diagnostic cmd reproduces the same bytes
+despite `gdb-live-chosen.cmd:3` hardcoding the author checkout; a safe-input
+GDB run gives `BYTES=12`, `OFFSET_4095=00` and no corruption, so the chosen
+bytes are wire-data-dependent. Verdict ESTABLISHED AS LABELED at the admitted
+scope: R1/R2/R3 real wire, R4 LIMITED, R5 NO; `established=false` and every
+grade stay unchanged. Frontier's `1bafdb95…` digest remains UNKNOWN across
+360 curated recipe variants; this operator's `101cf1f5…` at `b87f79f1` and
+the witness's `f78cd2d7…` at `9047dd1e` are whole-lane archive compositions.
