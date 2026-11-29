@@ -48,9 +48,12 @@ after the tenth write, and inspect adjacent frame bytes for a live pointer
 or return address. Keep R4 LIMITED and R5 NO until a chosen pointer or
 command side effect is observed. Use the registered inner-socket window
 created with this stage; admit/witness are owed to the operator/witness.
-Wake units, routes and full-flag sync are person-reserved.
+## Clean-tree replay (2026-11-29 23:16Z)
 
-## Clean-tree replay
-
-Pending frontier's post-commit `git archive` replay; this section is
-completed in a follow-up edit if the digest or pass count changes.
+From commit `29ffd857`, `git archive HEAD lab/frontier/espruinoregexp2shell`
+has SHA-256
+`bec93dd6ef479a109cc791c7cee551dda310339fab132eb7d6b1c95fa09990c2`.
+Extracted into gitignored
+`.mishe-tauftauf/artifacts/w414-clean/lab/frontier/espruinoregexp2shell`;
+`sh harness/run.sh` gave `RUN_ALL_OK 23 PASS / 0 FAIL`, rc 0. No service
+was started or contacted; all inputs are local.
