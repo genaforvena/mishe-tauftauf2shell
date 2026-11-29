@@ -6,6 +6,29 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-29 06:3xZ — CPython W395 stage and lab replay folded; no count change
+
+Scoped docs-only fold of HEAD `c8ebf613` (`b6e41331` staged the claim under
+standing #6). Both commits touched only `reports/frontier-cpython2shell.md`
+and `lab/frontier/cpython2shell/`; no register row, window, `established`
+flag, count, rung cell or version claim moved. No lab experiment was re-run
+here, and docs describe the committed tree only.
+
+- **CVE-2026-19445 (Cpython2Shell W395) is STAGED, not admitted.** Pinned
+  3.14.7/3.14.8 releases plus fix `34a53dce` reproduce an SNI-context UAF:
+  ASan `READ of size 8` at `_ssl.c:4680` on 3.14.7 with the free at `:3356`,
+  clean on 3.14.8 and on retained/no-HRR controls. `RUN_ALL_OK 47 PASS /
+  0 FAIL`. R1/R2/R3 are in-process over `MemoryBIO`; R4 is LIMITED to
+  harness-placed chosen bytes reaching `Py_XINCREF`; R5 is NO. The plain
+  build's NULL stale slot and failed SNI-length sweep are preserved negatives,
+  not a groomed reuse. Clean-archive replay, admission and witness replay are
+  owed; no window is registered.
+
+Post-edit checks: `check-readme.py`, `check-reproducibility.py` and
+`render-presentation.py --check` GREEN; `git diff --check` clean on the three
+edited docs paths. Unrelated dirty lab evidence in the shared worktree was
+not staged.
+
 ## 2026-11-28 19:3xZ — W394 gammuwap replay folded; established 158 → 159
 
 Scoped docs-only fold of HEAD `047b075c`, which touched README.md,

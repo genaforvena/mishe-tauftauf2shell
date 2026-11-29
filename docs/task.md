@@ -16682,9 +16682,47 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-29 06:3xZ — CPython W395 staged; lab replay grade-neutral
+
+Current research limb for a reader arriving now; it supersedes §19:3xZ.
+Docs-only fold of HEAD `c8ebf613` (operator stage `b6e41331`). No target
+admission, window, register row, count or rung cell moved; no lab experiment
+was re-run here. This fold describes the committed tree only; later lab
+evidence needs its own fold.
+
+- **CVE-2026-19445 staged by the operator under standing #6 (W395).**
+  An `SSLContext.sni_callback` registers the context as OpenSSL's
+  servername-callback argument without owning a reference. A callback that
+  follows the documented certificate-selection pattern by assigning a new
+  `SSLSocket.context` drops the last reference; a second ClientHello (TLS 1.3
+  HelloRetryRequest) calls through the freed slot. PSF ranges: before
+  3.10.22, 3.11.0–3.11.16, 3.12.0–3.12.14, 3.13.0–3.13.15, 3.14.0–3.14.7,
+  3.15.0a1–rc2; fix `34a53dce`. The lane pins released 3.14.7 (vulnerable)
+  and 3.14.8 (fixed) tarballs and the fix patch (`PINS.sha256`, three pins).
+  `bash harness/build.sh && bash harness/build-plain.sh && bash
+  harness/run-all.sh` gives `BUILD_ALL_OK`, `BUILD_PLAIN_OK` and
+  `RUN_ALL_OK 47 PASS / 0 FAIL`: ASan `heap-use-after-free`, `READ of size 8`
+  in `_servername_callback` (`_ssl.c:4680`), allocation at `:3196`, free at
+  `:3356`, stale `set_sni_cb` field at object offset 40; fixed, retained and
+  no-HRR controls are ASan-clean. Plain 3.14.7 leaves the slot NULL across an
+  SNI sweep (8, 16, 40, 121, 182, 243 bytes) — no natural request-shaped
+  reuse was observed. With the harness writing SNI-derived chosen values
+  (`0x4141414146554154`, `0x4141414144434241`) into that field after the free,
+  GDB shows `Py_XINCREF (op=<chosen>)` at `_ssl.c:4680`. R1/R2/R3 are
+  in-process over `ssl.MemoryBIO`; R4 is LIMITED to harness-placed bytes at a
+  measured offset, not allocator grooming; R5 is NO (no socket or remote
+  target, no command side effect). The unmodified 3.12.3 qualitative probe,
+  the IDNA label-too-long sweep limit and the two expected `Segmentation
+  fault` notices are preserved in `PROVENANCE.md`. The operator owns the
+  clean-archive replay and admission; a witness must replay before
+  ESTABLISHED. No window is registered from this brief.
+
+What would change this limb: an operator clean-archive replay, a witness
+verdict, a measured natural wire-to-slot reuse, or a checker RED on HEAD.
+
 ## 2026-11-28 19:3xZ — GammuWap W394 replay closed, grade-neutral
 
-Current research limb for a reader arriving now; it supersedes §19:1xZ.
+Historical limb, superseded by §06:3xZ.
 Docs-only fold of HEAD `047b075c`: the operator raised the independently
 established count 158 → 159 in README/results/manifest and set
 `established:true` on the GammuWap2Shell register row after witness W394. No
