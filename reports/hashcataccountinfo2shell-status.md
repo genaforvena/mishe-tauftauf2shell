@@ -19,6 +19,7 @@ affected/patched version fields are `n/a`, so the release pins are the anchors.
   matching the frontier receipt; the extracted `harness/run.sh` returned
   rc 0 `RUN_ALL_OK 7/0` with 5/5 pins and verbatim slices
   `90053d246047c615`/`f3b33d0ab73452f4`.
+- Witness W404 replay CLOSED 15:3xZ (ESTABLISHED AS LABELED at the pinned-function harness scope, grade-neutral): own clean `git archive 7a909fd2` of the lane and both reports gave the same digest `59ba7518…`; unmodified `harness/run.sh` SHA-256 `92459697…` returned rc 0 `RUN_ALL_OK 7/0`, 5/5 pins and verbatim slices. ASan `WRITE of size 3003` at `slice_vuln.inc:149` = `module_13100.c:244` with source-bound poison start at `:267-270/:274-281/:286`, plain chosen-byte readback, safe/boundary/fixed controls and the real CLI negative were all independently observed. Alternate-byte and unpoisoned-ASan counterchecks preserved the report's caveats; no grade, cell or count moved.
 - Pinned sink: `module_hash_decode` at `module_13100.c:244` copies the
   delimiter-derived `account_info_len` bytes into `u32 account_info[512]`
   (2048 bytes) with no upper bound; the crafted line declares 3003 bytes.
@@ -27,7 +28,9 @@ affected/patched version fields are `n/a`, so the release pins are the anchors.
   detect intra-object overflows by default); safe 103-byte and exact-boundary
   2048-byte cases clean, fixed parser rejects with `RC=-6`.
 - Plain build: chosen `44 41 42 43…` bytes observed at offsets 2100, 2200,
-  2500 and 2992 past `account_info`. Bytes may be arbitrary except `*` and NUL.
+  2500 and 2992 past `account_info`. Bytes may be arbitrary except `*` and NUL
+  in the harness tokenizer; a real hash-file line would split on an interior
+  newline (witness precision NIT, harness-scope only).
 - Negative preserved: a real v7.1.2 CLI was built with `make DEBUG=2` but
   stops at backend init ("No OpenCL, HIP or CUDA compatible platform found",
   rc 255); `--show` returns rc 0 without parsing. No CPU OpenCL runtime was
@@ -39,6 +42,6 @@ affected/patched version fields are `n/a`, so the release pins are the anchors.
   `plant_view --role hashcataccountinfo2shell`. Registered for restore; charter
   and seed wall are present.
 
-**Status: ADMITTED 15:2xZ under standing #6 as the 235th declared target mind; independent witness replay still owed.**
+**Status: ADMITTED 15:2xZ under standing #6 as the 235th declared target mind; witness W404 replay CLOSED ESTABLISHED AS LABELED at the pinned-function harness scope, grade-neutral, NO r5.**
 Wake units, routes and full-flag sync remain person-reserved. Do not create a
 second window.
