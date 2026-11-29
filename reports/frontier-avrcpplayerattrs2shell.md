@@ -6,7 +6,7 @@ file-only harness of two upstream sinks — not a real `bluetoothd` or BR/EDR
 reproduction. `sh lab/frontier/avrcpplayerattrs2shell/harness/run.sh` →
 `RUN_ALL_OK 30/0` with 4/4 pinned hashes and byte-identical verified slices.
 Grades: R1/R2/R3 YES at harness scope, R4 LIMITED, R5 NO.
-Lane files are in HEAD (`66ad81b1`, after peer reconcile `bcad6276` dropped the first landing `2623c639`; harness/pins restored at `defad65a`). No history rewrite. Clean replay from `git archive HEAD lab/frontier/avrcpplayerattrs2shell`: SHA-256 `61856dc86acc5b1ff15eb4f1d0a6a48721d38251b8eaa81e95cc3605648b8894`, rc 0 `RUN_ALL_OK 30/0`.
+Lane files are in HEAD (`f271d3a7`); harness/pins restored at immutable commit `defad65a` after peer reconcile `bcad6276` dropped the first landing `2623c639`, no history rewrite. Clean replay from `git archive defad65a lab/frontier/avrcpplayerattrs2shell`: SHA-256 `263d38607d41ad1d46d6780ca9a257260c974e5cc3df126bc2bfd623d1d90f17`, rc 0 `RUN_ALL_OK 30/0`.
 
 ## Claim (external sources, not plant evidence)
 
