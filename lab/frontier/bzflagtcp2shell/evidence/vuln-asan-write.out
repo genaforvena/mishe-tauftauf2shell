@@ -1,0 +1,47 @@
+AFTER_R1 r1=1 tcplen=-32
+=================================================================
+==3770749==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x51900000ff60 at pc 0x7ff9cb27b325 bp 0x7ffce826dbe0 sp 0x7ffce826d388
+WRITE of size 20 at 0x51900000ff60 thread T0
+    #0 0x7ff9cb27b324 in recv ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:6722
+    #1 0x64806d0d2820 in recv /usr/include/x86_64-linux-gnu/bits/socket2.h:38
+    #2 0x64806d0d2820 in NetHandler::receive(unsigned long, bool*) harness/fn-vuln.inc:66
+    #3 0x64806d0d2956 in NetHandler::tcpReceive() harness/fn-vuln.inc:4
+    #4 0x64806d0d3d25 in main harness/harness.cpp:164
+    #5 0x7ff9caa2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #6 0x7ff9caa2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #7 0x64806d0d2604 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/bzflagtcp2shell/harness/h-vuln-asan+0x2604) (BuildId: 769eeceedfff939ff536f79f091ae3aa459073d3)
+
+Address 0x51900000ff60 is a wild pointer inside of access range of size 0x000000000014.
+SUMMARY: AddressSanitizer: heap-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:6722 in recv
+Shadow bytes around the buggy address:
+  0x51900000fc80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x51900000fd00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x51900000fd80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x51900000fe00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x51900000fe80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+=>0x51900000ff00: fa fa fa fa fa fa fa fa fa fa fa fa[fa]fa fa fa
+  0x51900000ff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x519000010000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x519000010080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x519000010100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x519000010180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==3770749==ABORTING

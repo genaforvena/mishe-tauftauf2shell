@@ -1,0 +1,10 @@
+src/
+pins/*.tar.gz
+pins/*.deb
+pins/cares/
+pins/fix-8e501d6.patch
+harness/h-vuln-asan
+harness/h-fixed-asan
+harness/h-vuln-plain
+harness/h-fixed-plain
+harness/__pycache__/
