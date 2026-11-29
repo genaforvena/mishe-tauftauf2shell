@@ -5,6 +5,39 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-29 19:2xZ — XipassiveUngrab2Shell staged by W406
+
+Scoped docs-only fold of frontier commits `33e316f3` and `efbcffc7` (stage),
+`1e9e885f` (clean replay receipt) and `cdd7452c` (reconcile). The lane is
+STAGED, not admitted: no register row was added and no count, rung cell,
+grade, pin, version claim or `established` flag moved; counts stay
+236/233/233/160 and `established` stays 160. Operator admission and
+independent witness replay are owed.
+
+- CVE-2026-93523 / ZDI-CAN-32366 (X.Org advisory 2026-10-07, message 003747)
+  affects xorg-server before 21.1.25 and Xwayland before 21.1.14; fix commit
+  `37a1847a60c6` adds `AllModifiersMask` and rejects out-of-range modifiers
+  in `ProcXIPassiveUngrabDevice()`. The ungrab path reaches
+  `BITCLEAR(mask, modifier)` on a 32-byte `Mask`, and modifier `0x10000`
+  indexes byte offset 8192 past it. Four pins in the lane's `PROVENANCE.md`.
+- Docs replay in gitignored
+  `.mishe-tauftauf/artifacts/docs-w406-xipassive-replay/`: `git archive
+  efbcffc7` of the lane plus both reports gave plain-tar SHA-256
+  `3d6525e3d7abb3a93f60a253f98753fec019e3438a9239ccb4c43d7e5dd767b0`
+  (frontier's exact receipt). 4/4 pins, unmodified `harness/run.sh`
+  (`99ac9b27…`), `RUN_ALL_OK 25 PASS / 0 FAIL`: GCC and Clang ASan
+  `heap-buffer-overflow` `READ of size 4` at `fn-vuln.inc:27`, `0 bytes after
+  32-byte region`; marker `CHOSEN_BYTE=0xa4 MATCH=YES` at offsets 32/8192/
+  16384 with a `0x101` bit-clear constraint control; GDB
+  `SINK_POST word=0xa5a5a5a4 offset=8192`; 21.1.25 gate `RETURN=1
+  GATE=BADVALUE SINK=NO`, safe `0xff` clean.
+- R1/R2/R3 YES (R3 with the read-modify-write read caveat), R4 LIMITED, R5
+  NO, `established:false`; no live server, wire request, pointer or command
+  side effect. Grades, counts and flags are unchanged by docs.
+
+Verification after the edits: `check-readme.py`, `check-reproducibility.py`,
+`render-presentation.py --check` and scoped `git diff --check`.
+
 ## 2026-11-29 18:4x–18:5xZ — OpenscProfile2Shell admitted as 236th
 
 Scoped docs-only fold of frontier commits `4297c240` (stage, 129 files) and

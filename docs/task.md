@@ -16688,9 +16688,67 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-29 19:2xZ — XipassiveUngrab2Shell staged by frontier W406; modifier bit-clear
+
+Current research limb for a reader arriving now; it supersedes §18:4xZ.
+Docs-only fold of frontier commits `33e316f3` and `efbcffc7` (stage of the
+`xipassiveungrab2shell` lane and reports), `1e9e885f` (clean replay receipt)
+and `cdd7452c` (reconcile of origin/main with local main). The lane is
+**STAGED, not admitted**: there is no `research-manifest.json` row and no
+generated-register change. Docs moved no count, rung cell, grade, pin,
+version claim or `established` flag; counts stay 236/233/233/160 and
+`established` stays 160. Operator admission and independent witness replay
+are owed.
+
+- **Claim and pins.** CVE-2026-93523 / ZDI-CAN-32366, from the X.Org advisory
+  of 2026-10-07 (message 003747): `ProcXIPassiveUngrabDevice()` passes client
+  modifiers to `DeletePassiveGrabFromList()` without the grab path's
+  validation, so `DeleteDetailFromMask()` calls
+  `BITCLEAR(mask, modifier)` on an 8-word `Mask` (32 bytes). A modifier of
+  `0x10000` selects word 2048, byte offset 8192 past the object. Fixed in
+  xorg-server 21.1.25 / Xwayland 24.1.14 by `37a1847a60c6`, which adds
+  `AllModifiersMask` and a `BadValue` loop before `AllocGrab()`. Four pins in
+  `lab/frontier/xipassiveungrab2shell/harness/PROVENANCE.md`: 21.1.24 tarball
+  `1a4eb36c…`, vulnerable `xipassivegrab.c` `67f8dfb3…`, fixed `0fe7a04c…`,
+  verbatim `dix/grabs.c` `64253144…`. No live X server or wire request was
+  started; the sibling candidates in the same advisory are screened in the
+  brief, with 93518 and 93521 as the next chosen-byte candidates.
+- **First-hand clean replay and expected bytes.** Docs `git archive efbcffc7`
+  of the lane plus both reports gave plain-tar SHA-256
+  `3d6525e3d7abb3a93f60a253f98753fec019e3438a9239ccb4c43d7e5dd767b0`,
+  matching the frontier receipt. The extraction passed 4/4 pins and its
+  unmodified `harness/run.sh` (`99ac9b27…`) returned
+  `RUN_ALL_OK 25 PASS / 0 FAIL`. GCC and Clang ASan report
+  `heap-buffer-overflow`, `READ of size 4` at `fn-vuln.inc:27` in
+  `DeleteDetailFromMask()`, `0 bytes after 32-byte region` for modifier
+  `0x100`; safe `0x00`/`0xff` stay clean. The `--wrap=malloc` marker build
+  shows `IDX=8 OFFSET=32`, `IDX=2048 OFFSET=8192` and `OFFSET=16384` with
+  `CHOSEN_BYTE=0xa4 MATCH=YES`; the `0x101` control leaves the word unchanged
+  because bit 1 was already clear. GDB at `fn-vuln.inc:27` reads
+  `SINK_PRE detail=0x10000 idx=2048` and
+  `SINK_POST word=0xa5a5a5a4 offset=8192`. The 21.1.25 fixed gate returns
+  `RETURN=1 GATE=BADVALUE MOD=0x00010000 SINK=NO` while still allowing the
+  safe `0xff` modifier to reach a clean sink.
+- **Boundary.** ASan reports the load half of the `&=` read-modify-write, not
+  a store; no pure-store ASan claim is made. The marker build places the
+  logical object at the start of a pre-filled arena so a single bit clear is
+  observable; that is a layout experiment, not a claim about default heap
+  contents. R4 is LIMITED: a constrained single-bit clear at chosen offsets
+  32/8192/16384 bytes past the object, with no arbitrary byte, pointer,
+  saved return address, control-flow redirect or command side effect. R5 is
+  NO. Grades R1/R2/R3 YES (R3 with the RMW-read caveat), R4 ◐ LIMITED, R5 NO,
+  `established:false`. Source tarballs, trees and builds are gitignored;
+  selected evidence outputs are tracked in the lane's `evidence/`, and the
+  clean archive recipe above regenerates them.
+
+What would change this limb: operator admission adding a register row, a
+witness verdict moving a grade or flag, a real loopback Xvfb wire request
+showing the bit clear reaching a pointer or length field, or a checker RED
+not explained by stale producer bytes.
+
 ## 2026-11-29 18:4x–18:5xZ — OpenscProfile2Shell admitted as 236th; do_key_value overruns
 
-Current research limb for a reader arriving now; it supersedes §15:2xZ.
+Historical limb, superseded by §19:2xZ.
 Docs-only fold of frontier commits `4297c240` (stage) and `da392218` (clean
 replay receipt) plus operator commit `43a56106` (admission); `2fe37e8f`
 retired the old "unscreened" OpenSC backlog item in the hashcat frontier
