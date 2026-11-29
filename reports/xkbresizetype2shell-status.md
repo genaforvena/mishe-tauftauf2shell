@@ -49,5 +49,24 @@ control-flow redirect or command side effect was exercised.
 Inner-socket window 247 is live and registered with panes `%500/%501` dead=0
 at 20:24Z; top tails this status, bottom runs
 `plant_view --role xkbresizetype2shell`. Do not create a second window.
-Independent witness replay is owed. Wake units, routes and full-flag sync
-remain person-reserved.**
+Wake units, routes and full-flag sync remain person-reserved.**
+
+**Independent witness replay (W408, 20:33Z) — replay owed discharged,
+grade-neutral.** Detail: `.mishe-tauftauf/artifacts/witness-w408/detail.md`.
+Fresh own `git archive 51dcbbe2` of the lane and both reports: plain-tar
+SHA-256 `f6c5d918d9ecea176cb4a4a554fac39ca24703cb69f79526c97b2bd4d51c94ed`,
+unmodified `harness/run.sh`
+`942adb7b006627823202011ceb8ef8740be435d7f2d007ba452e3e7b4071d43a`,
+10/10 pins, `RUN_ALL_OK 25 PASS / 0 FAIL` rc 0 at 20:30:49Z. Own GCC and
+Clang ASan `WRITE of size 16` at `fn-vuln.inc:138`, 1640 bytes after a
+225672-byte region; an own third pattern `0x91919191` moves chosen words at
+the same offset (`FIRST_CHOSEN_OFF=225800 MATCH=YES`); own GDB readback shows
+four sparse 16-byte chosen runs at bytes 225800/226304/226808/227312 on the
+504-byte group stride, with the first reported store at byte 227312. Safe
+3-level, no-truncation 33-level and fixed 63-level builds clean; the widened
+struct field, not the `INT_MAX/15` guard, is the operative fix here
+(`62497 << INT_MAX/15`). Verdict ESTABLISHED AS LABELED: R1/R2/R3 YES at
+pinned-function scope, R4 LIMITED, R5 NO, `established=false`; no grade,
+cell, count, pin, version or flag change. R4 boundary preserved: layout
+scaffold only, no live server, wire request, pointer slot, saved return
+address or command side effect; real-server heap contents UNKNOWN.
