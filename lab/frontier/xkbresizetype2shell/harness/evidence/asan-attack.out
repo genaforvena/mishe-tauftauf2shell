@@ -1,0 +1,52 @@
+=================================================================
+==2625815==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x775e9b127ff0 at pc 0x775e9aafb303 bp 0x7fff59c7e9d0 sp 0x7fff59c7e178
+WRITE of size 16 at 0x775e9b127ff0 thread T0
+    #0 0x775e9aafb302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x62035f1ba74b in XkbResizeKeyType /home/mesh-home/mishe-tauftauf2shell/lab/frontier/xkbresizetype2shell/harness/fn-vuln.inc:138
+    #2 0x62035f1bbc5e in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/xkbresizetype2shell/harness/driver.c:204
+    #3 0x775e9a62a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x775e9a62a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x62035f1b9304 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/xkbresizetype2shell/harness/driver-asan+0x1304) (BuildId: bfec1f8bd164ff277d7af5294eee91ce3b8eb469)
+
+0x775e9b127ff0 is located 1640 bytes after 225672-byte region [0x775e9b0f0800,0x775e9b127988)
+allocated by thread T0 here:
+    #0 0x775e9aafd340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x62035f1ba434 in XkbResizeKeyType /home/mesh-home/mishe-tauftauf2shell/lab/frontier/xkbresizetype2shell/harness/fn-vuln.inc:125
+    #2 0x62035f1bbc5e in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/xkbresizetype2shell/harness/driver.c:204
+    #3 0x775e9a62a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x775e9a62a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x62035f1b9304 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/xkbresizetype2shell/harness/driver-asan+0x1304) (BuildId: bfec1f8bd164ff277d7af5294eee91ce3b8eb469)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
+Shadow bytes around the buggy address:
+  0x775e9b127d00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x775e9b127d80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x775e9b127e00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x775e9b127e80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x775e9b127f00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+=>0x775e9b127f80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa[fa]fa
+  0x775e9b128000: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x775e9b128080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x775e9b128100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x775e9b128180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x775e9b128200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==2625815==ABORTING

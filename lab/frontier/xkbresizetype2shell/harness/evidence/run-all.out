@@ -1,0 +1,26 @@
+PASS pin-vuln-12124
+PASS pin-fixed-12125
+PASS pin-hdr-12124
+PASS pin-hdr-12125
+PASS pin-fix-patch
+PASS pin-xkb-constants
+PASS pin-vuln-slice
+PASS pin-fixed-slice
+PASS verbatim-vuln-sink
+PASS verbatim-fixed-sink
+PASS build-gcc-plain
+PASS build-gcc-asan
+PASS build-gcc-fixed
+PASS build-clang-asan
+PASS build-gcc-marker
+PASS build-gcc-marker-fixed
+PASS plain-attack-chosen-41
+PASS plain-attack-chosen-51
+PASS plain-safe-no-truncation
+PASS fixed-no-overflow
+PASS asan-gcc-attack
+PASS asan-clang-attack
+PASS asan-safe-clean
+PASS fixed-asan-clean
+PASS gdb-chosen-offset
+RUN_ALL_OK 25 PASS / 0 FAIL

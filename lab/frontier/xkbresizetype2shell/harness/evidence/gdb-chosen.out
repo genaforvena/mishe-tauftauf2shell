@@ -1,0 +1,12 @@
+Breakpoint 1 at 0x1a05: file /home/mesh-home/mishe-tauftauf2shell/lab/frontier/xkbresizetype2shell/harness/fn-vuln.inc, line 138.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, XkbResizeKeyType (xkb=0x555555959060 <desc>, type_ndx=5, map_count=1, want_preserve=0, new_num_lvls=63) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/xkbresizetype2shell/harness/fn-vuln.inc:138
+138	                        memcpy(&newSyms[nSyms + (new_num_lvls * g)],
+$1 = 28225
+$2 = 28209
+$3 = 63
+
+Breakpoint 1, XkbResizeKeyType (xkb=0x555555959060 <desc>, type_ndx=5, map_count=1, want_preserve=0, new_num_lvls=63) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/xkbresizetype2shell/harness/fn-vuln.inc:138
+138	                        memcpy(&newSyms[nSyms + (new_num_lvls * g)],
