@@ -1,0 +1,35 @@
+--- lab/frontier/aribb24caption2shell/src/pinned/parser.c	2026-11-29 20:33:53.326681951 +0000
++++ lab/frontier/aribb24caption2shell/src/pinned/parser-fixed.c	2026-11-29 20:34:49.350677718 +0000
+@@ -44,6 +44,7 @@
+ #endif
+     uint32_t          i_data_unit_size;
+     size_t            i_subtitle_data_size;
++    size_t            i_subtitle_data_size_max;
+     unsigned char     *psz_subtitle_data;
+ 
+ #ifdef ARIBSUB_GEN_DRCS_DATA
+@@ -68,9 +69,13 @@
+     }
+     p_data_unit_data_byte[i_data_unit_size] = '\0';
+ 
+-    memcpy( p_parser->psz_subtitle_data + p_parser->i_subtitle_data_size,
+-            p_data_unit_data_byte, i_data_unit_size );
+-    p_parser->i_subtitle_data_size += i_data_unit_size;
++    if( p_parser->i_subtitle_data_size <= p_parser->i_subtitle_data_size_max &&
++        i_data_unit_size <= p_parser->i_subtitle_data_size_max - p_parser->i_subtitle_data_size )
++    {
++        memcpy( p_parser->psz_subtitle_data + p_parser->i_subtitle_data_size,
++                p_data_unit_data_byte, i_data_unit_size );
++        p_parser->i_subtitle_data_size += i_data_unit_size;
++    }
+ 
+     free( p_data_unit_data_byte );
+ }
+@@ -378,6 +383,7 @@
+     {
+         p_parser->psz_subtitle_data = (unsigned char*) calloc(
+                 i_data_unit_loop_length + 1, sizeof(unsigned char) );
++        p_parser->i_subtitle_data_size_max = i_data_unit_loop_length + 1;
+     }
+     while( p_parser->i_data_unit_size < i_data_unit_loop_length )
+     {

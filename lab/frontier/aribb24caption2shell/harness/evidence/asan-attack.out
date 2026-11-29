@@ -1,0 +1,59 @@
+BEFORE_PARSE TOTAL=81 K=81 L=16 N=64 PAT=0x41
+=================================================================
+==3062915==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x503000000081 at pc 0x77c429afb303 bp 0x7ffccdfe32f0 sp 0x7ffccdfe2a98
+WRITE of size 64 at 0x503000000081 thread T0
+    #0 0x77c429afb302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x5b5b8b055d52 in parse_data_unit_statement_body ../src/pinned/parser.c:71
+    #2 0x5b5b8b0565b4 in parse_data_unit ../src/pinned/parser.c:291
+    #3 0x5b5b8b0569fc in parse_caption_statement_data ../src/pinned/parser.c:384
+    #4 0x5b5b8b056adf in parse_data_group ../src/pinned/parser.c:407
+    #5 0x5b5b8b056c47 in arib_parse_pes ../src/pinned/parser.c:436
+    #6 0x5b5b8b05787a in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/aribb24caption2shell/harness/driver.c:76
+    #7 0x77c42962a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #8 0x77c42962a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #9 0x5b5b8b055604 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/aribb24caption2shell/harness/driver-asan+0x3604) (BuildId: d584ea502f714c6e99610898e284f3ce13e90a97)
+
+0x503000000081 is located 0 bytes after 17-byte region [0x503000000070,0x503000000081)
+allocated by thread T0 here:
+    #0 0x77c429afd340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x5b5b8b0569dc in parse_caption_statement_data ../src/pinned/parser.c:379
+    #2 0x5b5b8b056adf in parse_data_group ../src/pinned/parser.c:407
+    #3 0x5b5b8b056c47 in arib_parse_pes ../src/pinned/parser.c:436
+    #4 0x5b5b8b05787a in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/aribb24caption2shell/harness/driver.c:76
+    #5 0x77c42962a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #6 0x77c42962a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #7 0x5b5b8b055604 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/aribb24caption2shell/harness/driver-asan+0x3604) (BuildId: d584ea502f714c6e99610898e284f3ce13e90a97)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
+Shadow bytes around the buggy address:
+  0x502ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x503000000000: fa fa 00 00 00 fa fa fa 00 00 00 00 fa fa 00 00
+=>0x503000000080:[01]fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==3062915==ABORTING

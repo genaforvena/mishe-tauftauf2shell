@@ -1,0 +1,30 @@
+driver.c: In function ‘main’:
+driver.c:101:16: warning: format ‘%zu’ expects argument of type ‘size_t’, but argument 12 has type ‘int’ [-Wformat=]
+  101 |         printf("ALLOC=%p FULL=%zu ALLOC_REQ=%zu FIRST_CHOSEN_OFF=%zu "
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+......
+  106 |                first, L + 1, 0, N - first);
+      |                              ~
+      |                              |
+      |                              int
+driver.c:103:53: note: format string is defined here
+  103 |                "OFFSET=%zu OVERFLOW_START=%zu GAP=%zu CHOSEN_LEN=%zu\n",
+      |                                                   ~~^
+      |                                                     |
+      |                                                     long unsigned int
+      |                                                   %u
+driver.c: In function ‘main’:
+driver.c:101:16: warning: format ‘%zu’ expects argument of type ‘size_t’, but argument 12 has type ‘int’ [-Wformat=]
+  101 |         printf("ALLOC=%p FULL=%zu ALLOC_REQ=%zu FIRST_CHOSEN_OFF=%zu "
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+......
+  106 |                first, L + 1, 0, N - first);
+      |                              ~
+      |                              |
+      |                              int
+driver.c:103:53: note: format string is defined here
+  103 |                "OFFSET=%zu OVERFLOW_START=%zu GAP=%zu CHOSEN_LEN=%zu\n",
+      |                                                   ~~^
+      |                                                     |
+      |                                                     long unsigned int
+      |                                                   %u

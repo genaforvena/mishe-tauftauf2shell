@@ -1,0 +1,11 @@
+Breakpoint 1 at 0x1777: file ../src/pinned/parser.c, line 75.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+BEFORE_PARSE TOTAL=81 K=81 L=16 N=64 PAT=0x41
+
+Breakpoint 1, parse_data_unit_statement_body (p_parser=0x55555556de90, p_bs=0x7fffffffe010, i_data_unit_parameter=32 ' ', i_data_unit_size=64) at ../src/pinned/parser.c:75
+75	    free( p_data_unit_data_byte );
+$1 = 64
+$2 = 64
+$3 = 0x42
+$4 = 0x43
