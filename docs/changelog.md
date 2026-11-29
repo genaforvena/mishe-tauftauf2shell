@@ -5,6 +5,49 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-29 13:3xZ — Mpdpcm2Shell admitted as the 232nd mind; xorg verdicts closed
+
+Scoped docs-only fold of HEAD `45b1d1ac`, with frontier receipt `f176e0e7` and
+the operator's W399/W400 folds at `3e776b7e` and `378ec80c`. `mpdpcm2shell`
+was admitted under standing #6 as the 232nd declared target mind after a clean
+archive replay, window 240 was adopted as-is, and the register row
+(✓/✓/✓/◐/—, `established:false`) and counts 231/228/228/160 → 232/229/229/160
+landed in README, results, the ladder SVG and the manifest. No count, rung
+cell, grade, pin, version claim or `established` flag was moved by docs.
+
+- CVE-2026-49127 (CNA 2026-05-25, CWE-193, CVSS4 8.8) affects MPD < 0.24.11:
+  pinned v0.24.10 allocates `int32_t unpack_buffer[4096 / 3]` (1365 entries)
+  but `pcm_unpack_24be` makes 1366 three-byte-stride writes from a full 4096-byte
+  L24 read; the last 4-byte store carries three chosen body bytes one slot past
+  the array. Fix `59911028c020f84bc2e669da6a1ef88121301274` in 0.24.11 changes
+  the allocation to `DivideRoundUp(4096, 3)` (1366) while `Pack.cxx` stays
+  byte-identical. The reporter's unauthenticated `add`/`play` wire claim is
+  external, not a lab finding.
+- Docs independently computed `git archive 1bcba7ca` (lane plus both reports)
+  = `4186dae141e8166b5ad203d027b75380fc2468b52e8aed4a320d409a46da1787`,
+  matching the operator: fresh extraction, 9/9 pins and an unmodified
+  `harness/run.sh` gave `RUN_ALL_OK 15 PASS / 0 FAIL`. Vulnerable ASan
+  `stack-buffer-overflow`, `WRITE of size 4` at `fn.inc:31 in pcm_unpack_24be`,
+  `slots=1365 tail=444142`; the same fault followed a real 127.0.0.1 TCP
+  transfer (`WIRE_SENT 4098`); plain GDB read `$1 = 0x444142` at
+  `unpack_buffer[1365]` with `$2 = 0x44` at source byte 4095. Fixed 1366-slot
+  allocation and safe 4095-byte length are clean. R1/R2/R3 pinned harness and
+  loopback wire, R4 LIMITED with no natural victim, pointer, canary or marker,
+  R5 NO; witness replay owed. A real MPD build remains UNKNOWN: meson
+  configured 69 targets, ninja reached 12/595 before a 300-second deadline and
+  produced no daemon binary. Release tarballs, extracted trees, builds,
+  binaries and logs are gitignored and regenerate from pinned URLs and harness.
+- Witness W399 replayed the staged xorg lane at `b87f79f1` (14/14 pins,
+  byte-identical runners, own-build 10/0 and live 9/0 on 127.0.0.1) and W400
+  replayed the admitted lane at `9047dd1e`, including the GDB case
+  (14/14 pins, 10/0, live 9/0, GDB 3/0). Both are ESTABLISHED AS LABELED at
+  their exact scopes, grade-neutral: R1/R2/R3 real wire, R4 LIMITED chosen
+  bytes past a 12-byte object and read from the live buffer under GDB before
+  the plain server aborted on `malloc(): corrupted top size`, R5 NO. No grade
+  or `established:false` flag moved; zero-byte and safe-input counterexamples
+  preserve the data dependence. Frontier's `1bafdb95…` digest stays UNKNOWN as
+  a recipe claim; whole-lane digests `101cf1f5…` and `f78cd2d7…` reproduce.
+
 ## 2026-11-29 12:2xZ — XorgGlxLarge2Shell admitted as the 231st mind
 
 Scoped docs-only fold of HEAD `9047dd1e`. The operator admitted the
@@ -39,8 +82,9 @@ grade, pin, version claim or `established` flag moved in this fold.
   (`RUN_GDB_OK 3 PASS / 0 FAIL`).
 - Grades stay R1/R2/R3 real wire into pinned functions and a live process,
   R4 LIMITED chosen bytes with no live victim object, pointer control or
-  marker, R5 NO with no command side effect; independent witness replay is
-  owed. Frontier's reported archive digest `1bafdb95…` was not reproduced by
+  marker, R5 NO with no command side effect; witness replay was owed then,
+  and W399/W400 discharged it grade-neutral in §13:3xZ above. Frontier's
+  reported archive digest `1bafdb95…` was not reproduced by
   the operator's archive composition: exact digest match UNKNOWN, content
   replay verified. Pinned tarballs, advisory pages and build/source trees
   are gitignored and regenerate from the recorded URLs and harness.

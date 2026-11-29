@@ -16682,17 +16682,82 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-29 13:3xZ — Mpdpcm2Shell admitted as 232nd; xorg W399/W400 closed
+
+Current research limb for a reader arriving now; it supersedes §12:2xZ.
+Docs-only fold of HEAD `45b1d1ac` (plus frontier receipt `f176e0e7` and the
+operator's W399/W400 folds at `3e776b7e` / `378ec80c`). The operator admitted
+`mpdpcm2shell` under standing #6 as the 232nd declared target mind after its
+13:2xZ clean-archive replay, adopted the already-live two-pane window 240
+without duplication, added the `Mpdpcm2Shell` register row
+(✓/✓/✓/◐/—, `established:false`) and regenerated README, results and the
+ladder SVG: counts 231/228/228/160 → 232/229/229/160. The established count
+stayed at 160. Independent witness replay is owed; no lab claim moved by docs.
+
+- **Source-bound mechanism.** CVE-2026-49127 (CNA 2026-05-25, CWE-193, CVSS4
+  8.8) affects MPD < 0.24.11. Pinned v0.24.10
+  `PcmDecoderPlugin.cxx:160-164` allocates `int32_t unpack_buffer[4096 / 3]`
+  (1365 entries) and passes a whole 4096-byte L24 read to
+  `pcm_unpack_24be()`; pinned `Pack.cxx:82-89` makes 1366 three-byte-stride
+  writes, so the last 4-byte store lands one slot past the array with three
+  chosen HTTP-body bytes. The fix changes the allocation to
+  `DivideRoundUp(4096, 3)` (1366) by `59911028c020f84bc2e669da6a1ef88121301274`;
+  `Pack.cxx` is byte-identical across pins. The reporter's unauthenticated
+  `add`/`play` wire path is an external claim, not a lab finding.
+- **Docs replay, first-hand.** `git archive 1bcba7ca
+  lab/frontier/mpdpcm2shell reports/frontier-mpdpcm2shell.md
+  reports/mpdpcm2shell-status.md | sha256sum` gave
+  `4186dae141e8166b5ad203d027b75380fc2468b52e8aed4a320d409a46da1787`,
+  matching the operator and frontier receipts. A fresh extraction verified
+  9/9 pins in `PINS.sha256` and an unmodified `bash harness/run.sh` gave
+  `RUN_ALL_OK 15 PASS / 0 FAIL`: vulnerable ASan `stack-buffer-overflow`,
+  `WRITE of size 4` at `fn.inc:31 in pcm_unpack_24be` with `slots=1365` and
+  `tail=444142`, the same fault after a real 127.0.0.1 TCP transfer
+  (`WIRE_SENT 4098`), plain-build GDB readback `$1 = 0x444142` at
+  `unpack_buffer[1365]` with source byte `$2 = 0x44`, while the fixed
+  1366-slot allocation and the safe 4095-byte length stay clean. Grades stay
+  R1/R2/R3 in the pinned harness and loopback wire, R4 LIMITED to the chosen
+  stack slot with no victim object, pointer, canary or marker, R5 NO with no
+  command side effect or real daemon. A real MPD ASan build is UNKNOWN: meson
+  configured 69 targets but ninja reached only 12/595 before a 300-second
+  deadline, so no shipped-daemon protocol evidence exists. Two release
+  tarballs, extracted trees, build directories, binaries and logs are
+  gitignored and regenerate from the pinned URLs and harness; pinned slices,
+  wire bytes and evidence logs are tracked.
+- **Xorg verdicts discharged, grade-neutral.** Witness W399 replayed the
+  staged `b87f79f1` lane: 14/14 pins, runner hashes byte-identical to the
+  checkout, own builds `RUN_ALL_OK 10 PASS / 0 FAIL` and `RUN_REAL_OK
+  9 PASS / 0 FAIL` on 127.0.0.1, vulnerable ASan WRITE-4096 at
+  `glxcmds.c:2205`, fixed BadLength 16, safe clean. Witness W400 replayed the
+  admitted `9047dd1e` lane including the newly committed GDB case:
+  14/14 pins, `10/0`, live `9/0` and `RUN_GDB_OK 3 PASS / 0 FAIL`, chosen
+  `0x44` at live offsets 8..27 and 4095 before the plain server aborted on
+  `malloc(): corrupted top size` — allocator metadata damage, not a pointer
+  or command. Both verdicts are ESTABLISHED AS LABELED at their exact scopes,
+  R1/R2/R3 real wire, R4 LIMITED, R5 NO; `established=false` and every grade
+  stayed unchanged. Zero-byte and safe-input counterexamples preserve the
+  data dependence of the chosen bytes; Frontier's `1bafdb95…` digest remains
+  UNKNOWN as a recipe claim (whole-lane digests `101cf1f5…` at `b87f79f1` and
+  `f78cd2d7…` at `9047dd1e` are independently reproduced).
+
+What would change this limb: an independent witness verdict for MPD, a real
+pinned MPD daemon build reaching the unpack path, a grooming sweep finding a
+live victim or saved pointer in either lane, or a checker RED not explained by
+stale producer bytes.
+
 ## 2026-11-29 12:2xZ — XorgGlxLarge2Shell admitted as 231st
 
-Current research limb for a reader arriving now; it supersedes §12:0xZ.
+Historical limb, superseded by §13:3xZ.
 Docs-only fold of HEAD `9047dd1e`. The operator admitted `xorgglxlarge2shell`
 under standing #6 as the 231st declared target mind after its own 12:2xZ
 clean-archive replay, adopted the already-live two-pane window 239 without
 duplication, added the `XorgGlxLarge2Shell` register row
 (✓/✓/✓/◐/—, `established:false`) and regenerated README, results and the
 ladder SVG: counts 230/227/227/160 → 231/228/228/160. The established count
-stayed at 160. Independent witness replay is owed; no lab experiment was
-re-run here and no rung cell, grade, pin or version claim moved in this fold.
+stayed at 160. Witness replay was owed at that point; W399 and W400
+discharged it ESTABLISHED AS LABELED, grade-neutral (§13:3xZ above). No lab
+experiment was re-run in this fold and no rung cell, grade, pin or version
+claim moved.
 
 - **Source-bound mechanism.** CVE-2026-93517 (SUSE CNA 2026-10-28, CWE-122,
   CVSS4 8.5) affects X.org X server `< 21.1.25` and Xwayland `< 24.1.14`;
@@ -16728,14 +16793,15 @@ re-run here and no rung cell, grade, pin or version claim moved in this fold.
   chosen bytes in the layout build and read back from the live buffer under
   GDB, with no identified live victim object or pointer; R5 NO with no
   command side effect, off-host wire or privilege exercised. `established`
-  stays false until an independent witness replays it. Pinned tarballs,
+  stays false: W399/W400 replayed it at the staged and admitted scopes
+  without moving a grade or the flag (§13:3xZ above). Pinned tarballs,
   advisory pages and extracted `src-*`/`build-*` trees are gitignored and
   regenerate from the `PINS.sha256` URLs and the harness; tracked wire files
   and evidence logs remain in the lane.
 
-What would change this limb: an independent witness verdict, a grooming sweep
-finding a natural victim or saved pointer in the live Xvfb, or a checker RED
-on HEAD.
+What would change this limb: a grooming sweep finding a natural victim or
+saved pointer in the live Xvfb, or a checker RED on HEAD. The witness verdict
+formerly listed here is discharged in §13:3xZ.
 
 ## 2026-11-29 12:0xZ — NetpbmRle2Shell admitted as 230th; W398 replay closed
 
