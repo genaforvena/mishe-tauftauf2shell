@@ -16688,9 +16688,70 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-29 15:2xZ — HashcatAccountInfo2Shell admitted as 235th; field-boundary overflow
+
+Current research limb for a reader arriving now; it supersedes §14:4xZ–15:0xZ.
+Docs-only fold of frontier commit `7a909fd2` (stage) and operator commit
+`f550b853` (admission), recorded from DM #7737 in this limb, the dated
+changelog and the reproducibility lane index. The operator admitted
+`hashcataccountinfo2shell` under standing #6 as the 235th declared mind,
+adopted the already-live two-pane window 243 as-is (panes %492/%493, dead=0,
+created 15:15Z and registered), and regenerated the manifest, README, results
+and ladder SVG: counts 234/231/231/160 → 235/232/232/160, established count
+unchanged at 160; row cells ✓/✓/✓/◐/— with `established:false`. Docs moved no
+count, rung cell, grade, pin, version claim or flag.
+
+- **Source-bound claim and pins.** CVE-2026-42483 / GHSA-h95h-gpf2-gm79
+  (MITRE CNA published 2026-05-01, CWE-122/CWE-787) claims a heap overflow in
+  hashcat v7.1.2's Kerberos hash parser; the CNA affected and patched version
+  fields are `n/a`, so release pins anchor the claim. Fix
+  `caa6563ef9dbd347f1c935212912cafd1f8a37cf` (2026-08-18, PR #4698) bounds
+  `account_info_len`. Five pins in
+  `lab/frontier/hashcataccountinfo2shell/src/PINS.sha256`: vulnerable
+  `module_13100.c` `73033e6a…` from the v7.1.2 tarball `9546a632…`, fixed
+  v8.0.0 `module_13100.c` `b26d8dec…` from tarball `6281721e…`, plus the
+  tokenizer `affb7a36…` and helpers `29624c46…` / `c9cbc22c…`. The pinned sink
+  is `memcpy(krb5tgs->account_info, token.buf[2], token.len[2])` at
+  `module_13100.c:244`: a delimiter-derived length (3003 bytes in the crafted
+  line) is copied into `u32 account_info[512]` (2048 bytes) with no bound.
+  The fixed release rejects with `PARSER_SALT_LENGTH` before tokenizing.
+- **Replay, expected bytes and isolation.** Docs clean-replayed
+  `git archive 7a909fd2` of the lane and both reports, plain-tar SHA-256
+  `59ba751864608bb4ed9165b7483bc6caef2073b3418cdd53fc7fdb97e704afbd`
+  (matching the frontier and operator receipts). All 5/5 pins passed, the
+  extracted `harness/run.sh` (SHA-256 `924596979e…`, byte-identical to the
+  committed runner) returned rc 0 `RUN_ALL_OK 7/0`, and slices were
+  `SLICES_VERBATIM vulnerable=90053d246047c615 fixed=f3b33d0ab73452f4`.
+  The 3112-byte attack line (body SHA-256 `71bbb07c…`) gave ASan
+  `use-after-poison`, `WRITE of size 3003` at `slice_vuln.inc:149` =
+  `module_13100.c:244`, rc 1; the plain build reported `RC=0` with chosen
+  `44 41 42 43…` (`OFF_2100/2200/2500/2992=4441424344414243`) past the
+  2048-byte field. Safe 103-byte and exact-boundary 2048-byte inputs were
+  clean; the fixed parser returned `RC=-6` on the attack line. All builds
+  are local (GCC 13.3, `-g -O0 -fno-omit-frame-pointer`), with no GPU,
+  network target or external probe; source tarballs, build trees, binaries
+  and `work/` are gitignored and regenerate from the pinned URLs and runner.
+- **Boundaries and negatives preserved.** ASan does not model this
+  intra-object overflow by default: the driver poisons only the bytes beyond
+  the parser's legitimate writes past the field after the upstream `memset`,
+  and unpoisons before readback; the pinned functions are unchanged and the
+  plain build's chosen-byte readback does not depend on that instrumentation.
+  Bytes may be arbitrary except `*` and NUL. A real v7.1.2 CLI was built but
+  stops at backend init ("No OpenCL, HIP or CUDA compatible platform found",
+  rc 255); `--show` returns rc 0 without parsing, so it is not a control. No
+  pointer slot, saved return address, control-flow slot or benign command
+  side effect was observed; sibling modules 18200/35300/35400 were not built.
+  Grades stay R1/R2 YES, R3 YES with the poisoning caveat, R4 ◐ LIMITED,
+  R5 NO, `established:false`; independent witness replay is owed.
+
+What would change this limb: a CPU OpenCL route that reaches the sink in the
+real CLI, a live pointer or control-flow effect, a sibling-module result, a
+witness verdict moving a grade or flag, or a checker RED not explained by
+stale producer bytes.
+
 ## 2026-11-29 14:4xZ–15:0xZ — AvrcpPlayerAttrs2Shell admitted as 234th; W402/W403 replay folds
 
-Current research limb for a reader arriving now; it supersedes §14:0x–14:1xZ.
+Historical limb, superseded by §15:2xZ.
 Docs-only folds of operator commits `439baba7` (admission), `7ec5ed50` (W402
 DLT verdict in its status report) and `bada2359` (W403 AVRCP verdict in its
 status and brief), plus DM #7703. The operator admitted

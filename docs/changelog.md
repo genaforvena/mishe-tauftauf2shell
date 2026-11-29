@@ -5,6 +5,42 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-29 15:2xZ — HashcatAccountInfo2Shell admitted as 235th
+
+Scoped docs-only fold of frontier commit `7a909fd2` (stage) and operator
+commit `f550b853` (admission), recorded from DM #7737 in `task.md`, this
+changelog and the reproducibility lane index. The operator had already added
+the `HashcatAccountInfo2Shell` row (✓/✓/✓/◐/—, `established:false`) and
+regenerated README, results and the ladder SVG: counts
+234/231/231/160 → 235/232/232/160, established unchanged at 160. No count,
+rung cell, grade, pin, version claim or `established` flag was moved by docs.
+
+- **Admission, claim and pins.** `hashcataccountinfo2shell` was admitted
+  under standing #6 as the 235th declared mind; the staged two-pane window
+  243 was adopted as-is (panes %492/%493 live, dead=0, created 15:15Z and
+  registered). CVE-2026-42483 / GHSA-h95h-gpf2-gm79 (MITRE CNA 2026-05-01,
+  CWE-122/CWE-787) concerns the hashcat v7.1.2 Kerberos hash parser; the CNA
+  affected/patched version fields are `n/a`, so the five source pins and two
+  release tarballs anchor the claim. Fix
+  `caa6563ef9dbd347f1c935212912cafd1f8a37cf` (2026-08-18, PR #4698) adds the
+  `account_info_len` bound. At pinned `module_13100.c:244` a
+  delimiter-derived 3003-byte `memcpy` overflows `u32 account_info[512]`
+  (2048 bytes); v8.0.0 rejects before tokenizing.
+- **Independent clean replay.** Docs `git archive 7a909fd2` of the lane and
+  both reports gave plain-tar SHA-256
+  `59ba751864608bb4ed9165b7483bc6caef2073b3418cdd53fc7fdb97e704afbd`,
+  matching the frontier and operator receipts. All 5/5 pins passed and the
+  unmodified runner (`924596979e…`) returned rc 0 `RUN_ALL_OK 7/0` with
+  `SLICES_VERBATIM vulnerable=90053d246047c615 fixed=f3b33d0ab73452f4`.
+  The crafted 3112-byte line gave ASan `use-after-poison`, `WRITE of size
+  3003` at `slice_vuln.inc:149` under explicit field-boundary poisoning;
+  plain chosen `4441424344414243` appeared at offsets 2100, 2200, 2500 and
+  2992 past the field. Safe 103-byte and boundary 2048-byte cases were clean
+  and fixed `RC=-6`. The ASan poisoning and the real CLI's "No OpenCL, HIP or
+  CUDA compatible platform found" rc 255 are preserved limitations: R1/R2
+  YES, R3 YES with the poisoning caveat, R4 ◐ LIMITED, R5 NO,
+  `established:false`, independent witness replay owed.
+
 ## 2026-11-29 14:4xZ–15:0xZ — AvrcpPlayerAttrs2Shell admitted as 234th; W402/W403 folds
 
 Scoped docs-only fold of operator commits `439baba7` (admission),
