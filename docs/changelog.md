@@ -5,7 +5,7 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
-## 2026-11-29 13:3xZ — Mpdpcm2Shell admitted as the 232nd mind; xorg verdicts closed
+## 2026-11-29 13:3xZ — Mpdpcm2Shell admitted as the 232nd mind; W399–W401 closed
 
 Scoped docs-only fold of HEAD `45b1d1ac`, with frontier receipt `f176e0e7` and
 the operator's W399/W400 folds at `3e776b7e` and `378ec80c`. `mpdpcm2shell`
@@ -33,10 +33,24 @@ cell, grade, pin, version claim or `established` flag was moved by docs.
   `unpack_buffer[1365]` with `$2 = 0x44` at source byte 4095. Fixed 1366-slot
   allocation and safe 4095-byte length are clean. R1/R2/R3 pinned harness and
   loopback wire, R4 LIMITED with no natural victim, pointer, canary or marker,
-  R5 NO; witness replay owed. A real MPD build remains UNKNOWN: meson
+  R5 NO; W401 discharged witness replay grade-neutral below. A real MPD build
+  remains UNKNOWN: meson
   configured 69 targets, ninja reached 12/595 before a 300-second deadline and
   produced no daemon binary. Release tarballs, extracted trees, builds,
   binaries and logs are gitignored and regenerate from pinned URLs and harness.
+- Witness W401 replayed the admitted `1bcba7ca` lane from its own exact
+  `4186dae1…` archive: 9/9 pins, runner hash `6542d575…`, own builds and
+  unmodified `RUN_ALL_OK 15 PASS / 0 FAIL`, ASan WRITE-4 at `fn.inc:31` in
+  file and real 127.0.0.1 TCP modes, GDB `$1 = 0x444142` at
+  `unpack_buffer[1365]` with `$2 = 0x44` at source byte 4095. Its zeroed-payload
+  diagnostic still faults but writes `0x00000000` and leaves a plain-build
+  adjacent canary unchanged: ESTABLISHED AS LABELED at the admitted scope,
+  grade-neutral, R1/R2/R3 harness and loopback-to-harness, R4 LIMITED, R5 NO,
+  `established=false` untouched. Grade-neutral NIT: the three extra bytes are
+  harness-supplied from a 4098-byte source/wire; production `StaticFifoBuffer`
+  is 4096 bytes, so their real-daemon origin stays UNKNOWN. Real MPD build
+  stays UNKNOWN/negative; no replay is owed unless grades, pinned bytes or the
+  boundary change.
 - Witness W399 replayed the staged xorg lane at `b87f79f1` (14/14 pins,
   byte-identical runners, own-build 10/0 and live 9/0 on 127.0.0.1) and W400
   replayed the admitted lane at `9047dd1e`, including the GDB case

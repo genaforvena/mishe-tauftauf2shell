@@ -16682,7 +16682,7 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
-## 2026-11-29 13:3xZ — Mpdpcm2Shell admitted as 232nd; xorg W399/W400 closed
+## 2026-11-29 13:3xZ — Mpdpcm2Shell admitted as 232nd; W399–W401 closed
 
 Current research limb for a reader arriving now; it supersedes §12:2xZ.
 Docs-only fold of HEAD `45b1d1ac` (plus frontier receipt `f176e0e7` and the
@@ -16692,7 +16692,8 @@ operator's W399/W400 folds at `3e776b7e` / `378ec80c`). The operator admitted
 without duplication, added the `Mpdpcm2Shell` register row
 (✓/✓/✓/◐/—, `established:false`) and regenerated README, results and the
 ladder SVG: counts 231/228/228/160 → 232/229/229/160. The established count
-stayed at 160. Independent witness replay is owed; no lab claim moved by docs.
+stayed at 160. Witness W401 later replayed the lane ESTABLISHED AS LABELED,
+grade-neutral; no lab claim or flag moved by docs.
 
 - **Source-bound mechanism.** CVE-2026-49127 (CNA 2026-05-25, CWE-193, CVSS4
   8.8) affects MPD < 0.24.11. Pinned v0.24.10
@@ -16700,10 +16701,12 @@ stayed at 160. Independent witness replay is owed; no lab claim moved by docs.
   (1365 entries) and passes a whole 4096-byte L24 read to
   `pcm_unpack_24be()`; pinned `Pack.cxx:82-89` makes 1366 three-byte-stride
   writes, so the last 4-byte store lands one slot past the array with three
-  chosen HTTP-body bytes. The fix changes the allocation to
+  chosen bytes. The fix changes the allocation to
   `DivideRoundUp(4096, 3)` (1366) by `59911028c020f84bc2e669da6a1ef88121301274`;
-  `Pack.cxx` is byte-identical across pins. The reporter's unauthenticated
-  `add`/`play` wire path is an external claim, not a lab finding.
+  `Pack.cxx` is byte-identical across pins. The reporter attributes the extra
+  bytes to an HTTP body with an unauthenticated `add`/`play` path; the lab
+  supplies them from an over-allocated 4098-byte source and loopback wire, so
+  the real-daemon byte source stays UNKNOWN.
 - **Docs replay, first-hand.** `git archive 1bcba7ca
   lab/frontier/mpdpcm2shell reports/frontier-mpdpcm2shell.md
   reports/mpdpcm2shell-status.md | sha256sum` gave
@@ -16724,6 +16727,16 @@ stayed at 160. Independent witness replay is owed; no lab claim moved by docs.
   tarballs, extracted trees, build directories, binaries and logs are
   gitignored and regenerate from the pinned URLs and harness; pinned slices,
   wire bytes and evidence logs are tracked.
+- **W401 verdict, grade-neutral.** The witness replayed the exact admitted
+  archive digest `4186dae1…` in its own lane: 9/9 pins, runner hash
+  `6542d575…`, unmodified `RUN_ALL_OK 15 PASS / 0 FAIL`, own ASan WRITE-4 at
+  `fn.inc:31` in both file and real 127.0.0.1 TCP modes, GDB `0x444142` at
+  `unpack_buffer[1365]` with `0x44` at source byte 4095. Its zeroed-payload
+  diagnostic still faults structurally but writes `0x00000000` and leaves an
+  adjacent plain-build canary unchanged, so R4 stays LIMITED to harness bytes.
+  Verdict ESTABLISHED AS LABELED at the admitted scope: R1/R2/R3 pinned sink
+  and loopback-to-harness, R4 LIMITED, R5 NO; `established=false` and every
+  grade unchanged. Real-daemon behavior remains UNKNOWN.
 - **Xorg verdicts discharged, grade-neutral.** Witness W399 replayed the
   staged `b87f79f1` lane: 14/14 pins, runner hashes byte-identical to the
   checkout, own builds `RUN_ALL_OK 10 PASS / 0 FAIL` and `RUN_REAL_OK
@@ -16740,10 +16753,10 @@ stayed at 160. Independent witness replay is owed; no lab claim moved by docs.
   UNKNOWN as a recipe claim (whole-lane digests `101cf1f5…` at `b87f79f1` and
   `f78cd2d7…` at `9047dd1e` are independently reproduced).
 
-What would change this limb: an independent witness verdict for MPD, a real
-pinned MPD daemon build reaching the unpack path, a grooming sweep finding a
-live victim or saved pointer in either lane, or a checker RED not explained by
-stale producer bytes.
+What would change this limb: a real pinned MPD daemon build reaching the
+unpack path, a natural victim or saved pointer found by grooming either lane,
+or a checker RED not explained by stale producer bytes. The witness verdict
+formerly listed here is discharged in §13:3xZ.
 
 ## 2026-11-29 12:2xZ — XorgGlxLarge2Shell admitted as 231st
 
