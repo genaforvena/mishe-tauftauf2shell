@@ -5,6 +5,30 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-29 14:3xZ — gdbserver CVE provenance corrected; grades unchanged
+
+Scoped docs-only fold of operator commit `b41dc2f8`, which recorded the
+advisory change in `reports/gdbserver2shell-status.md`. Docs read
+`https://cveawg.mitre.org/api/cve/CVE-2026-121997` first-hand: `state:
+REJECTED`, `dateRejected: 2026-11-23T17:25:16.715Z`, reason "Red Hat Product
+Security has come to the conclusion that this CVE is not needed. After
+discussion with engineering and upstream, these issues are not considered
+security vulnerabilities." The HIGH 8.1 / CWE-122 figures in the register,
+reproducibility row and staged-lane claim are historical published values,
+not a current security designation. A first-hand read of
+`https://api.github.com/advisories/GHSA-jq36-9pw3-8r4v` still shows an
+unreviewed HIGH 8.1 record with `withdrawn_at: null`; it identifies the now
+rejected CVE, so neither identifier is cited here as a live advisory. The
+GitHub API state and the CVE's rejection are separate observations; no
+withdrawal of the GHSA is claimed.
+
+No count, rung cell, grade, pin, version claim or `established` flag moved:
+the previously replayed rung 1–5 cells rest on the pinned `633ae02` source
+pair, harness bytes and witness tapes, not on the CNA designation. The
+`thread_db` overwrite and `qGetTLSAddr` RIP chain remain unverified claims;
+no replacement CVE was found on this read and the fix is still an unmerged
+patch, so the fixed version stays UNKNOWN.
+
 ## 2026-11-29 14:1xZ — Dltv2DescSize2Shell admitted as the 233rd mind
 
 Scoped docs-only fold of operator commit `558499f4`, which admitted the lane
