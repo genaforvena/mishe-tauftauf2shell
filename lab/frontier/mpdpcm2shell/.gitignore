@@ -1,0 +1,11 @@
+harness/asan-vuln
+harness/asan-fixed
+harness/plain-vuln
+harness/build/
+build-real-asan/
+src/v0.24.10.tar.gz
+src/v0.24.11.tar.gz
+build-real-fixed/
+src/full-0.24.10/
+src/full-0.24.11/
+*.log

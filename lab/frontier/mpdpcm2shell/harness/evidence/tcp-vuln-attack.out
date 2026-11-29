@@ -1,0 +1,54 @@
+LISTEN 127.0.0.1:18443
+HARNESS slots=1365 logical_len=4096 tail=444142
+=================================================================
+==2386242==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x766e07401594 at pc 0x5de3a06e0635 bp 0x7ffd2e19b300 sp 0x7ffd2e19b2f0
+WRITE of size 4 at 0x766e07401594 thread T0
+    #0 0x5de3a06e0634 in pcm_unpack_24be(int*, unsigned char const*, unsigned char const*) /home/mesh-home/mishe-tauftauf2shell/lab/frontier/mpdpcm2shell/harness/fn.inc:31
+    #1 0x5de3a06e07a1 in run_case /home/mesh-home/mishe-tauftauf2shell/lab/frontier/mpdpcm2shell/harness/harness.cpp:31
+    #2 0x5de3a06e0e80 in run_tcp /home/mesh-home/mishe-tauftauf2shell/lab/frontier/mpdpcm2shell/harness/harness.cpp:87
+    #3 0x5de3a06e0e80 in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/mpdpcm2shell/harness/harness.cpp:106
+    #4 0x766e08e2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #5 0x766e08e2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #6 0x5de3a06e0464 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/mpdpcm2shell/harness/asan-vuln+0x2464) (BuildId: 4d02d9aae253370056f3c31dd9decadedde9e0b7)
+
+Address 0x766e07401594 is located in stack of thread T0 at offset 5524 in frame
+    #0 0x5de3a06e0649 in run_case /home/mesh-home/mishe-tauftauf2shell/lab/frontier/mpdpcm2shell/harness/harness.cpp:22
+
+  This frame has 2 object(s):
+    [48, 52) 'last' (line 25)
+    [64, 5524) 'unpack_buffer' (line 24) <== Memory access at offset 5524 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow /home/mesh-home/mishe-tauftauf2shell/lab/frontier/mpdpcm2shell/harness/fn.inc:31 in pcm_unpack_24be(int*, unsigned char const*, unsigned char const*)
+Shadow bytes around the buggy address:
+  0x766e07401300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x766e07401380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x766e07401400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x766e07401480: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x766e07401500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x766e07401580: 00 00[04]f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0x766e07401600: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0x766e07401680: f3 f3 f3 f3 00 00 00 00 00 00 00 00 00 00 00 00
+  0x766e07401700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x766e07401780: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x766e07401800: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==2386242==ABORTING

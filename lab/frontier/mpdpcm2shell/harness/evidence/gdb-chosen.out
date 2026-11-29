@@ -1,0 +1,16 @@
+Breakpoint 1 at 0x1441: file /home/mesh-home/mishe-tauftauf2shell/lab/frontier/mpdpcm2shell/harness/fn.inc, line 30.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+HARNESS slots=1365 logical_len=4096 tail=444142
+
+Breakpoint 1, pcm_unpack_24be (dest=0x7fffffffcb30, src=0x555555558060 <src> 'A' <repeats 200 times>..., src_end=0x555555559060 <src+4096> "AB") at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/mpdpcm2shell/harness/fn.inc:30
+30		while (src < src_end) {
+run_case (logical_len=4096) at harness.cpp:32
+32		last = unpack_buffer[kUnpackSlots - 1];
+$1 = 0x444142
+$2 = 0x44
+A debugging session is active.
+
+	Inferior 1 [process 2386282] will be killed.
+
+Quit anyway? (y or n) [answered Y; input not from terminal]

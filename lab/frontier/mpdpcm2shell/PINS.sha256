@@ -1,0 +1,15 @@
+# MPD pcm_unpack_24be lane pins (W399, 2026-11-29). Fetch-only provisioning.
+# Release tarballs, fetched from GitHub (no probing of external systems):
+e1a82ed2a7308928360fed633424c8c8fe1ef40eb9051721491cb81725934abc  src/v0.24.10.tar.gz
+b9af4494cde19dcea9333f9e0d979aa55ce215c0c0923c662dc6f6259ebca331  src/v0.24.11.tar.gz
+# Verbatim pinned slices extracted from those tarballs:
+77af157305d0a7db5616dbf02b660b2a78e8fb958edc832081b91bcff390d0c3  src/pinned/v0.24.10/Pack.cxx.src_pcm_Pack.cxx
+43ec0f2cac282bb524a2ca5d296b91eae936d01252dfc1fc6aabfcdaad04b8a8  src/pinned/v0.24.10/PcmDecoderPlugin.cxx.src_decoder_plugins_PcmDecoderPlugin.cxx
+34a68dff28e83c8c4320bdf64da02ca500e4f175151f5682f2e3a3713e955aa9  src/pinned/v0.24.11/PcmDecoderPlugin.cxx.src_decoder_plugins_PcmDecoderPlugin.cxx
+# Included sink bytes + harness sources:
+3622707a1d30c639173efb50d5d088f897800775300ad656cf21756102993f60  harness/fn.inc
+159e44e823a060c13a9fb156d0fc32f0a5e6302dcede6dba8b37ff2369c8e179  harness/harness.cpp
+6542d575dc6abc724e6145eec349d05eafc071d7625169b455e19a7d207c6597  harness/run.sh
+9c455b32e290b848ea273799636d47b8d3c740fee1531c3c899b9bd8f3be3d2a  harness/sendwire.py
+# Fix: https://github.com/MusicPlayerDaemon/MPD/commit/59911028c020f84bc2e669da6a1ef88121301274
+# v0.24.11 NEWS: "decoder - pcm: fix stack buffer overflow".
