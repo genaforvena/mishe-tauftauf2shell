@@ -1,6 +1,0 @@
-3bd3355bf49fe686b0c96fd3e9efe5099f033a0ad7ab77015c72eecc39c8f0c8  advisory-cve.html
-68e2db8d3860b75df7fad010c8014b70eaf7c32864ad93a42052f975057ff98d  advisory-xorg.html
-cc2bdecff8e36a273f06c8c1fa93c4fe6ab8869cb33fadfc54e2dbf1659ce5a8  advisory-zdi.html
-306d377a78104ed0d355aceb0649cecafe121a2f544f236ddd3c15376b617e66  fix-2abe4632.patch
-d01ccd7ba48ec9d6815aeef5fb408d0c307ab6be21d20ff0b54b11f1c2b8a075  xorg-server-21.1.24.tar.gz
-fdb5ec9b4ab7371745b182b68c7054ed72fc4d13e185fc369cfc45e0c3a174e7  xorg-server-21.1.25.tar.gz
