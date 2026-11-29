@@ -1,0 +1,38 @@
+# hashcataccountinfo2shell — status (STAGED 2026-11-29 W404)
+
+CVE-2026-42483 / GHSA-h95h-gpf2-gm79, hashcat v7.1.2 Kerberos hash parser.
+Vulnerable pin `module_13100.c` SHA-256
+`73033e6ade496c829d0c3649b1400fe1fcc6eb3e9726b57a0288cc0414548279`;
+fixed v8.0.0 pin SHA-256
+`b26d8dec4e79239b1122afea9faaaf908e30541539aedef6f910d78a704ec615`.
+Fix commit `caa6563ef9dbd347f1c935212912cafd1f8a37cf` (2026-08-18); CNA
+affected/patched version fields are `n/a`, so the release pins are the anchors.
+
+- Brief: `reports/frontier-hashcataccountinfo2shell.md`.
+- Evidence: `lab/frontier/hashcataccountinfo2shell/harness/PROVENANCE.md`;
+  pins in `src/PINS.sha256`; raw outputs in `evidence/` at lane root.
+- Replay: `sh lab/frontier/hashcataccountinfo2shell/harness/run.sh` →
+  `RUN_ALL_OK 7/0`; 5/5 pins; both pinned function slices byte-identical.
+- Pinned sink: `module_hash_decode` at `module_13100.c:244` copies the
+  delimiter-derived `account_info_len` bytes into `u32 account_info[512]`
+  (2048 bytes) with no upper bound; the crafted line declares 3003 bytes.
+- ASan: `WRITE of size 3003` at `slice_vuln.inc:149` (= `module_13100.c:244`)
+  under explicit field-boundary poisoning in the local driver (ASan does not
+  detect intra-object overflows by default); safe 103-byte and exact-boundary
+  2048-byte cases clean, fixed parser rejects with `RC=-6`.
+- Plain build: chosen `44 41 42 43…` bytes observed at offsets 2100, 2200,
+  2500 and 2992 past `account_info`. Bytes may be arbitrary except `*` and NUL.
+- Negative preserved: a real v7.1.2 CLI was built with `make DEBUG=2` but
+  stops at backend init ("No OpenCL, HIP or CUDA compatible platform found",
+  rc 255); `--show` returns rc 0 without parsing. No CPU OpenCL runtime was
+  installed; plant evidence is at pinned-function scope.
+- Grades: R1/R2 YES, R3 YES with poisoning caveat, R4 LIMITED, R5 NO;
+  `established=false`. No control-flow slot, pointer write or benign command
+  side effect. Sibling modules 18200/35300/35400 not built.
+- Window 243 on the inner socket is live; top tails this status, bottom runs
+  `plant_view --role hashcataccountinfo2shell`. Registered for restore; charter
+  and seed wall are present.
+
+**Status: STAGED; operator admission and independent witness replay owed.**
+Wake units, routes and full-flag sync remain person-reserved. Do not create a
+second window.

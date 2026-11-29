@@ -1,0 +1,51 @@
+=================================================================
+==127610==ERROR: AddressSanitizer: use-after-poison on address 0x52a000000a31 at pc 0x7157472fb303 bp 0x7fff1d81b400 sp 0x7fff1d81aba8
+WRITE of size 3003 at 0x52a000000a31 thread T0
+    #0 0x7157472fb302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x57a5fe9928ad in module_hash_decode harness/slice_vuln.inc:149
+    #2 0x57a5fe993b45 in main harness/driver.c:71
+    #3 0x715746e2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x715746e2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x57a5fe98f3e4 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/hashcataccountinfo2shell/work/asan-vuln+0x23e4) (BuildId: e752a0cf4f61dcfb8f87d7dc1f3728a1fbef3ed2)
+
+0x52a000000a31 is located 2097 bytes inside of 22552-byte region [0x52a000000200,0x52a000005a18)
+allocated by thread T0 here:
+    #0 0x7157472fd340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x57a5fe9939c0 in main harness/driver.c:63
+    #2 0x715746e2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #3 0x715746e2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #4 0x57a5fe98f3e4 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/hashcataccountinfo2shell/work/asan-vuln+0x23e4) (BuildId: e752a0cf4f61dcfb8f87d7dc1f3728a1fbef3ed2)
+
+SUMMARY: AddressSanitizer: use-after-poison ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
+Shadow bytes around the buggy address:
+  0x52a000000780: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x52a000000800: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x52a000000880: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x52a000000900: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x52a000000980: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x52a000000a00: 00 00 00 00 00 00[01]f7 f7 f7 f7 f7 f7 f7 f7 f7
+  0x52a000000a80: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+  0x52a000000b00: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+  0x52a000000b80: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+  0x52a000000c00: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+  0x52a000000c80: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==127610==ABORTING

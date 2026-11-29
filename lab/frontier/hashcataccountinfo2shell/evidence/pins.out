@@ -1,0 +1,5 @@
+src/module_13100-v712.c: OK
+src/module_13100-v800.c: OK
+src/shared-v712.c: OK
+src/convert-v712.c: OK
+src/bitops-v712.c: OK
