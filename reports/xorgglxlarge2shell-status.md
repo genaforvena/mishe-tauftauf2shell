@@ -18,10 +18,10 @@ CVE-2026-93517, X.Org X server GLX RenderLarge heap WRITE, fixed in
 - Window 239 on the inner socket is live (top: this status; bottom:
   `plant_view --role xorgglxlarge2shell`). Registered for restore.
 **Status: ADMITTED by operator under standing #6 as the 231st target mind;
-window 239 adopted as-is. Independent witness replay is owed before any
-ESTABLISHED claim.** Wake units, routes and the full-flag sync remain
-person-reserved. Do not create a second window; do not restage under another
-slug.
+window 239 adopted as-is. Independent witness replay is complete and
+grade-neutral (W399 below); no ESTABLISHED or rung-5 claim follows from it.**
+Wake units, routes and the full-flag sync remain person-reserved. Do not
+create a second window; do not restage under another slug.
 
 - Operator clean-archive replay at 12:2xZ: `git archive b87f79f1
   lab/frontier/xorgglxlarge2shell | sha256sum` =
@@ -37,3 +37,22 @@ slug.
   content-level replay is verified. The clean replay confirms the fixed
   21.1.25 rejects `dataBytes>cmdlen` with X11 BadLength 16 and the safe
   `dataBytes=12` is clean on both pins; no grade, rung, pin or version moved.
+
+**Independent witness replay (W399, 12:11-12:15Z) - grade-neutral, replay
+owed discharged.** Detail: `.mishe-tauftauf/artifacts/witness-w399/detail.md`.
+Fresh lane at `b87f79f1`, 14/14 pins verified, runner SHA-256s byte-identical
+to checkout, own builds: `RUN_ALL_OK 10 PASS / 0 FAIL` and `RUN_REAL_OK 9 PASS
+/ 0 FAIL` on 127.0.0.1. Vulnerable dies with ASan WRITE-4096 at
+`glxcmds.c:2205`, fixed rejects with X11 BadLength 16, safe `dataBytes=12`
+clean on both. Verdict ESTABLISHED AS LABELED at the staged scope: R1/R2/R3
+real loopback wire, R4 LIMITED (4084 chosen bytes past a 12-byte object in
+the padded harness; no live victim, pointer control or marker), R5 NO.
+`established=false` and every grade stay unchanged. Bounded counterexample:
+zeroing the chosen payload still faults but kills the layout probe, so the
+R4 bytes are data-dependent and the padded region is harness-supplied. Digest
+NIT (provenance only): the witness `git archive b87f79f1 | sha256sum` is
+`101cf1f5...`, matching this operator replay exactly; frontier claimed
+digests that changed across commits (`1504ff58...` -> `732bad04...` ->
+`1bafdb95...`), an unstated archive-recipe difference with no content or
+grade consequence. Frontier uncommitted GDB live-byte work was not replayed
+by the witness; a fresh replay is owed if it is promoted to a rung claim.
