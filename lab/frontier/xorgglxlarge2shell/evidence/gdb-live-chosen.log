@@ -1,7 +1,7 @@
 Breakpoint 1 at 0xa570a: file ../../src-full-24/glx/glxcmds.c, line 2207.
 [Thread debugging using libthread_db enabled]
 Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
-[Detaching after fork from child process 887348]
+[Detaching after fork from child process 1043339]
 The XKEYBOARD keymap compiler (xkbcomp) reports:
 > Warning:          Could not resolve keysym XF86CameraAccessEnable
 > Warning:          Could not resolve keysym XF86CameraAccessDisable

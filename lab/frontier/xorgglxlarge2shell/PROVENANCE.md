@@ -93,15 +93,23 @@ RenderLarge request. Servers started with
 `evidence/real-*-client.log` and `evidence/real-*-server.log`; server rc in
 `evidence/real-*-server.rc`.
 
+A plain (non-ASan) Xvfb from the same pin was started under GDB with a
+breakpoint at `glxcmds.c:2207` (immediately after the memcpy). The live
+process shows `LIVE_MEMCPY_DST=... BYTES=4096`, `0x44` bytes at the buffer's
+offsets 8..23 and 12..27, and `OFFSET_4095=44`; the client stays connected.
+`bash harness/run_gdb.sh` → `RUN_GDB_OK 3 PASS / 0 FAIL`. Logs:
+`evidence/gdb-live-chosen.log`, `evidence/gdb-live-client.log`.
+
 ## Grades
 
 R1 **YES** — deterministic crafted wire request into a live X server on
 loopback (and into pinned functions). R2 **YES** — `cmdlen=12` vs
 `dataBytes=4096`; fixed pin rejects with BadLength. R3 **YES** — ASan
-WRITE-4096 at the real `glxcmds.c:2205` memcpy, plus WRITE at
-`fn-vuln.inc:112`. R4 **LIMITED** — 4084 chosen `0x44` bytes at offsets
-12..4095 past a 12-byte object in the layout build; no natural heap victim,
-pointer control, or benign-marker execution in the live server. R5 **NO** —
+WRITE-4096 at the real `glxcmds.c:2205` memcpy, plus `fn-vuln.inc:112`.
+R4 **LIMITED** — 4084 chosen `0x44` bytes at offsets 12..4095 past a 12-byte
+object in the layout build, and chosen bytes read back from the live Xvfb's
+`largeCmdBuf` under GDB; no natural heap victim, pointer control, or
+benign-marker execution. R5 **NO** —
 no command side effect, no remote wire (loopback lab listener only).
 
 ## Negatives preserved

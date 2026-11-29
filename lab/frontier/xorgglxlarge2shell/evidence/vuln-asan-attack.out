@@ -1,21 +1,21 @@
 =================================================================
-==407879==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50200000001c at pc 0x7e2d722fb303 bp 0x7ffdfc389950 sp 0x7ffdfc3890f8
+==1036037==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50200000001c at pc 0x75f4434fb303 bp 0x7ffd7b225b30 sp 0x7ffd7b2252d8
 WRITE of size 4096 at 0x50200000001c thread T0
-    #0 0x7e2d722fb302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
-    #1 0x5ca3ac770fb4 in __glXDisp_RenderLarge /home/mesh-home/mishe-tauftauf2shell/lab/frontier/xorgglxlarge2shell/harness/fn-vuln.inc:112
-    #2 0x5ca3ac7721dc in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/xorgglxlarge2shell/harness/harness.c:168
-    #3 0x7e2d71e2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
-    #4 0x7e2d71e2a28a in __libc_start_main_impl ../csu/libc-start.c:360
-    #5 0x5ca3ac770384 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/xorgglxlarge2shell/harness/asan-vuln+0x1384) (BuildId: 62699d787e9f1775a099b08c6ddb4a89e8fc6cbd)
+    #0 0x75f4434fb302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x57251e81afb4 in __glXDisp_RenderLarge /home/mesh-home/mishe-tauftauf2shell/lab/frontier/xorgglxlarge2shell/harness/fn-vuln.inc:112
+    #2 0x57251e81c1dc in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/xorgglxlarge2shell/harness/harness.c:168
+    #3 0x75f44302a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x75f44302a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x57251e81a384 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/xorgglxlarge2shell/harness/asan-vuln+0x1384) (BuildId: 62699d787e9f1775a099b08c6ddb4a89e8fc6cbd)
 
 0x50200000001c is located 0 bytes after 12-byte region [0x502000000010,0x50200000001c)
 allocated by thread T0 here:
-    #0 0x7e2d722fc778 in realloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:85
-    #1 0x5ca3ac770ecd in __glXDisp_RenderLarge /home/mesh-home/mishe-tauftauf2shell/lab/frontier/xorgglxlarge2shell/harness/fn-vuln.inc:106
-    #2 0x5ca3ac7721dc in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/xorgglxlarge2shell/harness/harness.c:168
-    #3 0x7e2d71e2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
-    #4 0x7e2d71e2a28a in __libc_start_main_impl ../csu/libc-start.c:360
-    #5 0x5ca3ac770384 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/xorgglxlarge2shell/harness/asan-vuln+0x1384) (BuildId: 62699d787e9f1775a099b08c6ddb4a89e8fc6cbd)
+    #0 0x75f4434fc778 in realloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:85
+    #1 0x57251e81aecd in __glXDisp_RenderLarge /home/mesh-home/mishe-tauftauf2shell/lab/frontier/xorgglxlarge2shell/harness/fn-vuln.inc:106
+    #2 0x57251e81c1dc in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/xorgglxlarge2shell/harness/harness.c:168
+    #3 0x75f44302a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x75f44302a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x57251e81a384 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/xorgglxlarge2shell/harness/asan-vuln+0x1384) (BuildId: 62699d787e9f1775a099b08c6ddb4a89e8fc6cbd)
 
 SUMMARY: AddressSanitizer: heap-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
 Shadow bytes around the buggy address:
@@ -49,4 +49,4 @@ Shadow byte legend (one shadow byte represents 8 application bytes):
   ASan internal:           fe
   Left alloca redzone:     ca
   Right alloca redzone:    cb
-==407879==ABORTING
+==1036037==ABORTING

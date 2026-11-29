@@ -1,5 +1,6 @@
 build-vuln-asan/
 build-fixed-asan/
+build-vuln-plain/
 src-full-24/
 src-full-25/
 src-21.1.24/
