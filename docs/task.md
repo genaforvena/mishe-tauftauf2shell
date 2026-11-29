@@ -2564,6 +2564,12 @@ Affected products are Red Hat names (RHEL 6-10, gcc-toolset-14/15, hardened
 images); **upstream version range, fixed version and fix commit are UNKNOWN**.
 Upstream sourceware gitweb returned 503; no upstream bytes were pinned.
 
+Provenance correction (2026-11-29): the CVE record was REJECTED on
+2026-11-23T17:25Z per `cveawg.mitre.org`; the GHSA remains published but
+unreviewed. The HIGH 8.1 / CWE-122 figures above are historical published
+values, not a current advisory; the lab grades rest on the pinned bytes and
+observed traces recorded below.
+
 The operator replayed the committed harness independently at 01:0xZ: 14 PASS,
 `ALL CHECKS PASS rc 0`, `sha256=c81092bd…`. That digest differs from
 frontier's `61826865…` because `run.sh` hashes ASan text, not a deterministic

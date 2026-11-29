@@ -1,0 +1,51 @@
+MODE sink2 count=255
+=================================================================
+==3865088==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7cc6b390002c at pc 0x7cc6b5efb303 bp 0x7ffe51b2cc50 sp 0x7ffe51b2c3f8
+WRITE of size 255 at 0x7cc6b390002c thread T0
+    #0 0x7cc6b5efb302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x6139d8e6dbd4 in avrcp_get_current_player_value /home/mesh-home/mishe-tauftauf2shell/lab/frontier/avrcpplayerattrs2shell/harness/slice_vuln.inc:18
+    #2 0x6139d8e6e7be in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/avrcpplayerattrs2shell/harness/driver.c:144
+    #3 0x7cc6b5a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x7cc6b5a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x6139d8e6d344 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/avrcpplayerattrs2shell/harness/asan-vuln+0x2344) (BuildId: 24d99ffd80f74f5fd11fce822e437f5103fd5304)
+
+Address 0x7cc6b390002c is located in stack of thread T0 at offset 44 in frame
+    #0 0x6139d8e6d9a3 in avrcp_get_current_player_value /home/mesh-home/mishe-tauftauf2shell/lab/frontier/avrcpplayerattrs2shell/harness/slice_vuln.inc:5
+
+  This frame has 1 object(s):
+    [32, 44) 'buf' (line 6) <== Memory access at offset 44 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
+Shadow bytes around the buggy address:
+  0x7cc6b38ffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7cc6b38ffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7cc6b38ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7cc6b38fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7cc6b38fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x7cc6b3900000: f1 f1 f1 f1 00[04]f3 f3 00 00 00 00 00 00 00 00
+  0x7cc6b3900080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7cc6b3900100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7cc6b3900180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7cc6b3900200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7cc6b3900280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==3865088==ABORTING
