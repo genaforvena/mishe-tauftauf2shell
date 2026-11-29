@@ -19,6 +19,11 @@ CVE-2026-93518, xorg-server < 21.1.25 / Xwayland < 24.1.14, fix
   128 bytes past the 225672-byte allocation, `CHOSEN_LEN=16`;
   `SIZE_SYMS=28209` vs correct 93745. GDB at the sink: `nSyms=28225`,
   `size_syms=28209`, `new_num_lvls=63`.
+- Clean `git archive 51dcbbe2 lab/frontier/xkbresizetype2shell
+  reports/frontier-xkbresizetype2shell.md reports/xkbresizetype2shell-status.md`
+  is SHA-256 `f6c5d918d9ecea176cb4a4a554fac39ca24703cb69f79526c97b2bd4d51c94ed`;
+  plain-tar extraction into `/tmp/w408-replay` replayed `RUN_ALL_OK 25 PASS /
+  0 FAIL` with unmodified runner.
 
 ## Grades and limits
 
