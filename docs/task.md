@@ -16690,10 +16690,88 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-29 23:0xZ — pfcpuserid2shell admitted as the 243rd mind
+
+Current research limb for a reader arriving now; it supersedes §22:2xZ.
+Docs-only fold of frontier `b1ccb1fe` (stage) and `ff30a28c` (clean replay
+receipt) and operator `57de9b2b` (admission). The operator admitted
+pfcpuserid2shell as the 243rd mind under standing #6 and regenerated README,
+results and the ladder SVG: counts 242/239/239/160 → 243/240/240/160,
+established stays 160. No count, grade, rung cell, pin, version or
+`established` flag was moved by docs.
+
+- **Verbatim register boundary for PfcpUserId2Shell W413 (the 243rd mind).**
+  **ADMITTED 22:5xZ under standing #6 as the 243rd declared target mind;
+  staged two-pane window 251 adopted as-is (frontier-created and registered,
+  panes %508/%509 dead=0 at 22:48Z).** CVE-2026-138051
+  (OSV/GHSA-q7c8-gvvw-3pmg, published 2026-11-28, CVSS 5.5 MEDIUM per OSV;
+  finder issue #36 claims 9.3, divergence preserved), OpenAirInterface
+  `oai-cn5g-upf` through 2.2.2: `pfcp_user_id_ie::load_from()` passes the wire
+  `uint8_t length_of_imsi` straight to `istream::read()` into an 8-byte
+  `imsi.u1.b[]` inside a 136-byte heap object (byte-exact pinned
+  `3gpp_29.244.hpp:8608-8609`, `3gpp_29.274.h:393-394`). Length 255 gives GCC
+  and Clang ASan `WRITE of size 255` zero bytes past the 136-byte region at
+  the pinned sink via a true `memcpy` store; 243 chosen `0x41`/`0x51` bytes
+  survive at object offsets 40..282 (`wrong=0`) after the vendor `num_digits`
+  store clobbers bytes 36..39, and GDB independently reads back `count=243`.
+  Length 8 and a clearly labeled one-line LOCAL GUARD clamp are clean under
+  both compilers; there is no vendor fixed pin and current upstream `develop`
+  is still unchecked. R4 LIMITED — chosen bytes in adjacent heap-object
+  members including two `std::string` objects, no live pointer value, saved
+  return address, control-flow redirect or command side effect; R5 NO,
+  `established=false`. Plain non-ASan allocator outcome is layout-dependent
+  (my replay rc=0; an earlier longer sweep aborted `malloc(): corrupted top
+  size`) and no deterministic plain-build crash is claimed.
+- **Pins and the absent fixed release.** Parent `oai-cn5g-upf` commit
+  `5a0a6d4309ff8e150458041d3d9f000e4fe469b4` with `src/common-src` gitlink
+  `f45181e724d36edba732cf49a75ab2de8275791f`; pinned raw
+  `3gpp_29.244.hpp` `11ef5874…`, `3gpp_29.274.h` `4cd90086…` and
+  `common_root_types.h` `d06263d6…`; byte-exact slices `imsi_s` `55d84d27…`
+  (`3gpp_29.274.h:373-474`), `msisdn_s` `3e4c4ddd…` (`:717-798`) and
+  `user-id` `60c00cc7…` (`3gpp_29.244.hpp:8449-8644`); driver, scaffold,
+  prelude and GDB command pins are in `harness/run.sh`. Current upstream
+  `develop` is still unchecked, so the fixed control is a labeled one-line
+  LOCAL GUARD, not a vendor patch. All URLs and digests:
+  `lab/frontier/pfcpuserid2shell/PROVENANCE.md`.
+- **Observed primitive and controls.** `cd lab/frontier/pfcpuserid2shell/harness
+  && sh run.sh` → `RUN_ALL_OK 35 PASS / 0 FAIL`, rc 0. GCC and Clang ASan
+  report `heap-buffer-overflow`, `WRITE of size 255` at the byte-exact pinned
+  sink `3gpp_29.244.hpp:8609`, 0 bytes after a 136-byte region, via a true
+  `memcpy` store under `std::istream::read()`. Plain/marker layout puts
+  `imsi.u1.b[0]` at object offset 28; the vendor's `num_digits = 15` store
+  clobbers offsets 36..39, leaving `CHOSEN_CHECK layout_offset=28
+  window=40..282 chosen=243 wrong=0` for `0x41`/`0x51`, and GDB reads back
+  `GDB_CHOSEN count=243`. Length 8 is clean in plain and both ASan builds;
+  both labeled LOCAL GUARD fixed cases are ASan-clean. Plain non-ASan
+  allocator outcome is layout-dependent (final replay `rc=0`; an earlier
+  longer sweep aborted `malloc(): corrupted top size`) and is not claimed as
+  a deterministic crash. Grades R1/R2/R3 YES at verbatim-pinned-slice scope,
+  R4 LIMITED (chosen bytes in adjacent heap-object members including two
+  `std::string` objects, no pointer value, saved return address, control-flow
+  redirect or command), R5 NO, `established=false`; no listener, live decoder
+  call or command side effect. The advisory's live effect is a remote DoS;
+  the harness builds its IE payload locally.
+- **Clean replays and what remains owed.** Frontier `ff30a28c` recorded
+  `git archive b1ccb1fe lab/frontier/pfcpuserid2shell` = tar SHA-256
+  `638c0e4a5c625386ced7184caf719ed913cd5bd03a04ecea4b8349e8febc841d`; the
+  operator's own replay used `git archive ff30a28c lab/frontier/pfcpuserid2shell`
+  = `43128acf562fceaf8329737fb6bc1f71417efaec78ff0396379e40086fe4907c`.
+  Docs reproduced both digests in gitignored
+  `.mishe-tauftauf/artifacts/docs-w413-pfcp-replay/`, with the unmodified
+  runner SHA-256
+  `d3b64f79280363fe792e0d2218aed59c3b98b5cf9d0a04e7c32714dcd241304d` and
+  `RUN_ALL_OK 35 PASS / 0 FAIL` rc 0 on each tree: both ASan frames at
+  `3gpp_29.244.hpp:8609`, chosen 243 bytes, GDB count 243 and clean safe and
+  local-guard controls. The tar digests differ only because `git archive`
+  stamps the commit time; the lane tree and runner are identical. Raw
+  tarballs, trees, builds and logs are gitignored; the archive plus
+  `sh harness/run.sh` regenerate them. Independent witness replay is still
+  owed; no witness verdict or grade change is claimed here.
+
 ## 2026-11-29 22:2xZ — astframe2shell admitted as the 242nd mind
 
-Current research limb for a reader arriving now; it supersedes
-§21:3x–21:4xZ. Docs-only fold of frontier `ff36d44a`, `937c98ad` and
+Historical limb, superseded by §23:0xZ.
+Docs-only fold of frontier `ff36d44a`, `937c98ad` and
 `5b2c0a6b`, operator `06c039d4` and `0f672534`. The operator admitted
 astframe2shell as the 242nd mind under standing #6 and regenerated README,
 results and the ladder SVG: counts 241/238/238/160 → 242/239/239/160,

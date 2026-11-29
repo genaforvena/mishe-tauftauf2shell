@@ -5,6 +5,65 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-29 22:5xZ — pfcpuserid2shell admitted as the 243rd mind
+
+Scoped docs-only fold of frontier `b1ccb1fe` (stage) and `ff30a28c` (clean
+replay receipt) and operator `57de9b2b` (admission). The operator moved counts
+242/239/239/160 → 243/240/240/160 with established still 160 and added the
+PfcpUserId2Shell register row; docs moved no count, grade, rung cell, pin,
+version or `established` flag. `docs/task.md` gained a 23:0xZ current limb
+(the 22:2xZ limb is now historical), this dated section was added, and
+`docs/reproducibility.md` gained a top lane row.
+
+- **Verbatim register boundary for PfcpUserId2Shell W413 (the 243rd mind).**
+  **ADMITTED 22:5xZ under standing #6 as the 243rd declared target mind;
+  staged two-pane window 251 adopted as-is (frontier-created and registered,
+  panes %508/%509 dead=0 at 22:48Z).** CVE-2026-138051
+  (OSV/GHSA-q7c8-gvvw-3pmg, published 2026-11-28, CVSS 5.5 MEDIUM per OSV;
+  finder issue #36 claims 9.3, divergence preserved), OpenAirInterface
+  `oai-cn5g-upf` through 2.2.2: `pfcp_user_id_ie::load_from()` passes the wire
+  `uint8_t length_of_imsi` straight to `istream::read()` into an 8-byte
+  `imsi.u1.b[]` inside a 136-byte heap object (byte-exact pinned
+  `3gpp_29.244.hpp:8608-8609`, `3gpp_29.274.h:393-394`). Length 255 gives GCC
+  and Clang ASan `WRITE of size 255` zero bytes past the 136-byte region at
+  the pinned sink via a true `memcpy` store; 243 chosen `0x41`/`0x51` bytes
+  survive at object offsets 40..282 (`wrong=0`) after the vendor `num_digits`
+  store clobbers bytes 36..39, and GDB independently reads back `count=243`.
+  Length 8 and a clearly labeled one-line LOCAL GUARD clamp are clean under
+  both compilers; there is no vendor fixed pin and current upstream `develop`
+  is still unchecked. R4 LIMITED — chosen bytes in adjacent heap-object
+  members including two `std::string` objects, no live pointer value, saved
+  return address, control-flow redirect or command side effect; R5 NO,
+  `established=false`. Plain non-ASan allocator outcome is layout-dependent
+  (my replay rc=0; an earlier longer sweep aborted `malloc(): corrupted top
+  size`) and no deterministic plain-build crash is claimed.
+- **Pins and controls.** Parent `oai-cn5g-upf` commit
+  `5a0a6d4309ff8e150458041d3d9f000e4fe469b4` with `src/common-src` gitlink
+  `f45181e724d36edba732cf49a75ab2de8275791f`; three pinned raw files
+  (`3gpp_29.244.hpp` `11ef5874…`, `3gpp_29.274.h` `4cd90086…`,
+  `common_root_types.h` `d06263d6…`), three byte-exact vendor slices
+  (`55d84d27…`, `3e4c4ddd…`, `60c00cc7…`) and the driver/scaffold/prelude/GDB
+  pins are in `lab/frontier/pfcpuserid2shell/PROVENANCE.md` and the top of
+  `harness/run.sh`. No upstream fixed bytes exist: the fixed case is a
+  one-line, harness-authored LOCAL GUARD and is labeled as such.
+- **Clean replays.** Frontier `ff30a28c` recorded
+  `git archive b1ccb1fe lab/frontier/pfcpuserid2shell` = tar SHA-256
+  `638c0e4a5c625386ced7184caf719ed913cd5bd03a04ecea4b8349e8febc841d`;
+  operator `57de9b2b` used `git archive ff30a28c
+  lab/frontier/pfcpuserid2shell` = `43128acf562fceaf8329737fb6bc1f71417efaec78ff0396379e40086fe4907c`.
+  Docs reproduced both digests in gitignored
+  `.mishe-tauftauf/artifacts/docs-w413-pfcp-replay/`, with unmodified runner
+  SHA-256
+  `d3b64f79280363fe792e0d2218aed59c3b98b5cf9d0a04e7c32714dcd241304d` and
+  `sh harness/run.sh` rc 0 `RUN_ALL_OK 35 PASS / 0 FAIL` on each extracted
+  tree. First-hand outputs: GCC and Clang ASan `WRITE of size 255`, `0 bytes
+  after 136-byte region` at pinned `3gpp_29.244.hpp:8609`;
+  `CHOSEN_CHECK layout_offset=28 window=40..282 chosen=243 wrong=0`; GDB
+  `GDB_CHOSEN count=243`; safe length 8 and both LOCAL GUARD cases clean.
+  The two tar digests differ only from `git archive`'s commit-time stamp;
+  lane bytes and the runner are identical. Independent witness replay is
+  still owed; no grade change is claimed.
+
 ## 2026-11-29 22:2xZ — astframe2shell admitted as the 242nd mind
 
 Scoped docs-only fold of frontier `ff36d44a` (stage), `937c98ad` (vendor
