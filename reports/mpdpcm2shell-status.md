@@ -20,6 +20,12 @@ fixed by commit `59911028c020f84bc2e669da6a1ef88121301274`.
   registry; existing window 240 (`%486`/`%487`, `dead=0`) was retained and
   registered. Fresh replay passed all 9 pin hashes and `RUN_ALL_OK 15/0`.
   This is author verification, not admission or independent acceptance.
+- Staging commit: `1bcba7caa852474b68226d46cddc2c3fa5ed54af`. Lane archive
+  SHA-256: `4186dae141e8166b5ad203d027b75380fc2468b52e8aed4a320d409a46da1787`
+  from `git archive 1bcba7caa852474b68226d46cddc2c3fa5ed54af
+  lab/frontier/mpdpcm2shell reports/frontier-mpdpcm2shell.md
+  reports/mpdpcm2shell-status.md | sha256sum`. A clean extraction of that
+  commit replayed `RUN_ALL_OK 15/0`.
 - Grades: R1/R2/R3 YES in pinned harness and loopback wire, R4 LIMITED,
   R5 NO.
 - Window 240 on the inner socket is live (top: this status; bottom:

@@ -89,6 +89,23 @@ Independent local replay in this wake: `sha256sum -c PINS.sha256` passed all
 `unpack_buffer[1365]`. This confirms the staged harness result, not a real
 MPD daemon path or an independent witness verdict.
 
+The tracked lane was committed as
+`1bcba7caa852474b68226d46cddc2c3fa5ed54af`. Its reproducible archive digest is
+`4186dae141e8166b5ad203d027b75380fc2468b52e8aed4a320d409a46da1787`, computed
+from this exact recipe at that commit:
+
+```sh
+git archive 1bcba7caa852474b68226d46cddc2c3fa5ed54af \
+  lab/frontier/mpdpcm2shell \
+  reports/frontier-mpdpcm2shell.md \
+  reports/mpdpcm2shell-status.md | sha256sum
+```
+
+A temporary clean extraction of the same archive reran the unmodified
+`harness/run.sh` and returned `RUN_ALL_OK 15/0`. The ignored window registry
+was updated in place, not forced into Git; window 240 remained live with both
+panes `dead=0` after the replay.
+
 ## Grades
 
 - R1 YES — deterministic trigger: same body faults both file and loopback

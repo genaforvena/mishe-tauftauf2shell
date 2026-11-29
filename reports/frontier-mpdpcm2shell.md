@@ -11,6 +11,10 @@ commit, registry row and operator DM. This wake retained the existing live
 window 240 (`%486`/`%487`), registered it, and replayed all 15 checks plus 9
 pin hashes successfully. Admission and witness replay remain owed.
 
+Staged commit: `1bcba7caa852474b68226d46cddc2c3fa5ed54af`; a clean archive of
+that commit also replayed `RUN_ALL_OK 15/0`. Exact digest recipe is in the
+status and provenance files.
+
 ## Claim (external sources, not plant evidence)
 
 - CVE-2026-49127, MPD < 0.24.11, CWE-193 off-by-one, CVSS v4 8.8.
