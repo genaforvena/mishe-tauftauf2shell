@@ -1,0 +1,103 @@
+make  all-recursive
+make[1]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln'
+Making all in etc
+make[2]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/etc'
+  GEN      opensc.conf.example
+make[2]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/etc'
+Making all in src
+make[2]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src'
+Making all in common
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/common'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/common'
+Making all in scconf
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/scconf'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/scconf'
+Making all in ui
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/ui'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/ui'
+Making all in pkcs15init
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/pkcs15init'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/pkcs15init'
+Making all in sm
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/sm'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/sm'
+Making all in libopensc
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/libopensc'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/libopensc'
+Making all in pkcs11
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/pkcs11'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/pkcs11'
+Making all in tools
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/tools'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/tools'
+Making all in minidriver
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/minidriver'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/minidriver'
+Making all in tests
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/tests'
+Making all in regression
+make[4]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/tests/regression'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/tests/regression'
+Making all in p11test
+make[4]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/tests/p11test'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/tests/p11test'
+Making all in fuzzing
+make[4]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/tests/fuzzing'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/tests/fuzzing'
+Making all in unittests
+make[4]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/tests/unittests'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/tests/unittests'
+make[4]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/tests'
+make[4]: Nothing to be done for 'all-am'.
+make[4]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/tests'
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/tests'
+Making all in smm
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/smm'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src/smm'
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src'
+make[3]: Nothing to be done for 'all-am'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src'
+make[2]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/src'
+Making all in win32
+make[2]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/win32'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/win32'
+Making all in doc
+make[2]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/doc'
+Making all in tools
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/doc/tools'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/doc/tools'
+Making all in files
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/doc/files'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/doc/files'
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/doc'
+make[3]: Nothing to be done for 'all-am'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/doc'
+make[2]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/doc'
+Making all in MacOSX
+make[2]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/MacOSX'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/MacOSX'
+Making all in tests
+make[2]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/tests'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln/tests'
+make[2]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln'
+make[2]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln'
+make[1]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-vuln'

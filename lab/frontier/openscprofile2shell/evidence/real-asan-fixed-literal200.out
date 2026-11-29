@@ -1,0 +1,3 @@
+harness/cases/literal200.profile: Key value too long (200 > 32)
+PROCESS_RC=-1501
+AUTH_TYPE=1 AUTH_REF=1 KEY_LEN=0 KEY_HEX=

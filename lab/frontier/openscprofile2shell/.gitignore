@@ -1,0 +1,7 @@
+# Generated/provisioned lane content; commit only pins, harness and selected evidence.
+/evidence/
+/work/
+/harness/cases/
+/src/opensc-*/
+/src/OpenSC-*/
+/src/*.tar.gz

@@ -1,0 +1,17 @@
+Breakpoint 1 at 0x1920a: file work/build-plain/../../src/opensc-0.26.0/src/pkcs15init/profile.c, line 999.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, do_key_value (cur=<optimized out>, argc=<optimized out>, argv=<optimized out>) at work/build-plain/../../src/opensc-0.26.0/src/pkcs15init/profile.c:999
+999		memcpy(ai->key, keybuf, key_len);
+Watchpoint 2: *(unsigned char*)((char*)ai->key + 32)
+
+Watchpoint 2: *(unsigned char*)((char*)ai->key + 32)
+
+Old value = 1 '\001'
+New value = 71 'G'
+__memcpy_avx_unaligned_erms () at ../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:275
+warning: 275	../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S: No such file or directory
+#0  __memcpy_avx_unaligned_erms () at ../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:275
+#1  0x000055555556d21e in do_key_value (cur=<optimized out>, argc=<optimized out>, argv=<optimized out>) at work/build-plain/../../src/opensc-0.26.0/src/pkcs15init/profile.c:999
+#2  0x000055555556ccef in process_command (list=<optimized out>, cmd_info=0x5555557145e0 <key_commands>, cur=0x7fffffffdd10) at work/build-plain/../../src/opensc-0.26.0/src/pkcs15init/profile.c:2152

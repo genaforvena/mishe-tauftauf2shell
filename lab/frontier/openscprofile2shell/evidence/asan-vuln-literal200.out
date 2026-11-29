@@ -1,0 +1,51 @@
+=================================================================
+==571684==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7a925b000060 at pc 0x7a925d4fb303 bp 0x7fff958e8280 sp 0x7fff958e7a28
+WRITE of size 200 at 0x7a925b000060 thread T0
+    #0 0x7a925d4fb302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x574d23076b1f in do_key_value harness/slice_vuln.inc:12
+    #2 0x574d23076f8e in main harness/driver.c:47
+    #3 0x7a925d02a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x7a925d02a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x574d230763e4 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/asan-vuln+0x13e4) (BuildId: bd24b70a1b28c94e67b8bce017378bc838479301)
+
+Address 0x7a925b000060 is located in stack of thread T0 at offset 96 in frame
+    #0 0x574d230768ff in do_key_value harness/slice_vuln.inc:3
+
+  This frame has 2 object(s):
+    [32, 40) 'key_len' (line 6)
+    [64, 96) 'keybuf' (line 7) <== Memory access at offset 96 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
+Shadow bytes around the buggy address:
+  0x7a925afffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7a925afffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7a925afffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7a925affff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7a925affff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x7a925b000000: f1 f1 f1 f1 00 f2 f2 f2 00 00 00 00[f3]f3 f3 f3
+  0x7a925b000080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7a925b000100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7a925b000180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7a925b000200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7a925b000280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==571684==ABORTING

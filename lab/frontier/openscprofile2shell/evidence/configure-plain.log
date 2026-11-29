@@ -1,0 +1,327 @@
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for a thread-safe mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking whether make supports nested variables... (cached) yes
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... x86_64-pc-linux-gnu
+checking for gcc... gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether we are using the GNU C compiler... yes
+checking whether gcc accepts -g... yes
+checking for gcc option to accept ISO C89... none needed
+checking whether gcc understands -c and -o together... yes
+checking whether make supports the include directive... yes (GNU style)
+checking dependency style of gcc... gcc3
+checking for g++... g++
+checking whether we are using the GNU C++ compiler... yes
+checking whether g++ accepts -g... yes
+checking dependency style of g++... gcc3
+checking for gcc... gcc
+checking whether we are using the GNU Objective C compiler... no
+checking whether gcc accepts -g... no
+checking dependency style of gcc... gcc3
+checking for pkg-config... /usr/bin/pkg-config
+checking pkg-config is at least version 0.9.0... yes
+checking how to run the C preprocessor... gcc -E
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for ANSI C header files... yes
+checking for sys/types.h... yes
+checking for sys/stat.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for memory.h... yes
+checking for strings.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for unistd.h... yes
+checking whether byte ordering is bigendian... no
+checking whether to build with code coverage support... no
+checking whether C compiler accepts -Wunknown-warning-option... no
+checking whether C compiler accepts -Wshorten-64-to-32... no
+checking for valgrind... valgrind
+checking for Valgrind tool memcheck... yes
+checking for Valgrind tool helgrind... yes
+checking for Valgrind tool drd... yes
+checking for Valgrind tool sgcheck... no
+checking how to run the C preprocessor... gcc -E
+checking whether ln -s works... yes
+checking for a sed that does not truncate output... /usr/bin/sed
+checking whether make sets $(MAKE)... (cached) yes
+checking how to print strings... printf
+checking for a sed that does not truncate output... (cached) /usr/bin/sed
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by gcc... /usr/bin/ld
+checking if the linker (/usr/bin/ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /usr/bin/nm -B
+checking the name lister (/usr/bin/nm -B) interface... BSD nm
+checking the maximum length of command line arguments... 1572864
+checking how to convert x86_64-pc-linux-gnu file names to x86_64-pc-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /usr/bin/ld option to reload object files... -r
+checking for objdump... objdump
+checking how to recognize dependent libraries... pass_all
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for ar... ar
+checking for archiver @FILE support... @
+checking for strip... strip
+checking for ranlib... ranlib
+checking command to parse /usr/bin/nm -B output from gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for mt... mt
+checking if mt is a manifest tool... no
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if gcc supports -fno-rtti -fno-exceptions... no
+checking for gcc option to produce PIC... -fPIC -DPIC
+checking if gcc PIC flag -fPIC -DPIC works... yes
+checking if gcc static flag -static works... yes
+checking if gcc supports -c -o file.o... yes
+checking if gcc supports -c -o file.o... (cached) yes
+checking whether the gcc linker (/usr/bin/ld -m elf_x86_64) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... yes
+checking how to run the C++ preprocessor... g++ -E
+checking for ld used by g++... /usr/bin/ld -m elf_x86_64
+checking if the linker (/usr/bin/ld -m elf_x86_64) is GNU ld... yes
+checking whether the g++ linker (/usr/bin/ld -m elf_x86_64) supports shared libraries... yes
+checking for g++ option to produce PIC... -fPIC -DPIC
+checking if g++ PIC flag -fPIC -DPIC works... yes
+checking if g++ static flag -static works... yes
+checking if g++ supports -c -o file.o... yes
+checking if g++ supports -c -o file.o... (cached) yes
+checking whether the g++ linker (/usr/bin/ld -m elf_x86_64) supports shared libraries... yes
+checking dynamic linker characteristics... (cached) GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking for windres... no
+checking for xsltproc... no
+checking for git... git
+checking xsl-stylesheets... no
+checking git checkout... no
+checking for inline... inline
+checking for sys/wait.h that is POSIX.1 compatible... yes
+checking whether to enable assertions... yes
+checking errno.h usability... yes
+checking errno.h presence... yes
+checking for errno.h... yes
+checking fcntl.h usability... yes
+checking fcntl.h presence... yes
+checking for fcntl.h... yes
+checking for stdlib.h... (cached) yes
+checking for inttypes.h... (cached) yes
+checking for string.h... (cached) yes
+checking for strings.h... (cached) yes
+checking sys/time.h usability... yes
+checking sys/time.h presence... yes
+checking for sys/time.h... yes
+checking for unistd.h... (cached) yes
+checking sys/mman.h usability... yes
+checking sys/mman.h presence... yes
+checking for sys/mman.h... yes
+checking sys/endian.h usability... no
+checking sys/endian.h presence... no
+checking for sys/endian.h... no
+checking endian.h usability... yes
+checking endian.h presence... yes
+checking for endian.h... yes
+checking for an ANSI C-conforming const... yes
+checking for uid_t in sys/types.h... yes
+checking for size_t... yes
+checking for error_at_line... yes
+checking whether lstat correctly handles trailing slash... yes
+checking whether stat accepts an empty string... no
+checking for vprintf... yes
+checking for _doprnt... no
+checking for getpass... yes
+checking for gettimeofday... yes
+checking for getline... yes
+checking for memset... yes
+checking for mkdir... yes
+checking for strdup... yes
+checking for strerror... yes
+checking for memset_s... no
+checking for explicit_bzero... yes
+checking for strnlen... yes
+checking for sigaction... yes
+checking compiler support for __builtin_*_overflow()... yes
+checking size of void *... 8
+checking for socket in -lsocket... no
+checking for dlopen in -ldl... yes
+checking whether gcc is Clang... no
+checking whether pthreads work with "-pthread" and "-lpthread"... yes
+checking for joinable pthread attribute... PTHREAD_CREATE_JOINABLE
+checking whether more special flags are required for pthreads... no
+checking for PTHREAD_PRIO_INHERIT... yes
+checking for GIO2... yes
+checking gio/gio.h usability... yes
+checking gio/gio.h presence... no
+configure: WARNING: gio/gio.h: accepted by the compiler, rejected by the preprocessor!
+configure: WARNING: gio/gio.h: proceeding with the compiler's result
+checking for gio/gio.h... yes
+checking for g_application_send_notification... yes
+checking for CMOCKA... yes
+checking setjmp.h usability... yes
+checking setjmp.h presence... yes
+checking for setjmp.h... yes
+checking for cmocka.h... yes
+checking for inflate in -lz... yes
+checking zlib.h usability... yes
+checking zlib.h presence... yes
+checking for zlib.h... yes
+checking for readline in -lreadline... yes
+checking readline/readline.h usability... yes
+checking readline/readline.h presence... yes
+checking for readline/readline.h... yes
+checking for OPENSSL... yes
+checking openssl/crypto.h usability... yes
+checking openssl/crypto.h presence... yes
+checking for openssl/crypto.h... yes
+configure: WARNING: libeac not found by pkg-config
+checking eac/eac.h usability... no
+checking eac/eac.h presence... no
+checking for eac/eac.h... no
+configure: WARNING: OpenPACE headers not found
+checking for EAC_CTX_init_pace... configure: WARNING: Cannot link against libeac
+checking for EAC_OBJ_nid2obj... no
+configure: WARNING: use --enable-cvcdir=DIR
+configure: WARNING: use --enable-x509dir=DIR
+completion detect
+checking for BASH_COMPLETION... yes
+checking for gengetopt... not found
+checking for clang-tidy... not found
+checking getopt.h usability... yes
+checking getopt.h presence... yes
+checking for getopt.h... yes
+checking for getopt_long... yes
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating doc/Makefile
+config.status: creating doc/tools/Makefile
+config.status: creating doc/files/Makefile
+config.status: creating etc/Makefile
+config.status: creating tests/Makefile
+config.status: creating src/Makefile
+config.status: creating src/common/Makefile
+config.status: creating src/ui/Makefile
+config.status: creating src/libopensc/Makefile
+config.status: creating src/sm/Makefile
+config.status: creating src/pkcs11/Makefile
+config.status: creating src/pkcs11/versioninfo-pkcs11.rc
+config.status: creating src/pkcs11/versioninfo-pkcs11-spy.rc
+config.status: creating src/pkcs11/opensc-pkcs11.pc
+config.status: creating src/pkcs15init/Makefile
+config.status: creating src/scconf/Makefile
+config.status: creating src/tests/Makefile
+config.status: creating src/tests/regression/Makefile
+config.status: creating src/tests/p11test/Makefile
+config.status: creating src/tests/fuzzing/Makefile
+config.status: creating src/tests/unittests/Makefile
+config.status: creating src/tools/Makefile
+config.status: creating src/tools/versioninfo-tools.rc
+config.status: creating src/tools/versioninfo-opensc-notify.rc
+config.status: creating src/smm/Makefile
+config.status: creating src/minidriver/Makefile
+config.status: creating src/minidriver/versioninfo-minidriver.rc
+config.status: creating src/minidriver/opensc-minidriver.inf
+config.status: creating win32/Makefile
+config.status: creating win32/versioninfo.rc
+config.status: creating win32/versioninfo-customactions.rc
+config.status: creating win32/winconfig.h
+config.status: creating win32/OpenSC.iss
+config.status: creating win32/OpenSC.wxs
+config.status: creating MacOSX/Makefile
+config.status: creating MacOSX/build-package
+config.status: creating MacOSX/Distribution.xml
+config.status: creating MacOSX/Distribution_universal.xml
+config.status: creating MacOSX/resources/Welcome.html
+config.status: creating config.h
+config.status: config.h is unchanged
+config.status: executing depfiles commands
+config.status: executing libtool commands
+
+OpenSC has been configured with the following options:
+
+
+Version:                 0.26.0
+Version fix:             0
+Version revision:        0
+Git revision:            No Git revision info available
+
+Copyright:               OpenSC Project
+Company:                 OpenSC Project
+Company URL:             https://github.com/OpenSC
+Comments:                Provided under the terms of the GNU Lesser General Public License (LGPLv2.1+).
+Product name:            OpenSC smartcard framework
+Product updates:         https://github.com/OpenSC/OpenSC/releases
+Product URL:             https://github.com/OpenSC/OpenSC
+
+User binaries:           /usr/local/bin
+Configuration files:     /usr/local/etc
+Bash completion:         /usr/share/bash-completion/completions
+XSL stylesheets:         no
+
+man support:             no
+doc support:             no
+tests:                   yes
+thread locking support:  yes
+zlib support:            yes
+readline support:        yes
+OpenSSL support:         yes
+OpenSSL secure memory:   no
+PC/SC support:           no
+CryptoTokenKit support:  no
+OpenCT support:          no
+CT-API support:          yes
+minidriver support:      no
+SM support:              yes
+SM default module:       libsmm-local.so
+SM default path:         /usr/local/lib
+PIV SM support:          no
+DNIe UI support:         no
+Notification support:    no
+Code coverage:           no
+
+PC/SC default provider:  
+PKCS11 default provider: /usr/local/lib/opensc-pkcs11.so
+PKCS11 onepin provider:  /usr/local/lib/onepin-opensc-pkcs11.so
+
+Host:                    x86_64-pc-linux-gnu
+Compiler:                gcc
+Preprocessor flags:      
+Compiler flags:          -Wall -Wextra -Wno-unused-parameter -Werror -Wstrict-aliasing=2 -g -O1 -fno-stack-protector -fno-omit-frame-pointer -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+Linker flags:            
+Libraries:               
+
+LDL_LIBS:                -ldl
+READLINE_CFLAGS:         
+READLINE_LIBS:           -lreadline 
+ZLIB_CFLAGS:             
+ZLIB_LIBS:               -lz
+OPENSSL_CFLAGS:          
+OPENSSL_LIBS:            -lcrypto 
+OPENPACE_CFLAGS:         
+OPENPACE_LIBS:           
+OPENCT_CFLAGS:           
+OPENCT_LIBS:             
+PCSC_CFLAGS:             
+CRYPTOTOKENKIT_CFLAGS:   
+GIO2_CFLAGS:             -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -pthread -I/usr/include/libmount -I/usr/include/blkid 
+GIO2_LIBS:               -lgio-2.0 -lgobject-2.0  
+FUZZING_LIBS:            
+

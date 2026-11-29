@@ -1,0 +1,13 @@
+--- harness/slice_vuln.inc	2026-11-29 18:28:00.412412956 +0000
++++ harness/slice_fixed.inc	2026-11-29 18:28:00.413413456 +0000
+@@ -9,6 +9,10 @@
+ 	if (key[0] == '=') {
+ 		++key;
+ 		key_len = strlen(key);
++		if (key_len > sizeof(keybuf)) {
++		    parse_error(cur, "Key value too long (%zu > %zu)\n", key_len, sizeof(keybuf));
++		    return 1;
++		}
+ 		memcpy(keybuf, key, key_len);
+ 	} else {
+ 		key_len = sizeof(keybuf);

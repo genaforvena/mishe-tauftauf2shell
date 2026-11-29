@@ -1,0 +1,103 @@
+make  all-recursive
+make[1]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed'
+Making all in etc
+make[2]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/etc'
+  GEN      opensc.conf.example
+make[2]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/etc'
+Making all in src
+make[2]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src'
+Making all in common
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/common'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/common'
+Making all in scconf
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/scconf'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/scconf'
+Making all in ui
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/ui'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/ui'
+Making all in pkcs15init
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/pkcs15init'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/pkcs15init'
+Making all in sm
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/sm'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/sm'
+Making all in libopensc
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/libopensc'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/libopensc'
+Making all in pkcs11
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/pkcs11'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/pkcs11'
+Making all in tools
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/tools'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/tools'
+Making all in minidriver
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/minidriver'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/minidriver'
+Making all in tests
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/tests'
+Making all in regression
+make[4]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/tests/regression'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/tests/regression'
+Making all in p11test
+make[4]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/tests/p11test'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/tests/p11test'
+Making all in fuzzing
+make[4]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/tests/fuzzing'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/tests/fuzzing'
+Making all in unittests
+make[4]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/tests/unittests'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/tests/unittests'
+make[4]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/tests'
+make[4]: Nothing to be done for 'all-am'.
+make[4]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/tests'
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/tests'
+Making all in smm
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/smm'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src/smm'
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src'
+make[3]: Nothing to be done for 'all-am'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src'
+make[2]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/src'
+Making all in win32
+make[2]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/win32'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/win32'
+Making all in doc
+make[2]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/doc'
+Making all in tools
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/doc/tools'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/doc/tools'
+Making all in files
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/doc/files'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/doc/files'
+make[3]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/doc'
+make[3]: Nothing to be done for 'all-am'.
+make[3]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/doc'
+make[2]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/doc'
+Making all in MacOSX
+make[2]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/MacOSX'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/MacOSX'
+Making all in tests
+make[2]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/tests'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed/tests'
+make[2]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed'
+make[2]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed'
+make[1]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/build-fixed'

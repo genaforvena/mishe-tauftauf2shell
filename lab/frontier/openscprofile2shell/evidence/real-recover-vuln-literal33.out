@@ -1,0 +1,167 @@
+=================================================================
+==577300==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f8d8fa00260 at pc 0x7f8d924fb303 bp 0x7ffd32795ae0 sp 0x7ffd32795288
+WRITE of size 33 at 0x7f8d8fa00260 thread T0
+    #0 0x7f8d924fb302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x590d5eccc8bc in do_key_value work/build-vuln/../../src/opensc-0.26.0/src/pkcs15init/profile.c:990
+    #2 0x590d5eccb3c3 in process_command work/build-vuln/../../src/opensc-0.26.0/src/pkcs15init/profile.c:2152
+    #3 0x590d5eccb3c3 in process_block work/build-vuln/../../src/opensc-0.26.0/src/pkcs15init/profile.c:2221
+    #4 0x590d5eccd153 in process_key work/build-vuln/../../src/opensc-0.26.0/src/pkcs15init/profile.c:957
+    #5 0x590d5eccb23e in process_block work/build-vuln/../../src/opensc-0.26.0/src/pkcs15init/profile.c:2212
+    #6 0x590d5eccb23e in process_block work/build-vuln/../../src/opensc-0.26.0/src/pkcs15init/profile.c:2212
+    #7 0x590d5eccb7df in process_conf work/build-vuln/../../src/opensc-0.26.0/src/pkcs15init/profile.c:2242
+    #8 0x590d5ecd51df in main harness/profile_driver.c:49
+    #9 0x7f8d91a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #10 0x7f8d91a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #11 0x590d5ecc7204 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/profile-vuln-asan-recover+0xe2204) (BuildId: 519ffd5ca032d9d57765e04135775c8e41857cf4)
+
+Address 0x7f8d8fa00260 is located in stack of thread T0 at offset 96 in frame
+    #0 0x590d5eccc67e in do_key_value work/build-vuln/../../src/opensc-0.26.0/src/pkcs15init/profile.c:981
+
+  This frame has 2 object(s):
+    [32, 40) 'key_len' (line 984)
+    [64, 96) 'keybuf' (line 985) <== Memory access at offset 96 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
+Shadow bytes around the buggy address:
+  0x7f8d8f9fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f8d8fa00000: f1 f1 f1 f1 00 00 00 00 00 00 00 00 f3 f3 f3 f3
+  0x7f8d8fa00080: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x7f8d8fa00100: f1 f1 f1 f1 f1 f1 00 00 00 00 00 00 f3 f3 f3 f3
+  0x7f8d8fa00180: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+=>0x7f8d8fa00200: f1 f1 f1 f1 00 f2 f2 f2 00 00 00 00[f3]f3 f3 f3
+  0x7f8d8fa00280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f8d8fa00300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f8d8fa00380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f8d8fa00400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f8d8fa00480: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+=================================================================
+==577300==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f8d8fa00260 at pc 0x7f8d924fb42e bp 0x7ffd32795ae0 sp 0x7ffd32795288
+READ of size 33 at 0x7f8d8fa00260 thread T0
+    #0 0x7f8d924fb42d in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x590d5eccc7db in do_key_value work/build-vuln/../../src/opensc-0.26.0/src/pkcs15init/profile.c:999
+    #2 0x590d5eccb3c3 in process_command work/build-vuln/../../src/opensc-0.26.0/src/pkcs15init/profile.c:2152
+    #3 0x590d5eccb3c3 in process_block work/build-vuln/../../src/opensc-0.26.0/src/pkcs15init/profile.c:2221
+    #4 0x590d5eccd153 in process_key work/build-vuln/../../src/opensc-0.26.0/src/pkcs15init/profile.c:957
+    #5 0x590d5eccb23e in process_block work/build-vuln/../../src/opensc-0.26.0/src/pkcs15init/profile.c:2212
+    #6 0x590d5eccb23e in process_block work/build-vuln/../../src/opensc-0.26.0/src/pkcs15init/profile.c:2212
+    #7 0x590d5eccb7df in process_conf work/build-vuln/../../src/opensc-0.26.0/src/pkcs15init/profile.c:2242
+    #8 0x590d5ecd51df in main harness/profile_driver.c:49
+    #9 0x7f8d91a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #10 0x7f8d91a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #11 0x590d5ecc7204 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/profile-vuln-asan-recover+0xe2204) (BuildId: 519ffd5ca032d9d57765e04135775c8e41857cf4)
+
+Address 0x7f8d8fa00260 is located in stack of thread T0 at offset 96 in frame
+    #0 0x590d5eccc67e in do_key_value work/build-vuln/../../src/opensc-0.26.0/src/pkcs15init/profile.c:981
+
+  This frame has 2 object(s):
+    [32, 40) 'key_len' (line 984)
+    [64, 96) 'keybuf' (line 985) <== Memory access at offset 96 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
+Shadow bytes around the buggy address:
+  0x7f8d8f9fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f8d8fa00000: f1 f1 f1 f1 00 00 00 00 00 00 00 00 f3 f3 f3 f3
+  0x7f8d8fa00080: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x7f8d8fa00100: f1 f1 f1 f1 f1 f1 00 00 00 00 00 00 f3 f3 f3 f3
+  0x7f8d8fa00180: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+=>0x7f8d8fa00200: f1 f1 f1 f1 00 f2 f2 f2 00 00 00 00[f3]f3 f3 f3
+  0x7f8d8fa00280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f8d8fa00300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f8d8fa00380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f8d8fa00400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f8d8fa00480: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+=================================================================
+==577300==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x506000000058 at pc 0x590d5ecd5521 bp 0x7ffd32796420 sp 0x7ffd32796410
+READ of size 1 at 0x506000000058 thread T0
+    #0 0x590d5ecd5520 in main harness/profile_driver.c:59
+    #1 0x7f8d91a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #2 0x7f8d91a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #3 0x590d5ecc7204 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/profile-vuln-asan-recover+0xe2204) (BuildId: 519ffd5ca032d9d57765e04135775c8e41857cf4)
+
+0x506000000058 is located 0 bytes after 56-byte region [0x506000000020,0x506000000058)
+allocated by thread T0 here:
+    #0 0x7f8d924fd340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x590d5eccd0a9 in new_key work/build-vuln/../../src/opensc-0.26.0/src/pkcs15init/profile.c:970
+    #2 0x590d5eccd0a9 in process_key work/build-vuln/../../src/opensc-0.26.0/src/pkcs15init/profile.c:956
+    #3 0x590d5eccb23e in process_block work/build-vuln/../../src/opensc-0.26.0/src/pkcs15init/profile.c:2212
+    #4 0x590d5eccb23e in process_block work/build-vuln/../../src/opensc-0.26.0/src/pkcs15init/profile.c:2212
+    #5 0x590d5eccb7df in process_conf work/build-vuln/../../src/opensc-0.26.0/src/pkcs15init/profile.c:2242
+    #6 0x590d5ecd51df in main harness/profile_driver.c:49
+    #7 0x7f8d91a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #8 0x7f8d91a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #9 0x590d5ecc7204 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/openscprofile2shell/work/profile-vuln-asan-recover+0xe2204) (BuildId: 519ffd5ca032d9d57765e04135775c8e41857cf4)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow harness/profile_driver.c:59 in main
+Shadow bytes around the buggy address:
+  0x505ffffffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x505ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x505ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x505fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x505fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x506000000000: fa fa fa fa 00 00 00 00 00 00 00[fa]fa fa fa fa
+  0x506000000080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x506000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x506000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x506000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x506000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+PROCESS_RC=0
+AUTH_TYPE=1 AUTH_REF=1 KEY_LEN=33 KEY_HEX=4142434445464748494a4b4c4d4e4f505152535455565758595a41424344454647

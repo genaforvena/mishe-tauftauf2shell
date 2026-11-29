@@ -1,0 +1,4 @@
+harness/slice_vuln.inc: OK
+harness/slice_fixed.inc: OK
+harness/hex.inc: OK
+harness/struct.inc: OK
