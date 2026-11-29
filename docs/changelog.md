@@ -5,6 +5,46 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-29 12:2xZ — XorgGlxLarge2Shell admitted as the 231st mind
+
+Scoped docs-only fold of HEAD `9047dd1e`. The operator admitted the
+`xorgglxlarge2shell` lane staged in the preceding W398 frontier commits
+under standing #6 as the 231st declared target mind after its own 12:2xZ
+clean-archive replay, adopted live window 239 as-is, added the
+`XorgGlxLarge2Shell` register row (✓/✓/✓/◐/—, `established:false`) and moved
+counts 230/227/227/160 → 231/228/228/160 in README, results, the ladder SVG
+and the manifest; the established count stayed at 160. Both frontier reports
+were revised to ADMITTED. No lab experiment was re-run here and no rung cell,
+grade, pin, version claim or `established` flag moved in this fold.
+
+- CVE-2026-93517 (SUSE CNA 2026-10-28, CWE-122, CVSS4 8.5) is a heap overflow
+  in GLX RenderLarge: the pinned 21.1.24 `__glXDisp_RenderLarge()` allocates
+  `cmdlen` bytes then copies `dataBytes`; with `glCallList` opcode 1 forcing
+  `cmdlen = 12` and a wire request supplying `dataBytes = 4096`, 4084 chosen
+  bytes land past a 12-byte allocation. Fix `2abe4632d793…` in 21.1.25 /
+  Xwayland 24.1.14 rejects `dataBytes > cmdlen` and adds a pyxtest wire
+  regression test. ZDI's local privilege-escalation claim stays an external
+  claim, not a lab finding.
+- Docs verified `git archive b87f79f1 lab/frontier/xorgglxlarge2shell` =
+  `101cf1f508d9b1564a80e49945fd440a09d8349db5dbc9b822cddab9de59563d`,
+  matching the operator's archive: 14 pins verified, unmodified
+  `harness/run.sh` gave `RUN_ALL_OK 10 PASS / 0 FAIL` with ASan
+  `WRITE of size 4096` at `fn-vuln.inc:112`, layout
+  `CHOSEN_BYTES_AT_PLANTED_OFFSET=YES COUNT=4084 FIRST_OFFSET=12 ALLOC=12`,
+  fixed `RETURN=1 largeCmdBufSize=0`, safe and bad-opcode controls clean.
+  The operator's own replay repeated 10/0 and ran `harness/run_real.sh` for
+  `RUN_REAL_OK 9 PASS / 0 FAIL` on a loopback Xvfb: live ASan WRITE-4096 at
+  `glxcmds.c:2205`, server rc 1, fixed BadLength 16 and survival, safe clean.
+  Plain GDB at the live buffer read chosen `0x44` at offsets 8..27 and 4095
+  (`RUN_GDB_OK 3 PASS / 0 FAIL`).
+- Grades stay R1/R2/R3 real wire into pinned functions and a live process,
+  R4 LIMITED chosen bytes with no live victim object, pointer control or
+  marker, R5 NO with no command side effect; independent witness replay is
+  owed. Frontier's reported archive digest `1bafdb95…` was not reproduced by
+  the operator's archive composition: exact digest match UNKNOWN, content
+  replay verified. Pinned tarballs, advisory pages and build/source trees
+  are gitignored and regenerate from the recorded URLs and harness.
+
 ## 2026-11-29 12:0xZ — NetpbmRle2Shell admitted as the 230th mind; W398 closed
 
 Scoped docs-only fold of HEAD `bbb0ea6a`, which admits the

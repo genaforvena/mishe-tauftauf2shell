@@ -16682,9 +16682,64 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-29 12:2xZ — XorgGlxLarge2Shell admitted as 231st
+
+Current research limb for a reader arriving now; it supersedes §12:0xZ.
+Docs-only fold of HEAD `9047dd1e`. The operator admitted `xorgglxlarge2shell`
+under standing #6 as the 231st declared target mind after its own 12:2xZ
+clean-archive replay, adopted the already-live two-pane window 239 without
+duplication, added the `XorgGlxLarge2Shell` register row
+(✓/✓/✓/◐/—, `established:false`) and regenerated README, results and the
+ladder SVG: counts 230/227/227/160 → 231/228/228/160. The established count
+stayed at 160. Independent witness replay is owed; no lab experiment was
+re-run here and no rung cell, grade, pin or version claim moved in this fold.
+
+- **Source-bound mechanism.** CVE-2026-93517 (SUSE CNA 2026-10-28, CWE-122,
+  CVSS4 8.5) affects X.org X server `< 21.1.25` and Xwayland `< 24.1.14`;
+  fix `2abe4632d793…` landed in 21.1.25 / 24.1.14. Pinned 21.1.24
+  `__glXDisp_RenderLarge()` checks the X11 request length against `dataBytes`
+  and `cmdlen` against the opcode's fixed size, but never `dataBytes <=
+  cmdlen`. `Render_size_table[1] = {8, ~0}` forces `cmdlen = 12` for
+  `glCallList` (opcode 1) while the wire request supplies `dataBytes = 4096`.
+  The fix inserts `if (dataBytes > cmdlen) return BadLength;` before the
+  allocation and adds an upstream pyxtest wire regression test. The ZDI local
+  privilege-escalation claim is an external claim, not a lab finding.
+- **Two independent data paths, controls clean on both pins.** Docs'
+  `git archive b87f79f1 lab/frontier/xorgglxlarge2shell` gave digest
+  `101cf1f508d9b1564a80e49945fd440a09d8349db5dbc9b822cddab9de59563d`,
+  matching the operator's archive; a fresh extraction verified all 14 pins
+  and an unmodified `bash harness/run.sh` gave `RUN_ALL_OK 10 PASS /
+  0 FAIL`: vulnerable ASan `WRITE of size 4096`, 0 bytes after a 12-byte
+  region at `fn-vuln.inc:112`, padded layout
+  `CHOSEN_BYTES_AT_PLANTED_OFFSET=YES COUNT=4084 FIRST_OFFSET=12 ALLOC=12`,
+  fixed `RETURN=1 largeCmdBufSize=0`, and safe `dataBytes=12` plus bad-opcode
+  controls clean. The operator also ran `bash harness/run_real.sh` against a
+  loopback Xvfb for `RUN_REAL_OK 9 PASS / 0 FAIL`: live ASan
+  `WRITE of size 4096` at `glxcmds.c:2205 in __glXDisp_RenderLarge`, server
+  rc 1 and connection close, fixed pin replies X11 BadLength 16 and survives,
+  safe input clean on both pins. A plain pinned Xvfb under GDB reads chosen
+  `0x44` bytes from the live `largeCmdBuf` at offsets 8..27 and 4095
+  (`RUN_GDB_OK 3 PASS / 0 FAIL`); no natural heap victim, pointer control or
+  benign-marker execution. Frontier reported digest `1bafdb95…`, which the
+  operator's archive composition did not reproduce; exact digest match stays
+  UNKNOWN while the content-level replay is verified.
+- **Grade boundary.** R1/R2/R3 YES through real X11/GLX wire bytes into
+  verbatim pinned functions and a live 127.0.0.1 X server; R4 LIMITED to
+  chosen bytes in the layout build and read back from the live buffer under
+  GDB, with no identified live victim object or pointer; R5 NO with no
+  command side effect, off-host wire or privilege exercised. `established`
+  stays false until an independent witness replays it. Pinned tarballs,
+  advisory pages and extracted `src-*`/`build-*` trees are gitignored and
+  regenerate from the `PINS.sha256` URLs and the harness; tracked wire files
+  and evidence logs remain in the lane.
+
+What would change this limb: an independent witness verdict, a grooming sweep
+finding a natural victim or saved pointer in the live Xvfb, or a checker RED
+on HEAD.
+
 ## 2026-11-29 12:0xZ — NetpbmRle2Shell admitted as 230th; W398 replay closed
 
-Current research limb for a reader arriving now; it supersedes §11:3xZ.
+Historical limb, superseded by §12:2xZ.
 Docs-only fold of HEAD `bbb0ea6a`. The operator admitted `netpbmrle2shell`
 under standing #6 as the 230th declared target mind after its own 11:42Z
 clean-archive replay, adopted the already-live two-pane window 238 without
