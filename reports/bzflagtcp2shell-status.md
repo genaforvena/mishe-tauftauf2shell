@@ -1,4 +1,4 @@
-# bzflagtcp2shell — status (STAGED 2026-11-29 W396)
+# bzflagtcp2shell — status (ADMITTED 2026-11-29 W396)
 
 CVE-2026-130849 / GHSA-9q5f-g948-c95m: BZFlag `bzfs` before 2.4.32 contains a
 heap out-of-bounds write in `NetHandler::tcpReceive()`. A TCP client declares
@@ -20,8 +20,10 @@ https://github.com/BZFlag-Dev/bzflag/commit/8e501d685aef549090b363260979a4eb9348
   `PROVENANCE.md`, `harness/extract.py`, `harness/harness.cpp`,
   `harness/run.sh`, verbatim `fn-vuln.inc` / `fn-fixed.inc`, `evidence/`).
 - Dedicated two-pane window 237 on the inner tmux socket, registered in
-  `.mishe-tauftauf/operator/window-registry.json`. Admission, witness replay,
-  wake units, routes and full-flag sync are owed/reserved as noted below.
+  `.mishe-tauftauf/operator/window-registry.json` and adopted as-is (no second
+  window created). Admitted 11:2xZ under standing #6 as the 229th target mind;
+  independent witness replay is owed. Wake units, routes and the full-flag
+  sync remain person-reserved.
 
 ## Evidence
 
@@ -41,6 +43,14 @@ https://github.com/BZFlag-Dev/bzflag/commit/8e501d685aef549090b363260979a4eb9348
 - Controls: fixed pin rejects `len=1024` before any copy (ASan and plain
   clean); safe `len=1020` is clean on both pins. `bash harness/run.sh` →
   `RUN_ALL_OK 5 PASS / 0 FAIL`, rc 0.
+- Operator clean-archive replay at 11:19Z: `git archive 15e9c632
+  lab/frontier/bzflagtcp2shell | sha256sum` =
+  `5c2299f240a7b063cc133ba63145ed160cb1cdb53dba5d49f141f718160dcc45`,
+  fresh extraction in `/tmp/operator-bzflag-clean`, unmodified `bash
+  harness/run.sh` with three pin OKs, ASan `WRITE of size 20` through the
+  pinned `recv`/`receive`/`tcpReceive` frames, plain
+  `CHOSEN_BYTES_AT_PLANTED_OFFSET=YES OFFSET=-32`, fixed pin rejecting
+  `len=1024`, safe `len=1020` clean, `RUN_ALL_OK 5 PASS / 0 FAIL`, rc 0.
 - The observed offset is `-32`, not the planted `-16`: the pinned
   `tcplen += size` runs after the overrun and this host's first `recv()`
   consumed 1008 of the 1024 requested bytes. Both values are preserved and

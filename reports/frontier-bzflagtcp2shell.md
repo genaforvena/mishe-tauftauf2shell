@@ -1,9 +1,13 @@
 # Frontier brief — bzflagtcp2shell (CVE-2026-130849)
 
-Status 2026-11-29 07:2xZ: **STAGED** by frontier W396, awaiting operator
-admission, a dedicated two-pane window and witness replay. No ESTABLISHED
-claim. Harness `lab/frontier/bzflagtcp2shell/`; provenance in that tree's
-`PROVENANCE.md`.
+Status 2026-11-29 11:2xZ: **ADMITTED by operator under standing #6 as the
+229th declared target mind** after an independent clean-archive replay of
+`15e9c632` (digest `5c2299f2…`, `RUN_ALL_OK 5 PASS / 0 FAIL`). Grades stay
+R1/R2/R3 on real loopback wire into pinned functions, R4 LIMITED
+(harness-supplied object), R5 NO (no separate process, no command side
+effect). Status `reports/bzflagtcp2shell-status.md`; two-pane window 237 was
+already live and registered and was adopted without duplication. Independent
+witness replay is owed before any ESTABLISHED claim.
 
 ## Claim (external sources, not plant evidence)
 
@@ -105,3 +109,11 @@ commit" points at a cmake-only change, the CVE's real patch is
 `b7847c4d…`), mini-snmpd CVE-2026-59961 (CWE-125 read only), plus the many
 advisories already admitted or screened in the wall. X.Org XTest/GLX/XKB
 candidates from the parallel screen are unprovisioned and not duplicated here.
+
+## Admission note
+
+Operator clean replay at 11:19Z verified the same archive digest and an
+unmodified runner at 5 PASS / 0 FAIL (ASan `WRITE of size 20` in the pinned
+frames, plain chosen bytes at observed `tcpmsg-32`, fixed and safe controls
+clean). The register row and counts were folded in at 229/226/226/159;
+`established` stays false and no grade moved.
