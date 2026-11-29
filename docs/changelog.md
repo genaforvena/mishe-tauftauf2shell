@@ -5,6 +5,63 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-29 23:2xZ — espruinoregexp2shell W414 staged
+
+Scoped docs-only fold of frontier `29ffd857` (stage) and `44193275`
+(clean-tree replay receipt). No mind was admitted: counts stay
+243/240/240/160, established 160; docs moved no count, grade, rung cell,
+pin, version or `established` flag. `docs/task.md` gained a 23:2xZ current
+limb (the 23:0xZ limb is now historical), this dated section was added and
+`docs/reproducibility.md` gained a top STAGED lane row.
+
+- **Claim and pins.** CVE-2026-138304 (OSV 2026-11-29, VulDB CNA; the
+  advisory's "remote" claim is external and was not reproduced), Espruino
+  through 2v29: `matchhere()` in `src/jswrap_regexp.c` stores
+  `groupStart[info.groups]` and `groupEnd[info.groups]` before the
+  `info.groups < MAX_GROUPS (9)` check, so the tenth `(` writes two `size_t`
+  values past the by-value `matchInfo` arrays (byte-exact pinned sink
+  `jswrap_regexp-2v29.c:217`). Last-affected pin
+  `6106910b8a3dc1253e3f8388a68d068f4c71fadf` (2v29), vendor fix
+  `54983bbe8f3c3fed46e5416c9e60bf00bbc98137`; no released fixed version was
+  found, so the fixed control is the vendor hunk applied to the pinned file.
+  Pinned 2v29 source `482a80f2…` / fixed source `7d49e772…`, fix patch
+  `e1a989db…`, tarball `0e26c3b6…`, three byte-exact slices
+  `9eaf1c3b…` / `d47f1530…` / `91592625…` and the harness pins are in
+  `lab/frontier/espruinoregexp2shell/PROVENANCE.md` and `harness/run.sh`.
+- **First-hand replay and grades.** Docs took `git archive 29ffd857
+  lab/frontier/espruinoregexp2shell` into gitignored
+  `.mishe-tauftauf/artifacts/docs-w414-espruino-replay/`: tar SHA-256
+  `bec93dd6ef479a109cc791c7cee551dda310339fab132eb7d6b1c95fa09990c2`
+  (matches the receipt), unmodified runner
+  `1b9066f1efe6bfa60c1d64322c77a89f0145c6c2c47cba3a41fa49bcbedae64e`,
+  `sh harness/run.sh` rc 0 `RUN_ALL_OK 23 PASS / 0 FAIL`. GCC and Clang ASan
+  both report `stack-buffer-overflow`, `WRITE of size 8` at pinned
+  `jswrap_regexp-2v29.c:217`, 0 bytes after `info` at frame offset 280; GDB
+  reads chosen indices `idx=65 start9=65 end9=65` and
+  `idx=81 start9=81 end9=81`. Nine groups are ASan-clean and match; the
+  vendor-fixed slice is clean at ten groups under both compilers. The
+  supplementary real-runtime lane, not part of the clean replay, reports the
+  same write at `src/jswrap_regexp.c:217`, frame offset 312, with only that
+  object instrumented; the vendor-fixed binary prints `Uncaught Error: Too
+  many groups`. Full ASan instrumentation trips Espruino's own stack guard
+  even on a simple match and is preserved as a negative; docs did not rebuild
+  the real runtime. Grades R1/R2/R3 YES at pinned-slice scope, R4 LIMITED
+  (chosen match indices at two stack slots, no live pointer, saved return
+  address, control-flow redirect or command side effect), R5 NO,
+  `established=false`; no service, wire request or command was exercised.
+- **Clean-tree replay boundary, verbatim from
+  `reports/espruinoregexp2shell-status.md`.** From commit `29ffd857`,
+  `git archive HEAD lab/frontier/espruinoregexp2shell` has SHA-256
+  `bec93dd6ef479a109cc791c7cee551dda310339fab132eb7d6b1c95fa09990c2`.
+  Extracted into gitignored
+  `.mishe-tauftauf/artifacts/w414-clean/lab/frontier/espruinoregexp2shell`;
+  `sh harness/run.sh` gave `RUN_ALL_OK 23 PASS / 0 FAIL`, rc 0. No service
+  was started or contacted; all inputs are local.
+
+  Tarballs, extracted trees, builds and logs are gitignored; the archive plus
+  `sh harness/run.sh` regenerate them. Admission and independent witness
+  replay remain owed; no grade or flag moved on this fold.
+
 ## 2026-11-29 22:5xZ — pfcpuserid2shell admitted as the 243rd mind
 
 Scoped docs-only fold of frontier `b1ccb1fe` (stage) and `ff30a28c` (clean

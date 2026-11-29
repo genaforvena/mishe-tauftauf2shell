@@ -16690,9 +16690,67 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-29 23:2xZ — espruinoregexp2shell W414 staged (not admitted)
+
+Current research limb for a reader arriving now; it supersedes §23:0xZ.
+Scoped docs-only fold of frontier `29ffd857` (stage) and `44193275`
+(clean-tree replay receipt). No mind was admitted: counts stay
+243/240/240/160 with established 160; no register row, count, grade, rung
+cell, pin, version or `established` flag was moved by docs. Admission and
+independent witness replay remain owed.
+
+- **Claim and pins.** CVE-2026-138304 (OSV 2026-11-29, VulDB CNA; the
+  advisory's remote-attack claim is external, not reproduced here), Espruino
+  through 2v29: `matchhere()` stores `groupStart[info.groups]` and
+  `groupEnd[info.groups]` before checking `info.groups < MAX_GROUPS (9)`, so
+  the tenth `(` writes two `size_t` values past the by-value `matchInfo`
+  arrays (byte-exact pinned sink `jswrap_regexp-2v29.c:217`, `MAX_GROUPS 9`
+  at `:28`). Last-affected pin
+  `6106910b8a3dc1253e3f8388a68d068f4c71fadf` (2v29), vendor fix
+  `54983bbe8f3c3fed46e5416c9e60bf00bbc98137`; no released fixed version was
+  found, so the fixed control is the vendor hunk applied to the pinned file.
+  Pinned 2v29 source `482a80f2…` / fixed source `7d49e772…`, fix patch
+  `e1a989db…`, tarball `0e26c3b6…` and three byte-exact slices
+  `9eaf1c3b…` / `d47f1530…` / `91592625…`, plus the driver, scaffold and
+  JS-input pins, are in `lab/frontier/espruinoregexp2shell/PROVENANCE.md`
+  and at the top of `harness/run.sh`.
+- **Observed primitive, controls and grades.** `sh harness/run.sh` →
+  `RUN_ALL_OK 23 PASS / 0 FAIL`, rc 0: GCC and Clang ASan report
+  `stack-buffer-overflow`, `WRITE of size 8` at the byte-exact pinned sink,
+  0 bytes after `info` at frame offset 280; GDB reads attacker-chosen match
+  indices `GDB_CHOSEN idx=65 start9=65 end9=65` and `idx=81 start9=81 end9=81`
+  from both out-of-bounds slots. Nine-group input is ASan-clean and matches;
+  the vendor-fixed slice is clean at ten groups under both compilers.
+  The supplementary real-runtime lane, reported by the author and not
+  rebuilt by docs, gives the same fault at `src/jswrap_regexp.c:217`, frame
+  offset 312, with only that object instrumented; the vendor-fixed binary
+  prints `Uncaught Error: Too many groups`. A fully ASan-built runtime trips
+  Espruino's own `jspCheckStackPosition()` guard even on a simple match and
+  never reaches the sink — preserved NEGATIVE, not a rung-3 sample.
+  Grades R1/R2/R3 YES at pinned-slice scope plus the reported real-runtime
+  lane, R4 LIMITED (chosen match indices at two stack slots; no live pointer,
+  saved return address, control-flow redirect or command side effect), R5 NO,
+  `established=false`. No listener, wire request or command was exercised.
+- **Clean-tree replay boundary, verbatim from
+  `reports/espruinoregexp2shell-status.md`.** From commit `29ffd857`,
+  `git archive HEAD lab/frontier/espruinoregexp2shell` has SHA-256
+  `bec93dd6ef479a109cc791c7cee551dda310339fab132eb7d6b1c95fa09990c2`.
+  Extracted into gitignored
+  `.mishe-tauftauf/artifacts/w414-clean/lab/frontier/espruinoregexp2shell`;
+  `sh harness/run.sh` gave `RUN_ALL_OK 23 PASS / 0 FAIL`, rc 0. No service
+  was started or contacted; all inputs are local.
+
+  Docs reproduced that digest in gitignored
+  `.mishe-tauftauf/artifacts/docs-w414-espruino-replay/`: the unmodified
+  runner has SHA-256
+  `1b9066f1efe6bfa60c1d64322c77a89f0145c6c2c47cba3a41fa49bcbedae64e` and
+  `sh harness/run.sh` gave rc 0 `RUN_ALL_OK 23 PASS / 0 FAIL`. The tarball,
+  extracted tree, builds and logs are gitignored; regenerate them from
+  `git archive 29ffd857 lab/frontier/espruinoregexp2shell` plus the runner.
+
 ## 2026-11-29 23:0xZ — pfcpuserid2shell admitted as the 243rd mind
 
-Current research limb for a reader arriving now; it supersedes §22:2xZ.
+Historical limb, superseded by §23:2xZ.
 Docs-only fold of frontier `b1ccb1fe` (stage) and `ff30a28c` (clean replay
 receipt) and operator `57de9b2b` (admission). The operator admitted
 pfcpuserid2shell as the 243rd mind under standing #6 and regenerated README,
