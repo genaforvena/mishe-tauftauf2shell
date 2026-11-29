@@ -1,0 +1,9 @@
+Breakpoint 1 at 0x1364: file /home/mesh-home/mishe-tauftauf2shell/lab/frontier/xipassiveungrab2shell/harness/fn-vuln.inc, line 27.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, DeleteDetailFromMask (pDetailMask=0x0, detail=65536) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/xipassiveungrab2shell/harness/fn-vuln.inc:27
+27	        BITCLEAR(mask, detail);
+SINK_PRE detail=0x10000 idx=2048
+29	    return mask;
+SINK_POST word=0xa5a5a5a4 offset=8192

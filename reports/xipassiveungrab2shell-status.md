@@ -1,0 +1,41 @@
+# xipassiveungrab2shell — status (STAGED 2026-11-29 W406)
+
+CVE-2026-93523 / ZDI-CAN-32366, X.Org X server 21.1.24. Vulnerable
+`Xi/xipassivegrab.c` SHA-256
+`67f8dfb35bf192746394f546945f6e479ffeb78bd88df6f30d60778e1446e668`; fixed
+21.1.25 SHA-256 `0fe7a04cca421d4c2f682aca2c8d237b000957afbf4992c5b557651022308e9a`;
+verbatim sink source `dix/grabs.c` SHA-256
+`64253144ffe98a98aee403496a0b7e6d85dfcc7a0f81d0cb9e59b55b99e9d776`.
+
+- Brief: `reports/frontier-xipassiveungrab2shell.md`.
+- Provenance: `lab/frontier/xipassiveungrab2shell/harness/PROVENANCE.md`.
+- Self-contained replay: `sh
+  lab/frontier/xipassiveungrab2shell/harness/run.sh` → `RUN_ALL_OK 25 PASS /
+  0 FAIL`, 4/4 source pins.
+- Mechanism: `ProcXIPassiveUngrabDevice()` omits the grab path's modifier
+  validation; `DeleteDetailFromMask()` allocates `8 * sizeof(Mask) = 32`
+  bytes and then `BITCLEAR(mask, modifier)` writes `mask[modifier >> 5]`.
+  Modifier `0x10000` selects word 2048 = byte offset 8192 past the object.
+  Fixed 21.1.25 rejects non-`XIAnyModifier` values outside `AllModifiersMask`.
+- ASan (GCC and Clang): `heap-buffer-overflow`, `READ of size 4` at
+  `fn-vuln.inc:27` in `DeleteDetailFromMask()`, including `0 bytes after
+  32-byte region` for modifier `0x100`. The read is the first half of the
+  `&=` read-modify-write; no pure-store ASan report is claimed.
+- Marker layout: chosen-bit clear observed at offsets 32, 8192 and 16384
+  bytes past the logical object; `CHOSEN_BYTE=0xa4 MATCH=YES`. A `0x101`
+  control leaves the word unchanged because bit 1 was already clear, showing
+  the primitive is a constrained bit-clear, not an arbitrary byte.
+- GDB at `fn-vuln.inc:27`: `SINK_PRE detail=0x10000 idx=2048`,
+  `SINK_POST word=0xa5a5a5a4 offset=8192`.
+- Fixed gate: `RETURN=1 GATE=BADVALUE MOD=0x00010000 SINK=NO`, clean under
+  ASan; safe modifier `0xff` still reaches the sink and is clean.
+- Grades: R1/R2 YES (pinned-function scope), R3 YES with RMW-read caveat,
+  R4 LIMITED, R5 NO; `established=false`. No live X server, wire request,
+  pointer slot, saved return address, control-flow redirect or command side
+  effect was exercised.
+
+**Status: STAGED by frontier W406. Inner-socket window 245 is live and
+registered, panes `%496/%497` dead=0; top tails this status, bottom runs
+`plant_view --role xipassiveungrab2shell`. Operator admission and independent
+witness replay are owed. Do not create a second window. Wake units, routes
+and full-flag sync remain person-reserved.**
