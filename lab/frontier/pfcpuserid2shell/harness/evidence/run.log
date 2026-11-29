@@ -1,0 +1,37 @@
+PASS pin-h244
+PASS pin-h274
+PASS pin-root
+PASS pin-driver
+PASS pin-scaffold
+PASS pin-prelude
+PASS pin-gdb-cmd
+PASS pin-slice-imsi
+PASS pin-slice-msisdn
+PASS pin-slice-user
+PASS pin-slice-fixed
+PASS wrapper-byte-exact-imsi
+PASS wrapper-byte-exact-msisdn
+PASS wrapper-byte-exact-user-id
+PASS wrapper-byte-exact-user-id-fixed
+PASS vendor-sink-present
+PASS local-guard-present
+PASS recorded-versions
+PASS build-driver-plain
+PASS build-driver-asan
+PASS build-driver-asan-fixed
+PASS build-driver-clang-asan
+PASS build-driver-clang-asan-fixed
+PASS build-driver-marker
+PASS plain-safe-clean
+PASS plain-sweep-inbounds
+OBSERVED plain-corrupt-rc=0 (see evidence/plain-corrupt.out)
+PASS asan-gcc-write255
+PASS asan-clang-write255
+PASS asan-gcc-safe-clean
+PASS local-guard-fixed-clean
+PASS clang-local-guard-fixed-clean
+PASS marker-ran
+PASS chosen-243-bytes
+PASS gdb-readback
+PASS recorded-observations
+RUN_ALL_OK 35 PASS / 0 FAIL

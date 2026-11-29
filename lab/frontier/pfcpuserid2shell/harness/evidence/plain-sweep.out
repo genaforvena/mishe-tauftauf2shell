@@ -1,0 +1,9 @@
+BEFORE len=1 payload_bytes=3 obj_offset_imsi=28
+LOAD_DONE len=1 num_digits=2 tlv_length=1
+BEFORE len=2 payload_bytes=4 obj_offset_imsi=28
+LOAD_DONE len=2 num_digits=4 tlv_length=1
+BEFORE len=4 payload_bytes=6 obj_offset_imsi=28
+LOAD_DONE len=4 num_digits=8 tlv_length=1
+BEFORE len=8 payload_bytes=10 obj_offset_imsi=28
+LOAD_DONE len=8 num_digits=15 tlv_length=1
+CASE_DONE sweep

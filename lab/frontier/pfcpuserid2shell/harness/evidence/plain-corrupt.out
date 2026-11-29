@@ -1,0 +1,7 @@
+BEFORE len=8 payload_bytes=10 obj_offset_imsi=28
+LOAD_DONE len=8 num_digits=15 tlv_length=1
+BEFORE len=255 payload_bytes=257 obj_offset_imsi=28
+LOAD_DONE len=255 num_digits=15 tlv_length=1
+BEFORE len=16 payload_bytes=18 obj_offset_imsi=28
+LOAD_DONE len=16 num_digits=15 tlv_length=1
+CASE_DONE corrupt

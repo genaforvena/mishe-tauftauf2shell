@@ -1,0 +1,55 @@
+=================================================================
+==1415073==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50d0000000c8 at pc 0x7dfc90afb303 bp 0x7fff2306b0f0 sp 0x7fff2306a898
+WRITE of size 255 at 0x50d0000000c8 thread T0
+    #0 0x7dfc90afb302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x7dfc907670bf in std::basic_streambuf<char, std::char_traits<char> >::xsgetn(char*, long) (/lib/x86_64-linux-gnu/libstdc++.so.6+0x1670bf) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 0x7dfc90738140 in std::istream::read(char*, long) (/lib/x86_64-linux-gnu/libstdc++.so.6+0x138140) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #3 0x58f4ca8c16df in pfcp::pfcp_user_id_ie::load_from(std::istream&) /home/mesh-home/mishe-tauftauf2shell/lab/frontier/pfcpuserid2shell/harness/3gpp_29.244.hpp:8609
+    #4 0x58f4ca8c0444 in run_case /home/mesh-home/mishe-tauftauf2shell/lab/frontier/pfcpuserid2shell/harness/driver.cpp:71
+    #5 0x58f4ca8c0931 in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/pfcpuserid2shell/harness/driver.cpp:85
+    #6 0x7dfc9022a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #7 0x7dfc9022a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #8 0x58f4ca8bf784 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/pfcpuserid2shell/harness/driver-asan+0x3784) (BuildId: d155db8987ebac506d9f9dbb180b841e80fc7c5b)
+
+0x50d0000000c8 is located 0 bytes after 136-byte region [0x50d000000040,0x50d0000000c8)
+allocated by thread T0 here:
+    #0 0x7dfc90afe548 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x58f4ca8c03e0 in run_case /home/mesh-home/mishe-tauftauf2shell/lab/frontier/pfcpuserid2shell/harness/driver.cpp:67
+    #2 0x58f4ca8c0931 in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/pfcpuserid2shell/harness/driver.cpp:85
+    #3 0x7dfc9022a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x7dfc9022a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x58f4ca8bf784 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/pfcpuserid2shell/harness/driver-asan+0x3784) (BuildId: d155db8987ebac506d9f9dbb180b841e80fc7c5b)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
+Shadow bytes around the buggy address:
+  0x50cffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x50cffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x50cfffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x50cfffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x50d000000000: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
+=>0x50d000000080: 00 00 00 00 00 00 00 00 00[fa]fa fa fa fa fa fa
+  0x50d000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50d000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50d000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50d000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50d000000300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1415073==ABORTING

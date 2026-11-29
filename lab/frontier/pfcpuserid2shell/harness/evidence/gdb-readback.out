@@ -1,0 +1,10 @@
+Breakpoint 1 at 0x2ac5: file driver.cpp, line 74.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, run_case (which=0x7fffffffe6cb "marker") at driver.cpp:74
+74	    if (mode == "marker") dump_object(ie, 320);
+GDB_AFTER_SINK len=255 num_digits=15
+0x55555556e374:	0x0f	0x00	0x00	0x00	0x41	0x51	0x41	0x51
+0x55555556e37c:	0x41	0x51	0x41	0x51
+GDB_CHOSEN count=243

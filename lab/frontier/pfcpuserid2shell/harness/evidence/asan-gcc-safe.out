@@ -1,0 +1,3 @@
+BEFORE len=8 payload_bytes=10 obj_offset_imsi=28
+LOAD_DONE len=8 num_digits=15 tlv_length=1
+CASE_DONE safe
