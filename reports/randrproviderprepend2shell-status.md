@@ -19,6 +19,12 @@ fix `5dc9efd5a199` SHA-256
   value. Fixed 21.1.25 uses `len*b` and records `total_len`; the sibling
   `randr/rrproperty.c:206-236` in the same vulnerable tree already has both
   fixes.
+- Clean replay from `git archive a083e1a6` of the lane and both reports (tar
+  taken before this receipt line was added), plain-tar SHA-256
+  `e75699134092ef55fed58fb8278d14ab08adbe7fc9616c79fb99a3a1bf623fd9`;
+  extracted unmodified `harness/run.sh` SHA-256
+  `03b3cfca63e34cdf9b114c11fadd79d59f48cce8edd3c229a2e0b18916071739`
+  → `RUN_ALL_OK 24 PASS / 0 FAIL`.
 - ASan (GCC and Clang): `heap-buffer-overflow`, `WRITE of size 512` at
   `fn-vuln.inc:83` in the verbatim `memcpy`, `0 bytes after 528-byte region`
   for `S=128 L=4`. This is a true store report, unlike the 93523 RMW-read.
