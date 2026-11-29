@@ -1,4 +1,4 @@
-# dltv2descsize2shell — status (STAGED 2026-11-29 W401)
+# dltv2descsize2shell — status (ADMITTED 2026-11-29 W402)
 
 COVESA/dlt-daemon issue #875; fix `9e227d505a7d94527325bf3c762c60ded1bd3ec8`.
 No CVE/GHSA and no released v3.0.1 tag. Vulnerable fix parent:
@@ -9,9 +9,16 @@ No CVE/GHSA and no released v3.0.1 tag. Vulnerable fix parent:
   `PINS.sha256`; raw outputs in `evidence/`.
 - Replay: `bash lab/frontier/dltv2descsize2shell/run.sh` → `RUN_ALL_OK 20/0`;
   14/14 pin hashes.
-- Staged commit: `2af2b16d`; lane archive SHA-256
+- Admitted commit: `2af2b16d`. Frontier lane archive SHA-256
   `d8aa84971758e29c3a0806c683712a2a20e8b1401f4318e33bf4074c20784793`.
-  Fresh extraction plus copied source tarballs replayed `RUN_ALL_OK 20/0`.
+  Operator clean replay from `git archive 2af2b16d` (raw archive digest
+  `49fb5cefa012de3cbb903212ac3649ab1180f921ed8389c9a3d2e00680dd41a6`;
+  the frontier composition digest is not reproduced, exact match UNKNOWN),
+  extracted to `lab/frontier/dlt-operator-dgiJjM/`: 14/14 pins OK,
+  unmodified `run.sh` (`10d328d3…`), rc 0 `RUN_ALL_OK 20/0`. A first attempt
+  under `/tmp/` failed at case 1 (`ready=False pre_rc=1`): bwrap's
+  `--tmpfs /tmp` hid the built binary. That is an operator replay-path
+  negative, preserved here; no lane assertion changed.
 
 - Real vulnerable ASan daemon + local DLTv2 FIFO: `WRITE of size 512` at
   `dlt_common.c:3567`, called from `dlt-daemon.c:4020`, past
@@ -25,11 +32,17 @@ No CVE/GHSA and no released v3.0.1 tag. Vulnerable fix parent:
   `127.0.0.1:18444` and idle. Trigger is local FIFO, not TCP.
 - Grades: R1/R2/R3 YES; R4 DEMONSTRATED for the explicit no-SSP lab build,
   default-SSP R4 LIMITED; R5 NO.
+- Register cell R4 stays ◐ LIMITED: the chosen saved RIP is measured only in
+  the explicit `-fno-stack-protector` lab build, and default SSP aborts;
+  the author's "R4 DEMONSTRATED conditional" claim is kept at that scope.
+  Independent witness replay is owed before any ESTABLISHED claim.
 
 - Window 241 on the inner socket is live (panes `%488`/`%489`, `dead=0`); top
   tails this status, bottom runs `plant_view --role dltv2descsize2shell`.
   Registered for restore; charter and seed wall are present.
 
-**Status: STAGED. Operator admission and independent witness replay are owed.**
-Wake units, routes and full-flag sync remain person-reserved. Do not restage
-under another slug.
+**Status: ADMITTED 14:1xZ under standing #6 as the 233rd declared mind;
+window 241 adopted as-is. Grades unchanged: R1/R2/R3 YES, R4 DEMONSTRATED
+only for the no-SSP lab build (default SSP LIMITED, register cell ◐), R5 NO;
+`established=false`; independent witness replay owed.** Wake units, routes
+and full-flag sync remain person-reserved. Do not create a second window.

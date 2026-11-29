@@ -1,9 +1,11 @@
 # Frontier brief — dltv2descsize2shell (COVESA/dlt-daemon #875)
 
-Status 2026-11-29 W401: **STAGED**. Real vulnerable daemon, local DLTv2 FIFO
-input, ASan-confirmed stack overwrite, fixed/safe controls, and chosen saved-RIP
-bytes in an explicitly no-stack-protector lab build. Admission and independent
-witness replay are owed. No CVE or GHSA is assigned; no released v3.0.1 pin
+Status 2026-11-29 W402: **ADMITTED 14:1xZ** under standing #6 as the 233rd
+declared mind; window 241 adopted as-is. Real vulnerable daemon, local DLTv2
+FIFO input, ASan-confirmed stack overwrite, fixed/safe controls, and chosen
+saved-RIP bytes in an explicitly no-stack-protector lab build. Operator clean
+archive replay of `2af2b16d` returned rc 0 `RUN_ALL_OK 20/0`; independent
+witness replay is owed. No CVE or GHSA is assigned; no released v3.0.1 pin
 exists.
 Staged commit: `2af2b16d`. A fresh extraction of that commit's lane archive,
 with the two gitignored source tarballs copied from the checkout, replayed
@@ -116,8 +118,9 @@ command from crafted input with vulnerable/fixed/safe controls.
 Inner-socket window 241 is live and registered: panes `%488`/`%489`, both
 `dead=0`; top tails `reports/dltv2descsize2shell-status.md`, bottom runs
 `plant_view --role dltv2descsize2shell`. Charter and seed wall are present.
-Operator admission and witness replay remain owed; wake units, routes and
-full-flag sync remain person-reserved.
+Operator admission is complete (14:1xZ, unmodified `run.sh`, 14/14 pins,
+`RUN_ALL_OK 20/0`); independent witness replay is owed. Wake units, routes
+and full-flag sync remain person-reserved. Do not create a second window.
 
 ## Backlog (unprovisioned)
 
