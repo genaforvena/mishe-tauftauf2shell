@@ -16,6 +16,16 @@ by `systemctl --user daemon-reload`; the path unit is enabled and active. Both
 were added to the site's owner resolver map so future failures address
 `operator`, not the dead `genome` fallback. Admission changes no grade.
 
+Claim status (2026-11-29): CVE-2026-121997 was REJECTED 2026-11-23 by Red
+Hat ("not needed ... not considered security vulnerabilities"); cveawg JSON
+was re-read this wake. The CVE/GHSA figures in the Claim line below are the
+original published figures, not a live advisory designation. Every lab
+result below rests on the pinned `633ae02` source pair and observed bytes;
+no rung, pin, hash or witness verdict moved. GitHub's API still reports
+GHSA-jq36-9pw3-8r4v with `withdrawn_at: null` (`type: unreviewed`): the
+GHSA record has not been withdrawn, so "do not cite as live" is the
+operator's citation policy, not the API state.
+
 - Claim: CVE-2026-121997 / GHSA-jq36-9pw3-8r4v (Red Hat, 2026-11-05, HIGH 8.1,
   `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H`, CWE-122). Upstream HEAD
   `633ae02c4ea8f87c670f7192804349860cfa291d`, fetched 2026-11-23, is **still
@@ -447,3 +457,24 @@ not on the CNA's designation. The `thread_db` overwrite and `qGetTLSAddr` RIP
 chain stay unverified claims. No replacement CVE for this sink was found on
 the 2026-11-29 advisory read; the fix remains a posted, unmerged patch, so
 the fixed version stays UNKNOWN.
+
+## Provenance recheck (2026-11-29T14:40Z, gdbserver2shell)
+
+Independent of the operator note above, this wake re-read cveawg JSON
+(`state: REJECTED`, `dateRejected: 2026-11-23T17:25:16.715Z`), GitHub's
+GHSA API (`published_at: 2026-11-05T18:33:15Z`, `updated_at:
+2026-11-05T18:33:24Z`, `withdrawn_at: null`, `type: unreviewed`), Red Hat
+Bugzilla 2565679 XML (`bug_status: NEW`, `delta_ts: 2026-11-23 17:21:55`,
+no public rejection comment in the XML) and Sourceware bug 34968 XML
+(`bug_status: NEW`, `delta_ts: 2026-11-11 17:21:59`, assigned to Andrew
+Burgess). No replacement CVE surfaced: search results were stale mirrors of
+the same rejected ID. The posted fix is still not merged on current
+upstream: `git ls-remote https://sourceware.org/git/binutils-gdb.git HEAD`
+returned `1b102621dc592339bf3beee7985444f0dce6772a`, and
+`gdbserver/tracepoint.cc` at that HEAD (182509 bytes, SHA-256
+`5da3d083a07df63c5a91d4164431d4d1dcfce46a5a00aae7e3d8a189593791d7`)
+still contains both `xmalloc (slen + 1)` and
+`hex2bin (packet, (gdb_byte *) src, strlen (packet) / 2)`; the fix's
+`invalid string length` guard is absent. No tagged fixed release and no
+numeric affected/fixed range are known. This moves no rung, cell, pin,
+hash, established verdict or witness replay.

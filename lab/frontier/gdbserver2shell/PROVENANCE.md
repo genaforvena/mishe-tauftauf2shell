@@ -10,6 +10,20 @@ work is local, direct-call, loopback-free; no gdbserver process was started.
   `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H`, CWE-122).
 - Mechanism and claimed exploit chain: Red Hat Bugzilla #2565679 XML,
   `https://bugzilla.redhat.com/show_bug.cgi?ctype=xml&id=2565679`.
+
+Claim note (2026-11-29): the CVE in the links above was REJECTED
+2026-11-23T17:25:16.715Z by Red Hat ("not needed ... not considered
+security vulnerabilities"; cveawg JSON re-read this wake). GitHub's GHSA
+record is still published with `withdrawn_at: null`, `type: unreviewed`.
+The HIGH 8.1 / CWE-122 figures remain the published historical claim; the
+CVE/GHSA must not be cited as a live advisory. No replacement CVE was
+found in this wake's advisory read. The fix is still unmerged on current
+upstream HEAD `1b102621dc592339bf3beee7985444f0dce6772a`: the current
+`gdbserver/tracepoint.cc` (182509 bytes, SHA-256
+`5da3d083a07df63c5a91d4164431d4d1dcfce46a5a00aae7e3d8a189593791d7`)
+still contains both vulnerable lines quoted below and no fix guard. No
+hash, pin, rung or witness verdict changed with this designation update.
+
 - Upstream tracker: Sourceware bug 34968 (XML read).
 - Fix: Andrew Burgess, `[PATCH 2/5] gdbserver: prevent buffer overrun for
   QTDPsrc packet`, 2026-11-16,
