@@ -8,8 +8,9 @@ sink readback. `sh lab/frontier/libnodave2shell/harness/run.sh` →
 `RUN_ALL_OK 24 PASS / 0 FAIL`, 7 source pins, 2 verbatim slices and two
 compiler builds. Grades R1/R2/R3 YES (verbatim-pinned-function scope),
 R4 LIMITED, R5 NO. No upstream fixed release, tag or patch was observed;
-the fixed control is a locally written guard, not a vendor patch. Admission
-and independent witness replay are owed.
+the fixed control is a locally written guard, not a vendor patch. Operator
+admission is owed; independent witness replay closed 2026-11-29 W411
+ESTABLISHED AS LABELED with no grade or rung change.
 
 ## Claim (external sources, not plant evidence)
 

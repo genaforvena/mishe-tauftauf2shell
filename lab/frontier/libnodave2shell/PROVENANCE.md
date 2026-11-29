@@ -28,7 +28,7 @@
 | `src/pinned/nodave.h` | `a4da8a6bf949d0bf52aa0c0474152c9579fbe545c5f0b75be6703d505b9c553e` |
 | `nodave.c:3557-3586` (`_daveTimedRecv`, verbatim) | `24464a510fff06b308db6ee12be754e59628663013cee950cd99465575712c10` |
 | `nodave.c:3665-3703` (`_daveReadISOPacket`, verbatim) | `6f4825c0c19d9526b624dde8accada52fa139334d0a57800424e05dc644724d9` |
-| `harness/fn-vuln.inc` (two slices concatenated) | `6a6e3d800e459954a411c6908a8bd5a56102e2d3e825ea789f756b88294a5df6` |
+| `harness/fn-vuln.inc` (two verbatim pinned ranges, joined without the one blank line between `nodave.c:3586` and `:3665`) | `6a6e3d800e459954a411c6908a8bd5a56102e2d3e825ea789f756b88294a5df6` |
 | `harness/fn-fixed.inc` (same + local guard) | `d1ab1802e92bf45c311909753e5df529eb2e98e3a7a898b89facc42b16ad203a` |
 | `harness/driver.c` | `00ca53895706338357fa73e2ee86329790e59f21e2adf1998deb250d5c86fdc9` |
 | `src/local-fix.patch` | see `run.sh` pin check |

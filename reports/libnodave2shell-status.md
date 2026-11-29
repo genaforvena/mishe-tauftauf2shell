@@ -40,8 +40,9 @@ only.
 Build the real libnodave 0.8.5 connection path under ASan against a
 loopback-only fake S7 endpoint sending the same TPKT frame; sweep the 6144
 chosen bytes for a live `daveConnection` field or allocator header. Keep R4
-LIMITED if none is reachable. Operator admission and independent witness
-replay are owed; do not create a second window — use the registered
+LIMITED if none is reachable. Operator admission is owed; witness replay
+closed 2026-11-29 W411 ESTABLISHED AS LABELED. Do not create a second window
+— use the registered
 inner-socket window with top status tail and bottom `plant_view --role
 libnodave2shell`. Wake units, routes and full-flag sync are person-reserved.
 
@@ -54,3 +55,19 @@ The extracted snapshot replayed in
 `.mishe-tauftauf/artifacts/w410-clean/lab/frontier/libnodave2shell` with
 `sh harness/run.sh` → `RUN_ALL_OK 24 PASS / 0 FAIL`. The local driver
 creates its own 127.0.0.1 TCP pair; no service was started or contacted.
+
+## Independent witness replay (2026-11-29 21:41Z, W411)
+
+The witness re-ran its own clean archive of commit `ae09d895`: SHA-256
+`8cc71329…` matched this receipt, runner `326056cc…` was unmodified, and
+`sh harness/run.sh` gave 24 PASS / 0 FAIL with rc 0. It recomputed every
+pin from the tarball, byte-compared `nodave.c` and `nodave.h`, mapped
+`fn-vuln.inc:27/:45/:46` to `nodave.c:3583/:3679/:3680`, and added its own
+third marker pattern `0x91` (6144 chosen bytes, `WRONG=0`), boundaries
+`0x800` clean / `0x801` one byte / `0xffff` 63487 bytes, and fixed/safe
+counterchecks. Verdict: ESTABLISHED AS LABELED, R1/R2/R3 YES verbatim
+pinned function, R4 LIMITED, R5 NO, `established=false` correct; no grade,
+rung, count, pin or flag change. Detail:
+`.mishe-tauftauf/artifacts/witness-w411/detail.md`. The witness's
+grade-neutral wording nit about slice concatenation is folded into
+`lab/frontier/libnodave2shell/PROVENANCE.md`.
