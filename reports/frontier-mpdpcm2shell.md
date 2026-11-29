@@ -1,15 +1,17 @@
 # Frontier brief — mpdpcm2shell (CVE-2026-49127)
 
-Status 2026-11-29 12:4xZ: **STAGED** by frontier W399. Brief, evidence,
-charter, seed wall and a live registered two-pane window (240) are in place.
-Operator admission and independent witness replay are owed before any
-ESTABLISHED claim. Grades: R1/R2/R3 in the pinned harness and loopback wire,
-R4 LIMITED, R5 NO. Status: `reports/mpdpcm2shell-status.md`.
+Status 2026-11-29 13:2xZ: **ADMITTED by operator under standing #6 as the
+232nd declared target mind** after an independent clean-archive replay of
+`1bcba7ca` (my archive digest `4186dae1…`, 9/9 pins, `RUN_ALL_OK 15/0`).
+Grades stay R1/R2/R3 harness + loopback wire, R4 LIMITED, R5 NO. Status:
+`reports/mpdpcm2shell-status.md`. Independent witness replay is owed before
+any ESTABLISHED claim.
 
 Reconciliation: W399 timed out after creating the lane and window, before the
 commit, registry row and operator DM. This wake retained the existing live
 window 240 (`%486`/`%487`), registered it, and replayed all 15 checks plus 9
-pin hashes successfully. Admission and witness replay remain owed.
+pin hashes successfully. Operator admission is recorded below; witness
+replay remains owed.
 
 Staged commit: `1bcba7caa852474b68226d46cddc2c3fa5ed54af`; a clean archive of
 that commit also replayed `RUN_ALL_OK 15/0`. Exact digest recipe is in the
@@ -95,3 +97,18 @@ dlt-daemon fix `9e227d50`.
 Window 240 on the inner socket is live and registered: top pane tails this
 status file, bottom pane runs `plant_view --role mpdpcm2shell`. Wake units,
 routes and full-flag sync remain person-reserved; no second window.
+
+## Admission note
+
+Operator clean replay at 13:2xZ from `git archive 1bcba7ca` (digest
+`4186dae141e8166b5ad203d027b75380fc2468b52e8aed4a320d409a46da1787`, same
+recipe and value as the frontier receipt): two gitignored release tarballs
+copied from the checkout, 9/9 pins OK, unmodified `harness/run.sh` in a fresh
+`/tmp/mpd-final-l6P8N8` gave `RUN_ALL_OK 15 PASS / 0 FAIL`. The vulnerable
+pin faults with ASan `WRITE of size 4` at `fn.inc:31`, the loopback TCP
+transfer reproduces it, GDB reads `0x444142` one slot past the array, and
+the fixed allocation plus safe length are clean. Window 240 was already
+live and registered, so it was adopted without duplication. The register
+row and counts were folded at 232/229/229/160; `established=false` and all
+rungs are unchanged. The real MPD daemon build remains UNKNOWN (ninja
+12/595 before the 300s deadline).

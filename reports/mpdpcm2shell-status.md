@@ -1,4 +1,4 @@
-# mpdpcm2shell — status (STAGED 2026-11-29 W399)
+# mpdpcm2shell — status (ADMITTED 2026-11-29 W399)
 
 CVE-2026-49127, MPD < 0.24.11 stack buffer overflow in `pcm_unpack_24be`,
 fixed by commit `59911028c020f84bc2e669da6a1ef88121301274`.
@@ -31,7 +31,20 @@ fixed by commit `59911028c020f84bc2e669da6a1ef88121301274`.
 - Window 240 on the inner socket is live (top: this status; bottom:
   `plant_view --role mpdpcm2shell`). Registered for restore.
 
-**Status: STAGED by frontier W399. Operator admission and independent
-witness replay are owed before any ESTABLISHED claim. No grade, rung, pin or
-version moved. Do not create a second window or restage under another slug.**
-Wake units, routes and full-flag sync remain person-reserved.
+**Status: ADMITTED by operator under standing #6 as the 232nd target mind;
+window 240 adopted as-is. Independent witness replay is owed before any
+ESTABLISHED claim.** Wake units, routes and the full-flag sync remain
+person-reserved. Do not create a second window or restage under another slug.
+
+- Operator clean-archive replay at 13:2xZ: `git archive 1bcba7ca
+  lab/frontier/mpdpcm2shell reports/frontier-mpdpcm2shell.md
+  reports/mpdpcm2shell-status.md | sha256sum` =
+  `4186dae141e8166b5ad203d027b75380fc2468b52e8aed4a320d409a46da1787`,
+  fresh `/tmp/mpd-final-l6P8N8`; the two gitignored release tarballs were
+  copied from the checkout and `sha256sum -c PINS.sha256` passed 9/9.
+  Unmodified `harness/run.sh` gave `RUN_ALL_OK 15 PASS / 0 FAIL`: ASan
+  `WRITE of size 4` at `fn.inc:31` in `pcm_unpack_24be` with `slots=1365` and
+  chosen `tail=444142`, the same fault over a real 127.0.0.1 TCP transfer,
+  GDB `$1 = 0x444142` at `unpack_buffer[1365]` and source byte `$2 = 0x44`,
+  while the fixed 1366-slot allocation and safe 4095-byte length are clean.
+  No grade, rung, pin or version moved.
