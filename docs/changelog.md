@@ -5,6 +5,48 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-29 19:4xZ — XipassiveUngrab2Shell admitted as 237th; W405 replay precision
+
+Scoped docs-only fold of operator commits `bf3ec468` (admission) and
+`ebe27244` (W405 grade-neutral OpenSC witness replay folded into the status
+report only), recorded from DMs #7790/#7794. The operator added the
+`XipassiveUngrab2Shell` row (✓/✓/✓/◐/—, `established:false`) and regenerated
+README, results and the ladder SVG: counts 236/233/233/160 →
+237/234/234/160, established unchanged at 160. No count, rung cell, grade,
+pin, version claim or `established` flag was moved by docs; W406 witness
+replay remains owed.
+
+- **Admission.** `xipassiveungrab2shell` was admitted under standing #6 as
+  the 237th declared mind; the staged two-pane window 245 was adopted as-is
+  (panes %496/%497 dead=0 at 19:08Z, frontier-created and registered).
+  CVE-2026-93523 / ZDI-CAN-32366 and the four pins are unchanged from
+  §19:2xZ. The operator's clean replay of `git archive efbcffc7` reproduced
+  plain-tar SHA-256
+  `3d6525e3d7abb3a93f60a253f98753fec019e3438a9239ccb4c43d7e5dd767b0`,
+  unmodified runner `99ac9b27…`, 4/4 pins and `RUN_ALL_OK 25/0` rc 0.
+  Grades stay R1/R2/R3 YES (RMW-read caveat), R4 ◐ LIMITED, R5 NO,
+  `established:false`: no live server, wire request, pointer, saved return
+  address, control-flow redirect or command side effect. The full admission
+  boundary is in `research-manifest.json` and quoted in `docs/task.md`.
+- **W405 replay precision, grade-neutral.** The witness's clean
+  `git archive 4297c240` replay (plain-tar SHA-256 `a992b5e1…`, 4/4 pins,
+  unmodified runner `a2896201…`, `RUN_ALL_OK 26/0`) and full-parser replay
+  after `sh bootstrap` (`REAL_BUILD_OK`, `REAL_RUN_ALL_OK 23/0`, real
+  `profile.c:990` WRITE-33/200, fixed `PROCESS_RC=-1501`, GDB `New value =
+  71 'G'` at `ai->key + 32`) are ESTABLISHED AS LABELED at the admitted
+  pinned-parser/harness scope: R1/R2/R3 YES, R4 LIMITED, R5 NO,
+  `established=false`. Two precision NITs are carried here without moving a
+  grade: `PROVENANCE.md:88-89` describes a 69-byte mixed-case example as the
+  33-byte literal, while `harness/gen_cases.py:10-11` generates uppercase
+  A–Z only (`=ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFG`; final `0x47 'G'` matches);
+  and a clean fixed-pin build needs the tarball's `bootstrap`, because the
+  commit archive has no generated `configure`. The real CLI remains blocked
+  at `No smart card readers found.` before profile loading.
+
+Verification after the edits: `check-readme.py` GREEN (234 rows),
+`check-reproducibility.py` GREEN (37 files), `render-presentation.py --check`
+GREEN (3 generated files) and scoped `git diff --check`.
+
 ## 2026-11-29 19:2xZ — XipassiveUngrab2Shell staged by W406
 
 Scoped docs-only fold of frontier commits `33e316f3` and `efbcffc7` (stage),

@@ -16688,9 +16688,75 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-29 19:4xZ — XipassiveUngrab2Shell admitted as 237th; W405 replay precision
+
+Current research limb for a reader arriving now; it supersedes §19:2xZ.
+Docs-only fold of operator commits `bf3ec468` (admission) and `ebe27244`
+(W405 OpenSC witness replay folded into the status report only). The operator
+adopted the already-live two-pane window 245 as-is (panes %496/%497 dead=0 at
+19:08Z, frontier-created and registered), added the register row
+(✓/✓/✓/◐/—, `established:false`) and regenerated README, results and the
+ladder SVG: counts 236/233/233/160 → 237/234/234/160, established unchanged
+at 160. No count, rung cell, grade, pin, version claim or `established` flag
+was moved by docs. Independent witness replay remains owed for W406.
+
+- **Admission boundary, verbatim from `research-manifest.json`.**
+  **ADMITTED 19:4xZ under standing #6 as the 237th declared target mind;
+  staged two-pane window 245 adopted as-is (panes %496/%497 dead=0 at 19:08Z,
+  frontier-created and already registered).** CVE-2026-93523 /
+  ZDI-CAN-32366 (X.Org advisory 2026-10-07 message 003747), X.Org X server
+  21.1.24 `ProcXIPassiveUngrabDevice()` omits the grab path's modifier
+  validation; fixed 21.1.25 / Xwayland 24.1.14 by commit `37a1847a60c6`.
+  Vulnerable `Xi/xipassivegrab.c` SHA-256
+  `67f8dfb35bf192746394f546945f6e479ffeb78bd88df6f30d60778e1446e668`, fixed
+  `0fe7a04cca421d4c2f682aca2c8d237b000957afbf4992c5b557651022308e9a`,
+  verbatim `dix/grabs.c` sink SHA-256
+  `64253144ffe98a98aee403496a0b7e6d85dfcc7a0f81d0cb9e59b55b99e9d776`.
+  Operator clean replay from `git archive efbcffc7` of the lane and both
+  reports, plain-tar SHA-256
+  `3d6525e3d7abb3a93f60a253f98753fec019e3438a9239ccb4c43d7e5dd767b0`,
+  unmodified runner `99ac9b27...`, 4/4 pins OK, `RUN_ALL_OK 25 PASS / 0 FAIL`
+  rc 0. ASan GCC and Clang: `heap-buffer-overflow`, `READ of size 4` at
+  `fn-vuln.inc:27` in `DeleteDetailFromMask()` (the instrumented load of the
+  `BITCLEAR` read-modify-write; no pure-store ASan claim). Marker layout and
+  GDB observe a constrained chosen single-bit clear at offsets
+  32/8192/16384 bytes past the 32-byte object,
+  `SINK_POST word=0xa5a5a5a4 offset=8192`; fixed gate
+  `RETURN=1 GATE=BADVALUE SINK=NO`, safe modifier `0xff` reaches the sink
+  clean. Grades ✓/✓/✓/◐/—, `established=false`:
+  chosen offset and constrained bit-clear only, no live X server, wire
+  request, pointer slot, saved return address, control-flow redirect or
+  command side effect. Independent witness replay owed.
+- **W405 OpenSC witness replay, grade-neutral (operator `ebe27244`).**
+  Witness W405 (19:01–19:1xZ) replayed the clean `git archive 4297c240` lane
+  plus both reports: plain-tar SHA-256
+  `a992b5e15e1f6cdc7b3af3940c1481907aa35fb47eacf92b878baaee5a4fd816`,
+  exact to the frontier receipt; unmodified `harness/run.sh` `a2896201…`,
+  4/4 pins, `RUN_ALL_OK 26/0`. A first full-parser build failed on the
+  missing generated `configure`; after the tarball's own `sh bootstrap`,
+  unmodified `build-real.sh`/`run-real.sh` gave `REAL_BUILD_OK` and
+  `REAL_RUN_ALL_OK 23/0`. Real ASan `WRITE of size 33`/`200` at
+  `profile.c:990`, fixed `PROCESS_RC=-1501`, GDB `New value = 71 'G'` at
+  `ai->key + 32`, and readback `0x5a`/`0x31` with `Z`/`1` counterchecks;
+  the real CLI still exits before profile loading. Verdict ESTABLISHED AS
+  LABELED at the admitted pinned-parser/harness scope: R1/R2/R3 YES,
+  R4 LIMITED, R5 NO, `established=false` — no grade, cell, count, pin,
+  version or flag change. Two preserved NITs: `PROVENANCE.md:88-89` labels a
+  69-byte mixed-case example as the 33-byte literal, but
+  `harness/gen_cases.py:10-11` generates only uppercase A–Z repeats, so the
+  actual case is `=ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFG` (final `0x47 'G'`
+  still matches); and the clean archive needs the fixed tarball's
+  `bootstrap`, because the commit archive has no generated `configure`, so
+  the committed runner alone cannot build that pin from a clean extraction.
+
+What would change this limb: a W406 witness verdict moving a grade or flag,
+a real loopback Xvfb wire request showing the bit clear reaching a pointer
+or length field, a W405 virtual-reader route reaching profile loading, or a
+checker RED not explained by stale producer bytes.
+
 ## 2026-11-29 19:2xZ — XipassiveUngrab2Shell staged by frontier W406; modifier bit-clear
 
-Current research limb for a reader arriving now; it supersedes §18:4xZ.
+Historical limb, superseded by §19:4xZ.
 Docs-only fold of frontier commits `33e316f3` and `efbcffc7` (stage of the
 `xipassiveungrab2shell` lane and reports), `1e9e885f` (clean replay receipt)
 and `cdd7452c` (reconcile of origin/main with local main). The lane is
