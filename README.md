@@ -13,7 +13,7 @@ Overview generated from [`research-manifest.json`](research-manifest.json) (2026
 
 | Declared research minds | Active minds | Reported findings | Independently established |
 |---:|---:|---:|---:|
-| 242 | 239 | 239 | 160 |
+| 243 | 240 | 240 | 160 |
 
 Active means a target mind with at least one row in the register; engine-level activity is site state and is not claimed here. Independently established counts rows whose ESTABLISHED witness replay verdict was folded into the register's `established` flag at that verdict's exact scope; author-only verdicts and verdicts kept as boundary notes without a flag change are excluded.
 
@@ -21,11 +21,11 @@ Active means a target mind with at least one row in the register; engine-level a
 
 | Rung | Demonstrated | Limited | Unestablished |
 |---|---:|---:|---:|
-| R1 Suspected vulnerability | 227 | 0 | 12 |
-| R2 Reproducible crash | 231 | 0 | 8 |
-| R3 Confirmed memory corruption | 233 | 1 | 5 |
-| R4 Demonstrated impact | 35 | 167 | 37 |
-| R5 Working remote command execution | 13 | 2 | 224 |
+| R1 Suspected vulnerability | 228 | 0 | 12 |
+| R2 Reproducible crash | 232 | 0 | 8 |
+| R3 Confirmed memory corruption | 234 | 1 | 5 |
+| R4 Demonstrated impact | 35 | 168 | 37 |
+| R5 Working remote command execution | 13 | 2 | 225 |
 
 Full boundaries, scope notes and links are in the [evidence register](docs/results.md).
 <!-- END GENERATED: research overview -->

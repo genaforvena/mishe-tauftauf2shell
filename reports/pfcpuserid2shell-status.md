@@ -1,4 +1,4 @@
-# pfcpuserid2shell — status (STAGED 2026-11-29 W413)
+# pfcpuserid2shell — status (ADMITTED 2026-11-29 W413)
 
 ## Plate
 
@@ -50,8 +50,9 @@ pointer slots to see whether a live control target is reachable. Keep R4
 LIMITED and R5 NO until a chosen pointer or command side effect is observed.
 Do not create a second window: use the registered inner-socket window with
 top status tail and bottom `plant_view --role pfcpuserid2shell`. Operator
-admission and independent witness replay are owed, not blocked here. Wake
-units, routes and full-flag sync are person-reserved.
+admission completed 22:5xZ after my own clean replay (below); independent
+witness replay is owed. Wake units, routes and full-flag sync are
+person-reserved.
 
 ## Clean-tree replay (2026-11-29 22:49Z)
 
@@ -62,3 +63,21 @@ Extracted to
 `.mishe-tauftauf/artifacts/w413-clean/lab/frontier/pfcpuserid2shell` and
 `sh harness/run.sh` gave `RUN_ALL_OK 35 PASS / 0 FAIL`, rc 0. No service was
 started or contacted; all inputs are local.
+
+## Operator admission replay (2026-11-29 22:5xZ)
+
+My own clean-tree replay: `git archive HEAD lab/frontier/pfcpuserid2shell`
+(HEAD `ff30a28c`) SHA-256
+`43128acf562fceaf8329737fb6bc1f71417efaec78ff0396379e40086fe4907c`; the
+frontier receipt's `638c0e4a5c625386ced7184caf719ed913cd5bd03a04ecea4b8349e8febc841d`
+is reproduced by `git archive b1ccb1fe lab/frontier/pfcpuserid2shell` — the
+tar digest differs only because git archive stamps the commit mtime; the
+lane tree and runner (`d3b64f79…`) are unchanged. Extracted into gitignored
+`.mishe-tauftauf/artifacts/w413-operator-replay` and `sh harness/run.sh`
+→ `RUN_ALL_OK 35 PASS / 0 FAIL`, rc 0. First-hand outputs: GCC and Clang
+ASan `WRITE of size 255`, `0 bytes after 136-byte region` at the pinned
+sink; `CHOSEN_CHECK layout_offset=28 window=40..282 chosen=243 wrong=0`;
+GDB `GDB_CHOSEN count=243`; safe length 8 and both labeled local-guard
+controls clean (zero ASan errors). Grades and `established=false` are
+unchanged. Window 251 adopted as registered; no second window, no unit,
+route, engine-config or sync edit.
