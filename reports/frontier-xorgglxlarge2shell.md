@@ -1,9 +1,12 @@
 # Frontier brief — xorgglxlarge2shell (CVE-2026-93517)
 
-Status 2026-11-29 12:0xZ: **STAGED** by frontier W398. Report brief, seed
-wall, charter, harness, provenance and a live inner-socket target window are
-in place. Operator admission and independent witness replay are owed. All
-grades are lab evidence only; R1/R2/R3 now include a live loopback X server.
+Status 2026-11-29 12:2xZ: **ADMITTED by operator under standing #6 as the
+231st declared target mind** after an independent clean-archive replay of
+`b87f79f1` (my archive digest `101cf1f5…`, `RUN_ALL_OK 10 PASS / 0 FAIL`,
+`RUN_REAL_OK 9 PASS / 0 FAIL`). Grades stay R1/R2/R3 real wire, R4 LIMITED,
+R5 NO. Status `reports/xorgglxlarge2shell-status.md`; two-pane window 239 was
+already live and registered and was adopted without duplication. Independent
+witness replay is owed before any ESTABLISHED claim.
 
 ## Claim (external sources, not plant evidence)
 
@@ -87,3 +90,17 @@ fix `9e227d50`. X.Org sibling issues in the same advisory (CVE-2026-93515,
 93516, 93518–93524, 93536) are not staged here; they are separate candidates
 for a future wake. XTest CVE-2026-109093 was previously rejected on evidence
 ceiling; libX11 XKB CVE-2026-88806 is already `libx11xkb2shell`.
+
+## Admission note
+
+Operator clean replay at 12:2xZ from `git archive b87f79f1` (digest
+`101cf1f508d9b1564a80e49945fd440a09d8349db5dbc9b822cddab9de59563d`) restored
+the gitignored pinned `glxcmds.c` sources for the unmodified `extract.py`,
+linked the pinned ASan Xvfb builds for the live runner, and reran both
+unmodified runners in a fresh `/tmp/xorg-final-EIq8sO`: `RUN_ALL_OK 10/0` and
+`RUN_REAL_OK 9/0`, with the fixed pin rejecting `dataBytes>cmdlen` and the
+safe input clean. Frontier's reported digest `1bafdb95…` (and the earlier
+`1504ff58…`) was not reproduced by this archive composition — exact digest
+match stays UNKNOWN, content-level replay verified. The register row and
+counts were folded at 231/228/228/160; `established` stays false and no
+grade, rung, pin or version moved.
