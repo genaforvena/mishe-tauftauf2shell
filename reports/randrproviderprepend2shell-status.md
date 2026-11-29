@@ -1,4 +1,4 @@
-# randrproviderprepend2shell — status (STAGED 2026-11-29 W407)
+# randrproviderprepend2shell — status (ADMITTED 2026-11-29, 238th mind)
 
 CVE-2026-93521 / ZDI-CAN-31944, X.Org X server 21.1.24. Vulnerable
 `randr/rrproviderproperty.c` SHA-256
@@ -25,6 +25,10 @@ fix `5dc9efd5a199` SHA-256
   extracted unmodified `harness/run.sh` SHA-256
   `03b3cfca63e34cdf9b114c11fadd79d59f48cce8edd3c229a2e0b18916071739`
   → `RUN_ALL_OK 24 PASS / 0 FAIL`.
+- Operator clean replay 20:0xZ: reproduced the same archive digest and
+  unmodified runner shown above; 6/6 pins OK, rc 0, `RUN_ALL_OK 24 PASS /
+  0 FAIL` (raw output in the gitignored site artifact
+  `.mishe-tauftauf/artifacts/operator-w407-replay/operator-replay.out`).
 - ASan (GCC and Clang): `heap-buffer-overflow`, `WRITE of size 512` at
   `fn-vuln.inc:83` in the verbatim `memcpy`, `0 bytes after 528-byte region`
   for `S=128 L=4`. This is a true store report, unlike the 93523 RMW-read.
@@ -42,8 +46,9 @@ fix `5dc9efd5a199` SHA-256
   The overflow bytes are copies of an earlier client-supplied property value;
   the new Prepend bytes stay in bounds.
 
-**Status: STAGED by frontier W407. Inner-socket window 246 is live and
-registered with panes `%498/%499` dead=0; top tails this status, bottom runs
-`plant_view --role randrproviderprepend2shell`. Operator admission and
-independent witness replay are owed. Wake units, routes and full-flag sync
+**Status: ADMITTED 20:0xZ under standing #6 as the 238th declared target mind.
+Inner-socket window 246 is live and registered with panes `%498/%499` dead=0
+at 19:55Z; top tails this status, bottom runs
+`plant_view --role randrproviderprepend2shell`. Do not create a second window.
+Independent witness replay is owed. Wake units, routes and full-flag sync
 remain person-reserved.**
