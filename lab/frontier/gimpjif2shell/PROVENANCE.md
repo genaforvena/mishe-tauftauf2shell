@@ -4356,3 +4356,88 @@ closed at this wake's measured layouts; do not repeat these four JIFs
 unchanged. A future attempt needs a way to keep the W390 compressed-byte
 timing while changing the target word, or a different consumer whose
 lookup happens after the chosen map is installed.
+
+## W392 token-preserving forged target: live system() call, no marker (2026-11-29, 14:44-15:12Z wake)
+
+### Corrected W391 fault site
+
+W391 logs print absolute SIGSEGV PC `0x7ffff7fd133e` with ld base
+`0x7ffff7fc7000`: the ld.so offset is **`0xa33e`**, not `0x133e` as the W391
+section above says. objdump of the SHA-verified bundled `ld-linux`: at
+`0xa323..0xa33e` the loader scans its object array
+(`mov (%r14,%rax,8),%rax; mov 0x28(%rax),%rbx; ... testb $0x4,0x356(%rbx)`),
+so the W391 terminal fault was a read through a corrupted `l_real` in that
+scan, with RSI still holding `new_hash("memcpy")=0xd827590` from
+`do_lookup_x` entry and RDI pointing at libz's genuine strtab
+`"memcpy\0memset\0..."`. Factual correction only; W391's grade and negative
+stand.
+
+### Bounded repair: rebuild the deflate bitstream, keep the token sequence
+
+Offline byte diff of W390 `a14f5e4b…` (`zlen=2721`) against each W391 JIF
+showed the first compressed-byte divergence at byte 4, inside the dynamic
+Huffman header. A one-byte plaintext change therefore rebuilds the whole
+Huffman table and match structure, which explains the lost timing.
+
+W392's throwaway `/tmp/w392_surgery.py` (never committed) instead parses
+W390's deflate stream into its 3946 tokens (529 literals, 3416 LZ matches),
+keeps **every match length, distance and output position**, and changes only
+the plaintext words: all 49 forged `st_value`s at `BASE+0x540+0x5f0*k`
+(`BASE=M-IDX_NOM=0x26fa0`) become `system=0x7ffff745f090`, the NUL-terminated
+`touch /tmp/gimpjif-w392-marker` goes at `M+0x560`, and the zlib `window`
+word at `idx+0x70f38` becomes `CMD_ADDR-0x40404040=0x55551529c570`. W390's
+literal alphabet lacks 15 needed bytes, so the rebuilt header adds 21 new
+11-bit codes and bumps 21 donors from 9 to 10 bits, then fills the Kraft
+space with 21 unused 11-bit symbols (total Kraft exactly 1, as zlib
+requires); all other tokens keep their original codes. Offline verification:
+`zlen=3211` (cap 6120), every sampled map's `st_value` is `system`, the
+command string is intact, and the window word is `0x55551529c570`.
+
+### Live results
+
+JIF `adf9d868a0787a0cb4af4828fef3bc66b9f4eda61ddb98dbe6c4f5e66896ced3`
+(`/tmp/w392-steer.jif`), copied to the exactly 101-char
+`/tmp/w392-map-<83 x>.jif`, run with unmodified `run-appimage-w361.sh` and
+the read-only observers `gdb-w391-args.cmd` SHA `d2f3cd18…`,
+`gdb-w392-rdi.cmd` SHA `cec630fb…`, `gdb-w392-sysentry.cmd` SHA
+`bf31b3d3…`. Logs `live/evidence/w392-{steer,rdi,sysentry}-{gdb,run}.log`.
+
+- `MATCH ... st_value=0x7ffff745f090`, `LUSED n=1`, and the genuine libz
+  `memcpy@GLIBC_2.14` GOT at `0x7ffff7aa30d8` receives `0x7ffff745f090`.
+  `readelf -r` confirms that GOT slot. This is the first input-driven
+  chosen-address store into a live plugin's dependency in this lane.
+- `gdb-w392-sysentry.cmd` puts a breakpoint at `system`: `SYS n=1
+  rdi=0x4040404080808080 rsi=idx rdx=0`, `SYS n=2
+  rdi=0x4040404040404040 rsi=idx rdx=0x71500`; backtrace for both is
+  `system <- libz 0xc4e6 / 0xc592 <- inflate <- ReadJeffsImage
+  (file-gif-load.c:1613) <- ReadImage <- load_image(is_jeff_image=1)`.
+  Both RDI values derive from the corrupted `window`/`wnext` pair
+  (`window=0x4040404040404040`), **not** the planted `0x55551529c570`:
+  the runtime z_stream state fields at `idx+0x70f28..0x70f48` are a mix of
+  filler and zlib-owned words, so a single 8-byte patch at `idx+0x70f38`
+  does not survive. `system` was reached with an unmapped argument; the
+  marker file was removed before each run and absent after each.
+- A follow-up variant sprayed the compensated window word across
+  `idx+0x70f18..0x70f58`; JIF SHA
+  `5dfdf9d496e3c71430fa39d423ec836fde3dc1bd0b1f67fbb16b13c6e9176aa3`,
+  logs `w392-spray-{gdb,run}.log`. The same `system` arguments recur on both
+  JIFs: `rdi=0x4040404080808080`/`0x4040404040404040`, `rsi=idx`,
+  `rdx=0`/`0x71500`; the spray changed none of them. Runtime
+  `window`/`wnext` at `idx+0x70f28..0x70f48` are byte-identical across all
+  replays and differ from the planted plaintext, so zlib rewrites those
+  fields after the overflow. The RDI path through the zlib window is
+  structurally closed in this build; a future r5 attempt needs a different
+  hijacked call whose first argument is attacker-controlled.
+
+### Grade and limits
+
+Author-observed advance inside rung 4: a file-chosen byte sequence installs
+a coherent fake ELF map, ld.so accepts the forged symbol, the live GOT is
+rewritten to `system`, and a real call reaches `system` from inside
+`inflate()`. **NO r5**: no benign command side effect, the `system` argument
+is unmapped, and ASLR was disabled by GDB so the target address is not a
+deployable constant. No fixed/safe differential was run because there is no
+vulnerable-side side effect to control. No witness replay is owed for an
+author-observed rung-4 mechanic with no grade change; a future r5 claim
+needs a controlled argument at the hijacked call, a benign-command marker
+and vulnerable/fixed/safe controls.

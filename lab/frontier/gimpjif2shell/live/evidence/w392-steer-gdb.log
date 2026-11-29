@@ -1,0 +1,36 @@
+W391 PRE idx=0x555555679260 M=0x5555556a0050
+W391 PRE ZSTATE strm=0x7fffffffbf40 state=0x5555556ea150 state_from_idx=0x70ef0
+W391 PRE ZFIELD +0x38 addr=0x5555556ea188 from_idx=0x70f28 value=15
+W391 PRE ZFIELD +0x3c addr=0x5555556ea18c from_idx=0x70f2c value=0
+W391 PRE ZFIELD +0x40 addr=0x5555556ea190 from_idx=0x70f30 value=0
+W391 PRE ZFIELD +0x44 addr=0x5555556ea194 from_idx=0x70f34 value=0
+W391 PRE ZFIELD +0x48 addr=0x5555556ea198 from_idx=0x70f38 value=0
+W391 LD base=0x7ffff7fc7000
+W391 SYM system=0x7ffff745f090 <system>
+W391 SYM puts=0x7ffff748c2c0 <puts>
+W391 SYM memcpy=0x7ffff74b9c70 <memcpy>
+W391 ENTRY n=1 name=adler32 hash=0x1fb025d2
+W391 GOT n=1 rel_addr=0x7ffff7aa30f0 value=0x7ffff7a87ae0 chosen=False
+W391 ENTRY n=2 name=adler32_z hash=0xcc50ef0b
+W391 GOT n=2 rel_addr=0x7ffff7aa3178 value=0x7ffff7a87400 chosen=False
+W391 ENTRY n=3 name=memcpy hash=0xd827590
+W391 MATCH n=1 map=0x5555556aa250 sym=0x5555556aa788 st_value=0x7ffff745f090 name=None
+W391 LUSED n=1 r15=0x5555556aa250
+W391 GOT n=3 rel_addr=0x7ffff7aa30d8 value=0x7ffff745f090 chosen=False
+W391 SIGNAL pc=0x7ffff7570e47 map=r-xp /tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/libc.so.6 25844872 pid=4129479
+W391 ARG rdi=0x4040404040404040 map=unmapped
+W391 ARG rsi=0x555555704f00 map=rw-p [heap] 0
+W391 ARG rdx=0x23 map=unmapped
+W391 ARG rsp=0x7fffffffbca8 map=rw-p [stack] 0
+W391 BYTES rdi READ_FAILED Cannot access memory at address 0x4040404040404040
+W391 BYTES rsi 2f746d702f67696d706a69662d617070696d6167652d773331362f73717561736866732d726f6f742f7573722f736861
+W391 STACK 008944f7ff7f00000000000040404040908b615555550000582a5ff7ff7f000090976d55555500000003695555550000000000005555000021a76e5500000000
+W391 FAULT ZSTATE strm=0x7fffffffbf40 state=0x5555556ea150 state_from_idx=0x70ef0
+W391 FAULT ZFIELD +0x38 addr=0x5555556ea188 from_idx=0x70f28 value=4629771061636907072
+W391 FAULT ZFIELD +0x3c addr=0x5555556ea18c from_idx=0x70f2c value=1077952576
+W391 FAULT ZFIELD +0x40 addr=0x5555556ea190 from_idx=0x70f30 value=1077952576
+W391 FAULT ZFIELD +0x44 addr=0x5555556ea194 from_idx=0x70f34 value=464128
+W391 FAULT ZFIELD +0x48 addr=0x5555556ea198 from_idx=0x70f38 value=4629771061636907072
+W391 SYM system=0x7ffff745f090 <system>
+W391 SYM puts=0x7ffff748c2c0 <puts>
+W391 SYM memcpy=0x7ffff74b9c70 <memcpy>

@@ -1,0 +1,122 @@
+Running without type2-runtime. AppDir is /tmp/gimpjif-appimage-w316/squashfs-root
+GLib-GIO-Message: 15:04:29.442: Adding GResources overlay '/org/gtk/libgtk=/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gtk/libgtk'
+GLib-GIO-Message: 15:04:29.442: Adding GResources overlay '/org/gnome/gjs=/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs'
+GLib-GIO-Message: 15:04:51.949: Adding GResources overlay '/org/gtk/libgtk=/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gtk/libgtk'
+GLib-GIO-Message: 15:04:51.949: Adding GResources overlay '/org/gnome/gjs=/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs'
+GLib-GIO-Message: 15:04:51.949: Mapped file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/script/_bootstrap/default.js' as a resource overlay
+GLib-GIO-Message: 15:04:51.951: Mapped file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/internal/loader.js' as a resource overlay
+GLib-GIO-Message: 15:04:51.952: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/esm/_bootstrap/default.js' as a resource overlay
+GLib-GIO-Message: 15:04:51.954: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/esm/_encoding/encoding.js' as a resource overlay
+GLib-GIO-Message: 15:04:51.955: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/esm/_encoding/encodingMap.js' as a resource overlay
+GLib-GIO-Message: 15:04:51.955: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/esm/_encoding/util.js' as a resource overlay
+GLib-GIO-Message: 15:04:51.955: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/esm/console.js' as a resource overlay
+GLib-GIO-Message: 15:04:51.957: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/esm/_timers.js' as a resource overlay
+GLib-GIO-Message: 15:04:51.965: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/script/_legacy.js' as a resource overlay
+GLib-GIO-Message: 15:04:51.970: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/script/signals.js' as a resource overlay
+GLib-GIO-Message: 15:04:51.970: Opened file '/tmp/gimpjif-appimage-w316/squashfs-root/usr/share/org/gnome/gjs/modules/script/lang.js' as a resource overlay
+Breakpoint 1 at 0x2240
+warning: Unable to find libthread_db matching inferior's thread library, thread debugging will not be available.
+W391 PRE idx=0x555555679230 M=0x5555556a0050
+W391 PRE ZSTATE strm=0x7fffffffbf30 state=0x5555556ea120 state_from_idx=0x70ef0
+W391 PRE ZFIELD +0x38 addr=0x5555556ea158 from_idx=0x70f28 value=15
+W391 PRE ZFIELD +0x3c addr=0x5555556ea15c from_idx=0x70f2c value=0
+W391 PRE ZFIELD +0x40 addr=0x5555556ea160 from_idx=0x70f30 value=0
+W391 PRE ZFIELD +0x44 addr=0x5555556ea164 from_idx=0x70f34 value=0
+W391 PRE ZFIELD +0x48 addr=0x5555556ea168 from_idx=0x70f38 value=0
+W391 LD base=0x7ffff7fc7000
+W391 SYM system=0x7ffff745f090 <system>
+W391 SYM puts=0x7ffff748c2c0 <puts>
+W391 SYM memcpy=0x7ffff74b9c70 <memcpy>
+W391 ENTRY n=1 name=adler32 hash=0x1fb025d2
+W391 GOT n=1 rel_addr=0x7ffff7aa30f0 value=0x7ffff7a87ae0 chosen=False
+W391 ENTRY n=2 name=adler32_z hash=0xcc50ef0b
+W391 GOT n=2 rel_addr=0x7ffff7aa3178 value=0x7ffff7a87400 chosen=False
+W391 ENTRY n=3 name=memcpy hash=0xd827590
+W391 MATCH n=1 map=0x5555556a9050 sym=0x5555556a9588 st_value=0x7ffff745f090 name=None
+W391 LUSED n=1 r15=0x5555556a9050
+W391 GOT n=3 rel_addr=0x7ffff7aa30d8 value=0x7ffff745f090 chosen=False
+W392 SYS n=1 rdi=0x4040404080808080 rsi=0x555555679230 rdx=0x0
+W392 SYSBYTES rdi READ_FAILED Cannot access memory at address 0x4040404080808080
+W392 SYSBT
+#0  0x00007ffff745f090 in system () from /tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/gimp/3.0/plug-ins/file-gif-load/../../../../libc.so.6
+#1  0x00007ffff7a904e6 in ?? () from /tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/gimp/3.0/plug-ins/file-gif-load/../../../../libz.so.1
+#2  0x00007ffff7a90f6c in inflate () from /tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/gimp/3.0/plug-ins/file-gif-load/../../../../libz.so.1
+#3  0x0000555555557778 in ReadJeffsImage (fd=fd@entry=0x555555617440, dest=dest@entry=0x7ffee1c3f010 "", bpp=8 '\b', len=len@entry=38020, height=height@entry=56483, alpha_frame=alpha_frame@entry=1, image=0x7fffffffc1e8, error=0x7fffffffc558) at ../plug-ins/common/file-gif-load.c:1613
+#4  0x00005555555582b5 in ReadImage (fd=fd@entry=0x555555617440, file=file@entry=0x55555561ad10, len=38020, height=56483, cmap=0x55555556b568 <GifScreen+8>, ncols=<optimized out>, interlace=0, leftpos=0, toppos=0, screenwidth=38020, screenheight=56483, is_jeff_image=1, image=0x7fffffffc1e8, error=0x7fffffffc558, number=<optimized out>, format=<optimized out>) at ../plug-ins/common/file-gif-load.c:1468
+#5  0x000055555555861c in load_image (file=file@entry=0x55555561ad10, thumbnail=thumbnail@entry=0, is_jeff_image=1, error=error@entry=0x7fffffffc558) at ../plug-ins/common/file-gif-load.c:625
+#6  0x0000555555558dd4 in gif_load (procedure=0x55555561c5d0, run_mode=<optimized out>, file=0x55555561ad10, metadata=<optimized out>, flags=0x7fffffffc5b4, config=<optimized out>, run_data=0x0) at ../plug-ins/common/file-gif-load.c:288
+
+[Detaching after vfork from child process 48714]
+W392 SYS n=2 rdi=0x4040404040404040 rsi=0x555555679230 rdx=0x71500
+W392 SYSBYTES rdi READ_FAILED Cannot access memory at address 0x4040404040404040
+W392 SYSBT
+#0  0x00007ffff745f090 in system () from /tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/gimp/3.0/plug-ins/file-gif-load/../../../../libc.so.6
+#1  0x00007ffff7a90592 in ?? () from /tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/gimp/3.0/plug-ins/file-gif-load/../../../../libz.so.1
+#2  0x00007ffff7a90f6c in inflate () from /tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/gimp/3.0/plug-ins/file-gif-load/../../../../libz.so.1
+#3  0x0000555555557778 in ReadJeffsImage (fd=fd@entry=0x555555617440, dest=dest@entry=0x7ffee1c3f010 "", bpp=8 '\b', len=len@entry=38020, height=height@entry=56483, alpha_frame=alpha_frame@entry=1, image=0x7fffffffc1e8, error=0x7fffffffc558) at ../plug-ins/common/file-gif-load.c:1613
+#4  0x00005555555582b5 in ReadImage (fd=fd@entry=0x555555617440, file=file@entry=0x55555561ad10, len=38020, height=56483, cmap=0x55555556b568 <GifScreen+8>, ncols=<optimized out>, interlace=0, leftpos=0, toppos=0, screenwidth=38020, screenheight=56483, is_jeff_image=1, image=0x7fffffffc1e8, error=0x7fffffffc558, number=<optimized out>, format=<optimized out>) at ../plug-ins/common/file-gif-load.c:1468
+#5  0x000055555555861c in load_image (file=file@entry=0x55555561ad10, thumbnail=thumbnail@entry=0, is_jeff_image=1, error=error@entry=0x7fffffffc558) at ../plug-ins/common/file-gif-load.c:625
+#6  0x0000555555558dd4 in gif_load (procedure=0x55555561c5d0, run_mode=<optimized out>, file=0x55555561ad10, metadata=<optimized out>, flags=0x7fffffffc5b4, config=<optimized out>, run_data=0x0) at ../plug-ins/common/file-gif-load.c:288
+
+[Detaching after vfork from child process 48715]
+
+Thread 1 "file-gif-load" received signal SIGSEGV, Segmentation fault.
+0x00007ffff7570e47 in ?? () from /tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/gimp/3.0/plug-ins/file-gif-load/../../../../libc.so.6
+W391 SIGNAL pc=0x7ffff7570e47 map=r-xp /tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/libc.so.6 25844872 pid=47877
+W391 ARG rdi=0x4040404040404040 map=unmapped
+W391 ARG rsi=0x555555704ed0 map=rw-p [heap] 0
+W391 ARG rdx=0x23 map=unmapped
+W391 ARG rsp=0x7fffffffbc98 map=rw-p [stack] 0
+W391 BYTES rdi READ_FAILED Cannot access memory at address 0x4040404040404040
+W391 BYTES rsi 2f746d702f67696d706a69662d617070696d6167652d773331362f73717561736866732d726f6f742f7573722f736861
+W391 STACK 008944f7ff7f00000000000055550000608b615555550000582a5ff7ff7f000060976d5555550000d00269555555000000000000202020202020202000000000
+W391 FAULT ZSTATE strm=0x7fffffffbf30 state=0x5555556ea120 state_from_idx=0x70ef0
+W391 FAULT ZFIELD +0x38 addr=0x5555556ea158 from_idx=0x70f28 value=4629771061636907072
+W391 FAULT ZFIELD +0x3c addr=0x5555556ea15c from_idx=0x70f2c value=1077952576
+W391 FAULT ZFIELD +0x40 addr=0x5555556ea160 from_idx=0x70f30 value=1077952576
+W391 FAULT ZFIELD +0x44 addr=0x5555556ea164 from_idx=0x70f34 value=464128
+W391 FAULT ZFIELD +0x48 addr=0x5555556ea168 from_idx=0x70f38 value=4629771061636907072
+W392 BT
+#0  0x00007ffff7570e47 in ?? () from /tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/gimp/3.0/plug-ins/file-gif-load/../../../../libc.so.6
+#1  0x00007ffff7448900 in ?? () from /tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/gimp/3.0/plug-ins/file-gif-load/../../../../libc.so.6
+#2  0x00007ffff74465fd in ?? () from /tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/gimp/3.0/plug-ins/file-gif-load/../../../../libc.so.6
+#3  0x00007ffff7446050 in ?? () from /tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/gimp/3.0/plug-ins/file-gif-load/../../../../libc.so.6
+#4  0x000055555555787e in ReadJeffsImage (fd=fd@entry=0x555555617440, dest=dest@entry=0x7ffee1c3f010 "", bpp=8 '\b', len=len@entry=38020, height=height@entry=56483, alpha_frame=alpha_frame@entry=1, image=0x7fffffffc1e8, error=0x7fffffffc558) at ../plug-ins/common/file-gif-load.c:1616
+#5  0x00005555555582b5 in ReadImage (fd=fd@entry=0x555555617440, file=file@entry=0x55555561ad10, len=38020, height=56483, cmap=0x55555556b568 <GifScreen+8>, ncols=<optimized out>, interlace=0, leftpos=0, toppos=0, screenwidth=38020, screenheight=56483, is_jeff_image=1, image=0x7fffffffc1e8, error=0x7fffffffc558, number=<optimized out>, format=<optimized out>) at ../plug-ins/common/file-gif-load.c:1468
+#6  0x000055555555861c in load_image (file=file@entry=0x55555561ad10, thumbnail=thumbnail@entry=0, is_jeff_image=1, error=error@entry=0x7fffffffc558) at ../plug-ins/common/file-gif-load.c:625
+#7  0x0000555555558dd4 in gif_load (procedure=0x55555561c5d0, run_mode=<optimized out>, file=0x55555561ad10, metadata=<optimized out>, flags=0x7fffffffc5b4, config=<optimized out>, run_data=0x0) at ../plug-ins/common/file-gif-load.c:288
+#8  0x00007ffff7cb8d05 in gimp_load_procedure_run (procedure=0x55555561c5d0, args=<optimized out>) at ../libgimp/gimploadprocedure.c:256
+#9  0x00007ffff7cc252a in _gimp_procedure_run_array (procedure=procedure@entry=0x55555561c5d0, args=args@entry=0x55555561d050) at ../libgimp/gimpprocedure.c:2200
+#10 0x00007ffff7cbdf54 in gimp_plug_in_proc_run (proc_run=0x555555618ee0, procedure=0x55555561c5d0, proc_return=0x7fffffffc700) at ../libgimp/gimpplugin.c:1511
+#11 gimp_plug_in_proc_run_internal (plug_in=plug_in@entry=0x555555617c00, proc_run=proc_run@entry=0x555555618ee0, procedure=0x55555561c5d0, proc_return=proc_return@entry=0x7fffffffc700) at ../libgimp/gimpplugin.c:1551
+#12 0x00007ffff7cbf341 in gimp_plug_in_main_proc_run (plug_in=0x555555617c00, proc_run=0x555555618ee0) at ../libgimp/gimpplugin.c:1453
+#13 gimp_plug_in_loop (plug_in=0x555555617c00) at ../libgimp/gimpplugin.c:1356
+
+W392 PLAIN idx+0x70f20 404040404040404040404040404040404040404000150700
+W392 PLAIN idx+0x70f28 404040404040404040404040001507004040404040404040
+W392 PLAIN idx+0x70f30 404040400015070040404040404040402000000000000000
+W392 PLAIN idx+0x70f34 001507004040404040404040200000000000000007000000
+W392 PLAIN idx+0x70f38 404040404040404020000000000000000700000040404040
+W392 PLAIN idx+0x70f3c 404040402000000000000000070000004040404040404040
+W392 PLAIN idx+0x70f40 200000000000000007000000404040404040404040404040
+W392 STACKRET +0x138 0x555555559181 r--p /tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/gimp/3.0/plug-ins/file-gif-load/file-gif-load 25844486
+W392 STACKRET +0x1a0 0x7ffff7a90f6c r-xp /tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/libz.so.1 25845212
+W392 STACKRET +0x1f0 0x555555559181 r--p /tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/gimp/3.0/plug-ins/file-gif-load/file-gif-load 25844486
+W391 SYM system=0x7ffff745f090 <system>
+W391 SYM puts=0x7ffff748c2c0 <puts>
+W391 SYM memcpy=0x7ffff74b9c70 <memcpy>
+GIMP-Error: Plug-in crashed: "file-gif-load"
+(/tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/gimp/3.0/plug-ins/file-gif-load/file-gif-load)
+
+The dying plug-in may have messed up GIMP's internal state. You may want to save your images and restart GIMP to be on the safe side.
+
+batch command experienced an execution error:
+Error: Procedure execution of gimp-file-load failed on invalid input arguments: Procedure 'file-jif-load' returned no return values 
+Stopping at failing batch command [0]: (let* ((img (car (gimp-file-load RUN-NONINTERACTIVE "/tmp/w392-map-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.jif" "w392-map-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.jif")))) (gimp-message (number->string (car (gimp-image-get-width img)))))
+/tmp/gimpjif-appimage-w316/squashfs-root/usr/bin/org.gimp.GIMP.Stable: terminated: Terminated
+/tmp/gimpjif-appimage-w316/squashfs-root/usr/lib/x86_64-linux-gnu/gimp/3.0/plug-ins/script-fu/script-fu terminated: Terminated
+
+== INFO ==
+GIMP is now running as a background process. You can quit anytime with Ctrl-C (SIGINT).
+
+If you wanted to quit immediately instead, call GIMP with --quit.

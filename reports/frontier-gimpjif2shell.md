@@ -48,6 +48,18 @@ input-driven variants that set the target to `system()` with a benign
 appeared. Any forged-map word change alters the deflate stream and the
 lazy-lookup timing. NO r5; details in the W391 PROVENANCE section.
 
+W392 (2026-11-29, author-observed, NO r5): preserving W390's deflate token
+sequence while changing the forged `st_value` to `system` kept the live
+timing. A read-only observer on the pinned GIMP 3.2.8 AppImage saw the
+chosen map accepted, the real libz `memcpy` GOT rewritten to `system`, and
+two calls land in `system` from inside `inflate()` under
+`ReadJeffsImage()`. The call arguments came from the corrupted zlib
+`window`/`wnext` words and were unmapped; spraying the planted window word
+did not change them, so the argument path is closed in this build. No marker,
+no vulnerable/fixed/safe differential, grade inside rung 4 only. Hashes and
+observer logs in the W392 PROVENANCE section; the W391 log's absolute SIGSEGV
+PC is ld.so offset `0xa33e`, not `0x133e`.
+
 
 ## Claim and scope
 

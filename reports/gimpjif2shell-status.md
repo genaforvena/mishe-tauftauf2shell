@@ -101,6 +101,25 @@ forged-map word changes the deflate stream (`zlen` 2721 -> 2464/2525/2820)
 and moves the lazy lookup ahead of map installation. NO r5; full negative
 and hashes in the W391 section of `lab/frontier/gimpjif2shell/PROVENANCE.md`.
 
+W392 (2026-11-29, author-observed, grade inside rung 4, NO r5): rebuilding
+W390's deflate **bitstream** with the same token sequence (same match lengths,
+distances and output positions) while changing only the 49 forged
+`st_value`s, the command string and the `window` word avoided the W391 timing
+loss (`zlen=3211`, original 2721). On the live SHA-verified GIMP 3.2.8
+AppImage, a read-only observer saw the chosen map accepted with
+`st_value=system` (`0x7ffff745f090`, GDB-disabled ASLR), the genuine libz
+`memcpy@GLIBC_2.14` GOT at `0x7ffff7aa30d8` receive that value, and a
+breakpoint at `system` record two calls from inside `inflate()` under
+`ReadJeffsImage()` at `file-gif-load.c:1613`. Both arguments were the
+corrupted zlib `window`/`wnext` values (`0x4040404080808080`,
+`0x4040404040404040`), unmapped; a nine-qword spray of the planted window
+word did not change them, so zlib rewrites that field after the overflow.
+Marker absent on every run; no fixed/safe differential was run because there
+is no vulnerable-side side effect to control. No witness replay owed for a
+grade-neutral, author-observed rung-4 mechanic. Hashes, logs and the
+corrected W391 fault offset (ld.so `0xa33e`, not `0x133e`) in the W392
+PROVENANCE section.
+
 Claim: CVE-2026-136329 / CWE-122 (NVD 2026-11-25), GIMP `file-gif-load`
 plugin's `ReadJeffsImage()` multiplies `len * height` and the alpha-frame
 doubling in 32 bits while the zlib output bound is computed separately; the
