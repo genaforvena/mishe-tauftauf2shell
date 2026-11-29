@@ -1,0 +1,51 @@
+Breakpoint 1 at 0x25bcf: file /home/mesh-home/mishe-tauftauf2shell/lab/frontier/dltv2descsize2shell/src/dlt-daemon-0da032b103706962067bd75120734cca2bb729d1/src/daemon/dlt_daemon_socket.c, line 70.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+[774837.136746]~DLT~2912891~NOTICE   ~Starting DLT Daemon; DLT Package Version: 3.0.1 STABLE, Package Revision: , build on Nov 29 2026 13:45:57
+-SYSTEMD -SYSTEMD_WATCHDOG -TEST -SHM
+
+[774837.136752]~DLT~2912891~INFO     ~DLT protocol version: 2 (DLTv2)
+[774837.136827]~DLT~2912891~INFO     ~FIFO size: 65536
+[774837.136836]~DLT~2912891~WARNING  ~Unable to set send timeout Socket operation on non-socket.
+[774837.136838]~DLT~2912891~INFO     ~Activate connection type: 5
+
+Breakpoint 1, dlt_daemon_socket_open (sock=0x7fffffff81d0, servPort=18444, ip=0x5555555c1490 "127.0.0.1") at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/dltv2descsize2shell/src/dlt-daemon-0da032b103706962067bd75120734cca2bb729d1/src/daemon/dlt_daemon_socket.c:70
+70	    int yes = 1;
+PAYLOAD bytes=1045 desc_len=1024 desc_sha256=0a5ca2974e7d1f6d29bc1ec038bcc09c345f659bd8617f4219d73b4875b0b399
+PAYLOAD_HEAD 44554801020000000454415546390500000004000041414141
+PAYLOAD_TAIL 4444444444444444444444444444444444444444444444444444444444444444
+WIRE_SENT 1045
+Breakpoint 2 at 0x5555555600f1: file /home/mesh-home/mishe-tauftauf2shell/lab/frontier/dltv2descsize2shell/src/dlt-daemon-0da032b103706962067bd75120734cca2bb729d1/src/daemon/dlt-daemon.c, line 4029.
+[774837.177888]~DLT~2912891~INFO     ~dlt_daemon_socket_open: Socket created
+[774837.177908]~DLT~2912891~INFO     ~dlt_daemon_socket_open: Listening on ip 127.0.0.1 and port: 18444
+[774837.177913]~DLT~2912891~INFO     ~dlt_daemon_socket_open: Socket send queue size: 16384
+[774837.177927]~DLT~2912891~INFO     ~Activate connection type: 1
+[774837.177944]~DLT~2912891~WARNING  ~dlt_daemon_unix_socket_open: unlink() failed: No such file or directory
+[774837.177985]~DLT~2912891~INFO     ~Activate connection type: 9
+[774837.178008]~DLT~2912891~INFO     ~Cannot open configuration file: /tmp/dlt-runtime.cfg
+[774837.178011]~DLT~2912891~INFO     ~Ringbuffer configuration: 500000/10000000/500000
+[774837.178021]~DLT~2912891~DEBUG    ~dlt_buffer_init_dynamic: Buffer: Size 499988, Start address 7FFFF7F2A01C
+[774837.178280]~DLT~2912891~NOTICE   ~Failed to open ECU Software version file.
+[774837.178297]~DLT~2912891~WARNING  ~Unable to set send timeout Socket operation on non-socket.
+[774837.178299]~DLT~2912891~INFO     ~Activate connection type: 6
+[774837.178301]~DLT~2912891~INFO     ~Switched to buffer state for socket connections.
+[774837.178308]~DLT~2912891~WARNING  ~dlt_daemon_applications_load: cannot open file /tmp/dlt-runtime-application.cfg: No such file or directory
+
+Breakpoint 2, dlt_daemon_process_user_message_register_application (daemon=0x7fffffff8200, daemon_local=0x7fffffffb380, rec=0x5555555c0540, verbose=0) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/dltv2descsize2shell/src/dlt-daemon-0da032b103706962067bd75120734cca2bb729d1/src/daemon/dlt-daemon.c:4029
+4029	        to_remove += (uint32_t) sizeof(DltUserHeader) + len;
+DESC_CHOSEN
+0x7fffffff80c1:	0x44	0x44	0x44	0x44	0x44	0x44	0x44	0x44
+ADJACENT_LOCAL_STR
+0x7fffffff80d0:	0x44	0x44	0x44	0x44	0x44	0x44	0x44	0x44
+SAVED_RIP_SLOT
+0x7fffffff8128:	0x4444444444444444
+RBP_VALUE
+$1 = 0x7fffffff8120
+#0  dlt_daemon_process_user_message_register_application (daemon=0x7fffffff8200, daemon_local=0x7fffffffb380, rec=0x5555555c0540, verbose=0) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/dltv2descsize2shell/src/dlt-daemon-0da032b103706962067bd75120734cca2bb729d1/src/daemon/dlt-daemon.c:4029
+#1  0x4444444444444444 in ?? ()
+#2  0x4444444444444444 in ?? ()
+#3  0x4444444444444444 in ?? ()
+#4  0x4444444444444444 in ?? ()
+#5  0x4444444444444444 in ?? ()
+#6  0x4444444444444444 in ?? ()
+#7  0x4444444444444444 in ?? ()

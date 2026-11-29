@@ -1,0 +1,121 @@
+# Frontier brief — dltv2descsize2shell (COVESA/dlt-daemon #875)
+
+Status 2026-11-29 W401: **STAGED**. Real vulnerable daemon, local DLTv2 FIFO
+input, ASan-confirmed stack overwrite, fixed/safe controls, and chosen saved-RIP
+bytes in an explicitly no-stack-protector lab build. Admission and independent
+witness replay are owed. No CVE or GHSA is assigned; no released v3.0.1 pin
+exists.
+
+## Claim (external sources, not plant evidence)
+
+- COVESA/dlt-daemon issue #875, "Stack buffer overflow in DLTv2 IPC handlers —
+  description_length cap commented out", opened 2026-05-26 by Ian Chu / VicOne:
+  <https://github.com/COVESA/dlt-daemon/issues/875>.
+- Fix PR #876 / commit
+  `9e227d505a7d94527325bf3c762c60ded1bd3ec8`, merged 2026-06-04:
+  <https://github.com/COVESA/dlt-daemon/commit/9e227d505a7d94527325bf3c762c60ded1bd3ec8>.
+  The patch restores two commented `description_length` caps.
+- The issue claims v3.0.0 through then-HEAD is affected, introduced by
+  `ac1b726`, and v2.18.x and earlier are unaffected. Maintainers described the
+  fix as "v3.0.1 onward", but the repository has no v3.0.1 tag; the vulnerable
+  parent's `CMakeLists.txt` already says `VERSION 3.0.1`. This lane therefore
+  pins commits, not a released fixed version.
+- No CVE/GHSA was assigned as of this wake. The reporter's CVSS 9.8 TCP variant
+  is a claim only; this lane did not demonstrate TCP delivery of the vulnerable
+  user-registration message.
+
+Only public advisory/repository pages and source archives were fetched. No
+external system was probed.
+
+## Source-bound mechanism
+
+Vulnerable pin: fix parent
+`0da032b103706962067bd75120734cca2bb729d1`. Fixed pin: `9e227d505a7d94527325bf3c762c60ded1bd3ec8`.
+
+- `src/daemon/dlt-daemon_cfg.h:94-95` defines `DLT_DAEMON_DESCSIZE` as 256.
+- `src/daemon/dlt-daemon.c:3945` allocates
+  `char description[DLT_DAEMON_DESCSIZE + 1]`: 257 bytes.
+- The V2 REGISTER_APPLICATION path reads attacker `description_length` at
+  `dlt-daemon.c:4007-4010`. The 256-byte cap at `:4012-4015` is commented out.
+  `:4020` passes the unbounded length to `dlt_receiver_check_and_get()`.
+- The identical REGISTER_CONTEXT site has a 257-byte array at `:4205`, reads
+  the length at `:4297-4299`, and has its cap commented out at `:4300-4303`;
+  the copy is at `:4309`.
+- `src/shared/dlt_common.c:3545-3577` checks only that the receiver contains
+  `to_get` bytes, then executes `memcpy(dest, src, to_get)` at `:3567`. It has no
+  destination-size argument. `dlt_common.c` is byte-identical across the pins.
+- Fix `9e227d50` changes only `dlt-daemon.c`, restoring both caps to 256. The
+  arrays and copy sink are unchanged.
+
+The user-message dispatcher (`dlt-daemon.c:3688-3771`) selects
+REGISTER_APPLICATION from the `DltUserHeader` message value 2. The crafted
+message is `DUH\x01`, little-endian message 2, `apidlen=4`, `TAUF`, pid 1337,
+little-endian description length, then chosen description bytes. The measured
+entry point is the daemon's local FIFO, not a synthetic function call. The
+daemon's separate TCP client parser handles DLT log/control messages; no TCP
+path to this `DUH` registration handler was demonstrated.
+
+## Plant evidence (W401, 2026-11-29)
+
+Build: GCC 13.3.0, CMake 3.28.3, Debug, FIFO IPC, IPv4-only, tests/examples/DBus
+off. ASan uses upstream `WITH_DLT_DEBUGGERS=ON`. Every case runs the real
+`dlt-daemon`; `bwrap` supplies a private `/tmp`, while the configured TCP
+listener is verified at `127.0.0.1:18444` and left idle.
+
+| case | observed result |
+|---|---|
+| vulnerable ASan, description length 512 | `AddressSanitizer: stack-buffer-overflow`, `WRITE of size 512` at `dlt_common.c:3567`, called from `dlt-daemon.c:4020`; object `description` `[496,753)`, adjacent `local_str` `[832,1344)` |
+| vulnerable ASan, length 256 | clean; real log shows `ApplicationID 'TAUF' registered` |
+| fixed ASan, length 512 | clean; warning `Application description exceeds limit`; only 256 description bytes consumed |
+| fixed ASan, length 256 | clean; real registration consumed |
+| vulnerable default-SSP plain build, length 1024 | `*** stack smashing detected ***: terminated` |
+| vulnerable no-SSP plain build, length 1024 | SIGSEGV (`rc=139`) |
+| fixed plain build, length 1024 | clean; cap warning; real registration consumed |
+| vulnerable no-SSP under GDB, length 1024 | after the real copy at `dlt-daemon.c:4029`, `description+257` and adjacent `description+272` contain chosen `0x44`; saved RIP slot `$rbp+8 = 0x4444444444444444` |
+
+The 512-byte description is 256 chosen `0x41` bytes followed by 256 chosen
+`0x44` bytes; SHA-256
+`2ad75bab08dcc9c823d9cafec09e21b5177b9abac3a8cf572da4505698b5ea13`.
+The 1024-byte description is 256 `0x41` bytes followed by 768 `0x44` bytes;
+SHA-256 `0a5ca2974e7d1f6d29bc1ec038bcc09c345f659bd8617f4219d73b4875b0b399`.
+`bash lab/frontier/dltv2descsize2shell/run.sh` → `RUN_ALL_OK 20/0` after 14/14
+pin hashes. Full outputs: `lab/frontier/dltv2descsize2shell/evidence/` and
+`PROVENANCE.md`.
+
+## Feasibility and grades
+
+- **R1 reproducible trigger: YES** — deterministic raw DLTv2 FIFO message into
+  the real daemon; length 256 control is clean.
+- **R2 accounting/state failure: YES** — 257-byte destination receives an
+  attacker-selected length; fixed cap removes the failure with the same sink.
+- **R3 confirmed memory corruption: YES** — ASan WRITE-512 in the real daemon.
+- **R4 demonstrated security impact: DEMONSTRATED, conditional** — chosen bytes
+  overwrite the saved RIP in the real daemon built with
+  `-fno-stack-protector`. In the default-SSP build, 512 bytes reach an adjacent
+  stack object but it is reinitialized before use, and 1024 bytes are stopped by
+  the canary. Default-build R4 is therefore LIMITED; pointer control is only
+  claimed for the explicit no-SSP lab build.
+- **R5 remote command execution: NO** — local FIFO only, no command side effect,
+  no network delivery of the vulnerable registration message, no witness
+  acceptance.
+
+Cheapest next experiment for the target mind: map the REGISTER_CONTEXT stack
+layout and test whether a default-SSP production-style build has a usable
+victim before the canary. Then measure whether any real IPC transport can carry
+the `DUH` registration path; do not infer TCP reachability from the idle TCP
+listener. Keep R5 NO until a separate process executes a lab-chosen benign
+command from crafted input with vulnerable/fixed/safe controls.
+
+## Staging note
+
+Inner-socket window 241 is live and registered: panes `%488`/`%489`, both
+`dead=0`; top tails `reports/dltv2descsize2shell-status.md`, bottom runs
+`plant_view --role dltv2descsize2shell`. Charter and seed wall are present.
+Operator admission and witness replay remain owed; wake units, routes and
+full-flag sync remain person-reserved.
+
+## Backlog (unprovisioned)
+
+hashcat CVE-2026-42483 (`module_13100.c`, pins v7.1.2/v8.0.0, fix `caa6563e`),
+BlueZ CVE-2026-85218 (AVRCP double stack overflow, fix `b21c216d`), OpenSC
+CVE-2026-40528 (`do_key_value()`, fix `0358817`).

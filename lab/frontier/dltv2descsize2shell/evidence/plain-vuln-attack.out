@@ -1,0 +1,24 @@
+[774832.133976]~DLT~2911808~NOTICE   ~Starting DLT Daemon; DLT Package Version: 3.0.1 STABLE, Package Revision: , build on Nov 29 2026 13:42:33
+-SYSTEMD -SYSTEMD_WATCHDOG -TEST -SHM
+
+[774832.133995]~DLT~2911808~INFO     ~DLT protocol version: 2 (DLTv2)
+[774832.134053]~DLT~2911808~INFO     ~FIFO size: 65536
+[774832.134062]~DLT~2911808~WARNING  ~Unable to set send timeout Socket operation on non-socket.
+[774832.134064]~DLT~2911808~INFO     ~Activate connection type: 5
+[774832.134085]~DLT~2911808~INFO     ~dlt_daemon_socket_open: Socket created
+[774832.134100]~DLT~2911808~INFO     ~dlt_daemon_socket_open: Listening on ip 127.0.0.1 and port: 18444
+[774832.134103]~DLT~2911808~INFO     ~dlt_daemon_socket_open: Socket send queue size: 16384
+[774832.134112]~DLT~2911808~INFO     ~Activate connection type: 1
+[774832.134121]~DLT~2911808~WARNING  ~dlt_daemon_unix_socket_open: unlink() failed: No such file or directory
+[774832.134146]~DLT~2911808~INFO     ~Activate connection type: 9
+[774832.134153]~DLT~2911808~INFO     ~Cannot open configuration file: /tmp/dlt-runtime.cfg
+[774832.134155]~DLT~2911808~INFO     ~Ringbuffer configuration: 500000/10000000/500000
+[774832.134163]~DLT~2911808~DEBUG    ~dlt_buffer_init_dynamic: Buffer: Size 499988, Start address 757AE7F7F01C
+[774832.134399]~DLT~2911808~NOTICE   ~Failed to open ECU Software version file.
+[774832.134412]~DLT~2911808~WARNING  ~Unable to set send timeout Socket operation on non-socket.
+[774832.134414]~DLT~2911808~INFO     ~Activate connection type: 6
+[774832.134416]~DLT~2911808~INFO     ~Switched to buffer state for socket connections.
+[774832.134422]~DLT~2911808~WARNING  ~dlt_daemon_applications_load: cannot open file /tmp/dlt-runtime-application.cfg: No such file or directory
+[774832.202810]~DLT~2911808~INFO     ~open() failed to /home/mesh-home/mishe-tauftauf2shell/lab/frontier/dltv2descsize2shell/run/plain-vuln-attack/dltpipes/dlt1337, errno=2 (No such file or directory)!
+[774832.202825]~DLT~2911808~DEBUG    ~ApplicationID 'TAUF' registered for PID 1337, Description=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+[774833.134426]~DLT~2911808~DEBUG    ~Timer timingpacket

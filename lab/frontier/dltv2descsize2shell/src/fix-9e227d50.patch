@@ -1,0 +1,44 @@
+From 9e227d505a7d94527325bf3c762c60ded1bd3ec8 Mon Sep 17 00:00:00 2001
+From: Ian Chu <68839971+IanYHChu@users.noreply.github.com>
+Date: Fri, 5 Jun 2026 03:16:44 +0800
+Subject: [PATCH] fix: restore description_length cap in V2
+ register_application and register_context (#876)
+
+---
+ src/daemon/dlt-daemon.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/src/daemon/dlt-daemon.c b/src/daemon/dlt-daemon.c
+index 3956419f5..3c064bcb7 100644
+--- a/src/daemon/dlt-daemon.c
++++ b/src/daemon/dlt-daemon.c
+@@ -4009,10 +4009,10 @@ int dlt_daemon_process_user_message_register_application(DltDaemon *daemon,
+ 
+         len = usercontext.description_length;
+ 
+-        // if (len > DLT_DAEMON_DESCSIZE) {
+-        //     len = DLT_DAEMON_DESCSIZE;
+-        //     dlt_log(LOG_WARNING, "Application description exceeds limit\n");
+-        // }
++        if (len > DLT_DAEMON_DESCSIZE) {
++            len = DLT_DAEMON_DESCSIZE;
++            dlt_log(LOG_WARNING, "Application description exceeds limit\n");
++        }
+ 
+         /* adjust buffer pointer */
+         rec->buf += to_remove + sizeof(DltUserHeader);
+@@ -4298,10 +4298,10 @@ int dlt_daemon_process_user_message_register_context(DltDaemon *daemon,
+ 
+         len = usercontext.description_length;
+ 
+-        // if (len > DLT_DAEMON_DESCSIZE) {
+-        //     dlt_vlog(LOG_WARNING, "Context description exceeds limit: %u\n", len);
+-        //     len = DLT_DAEMON_DESCSIZE;
+-        // }
++        if (len > DLT_DAEMON_DESCSIZE) {
++            dlt_vlog(LOG_WARNING, "Context description exceeds limit: %u\n", len);
++            len = DLT_DAEMON_DESCSIZE;
++        }
+ 
+         /* adjust buffer pointer */
+         rec->buf += to_remove + sizeof(DltUserHeader);

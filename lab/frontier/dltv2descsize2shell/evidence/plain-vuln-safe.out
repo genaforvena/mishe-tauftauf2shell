@@ -1,0 +1,24 @@
+[774833.245288]~DLT~2912126~NOTICE   ~Starting DLT Daemon; DLT Package Version: 3.0.1 STABLE, Package Revision: , build on Nov 29 2026 13:42:33
+-SYSTEMD -SYSTEMD_WATCHDOG -TEST -SHM
+
+[774833.245307]~DLT~2912126~INFO     ~DLT protocol version: 2 (DLTv2)
+[774833.245357]~DLT~2912126~INFO     ~FIFO size: 65536
+[774833.245364]~DLT~2912126~WARNING  ~Unable to set send timeout Socket operation on non-socket.
+[774833.245367]~DLT~2912126~INFO     ~Activate connection type: 5
+[774833.245380]~DLT~2912126~INFO     ~dlt_daemon_socket_open: Socket created
+[774833.245394]~DLT~2912126~INFO     ~dlt_daemon_socket_open: Listening on ip 127.0.0.1 and port: 18444
+[774833.245397]~DLT~2912126~INFO     ~dlt_daemon_socket_open: Socket send queue size: 16384
+[774833.245418]~DLT~2912126~INFO     ~Activate connection type: 1
+[774833.245427]~DLT~2912126~WARNING  ~dlt_daemon_unix_socket_open: unlink() failed: No such file or directory
+[774833.245453]~DLT~2912126~INFO     ~Activate connection type: 9
+[774833.245462]~DLT~2912126~INFO     ~Cannot open configuration file: /tmp/dlt-runtime.cfg
+[774833.245465]~DLT~2912126~INFO     ~Ringbuffer configuration: 500000/10000000/500000
+[774833.245472]~DLT~2912126~DEBUG    ~dlt_buffer_init_dynamic: Buffer: Size 499988, Start address 78F93210A01C
+[774833.245695]~DLT~2912126~NOTICE   ~Failed to open ECU Software version file.
+[774833.245708]~DLT~2912126~WARNING  ~Unable to set send timeout Socket operation on non-socket.
+[774833.245710]~DLT~2912126~INFO     ~Activate connection type: 6
+[774833.245712]~DLT~2912126~INFO     ~Switched to buffer state for socket connections.
+[774833.245718]~DLT~2912126~WARNING  ~dlt_daemon_applications_load: cannot open file /tmp/dlt-runtime-application.cfg: No such file or directory
+[774833.315547]~DLT~2912126~INFO     ~open() failed to /home/mesh-home/mishe-tauftauf2shell/lab/frontier/dltv2descsize2shell/run/plain-vuln-safe/dltpipes/dlt1337, errno=2 (No such file or directory)!
+[774833.315566]~DLT~2912126~DEBUG    ~ApplicationID 'TAUF' registered for PID 1337, Description=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+[774834.245727]~DLT~2912126~DEBUG    ~Timer timingpacket

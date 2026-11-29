@@ -1,0 +1,18 @@
+# dltv2descsize2shell pins (W401, 2026-11-29). Fetch-only provisioning.
+# Vulnerable fix parent and fixed commit; no released v3.0.1 tag exists.
+2c50ea2679a39b8a39a37c8956dda499647857716032ccc4f5e2fcd58f195b8f  src/vuln-0da032b1.tar.gz
+6c2b64400aea2c850e84030f394b56e179803a9f3606163787d79b7ba2f55c4e  src/fixed-9e227d50.tar.gz
+5dc158dd998e18ec20db522eeb301708b9f3923c14dc940ff5db703d77d860fb  src/fix-9e227d50.patch
+# Extracted upstream source (run.sh extracts the tarballs before checking).
+3e0d479f8c21c2481f092ab1abfd63619e5e74d107cd597c824ded0101f4fb02  src/dlt-daemon-0da032b103706962067bd75120734cca2bb729d1/src/daemon/dlt-daemon.c
+3668869ef10b5c3c238a6e8b27647927a5b8ff122262bff1021bff621ef0a0ab  src/dlt-daemon-9e227d505a7d94527325bf3c762c60ded1bd3ec8/src/daemon/dlt-daemon.c
+1e32fe0f4bb1011141540ea78da6ef7beecec94fcbd112df8fd4d26ebc14a9bd  src/dlt-daemon-0da032b103706962067bd75120734cca2bb729d1/src/shared/dlt_common.c
+1e32fe0f4bb1011141540ea78da6ef7beecec94fcbd112df8fd4d26ebc14a9bd  src/dlt-daemon-9e227d505a7d94527325bf3c762c60ded1bd3ec8/src/shared/dlt_common.c
+5dcce9148ff97c7c9107d6c480c62d57be19d8d0a95d14247fba54f8fcde3fcf  src/dlt-daemon-0da032b103706962067bd75120734cca2bb729d1/src/daemon/dlt-daemon_cfg.h
+2171c1985d0804df44a0fafe04c16961223cd0d6fb529d59b2eb52fb90f49866  src/dlt-daemon-0da032b103706962067bd75120734cca2bb729d1/src/shared/dlt_user_shared.h
+# Lab configuration and replay drivers.
+fd535b084ab25624fb8cf30589c54996d56be47c26efdeeb9a89d3b520c95e00  dlt.conf
+2590d6eff66c3bb451ee50a33055666371aa2fd6a95519b7c99c9ce85681d171  sendwire.py
+ded27d55583c22edfdc365940be8f131bcfa22f973e6a2495fa0a57ba8bd1377  run_case.py
+75273baac04ba52f78d9f04bae0d5377c1094ebc55886dbab63f0c928d74d1c6  gdb_probe.py
+10d328d333d2eba5f8710d5f13eca66dfd6da4651c6c39ddc0110f05b4bd9ff7  run.sh

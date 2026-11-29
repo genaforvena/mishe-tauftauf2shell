@@ -1,0 +1,80 @@
+[774828.491819]~DLT~2911581~NOTICE   ~Starting DLT Daemon; DLT Package Version: 3.0.1 STABLE, Package Revision: , build on Nov 29 2026 13:42:35
+-SYSTEMD -SYSTEMD_WATCHDOG -TEST -SHM
+
+[774828.491841]~DLT~2911581~INFO     ~DLT protocol version: 2 (DLTv2)
+[774828.491946]~DLT~2911581~INFO     ~FIFO size: 65536
+[774828.492061]~DLT~2911581~WARNING  ~Unable to set send timeout Socket operation on non-socket.
+[774828.492069]~DLT~2911581~INFO     ~Activate connection type: 5
+[774828.492091]~DLT~2911581~INFO     ~dlt_daemon_socket_open: Socket created
+[774828.492109]~DLT~2911581~INFO     ~dlt_daemon_socket_open: Listening on ip 127.0.0.1 and port: 18444
+[774828.492121]~DLT~2911581~INFO     ~dlt_daemon_socket_open: Socket send queue size: 16384
+[774828.492189]~DLT~2911581~INFO     ~Activate connection type: 1
+[774828.492205]~DLT~2911581~WARNING  ~dlt_daemon_unix_socket_open: unlink() failed: No such file or directory
+[774828.492244]~DLT~2911581~INFO     ~Activate connection type: 9
+[774828.492268]~DLT~2911581~INFO     ~Cannot open configuration file: /tmp/dlt-runtime.cfg
+[774828.492274]~DLT~2911581~INFO     ~Ringbuffer configuration: 500000/10000000/500000
+[774828.492341]~DLT~2911581~DEBUG    ~dlt_buffer_init_dynamic: Buffer: Size 499988, Start address 7A4160FF680C
+[774828.492576]~DLT~2911581~NOTICE   ~Failed to open ECU Software version file.
+[774828.492617]~DLT~2911581~WARNING  ~Unable to set send timeout Socket operation on non-socket.
+[774828.492623]~DLT~2911581~INFO     ~Activate connection type: 6
+[774828.492626]~DLT~2911581~INFO     ~Switched to buffer state for socket connections.
+[774828.492691]~DLT~2911581~WARNING  ~dlt_daemon_applications_load: cannot open file /tmp/dlt-runtime-application.cfg: No such file or directory
+=================================================================
+==2911581==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7a415f800af1 at pc 0x7a41618fb303 bp 0x7fffcfc2f900 sp 0x7fffcfc2f0a8
+WRITE of size 512 at 0x7a415f800af1 thread T0
+    #0 0x7a41618fb302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x592e564ad086 in dlt_receiver_check_and_get /home/mesh-home/mishe-tauftauf2shell/lab/frontier/dltv2descsize2shell/src/dlt-daemon-0da032b103706962067bd75120734cca2bb729d1/src/shared/dlt_common.c:3567
+    #2 0x592e5642ad44 in dlt_daemon_process_user_message_register_application /home/mesh-home/mishe-tauftauf2shell/lab/frontier/dltv2descsize2shell/src/dlt-daemon-0da032b103706962067bd75120734cca2bb729d1/src/daemon/dlt-daemon.c:4020
+    #3 0x592e56429839 in dlt_daemon_process_user_messages /home/mesh-home/mishe-tauftauf2shell/lab/frontier/dltv2descsize2shell/src/dlt-daemon-0da032b103706962067bd75120734cca2bb729d1/src/daemon/dlt-daemon.c:3771
+    #4 0x592e5646c112 in dlt_daemon_handle_event /home/mesh-home/mishe-tauftauf2shell/lab/frontier/dltv2descsize2shell/src/dlt-daemon-0da032b103706962067bd75120734cca2bb729d1/src/daemon/dlt_daemon_event_handler.c:264
+    #5 0x592e5641d557 in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/dltv2descsize2shell/src/dlt-daemon-0da032b103706962067bd75120734cca2bb729d1/src/daemon/dlt-daemon.c:1684
+    #6 0x7a416142a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #7 0x7a416142a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #8 0x592e56418484 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/dltv2descsize2shell/build-vuln-asan/src/daemon/dlt-daemon+0x22484) (BuildId: a866382d066d21050b48963a333cc5047d033c7a)
+
+Address 0x7a415f800af1 is located in stack of thread T0 at offset 753 in frame
+    #0 0x592e5642a169 in dlt_daemon_process_user_message_register_application /home/mesh-home/mishe-tauftauf2shell/lab/frontier/dltv2descsize2shell/src/dlt-daemon-0da032b103706962067bd75120734cca2bb729d1/src/daemon/dlt-daemon.c:3940
+
+  This frame has 7 object(s):
+    [48, 56) 'old_application' (line 3943)
+    [80, 97) 'usercontext' (line 3959)
+    [144, 156) 'userapp' (line 4093)
+    [176, 432) 'apid_buf' (line 4000)
+    [496, 753) 'description' (line 3945)
+    [832, 1344) 'local_str' (line 4071) <== Memory access at offset 753 partially underflows this variable
+    [1408, 1920) 'local_str' (line 4172)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
+Shadow bytes around the buggy address:
+  0x7a415f800800: f1 f1 f1 f1 f1 f1 00 f2 f2 f2 00 00 01 f2 f2 f2
+  0x7a415f800880: f2 f2 00 04 f2 f2 00 00 00 00 00 00 00 00 00 00
+  0x7a415f800900: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7a415f800980: 00 00 00 00 00 00 f2 f2 f2 f2 f2 f2 f2 f2 00 00
+  0x7a415f800a00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x7a415f800a80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00[01]f2
+  0x7a415f800b00: f2 f2 f2 f2 f2 f2 f2 f2 00 00 00 00 00 00 00 00
+  0x7a415f800b80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7a415f800c00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7a415f800c80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7a415f800d00: 00 00 00 00 00 00 00 00 f2 f2 f2 f2 f2 f2 f2 f2
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==2911581==ABORTING
