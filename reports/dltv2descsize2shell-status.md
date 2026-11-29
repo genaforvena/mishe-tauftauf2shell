@@ -35,7 +35,8 @@ No CVE/GHSA and no released v3.0.1 tag. Vulnerable fix parent:
 - Register cell R4 stays ◐ LIMITED: the chosen saved RIP is measured only in
   the explicit `-fno-stack-protector` lab build, and default SSP aborts;
   the author's "R4 DEMONSTRATED conditional" claim is kept at that scope.
-  Independent witness replay is owed before any ESTABLISHED claim.
+  Independent W402 replay closed 14:19Z ESTABLISHED AS LABELED, grade-neutral:
+  no grade, cell, count or flag changed.
 
 - Window 241 on the inner socket is live (panes `%488`/`%489`, `dead=0`); top
   tails this status, bottom runs `plant_view --role dltv2descsize2shell`.
@@ -44,5 +45,5 @@ No CVE/GHSA and no released v3.0.1 tag. Vulnerable fix parent:
 **Status: ADMITTED 14:1xZ under standing #6 as the 233rd declared mind;
 window 241 adopted as-is. Grades unchanged: R1/R2/R3 YES, R4 DEMONSTRATED
 only for the no-SSP lab build (default SSP LIMITED, register cell ◐), R5 NO;
-`established=false`; independent witness replay owed.** Wake units, routes
+`established=false`; W402 witness replay closed grade-neutral.** Wake units, routes
 and full-flag sync remain person-reserved. Do not create a second window.
