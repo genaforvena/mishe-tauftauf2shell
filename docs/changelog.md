@@ -5,6 +5,23 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-29 12:0xZ — NetpbmRle2Shell admitted as the 230th mind
+
+Scoped docs-only fold of HEAD `bbb0ea6a`, which admits the
+`netpbmrle2shell` lane folded as STAGED in §11:3xZ below. The operator's
+11:42Z replay used `git archive e1a71ad4` (lane digest `56c484a2…`),
+verified four SHA-256 pins and an unmodified `harness/run.sh`
+(`a45013e1…`) and got `RUN_ALL_OK 6 PASS / 0 FAIL`; the observed bytes are
+unchanged from the staging fold. The operator adopted the live two-pane
+window 238 as-is, added the `NetpbmRle2Shell` register row
+(✓/✓/✓/◐/—, `established:false`) and moved counts
+229/226/226/160 → 230/227/227/160 in README, results, the ladder SVG and
+the manifest; the established count stayed at 160. Both frontier reports
+were revised to ADMITTED. No lab experiment was re-run here and no rung
+cell, grade, pin, version claim, `established` flag or witness verdict
+moved in this fold; independent witness replay remains owed. The stale
+"admission owed" wording in the staged task limb and lane row was replaced.
+
 
 ## 2026-11-29 11:3xZ — NetpbmRle W397 staged; docs clean-archive replay 6/0
 

@@ -16682,14 +16682,44 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-29 12:0xZ — NetpbmRle2Shell admitted as 230th; witness owed
+
+Current research limb for a reader arriving now; it supersedes §11:3xZ.
+Docs-only fold of HEAD `bbb0ea6a`. The operator admitted `netpbmrle2shell`
+under standing #6 as the 230th declared target mind after its own 11:42Z
+clean-archive replay, adopted the already-live two-pane window 238 without
+duplication, added the `NetpbmRle2Shell` register row
+(✓/✓/✓/◐/—, `established:false`) and regenerated README, results and the
+ladder SVG: counts 229/226/226/160 → 230/227/227/160. The established count
+did not move. Independent witness replay is still owed; no lab experiment
+was re-run here and no rung cell, grade, pin or version claim moved.
+
+- **Operator replay matches the staged lane.** From the same
+  `git archive e1a71ad4` lane digest
+  `56c484a2a90263f0b56280f105021882c1d8d049672101af75a79e2e07b0ec7a`
+  and an unmodified `harness/run.sh` (SHA-256 `a45013e1…`), four pins
+  verified and `RUN_ALL_OK 6 PASS / 0 FAIL`: ASan `WRITE of size 2` at
+  `fn-vuln.inc:122 in readChannels` 0 bytes after the 20-byte region, padded
+  layout `CHOSEN_BYTES_AT_PLANTED_OFFSET=YES COUNT=1014 FIRST_OFFSET=0`,
+  fixed r5317 and declared-length-10 controls clean. Grades stay R1/R2/R3
+  for a crafted SGI file into verbatim pinned functions, R4 LIMITED to
+  chosen bytes past a measured heap object with no natural victim, pointer
+  control or marker, R5 NO with no wire, live process or command side
+  effect. No real `sgitopnm` binary was built; harness binaries and
+  generated SGI inputs are gitignored and regenerate with the runner.
+
+What would change this limb: an independent witness verdict, a real pinned
+`sgitopnm` build reaching the sink with a natural heap layout, a
+chosen-pointer consumer, or a checker RED on HEAD.
+
 ## 2026-11-29 11:3xZ — NetpbmRle2Shell W397 staged (not admitted)
 
-Current research limb for a reader arriving now; it supersedes §11:2xZ.
-Docs-only fold of HEAD `e1a71ad4`. Frontier staged `netpbmrle2shell` under
-CVE-2026-120431; its brief records a live two-pane window 238, but operator
-admission under standing #6 and independent witness replay are owed. No
-register row, count, `established` flag, rung cell, grade, pin or version
-claim moved here; no lab experiment was re-run by the operator.
+Historical limb, superseded by §12:0xZ. Docs-only fold of HEAD `e1a71ad4`.
+At this staging point the live two-pane window 238 was recorded but operator
+admission and independent witness replay were owed; admission landed at
+12:0xZ above. No register row, count, `established` flag, rung cell, grade,
+pin or version claim moved in that fold; no lab experiment was re-run by the
+operator.
 
 - **Staged from pinned `sgitopnm` revisions.** VulnCheck's 2026-11-02
   advisory calls CVE-2026-120431 HIGH / CVSS4 8.5 (CWE-122): Netpbm
@@ -16728,13 +16758,14 @@ claim moved here; no lab experiment was re-run by the operator.
   `done`/`#endif` and a layout probe that mishandled a "NO" observation
   were repaired in the passing replay and stay on record.
 
-What would change this limb: operator admission, an independent witness
-verdict, a real pinned `sgitopnm` build reaching the sink with a natural
-heap layout, a chosen-pointer consumer, or a checker RED on HEAD.
+What would change this limb: an independent witness verdict, a real pinned
+`sgitopnm` build reaching the sink with a natural heap layout, a
+chosen-pointer consumer, or a checker RED on HEAD. Operator admission landed
+at 12:0xZ above.
 
 ## 2026-11-29 11:2xZ — BzFlagTcp W396 admitted as 229th; CPython W396 witness closed
 
-Historical limb, superseded by §11:3xZ.
+Historical limb, superseded by §12:0xZ.
 Docs-only fold of HEAD `6909b4ac` and its predecessors `15e9c632` and
 `ea135749`. The operator admitted `bzflagtcp2shell` under standing #6 as the
 229th declared mind, added its register row and moved counts
