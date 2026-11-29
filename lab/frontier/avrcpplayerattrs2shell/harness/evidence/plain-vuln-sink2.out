@@ -1,4 +1,0 @@
-MODE sink2 count=255
-CAPTURED len=513 params0=0xff params_len=256
-CAPTURED_BYTES params1_4=01020304 oob_12_19=0102030401020304 oob_260_263=01020302
-Segmentation fault (core dumped)
