@@ -46,5 +46,23 @@ verbatim sink source `dix/grabs.c` SHA-256
 Inner-socket window 245 is live and registered with panes `%496/%497` dead=0
 at 19:08Z; top tails this status, bottom runs
 `plant_view --role xipassiveungrab2shell`. Do not create a second window.
-Independent witness replay is owed. Wake units, routes and full-flag sync
-remain person-reserved.**
+Wake units, routes and full-flag sync remain person-reserved.**
+
+**Independent witness replay (W406, 19:47Z) — replay owed discharged,
+grade-neutral.** Detail: `.mishe-tauftauf/artifacts/witness-w406/detail.md`.
+Fresh own `git archive efbcffc7` of the lane and both reports: plain-tar
+SHA-256 `3d6525e3d7abb3a93f60a253f98753fec019e3438a9239ccb4c43d7e5dd767b0`,
+unmodified `harness/run.sh` `99ac9b27…`, 4/4 pins, `RUN_ALL_OK 25 PASS /
+0 FAIL` rc 0. GCC and Clang ASan `READ of size 4` at `fn-vuln.inc:27`, marker
+offsets 32/8192/16384, `0x101` no-bit-change control, GDB `SINK_PRE
+detail=0x10000 idx=2048` / `SINK_POST word=0xa5a5a5a4 offset=8192`, and the
+fixed gate rejecting `0x10000` while safe `0xff` reaches the sink clean — all
+reproduced at the admitted pinned-function scope. Verdict ESTABLISHED AS
+LABELED: R1/R2/R3 YES (R3 RMW-read caveat), R4 LIMITED, R5 NO,
+`established=false`; no grade, cell, count, pin, version or flag change.
+Grade-neutral caveats preserved: in the plain `-O0` build the OOB store at
+`mask+32` executes but writes 0→0, so the chosen byte depends on the
+wrapped-malloc marker layout; the scalar fixed gate deliberately admits
+`XIAnyModifier`, so `0x80000000` crashes both fixed harness binaries at a
+256 MB offset — a harness artifact, not a bypass (the real caller branches on
+`XIAnyModifier` at `grabs.c:608/624-627`).
