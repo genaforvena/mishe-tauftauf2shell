@@ -1,0 +1,61 @@
+== pins and builds ==
+src/Python-3.14.7.tgz: OK
+src/Python-3.14.8.tgz: OK
+src/34a53dce.patch: OK
+PASS pins
+PASS vuln-asan-built
+PASS fixed-asan-built
+PASS plain-built
+== pinned vulnerable build: ASan UAF on second ClientHello ==
+PASS vuln-asan-rc
+PASS vuln-asan-report
+PASS vuln-asan-read
+PASS vuln-asan-sink
+PASS vuln-asan-free
+PASS vuln-asan-alloc
+PASS vuln-asan-libssl
+== fixed build: no stale callback after context switch ==
+PASS fixed-asan-rc
+PASS fixed-asan-clean
+PASS fixed-asan-handshake
+PASS fixed-asan-one-call
+PASS fixed-asan-cipher
+== retained-reference control on vulnerable build ==
+PASS vuln-retain-rc
+PASS vuln-retain-clean
+PASS vuln-retain-handshake
+PASS vuln-retain-alive
+PASS vuln-retain-two-calls
+== no-HRR control on vulnerable build ==
+PASS vuln-nohrr-rc
+PASS vuln-nohrr-clean
+PASS vuln-nohrr-handshake
+PASS vuln-nohrr-one-call
+== fixed-build controls ==
+PASS fixed-retain-rc
+PASS fixed-nohrr-rc
+PASS fixed-retain-clean
+PASS fixed-nohrr-clean
+== plain-build release-mode crash and chosen stale slot ==
+harness/run-all.sh: line 17: 3018184 Segmentation fault      PYTHONMALLOC=malloc ASAN_OPTIONS='detect_leaks=0:halt_on_error=1:symbolize=1' timeout 60 "$py" harness/sni_uaf.py --label "$name" "$@" > "$ev/$name" 2>&1
+harness/run-all.sh: line 17: 3018221 Segmentation fault      PYTHONMALLOC=malloc ASAN_OPTIONS='detect_leaks=0:halt_on_error=1:symbolize=1' timeout 60 "$py" harness/sni_uaf.py --label "$name" "$@" > "$ev/$name" 2>&1
+PASS plain-hrr-clean
+PASS plain-hrr-handshake
+PASS plain-tauf-crash
+PASS plain-abcd-crash
+PASS plain-tauf-derived
+PASS plain-tauf-write
+PASS plain-abcd-derived
+PASS plain-abcd-write
+PASS plain-slot-null
+PASS plain-slot-handshake
+PASS plain-long-slot-null
+PASS plain-long-handshake
+== GDB chosen-pointer reach into the stale callback field ==
+PASS gdb-tauf-value
+PASS gdb-tauf-sink
+PASS gdb-tauf-segv
+PASS gdb-abcd-value
+PASS gdb-abcd-sink
+PASS gdb-abcd-segv
+RUN_ALL_OK 47 PASS / 0 FAIL

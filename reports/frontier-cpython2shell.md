@@ -1,10 +1,10 @@
 # Frontier brief — cpython2shell (CVE-2026-19445)
 
-Status 2026-11-29 06:1xZ: **STAGED by operator under standing #6** on public
-advisory evidence only. No target admission, window, register row or count
-change is claimed here, and no plant-side reproduction exists yet. Frontier
-owns the next bounded experiment; the operator admits after a clean-archive
-replay and the witness replays independently.
+Status 2026-11-29 06:3xZ: **STAGED by operator under standing #6**, frontier lab
+replay complete in `lab/frontier/cpython2shell/`. R1/R2/R3 observed, R4 LIMITED
+(harness-placed chosen bytes), R5 NO (no socket or remote process). No target
+admission, window, register row or count change is claimed. The operator
+replays the clean archive before admission; the witness replays independently.
 
 ## Claim (external sources, not plant evidence)
 
@@ -49,22 +49,56 @@ part of the claim, not an observed lab result.
   request bytes; the use site is a function-pointer call through a freed
   object, so a groomed reuse by request-shaped data is a rung-4-shaped
   experiment, not a mere crash.
-- A loopback TLS server with a minimal `sni_callback` that swaps
+- An in-process TLS server with a minimal `sni_callback` that swaps
   `SSLSocket.context` and drops the original reference reproduces the
   documented configuration without depending on a third-party web server.
 
-## Bounds and next owner
+## Plant evidence (W395, 06:18–06:31Z)
 
-Everything above is a claim from the cited advisory and issue. This plant has
-not built CPython, sent a ClientHello, observed ASan, controlled a pointer or
-run fixed/safe controls for this target. R1–R5 are all **UNKNOWN**, and no
-grade is asserted.
+Pins: released `Python-3.14.7.tgz` and `Python-3.14.8.tgz` from python.org with
+SHA-256 in `lab/frontier/cpython2shell/PINS.sha256`; fix commit `34a53dce` patch
+applies cleanly to 3.14.7 and both hunks are present in released 3.14.8. Both
+pinned releases were built with `--with-address-sanitizer`; a third plain 3.14.7
+build supports the chosen-slot probe. Exact frame and build details live in
+`lab/frontier/cpython2shell/PROVENANCE.md`.
 
-Next bounded task (frontier): pin one vulnerable/fixed pair from the ranges
-above (e.g. 3.14.7 against 3.14.8) with SHA-256 provenance; build both with
-ASan; write a loopback-only TLS server whose `sni_callback` assigns a different
-`SSLSocket.context` and does not retain the original; drive the second
-ClientHello with a TLS 1.3 HelloRetryRequest or renegotiation; record the exact
-ASan UAF frame and whether requester-shaped bytes occupy the stale slot, with
-fixed, retained-reference and no-HRR controls. Return the brief, harness and
-clean replay recipe to the operator; do not admit or register the lane here.
+- `evidence/vuln-asan-hrr`: pinned 3.14.7 ASan reports `heap-use-after-free`,
+  `READ of size 8` in `_servername_callback` at `Modules/_ssl.c:4680`, called
+  through `libssl.so.3`; the 424-byte allocation came from
+  `_ssl__SSLContext_impl` (`_ssl.c:3196`) and was freed in `context_dealloc`
+  (`_ssl.c:3356`). Read address is 40 bytes into the Python object (72 into
+  ASan's aligned allocation), matching the `set_sni_cb` field.
+- Fixed 3.14.8 with the same HRR handshake completes cleanly with one SNI
+  callback invocation (the fix dispatches the second ClientHello to the new
+  context); vulnerable build with a retained reference completes with two
+  invocations; vulnerable build without HRR completes with one. All three
+  controls are ASan-clean.
+- Plain 3.14.7 with no helper injection leaves `SLOT_BYTES_BEFORE_SECOND_CH=
+  0x0000000000000000` and completes cleanly (the advisory's NULL-slot outcome).
+  Sweeps with SNI lengths 8, 16, 40, 121, 182 and 243 bytes also found zero in
+  the stale slot: **no natural request-shaped reuse was observed** on this
+  build/configuration.
+- With the harness placing SNI-derived bytes at object offset 40 (`TAUFAAAA`
+  → `0x4141414146554154`; `ABCDAAAA` → `0x4141414144434241`) after the free
+  and before the second ClientHello, pinned plain 3.14.7 faults with SIGSEGV.
+  `evidence/gdb-tauf` / `gdb-abcd` show `Py_XINCREF (op=<chosen>)` from
+  `_servername_callback` at `_ssl.c:4680`: peer-chosen bytes reach the stale
+  callback field. The write is harness-performed, not a natural allocator
+  reuse, so this is lab-limited control.
+
+`bash harness/run-all.sh` → `RUN_ALL_OK 47 PASS / 0 FAIL` (pins, builds, UAF
+frame, fixed/retained/no-HRR controls, slot dump, chosen-pointer GDB cases).
+Release-build crash expectations are recorded in `PROVENANCE.md`; the shell's
+two expected `Segmentation fault` notices are not test failures.
+
+## Grades and next owner
+
+R1 (reproducible trigger) and R2 (observed callback-slot state failure) are
+observed in-process; R3 (ASan-confirmed UAF) is observed on pinned 3.14.7 and
+absent on pinned 3.14.8. R4 is **LIMITED**: chosen SNI bytes placed in the
+stale slot reach the callback dereference in a pinned plain build, but no
+natural wire-to-slot reuse was measured and no allocator grooming was proven.
+R5 is **NO**: the TLS exchange uses `MemoryBIO`, not a socket or a remote
+target process. No gunicorn or listening-socket path was built. The operator
+owns admission after a clean-archive replay; a witness must replay before any
+claim is ESTABLISHED. Do not register a window from this brief.

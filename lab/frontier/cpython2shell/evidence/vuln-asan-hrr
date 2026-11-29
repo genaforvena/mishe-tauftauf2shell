@@ -1,0 +1,145 @@
+LABEL=vuln-asan-hrr
+DISPATCH_DEAD_BEFORE_HANDSHAKE=False
+STALE_OBJECT_ADDR=0x5140000c1460
+=================================================================
+==3018104==ERROR: AddressSanitizer: heap-use-after-free on address 0x5140000c1488 at pc 0x7c1a52579224 bp 0x7ffea9224680 sp 0x7ffea9224670
+READ of size 8 at 0x5140000c1488 thread T0
+    #0 0x7c1a52579223 in _servername_callback Modules/_ssl.c:4680
+    #1 0x7c1a510aa38b  (/lib/x86_64-linux-gnu/libssl.so.3+0x5d38b) (BuildId: e33015d57b8e510a25d82399804f4bdd8d18453e)
+    #2 0x7c1a510ab4ab  (/lib/x86_64-linux-gnu/libssl.so.3+0x5e4ab) (BuildId: e33015d57b8e510a25d82399804f4bdd8d18453e)
+    #3 0x7c1a510c985c  (/lib/x86_64-linux-gnu/libssl.so.3+0x7c85c) (BuildId: e33015d57b8e510a25d82399804f4bdd8d18453e)
+    #4 0x7c1a510b6594  (/lib/x86_64-linux-gnu/libssl.so.3+0x69594) (BuildId: e33015d57b8e510a25d82399804f4bdd8d18453e)
+    #5 0x7c1a5257967e in _ssl__SSLSocket_do_handshake_impl Modules/_ssl.c:1042
+    #6 0x7c1a5257967e in _ssl__SSLSocket_do_handshake Modules/clinic/_ssl.c.h:29
+    #7 0x589bc06e9bb5 in _PyEval_EvalFrameDefault Python/generated_cases.c.h:3857
+    #8 0x589bc0bc02f6 in _PyEval_EvalFrame Include/internal/pycore_ceval.h:120
+    #9 0x589bc0bc02f6 in _PyEval_Vector Python/ceval.c:2113
+    #10 0x589bc0bc02f6 in PyEval_EvalCode Python/ceval.c:984
+    #11 0x589bc0d0381e in run_eval_code_obj Python/pythonrun.c:1396
+    #12 0x589bc0d0381e in run_mod Python/pythonrun.c:1490
+    #13 0x589bc0d086a2 in _PyRun_File Python/pythonrun.c:1323
+    #14 0x589bc0d086a2 in _PyRun_SimpleFile Python/pythonrun.c:539
+    #15 0x589bc0d0906c in _PyRun_AnyFile Python/pythonrun.c:84
+    #16 0x589bc0d882d8 in pymain_run_file_obj Modules/main.c:436
+    #17 0x589bc0d882d8 in pymain_run_file Modules/main.c:457
+    #18 0x589bc0d882d8 in pymain_run_python Modules/main.c:752
+    #19 0x589bc0d89ede in Py_RunMain Modules/main.c:839
+    #20 0x589bc0d89ede in pymain_main Modules/main.c:869
+    #21 0x589bc0d89ede in Py_BytesMain Modules/main.c:893
+    #22 0x7c1a5322a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #23 0x7c1a5322a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #24 0x589bc071ae94 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/cpython2shell/build/Python-3.14.7/python+0x1fae94) (BuildId: 05dec51f302bc922a0982be61efa1992d8553017)
+
+0x5140000c1488 is located 72 bytes inside of 424-byte region [0x5140000c1440,0x5140000c15e8)
+freed by thread T0 here:
+    #0 0x7c1a536fc4d8 in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0x7c1a525708ba in context_dealloc Modules/_ssl.c:3356
+    #2 0x589bc0968182 in _Py_Dealloc Objects/object.c:3215
+    #3 0x589bc0c4b9d9 in Py_DECREF_MORTAL Include/internal/pycore_object.h:482
+    #4 0x589bc0c4b9d9 in PyStackRef_XCLOSE Include/internal/pycore_stackref.h:682
+    #5 0x589bc0c4b9d9 in _PyFrame_ClearLocals Python/frame.c:101
+    #6 0x589bc0c4b9d9 in _PyFrame_ClearExceptCode Python/frame.c:126
+    #7 0x589bc0bb5ad2 in clear_thread_frame Python/ceval.c:1938
+    #8 0x589bc0bb5ad2 in _PyEval_FrameClearAndPop Python/ceval.c:1962
+    #9 0x589bc06f11c6 in _PyEval_EvalFrameDefault Python/generated_cases.c.h:10620
+    #10 0x589bc0bc0ac5 in _PyEval_EvalFrame Include/internal/pycore_ceval.h:120
+    #11 0x589bc0bc0ac5 in _PyEval_Vector Python/ceval.c:2113
+    #12 0x589bc0849882 in _PyObject_VectorcallTstate Include/internal/pycore_call.h:177
+    #13 0x589bc0849882 in object_vacall Objects/call.c:820
+    #14 0x589bc084e0af in PyObject_CallFunctionObjArgs Objects/call.c:1004
+    #15 0x7c1a52578cde in _servername_callback Modules/_ssl.c:4736
+    #16 0x7c1a510aa1d8  (/lib/x86_64-linux-gnu/libssl.so.3+0x5d1d8) (BuildId: e33015d57b8e510a25d82399804f4bdd8d18453e)
+    #17 0x7c1a510ab4ab  (/lib/x86_64-linux-gnu/libssl.so.3+0x5e4ab) (BuildId: e33015d57b8e510a25d82399804f4bdd8d18453e)
+    #18 0x7c1a510c985c  (/lib/x86_64-linux-gnu/libssl.so.3+0x7c85c) (BuildId: e33015d57b8e510a25d82399804f4bdd8d18453e)
+    #19 0x7c1a510b6594  (/lib/x86_64-linux-gnu/libssl.so.3+0x69594) (BuildId: e33015d57b8e510a25d82399804f4bdd8d18453e)
+    #20 0x7c1a5257967e in _ssl__SSLSocket_do_handshake_impl Modules/_ssl.c:1042
+    #21 0x7c1a5257967e in _ssl__SSLSocket_do_handshake Modules/clinic/_ssl.c.h:29
+    #22 0x589bc06e9bb5 in _PyEval_EvalFrameDefault Python/generated_cases.c.h:3857
+    #23 0x589bc0bc02f6 in _PyEval_EvalFrame Include/internal/pycore_ceval.h:120
+    #24 0x589bc0bc02f6 in _PyEval_Vector Python/ceval.c:2113
+    #25 0x589bc0bc02f6 in PyEval_EvalCode Python/ceval.c:984
+    #26 0x589bc0d0381e in run_eval_code_obj Python/pythonrun.c:1396
+    #27 0x589bc0d0381e in run_mod Python/pythonrun.c:1490
+    #28 0x589bc0d086a2 in _PyRun_File Python/pythonrun.c:1323
+    #29 0x589bc0d086a2 in _PyRun_SimpleFile Python/pythonrun.c:539
+    #30 0x589bc0d0906c in _PyRun_AnyFile Python/pythonrun.c:84
+    #31 0x589bc0d882d8 in pymain_run_file_obj Modules/main.c:436
+    #32 0x589bc0d882d8 in pymain_run_file Modules/main.c:457
+    #33 0x589bc0d882d8 in pymain_run_python Modules/main.c:752
+    #34 0x589bc0d89ede in Py_RunMain Modules/main.c:839
+    #35 0x589bc0d89ede in pymain_main Modules/main.c:869
+    #36 0x589bc0d89ede in Py_BytesMain Modules/main.c:893
+    #37 0x7c1a5322a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #38 0x7c1a5322a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #39 0x589bc071ae94 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/cpython2shell/build/Python-3.14.7/python+0x1fae94) (BuildId: 05dec51f302bc922a0982be61efa1992d8553017)
+
+previously allocated by thread T0 here:
+    #0 0x7c1a536fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x589bc09f29fe in _PyObject_MallocWithType Include/internal/pycore_object_alloc.h:46
+    #2 0x589bc09f29fe in _PyType_AllocNoTrack Objects/typeobject.c:2428
+    #3 0x589bc09f2c64 in PyType_GenericAlloc Objects/typeobject.c:2459
+    #4 0x7c1a5258407e in _ssl__SSLContext_impl Modules/_ssl.c:3196
+    #5 0x7c1a5258407e in _ssl__SSLContext Modules/clinic/_ssl.c.h:799
+    #6 0x589bc09eb2d0 in tp_new_wrapper Objects/typeobject.c:9884
+    #7 0x589bc095a32c in cfunction_call Objects/methodobject.c:564
+    #8 0x589bc0848e6c in _PyObject_MakeTpCall Objects/call.c:242
+    #9 0x589bc06e9544 in _PyEval_EvalFrameDefault Python/generated_cases.c.h:4081
+    #10 0x589bc0bc0ac5 in _PyEval_EvalFrame Include/internal/pycore_ceval.h:120
+    #11 0x589bc0bc0ac5 in _PyEval_Vector Python/ceval.c:2113
+    #12 0x589bc084ea03 in _PyObject_VectorcallDictTstate Objects/call.c:135
+    #13 0x589bc084f0bc in _PyObject_Call_Prepend Objects/call.c:504
+    #14 0x589bc09da0e0 in slot_tp_new Objects/typeobject.c:10597
+    #15 0x589bc09eace8 in type_call Objects/typeobject.c:2372
+    #16 0x589bc0848e6c in _PyObject_MakeTpCall Objects/call.c:242
+    #17 0x589bc06de3ea in _PyEval_EvalFrameDefault Python/generated_cases.c.h:1621
+    #18 0x589bc0bc02f6 in _PyEval_EvalFrame Include/internal/pycore_ceval.h:120
+    #19 0x589bc0bc02f6 in _PyEval_Vector Python/ceval.c:2113
+    #20 0x589bc0bc02f6 in PyEval_EvalCode Python/ceval.c:984
+    #21 0x589bc0d0381e in run_eval_code_obj Python/pythonrun.c:1396
+    #22 0x589bc0d0381e in run_mod Python/pythonrun.c:1490
+    #23 0x589bc0d086a2 in _PyRun_File Python/pythonrun.c:1323
+    #24 0x589bc0d086a2 in _PyRun_SimpleFile Python/pythonrun.c:539
+    #25 0x589bc0d0906c in _PyRun_AnyFile Python/pythonrun.c:84
+    #26 0x589bc0d882d8 in pymain_run_file_obj Modules/main.c:436
+    #27 0x589bc0d882d8 in pymain_run_file Modules/main.c:457
+    #28 0x589bc0d882d8 in pymain_run_python Modules/main.c:752
+    #29 0x589bc0d89ede in Py_RunMain Modules/main.c:839
+    #30 0x589bc0d89ede in pymain_main Modules/main.c:869
+    #31 0x589bc0d89ede in Py_BytesMain Modules/main.c:893
+    #32 0x7c1a5322a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #33 0x7c1a5322a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #34 0x589bc071ae94 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/cpython2shell/build/Python-3.14.7/python+0x1fae94) (BuildId: 05dec51f302bc922a0982be61efa1992d8553017)
+
+SUMMARY: AddressSanitizer: heap-use-after-free Modules/_ssl.c:4680 in _servername_callback
+Shadow bytes around the buggy address:
+  0x5140000c1200: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd
+  0x5140000c1280: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x5140000c1300: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x5140000c1380: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fa
+  0x5140000c1400: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd
+=>0x5140000c1480: fd[fd]fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x5140000c1500: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x5140000c1580: fd fd fd fd fd fd fd fd fd fd fd fd fd fa fa fa
+  0x5140000c1600: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd
+  0x5140000c1680: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x5140000c1700: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==3018104==ABORTING

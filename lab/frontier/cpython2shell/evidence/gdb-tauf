@@ -1,0 +1,29 @@
+warning: File "/home/mesh-home/mishe-tauftauf2shell/lab/frontier/cpython2shell/build/plain-3.14.7/python-gdb.py" auto-loading has been declined by your `auto-load safe-path' set to "$debugdir:$datadir/auto-load".
+To enable execution of this file add
+	add-auto-load-safe-path /home/mesh-home/mishe-tauftauf2shell/lab/frontier/cpython2shell/build/plain-3.14.7/python-gdb.py
+line to your configuration file "/home/mesh-home/.config/gdb/gdbinit".
+To completely disable this security protection add
+	set auto-load safe-path /
+line to your configuration file "/home/mesh-home/.config/gdb/gdbinit".
+For more information about this security protection see the
+"Auto-loading safe path" section in the GDB manual.  E.g., run from the shell:
+	info "(gdb)Auto-loading safe path"
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+POINTER_FROM_SNI=0x4141414146554154
+LABEL=gdb-tauf
+DISPATCH_DEAD_BEFORE_HANDSHAKE=False
+STALE_OBJECT_ADDR=0x55555639bd10
+SLOT_WRITE_ADDR=0x55555639bd38
+SLOT_WRITE_VALUE=0x4141414146554154
+
+Program received signal SIGSEGV, Segmentation fault.
+Py_XINCREF (op=0x4141414146554154) at ./Include/refcount.h:504
+504	        Py_INCREF(op);
+#0  Py_XINCREF (op=0x4141414146554154) at ./Include/refcount.h:504
+#1  _Py_XNewRef (obj=0x4141414146554154) at ./Include/refcount.h:536
+#2  _servername_callback (s=0x555556404560, al=0x7fffffffd7a4, args=0x55555639bd10) at ./Modules/_ssl.c:4680
+#3  0x00007ffff7b7838c in ?? () from /lib/x86_64-linux-gnu/libssl.so.3
+#4  0x00007ffff7b794ac in ?? () from /lib/x86_64-linux-gnu/libssl.so.3
+#5  0x00007ffff7b9785d in ?? () from /lib/x86_64-linux-gnu/libssl.so.3
+rip            0x7ffff7be0e9a      0x7ffff7be0e9a <_servername_callback+74>
