@@ -1,0 +1,50 @@
+=================================================================
+==736610==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000050 at pc 0x5c4a90acab72 bp 0x7fff3a3bf8e0 sp 0x7fff3a3bf8d0
+WRITE of size 4 at 0x502000000050 thread T0
+    #0 0x5c4a90acab71 in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/frame.c:14397
+    #1 0x71e03f22a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #2 0x71e03f22a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #3 0x5c4a90aca444 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/driver-asan+0x2444) (BuildId: fd901857b3b4323d05d004da27d017966e5b4a55)
+
+0x502000000050 is located 20 bytes after 12-byte region [0x502000000030,0x50200000003c)
+allocated by thread T0 here:
+    #0 0x71e03f6fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x5c4a90acb550 in astMalloc /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/scaffold.c:37
+    #2 0x5c4a90acaa73 in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/frame.c:14395
+    #3 0x71e03f22a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x71e03f22a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x5c4a90aca444 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/driver-asan+0x2444) (BuildId: fd901857b3b4323d05d004da27d017966e5b4a55)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/frame.c:14397 in main
+Shadow bytes around the buggy address:
+  0x501ffffffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x502000000000: fa fa 00 04 fa fa 00 04 fa fa[fa]fa fa fa fa fa
+  0x502000000080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==736610==ABORTING

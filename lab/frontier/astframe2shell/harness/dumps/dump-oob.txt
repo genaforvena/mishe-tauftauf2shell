@@ -1,0 +1,5 @@
+# attacker prm1=9 -> zero-based perm[0]=8 -> sink writes invperm[8]
+naxes 3
+prm1 9
+prm2 2
+prm3 3

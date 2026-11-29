@@ -1,0 +1,5 @@
+# repeated in-range prm: duplicate inverse slot, fixed control rejects it
+naxes 3
+prm1 1
+prm2 1
+prm3 3

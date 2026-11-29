@@ -1,0 +1,5 @@
+# repeated out-of-range prm: perm[0]=perm[1]=8, two writes at same offset
+naxes 3
+prm1 9
+prm2 9
+prm3 3

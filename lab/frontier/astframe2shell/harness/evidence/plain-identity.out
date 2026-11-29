@@ -1,0 +1,7 @@
+DUMP_PATH=dumps/dump-identity.txt NAXES=3
+LOADER_READ key=prm1 value=1 default=1
+LOADER_READ key=prm2 value=2 default=2
+LOADER_READ key=prm3 value=3 default=3
+PERM 0 1 2
+SINK_ALLOC ptr=0x57b3631784b0 nbytes=12
+SINK_DONE isFrame=0 status=0

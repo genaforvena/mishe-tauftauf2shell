@@ -1,0 +1,10 @@
+DUMP_PATH=dumps/dump-oob.txt NAXES=3
+LOADER_READ key=prm1 value=9 default=1
+LOADER_READ key=prm2 value=2 default=2
+LOADER_READ key=prm3 value=3 default=3
+PERM 8 1 2
+SINK_ALLOC ptr=0x502000000030 nbytes=12
+AST_ERROR code=402 msg=astLoadFrame(Frame): Invalid axis permutation array.
+AST_ERROR code=402 msg=Each axis index should lie in the range 1 to 3 and should occur only once.
+FIXED_CHECK status=1 astOK=0
+SINK_SKIPPED=1

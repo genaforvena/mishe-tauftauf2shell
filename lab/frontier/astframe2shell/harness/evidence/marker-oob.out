@@ -1,0 +1,11 @@
+DUMP_PATH=dumps/dump-oob.txt NAXES=3
+LOADER_READ key=prm1 value=9 default=1
+LOADER_READ key=prm2 value=2 default=2
+LOADER_READ key=prm3 value=3 default=3
+PERM 8 1 2
+SINK_ALLOC arena=0x55cd2c2ab060 nbytes=12
+SINK_DONE isFrame=0 status=0
+MARKER_BASE=0x55cd2c2ab060 MARKER_ALLOC_BYTES=12
+MARKER_WRITE axis=0 prm0=8 offset_bytes=32 value_written=0
+MARKER_WRITE axis=1 prm0=1 offset_bytes=4 value_written=1
+MARKER_WRITE axis=2 prm0=2 offset_bytes=8 value_written=2

@@ -1,0 +1,5 @@
+# identity permutation (1-based prmN, as AST dumps store them)
+naxes 3
+prm1 1
+prm2 2
+prm3 3

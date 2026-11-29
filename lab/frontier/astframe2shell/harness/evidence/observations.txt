@@ -1,0 +1,68 @@
+MECHANISM: dump prmN (1-based) -> zero-based perm; sink writes the axis index, not attacker bytes.
+ATTACK: prm1=9 -> perm[0]=8 -> &invperm[8] = base+32; allocation is naxes*4 = 12 bytes.
+GCC ASan report:
+==736610==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000050 at pc 0x5c4a90acab72 bp 0x7fff3a3bf8e0 sp 0x7fff3a3bf8d0
+WRITE of size 4 at 0x502000000050 thread T0
+    #0 0x5c4a90acab71 in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/frame.c:14397
+    #1 0x71e03f22a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #2 0x71e03f22a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #3 0x5c4a90aca444 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/driver-asan+0x2444) (BuildId: fd901857b3b4323d05d004da27d017966e5b4a55)
+0x502000000050 is located 20 bytes after 12-byte region [0x502000000030,0x50200000003c)
+allocated by thread T0 here:
+    #0 0x71e03f6fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x5c4a90acb550 in astMalloc /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/scaffold.c:37
+    #2 0x5c4a90acaa73 in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/frame.c:14395
+    #3 0x71e03f22a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x71e03f22a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x5c4a90aca444 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/driver-asan+0x2444) (BuildId: fd901857b3b4323d05d004da27d017966e5b4a55)
+SUMMARY: AddressSanitizer: heap-buffer-overflow /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/frame.c:14397 in main
+CLANG ASan report:
+==736623==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000050 at pc 0x62105c2f1dfd bp 0x7fff1ed84270 sp 0x7fff1ed84268
+WRITE of size 4 at 0x502000000050 thread T0
+    #0 0x62105c2f1dfc in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/frame.c:14397:70
+    #1 0x7ba80702a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #2 0x7ba80702a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #3 0x62105c218354 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/driver-clang-asan+0x2c354) (BuildId: 101d3a7d3505f77def2fbba1df3b7a1df3158fc7)
+0x502000000050 is located 20 bytes after 12-byte region [0x502000000030,0x50200000003c)
+allocated by thread T0 here:
+    #0 0x62105c2b31a3 in malloc (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/driver-clang-asan+0xc71a3) (BuildId: 101d3a7d3505f77def2fbba1df3b7a1df3158fc7)
+    #1 0x62105c2f28f4 in astMalloc /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/scaffold.c:37:14
+    #2 0x62105c2f1cda in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/frame.c:14395:14
+    #3 0x7ba80702a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #4 0x7ba80702a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #5 0x62105c218354 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/driver-clang-asan+0x2c354) (BuildId: 101d3a7d3505f77def2fbba1df3b7a1df3158fc7)
+SUMMARY: AddressSanitizer: heap-buffer-overflow /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/frame.c:14397:70 in main
+GCC ASan repeated-index report:
+==736643==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000050 at pc 0x59cd74f7ab72 bp 0x7fff7eb9a470 sp 0x7fff7eb9a460
+WRITE of size 4 at 0x502000000050 thread T0
+    #0 0x59cd74f7ab71 in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/frame.c:14397
+    #1 0x76262e22a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #2 0x76262e22a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #3 0x59cd74f7a444 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/driver-asan+0x2444) (BuildId: fd901857b3b4323d05d004da27d017966e5b4a55)
+0x502000000050 is located 20 bytes after 12-byte region [0x502000000030,0x50200000003c)
+    #0 0x76262e6fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x59cd74f7b550 in astMalloc /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/scaffold.c:37
+    #2 0x59cd74f7aa73 in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/frame.c:14395
+    #3 0x76262e22a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x76262e22a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x59cd74f7a444 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/driver-asan+0x2444) (BuildId: fd901857b3b4323d05d004da27d017966e5b4a55)
+SUMMARY: AddressSanitizer: heap-buffer-overflow /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/frame.c:14397 in main
+Marker chosen writes:
+MARKER_WRITE axis=0 prm0=8 offset_bytes=32 value_written=0
+MARKER_WRITE axis=1 prm0=1 offset_bytes=4 value_written=1
+MARKER_WRITE axis=2 prm0=2 offset_bytes=8 value_written=2
+Marker repeated writes:
+MARKER_WRITE axis=0 prm0=8 offset_bytes=32 value_written=1
+MARKER_WRITE axis=1 prm0=8 offset_bytes=32 value_written=1
+MARKER_WRITE axis=2 prm0=2 offset_bytes=8 value_written=2
+GDB readback:
+GDB_AFTER_SINK naxes=3 perm0=8 perm1=1 perm2=2
+$1 = (int *) 0x555555558060 <harness_arena>
+$2 = 0
+$3 = 1
+$4 = 2
+Fixed control:
+AST_ERROR code=402 msg=astLoadFrame(Frame): Invalid axis permutation array.
+AST_ERROR code=402 msg=Each axis index should lie in the range 1 to 3 and should occur only once.
+FIXED_CHECK status=1 astOK=0
+SINK_SKIPPED=1

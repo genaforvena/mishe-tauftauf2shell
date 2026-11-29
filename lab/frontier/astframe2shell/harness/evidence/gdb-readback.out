@@ -1,0 +1,14 @@
+Breakpoint 1 at 0x1610: file /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/frame.c, line 14395.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, main (argc=2, argv=0x7fffffffe268) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/frame.c:14395
+warning: 14395	/home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/frame.c: No such file or directory
+14396	in /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/frame.c
+14397	in /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/harness/frame.c
+77	   printf( "SINK_DONE isFrame=%d status=%d\n", isFrame, harness_status );
+GDB_AFTER_SINK naxes=3 perm0=8 perm1=1 perm2=2
+$1 = (int *) 0x555555558060 <harness_arena>
+$2 = 0
+$3 = 1
+$4 = 2
