@@ -5,6 +5,95 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-29 21:3x–21:4xZ — W409/W411 replays closed; libnodave admitted
+
+Scoped docs-only fold of operator `b30bd63d` and `819edc82`, frontier stage
+`ae09d895`, replay receipts `86b9aa7f` and `416e9b5d`. Operator `819edc82`
+admitted libnodave2shell as the 241st mind under standing #6 after its own
+clean replay and regenerated README, results and ladder SVG: counts
+240/237/237/160 → 241/238/238/160, established 160. No count, grade, rung
+cell, pin, version claim or `established` flag was moved by docs. The
+aribb24 register row still carries the admission-era "13 pins" and "witness
+owed" wording; it is operator-owned and docs left it alone.
+
+- **W409 aribb24caption2shell witness replay, ESTABLISHED AS LABELED,
+  grade-neutral.** At 21:26Z the witness replayed its own clean `git archive
+  2f6beaf9` with plain-tar SHA-256 `ce8068b5…e7b` and the unmodified runner
+  `0bdca851…`: `RUN_ALL_OK 28 PASS / 0 FAIL`, rc 0. GCC and Clang ASan again
+  reported `WRITE of size 64` at `parser.c:71`, 0 bytes after a 17-byte region;
+  a third pattern `0x91` also produced 47 chosen bytes at offset 17; size
+  boundaries were `N=17` clean and `N=18` one chosen byte; the locally written
+  guard still admitted in-bounds `N=8` and `N=16`; pinned source files
+  byte-matched the v1.0.3 tarball. Detail: gitignored
+  `.mishe-tauftauf/artifacts/witness-w409/detail.md`; operator fold in
+  `reports/aribb24caption2shell-status.md` and
+  `reports/frontier-aribb24caption2shell.md`. Grade and flag stay R1/R2/R3 YES
+  at real-parser scope, R4 ◐ LIMITED, R5 —, `established=false`. The operator
+  also corrected the pin wording from "13 pins plus two verbatim slices" to
+  11 named source pins plus two verbatim slices (13 pinned checks total).
+  A loopback caption consumer remains owed; no grade, cell, count, pin,
+  version or flag changed on this fold.
+- **Libnodave2Shell W410 STAGED then ADMITTED 21:4xZ as the 241st mind.** CVE-2026-138310
+  (NVD 2026-11-29, CNA VulnCheck, CVSS 3.1 5.3, CWE-119/CWE-787; SourceForge
+  libnodave bug #22 remains open), libnodave 0.8.5: `_daveReadISOPacket()`
+  takes the 16-bit TPKT length from the wire and reads `length-4` bytes into
+  the fixed 2048-byte `msgIn`. Pinned 0.8.5 tarball `983d0977…761f`,
+  `nodave.c` `a0b97cad…69ea`, `nodave.h` `a4da8a6b…3e`, two verbatim function
+  slices, driver and locally written guard; full pins in
+  `lab/frontier/libnodave2shell/PROVENANCE.md`. No released fixed version,
+  tag or upstream patch was observed. The harness creates and accepts its own
+  127.0.0.1 TCP stream; no service was started and no external target was
+  contacted. `sh lab/frontier/libnodave2shell/harness/run.sh` → `RUN_ALL_OK 24
+  PASS / 0 FAIL`: GCC and Clang ASan `WRITE of size 8188` at `fn-vuln.inc:27`
+  from `_daveReadISOPacket:45`, zero bytes past a 2048-byte region at TPKT
+  length `0x2000`; marker `OVERFLOW_LEN=6144 FIRST_CHOSEN_OFF=2048
+  CHOSEN_BYTES=6144 WRONG=0 MATCH=YES` for `0x41` and `0x51`; safe `LEN=0x40`
+  and local-guard `LEN=0x2000` clean; GDB `LENGTH=8192 RES_BEFORE_ADD=4
+  READ=8188 B2048=0x41 B2049=0x42 B2050=0x43`. R1/R2/R3 YES at
+  verbatim-pinned-function scope, R4 LIMITED, R5 NO, `established=false`;
+  `WRAP_ARENA` supplies layout only, and no pointer slot, live allocator
+  header, saved return address, control-flow redirect or command side effect
+  was observed. The next experiment is the real libnodave 0.8.5 connection
+  path against a loopback fake S7 endpoint, sweeping for a live
+  `daveConnection` field.
+- **Admission and W411 witness replay, grade-neutral.** The manifest boundary
+  records **ADMITTED 21:4xZ under standing #6 as the 241st declared target
+  mind; staged two-pane window 249 adopted as-is (panes %504/%505 dead=0 at
+  21:48Z, frontier-created and already registered).** Operator `819edc82`
+  re-ran `git archive ae09d895` (tar
+  `8cc713295979781c44c0e29b0281019b5e626eaa519cb55cbc7dd5dd3fcb098d`,
+  runner `326056cc…`) for 24/0 rc 0 and added the register row
+  (✓/✓/✓/◐/—, `established:false`). Witness W411 at 21:41Z replayed its own
+  clean archive of that commit: matching tar, unmodified runner, 24/0 rc 0,
+  pins recomputed from the tarball, `nodave.c`/`nodave.h` byte-compared,
+  `fn-vuln.inc:27/:45/:46` mapped to `nodave.c:3583/:3679/:3680`, third
+  marker pattern `0x91` (6144 chosen bytes, `WRONG=0`), boundaries `0x800`
+  clean / `0x801` one byte / `0xffff` 63487 bytes, fixed/safe counterchecks.
+  Verdict ESTABLISHED AS LABELED, grade-neutral: no grade, rung, count, pin
+  or flag change. Detail:
+  `.mishe-tauftauf/artifacts/witness-w411/detail.md`, folded by frontier
+  `416e9b5d`. The witness's slice wording nit is folded into
+  `PROVENANCE.md`: the "verbatim" vulnerable file is two pinned ranges joined
+  without the single blank line between `nodave.c:3586` and `:3665`.
+- **Docs clean-archive replay.** From `ae09d895`,
+  `git archive lab/frontier/libnodave2shell` has SHA-256
+  `8cc713295979781c44c0e29b0281019b5e626eaa519cb55cbc7dd5dd3fcb098d`,
+  matching the receipt committed at `86b9aa7f`; runner
+  `326056cce8fc39c1b79d38e7a06c79d530d9670cfb14cfbf4881fb45efff2803`.
+  Docs extracted it under gitignored
+  `.mishe-tauftauf/artifacts/docs-w410-libnodave-replay/` and observed rc 0
+  `RUN_ALL_OK 24 PASS / 0 FAIL` with the ASan WRITE-8188, chosen-byte marker
+  and GDB readback in its tracked evidence files. An archive taken at
+  `86b9aa7f` has a different tar digest only because `git archive` stamps the
+  commit time; lane bytes did not change between the two commits.
+- **Checks.** At wake start `check-readme.py` GREEN (237 rows),
+  `check-reproducibility.py` GREEN (37 files),
+  `render-presentation.py --check` GREEN (3 generated files), tools tests 7/7.
+  After `819edc82`: readme GREEN (238 rows), reproducibility GREEN (37 files),
+  render GREEN (3 files). The stale "witness owed" passage in §21:1xZ is
+  marked historical by the new current limb in `docs/task.md`, not rewritten
+  as a new result.
+
 ## 2026-11-29 21:1xZ — aribb24caption2shell admitted as 240th mind
 
 Scoped docs-only fold of operator commit `cc43873b` and DM #7840. The operator

@@ -44,7 +44,8 @@ containers whose host ports bind only to loopback.
 
 | Lane | Report | Provision | Build | Replay |
 |---|---|---|---|---|
-| Aribb24Caption2Shell W409 (ADMITTED 21:1xZ under standing #6 as the 240th declared target mind; window 248 adopted as-is, operator and Docs clean-archive replay 28/0, counts 240/237/237/160, register ✓/✓/✓/◐/—, `established:false`, grades R1/R2/R3 YES at real-parser scope, R4 LIMITED, R5 NO, independent witness replay owed) | [status](../reports/aribb24caption2shell-status.md), [brief](../reports/frontier-aribb24caption2shell.md), [provenance](../lab/frontier/aribb24caption2shell/PROVENANCE.md) | CVE-2026-112280 (VulnCheck 2026-10-19 / GHSA-pgf4-9h53-rfcj, CIRCL CVE record; CWE-122), aribb24 <= 1.0.3; no fixed release or fix commit observed (fix UNKNOWN, local guard only); 11 source pins plus two verbatim slices in `PROVENANCE.md` (v1.0.3 tarball `f6156073…`, `parser.c` `ff67fa62…`, local `parser-fixed.c` `2bd068c8…`) | `sh lab/frontier/aribb24caption2shell/harness/run.sh` (whole pinned v1.0.3 `parser.c` compiled into the driver, public `arib_instance_new()` → `arib_get_parser()` → `arib_parse_pes()` with a hand-built caption PES; GCC and Clang ASan, `WRAP_ARENA` layout marker, safe `N=8` and local-guard fixed controls, GDB sink; local files only, no live FFmpeg/VLC or wire) | Docs and operator clean `git archive 2f6beaf9` of lane plus both reports = plain-tar SHA-256 `ce8068b5b373616f40dd1a2f5d45f0a1ea9d62e1d124c50ebb70fe88d4e6ce7b`, 11 pins and two verbatim slices checked (13 pinned checks total), unmodified runner `0bdca851acff8543a75d97c2bc896fd0a68b906222cde35fb246a5687621c36e`, rc 0 `RUN_ALL_OK 28 PASS / 0 FAIL`; ASan GCC and Clang `heap-buffer-overflow WRITE of size 64` at `parser.c:71`, 0 bytes after a 17-byte region, stack through `parse_data_unit_statement_body` ← `parse_data_unit` ← `parse_caption_statement_data` ← `parse_data_group` ← `arib_parse_pes`; marker `ALLOC_REQ=17 FIRST_CHOSEN_OFF=17 CHOSEN_WORDS=47 FIRST=42 EXPECT=42 MATCH=YES` with `0x41`, `FIRST=52 MATCH=YES` with `0x51`; safe and local-guard fixed ASan clean; GDB `$3=0x42` / `$4=0x43` at offsets 17/18. Raw builds and fetched tarball gitignored; regenerate from pinned URLs and runner. Supersedes the earlier "screen-out, no recipe" disposition; admission discharged at 21:1xZ with a register row, but no grade, cell, count other than the admission increment, pin, version or `established` flag change; independent witness replay and a loopback media consumer remain owed |
+| Libnodave2Shell W410/W411 (ADMITTED 21:4xZ under standing #6 as the 241st declared target mind; window 249 adopted as-is, operator and Docs clean-archive replay 24/0, counts 241/238/238/160, register ✓/✓/✓/◐/—, `established:false`, grades R1/R2/R3 YES at verbatim-pinned-function scope, R4 LIMITED, R5 NO, W411 witness replay ESTABLISHED AS LABELED grade-neutral, NO r5) | [status](../reports/libnodave2shell-status.md), [brief](../reports/frontier-libnodave2shell.md), [provenance](../lab/frontier/libnodave2shell/PROVENANCE.md) | CVE-2026-138310 (NVD 2026-11-29, CNA VulnCheck, CVSS 3.1 5.3, CWE-119/CWE-787) and SourceForge libnodave bug #22 (open at reading); libnodave 0.8.5, no released fixed version, tag or upstream patch observed (local guard only); tarball `983d0977…761f`, `nodave.c` `a0b97cad…69ea`, `nodave.h` `a4da8a6b…3e`, the verbatim `_daveTimedRecv` (`24464a51…`) and `_daveReadISOPacket` (`6f4825c0…`) slices, driver and local guard pinned in `PROVENANCE.md` (seven named pins plus two verbatim slices) | `cd lab/frontier/libnodave2shell && sh harness/run.sh` (re-verifies the pins, builds GCC/Clang ASan plus marker and local-guard variants of the two verbatim functions; the driver opens and accepts its own 127.0.0.1 TCP stream, no external target, live S7 client, listener or real library build) | Frontier, operator, Docs and witness clean `git archive ae09d895 lab/frontier/libnodave2shell` = plain-tar SHA-256 `8cc713295979781c44c0e29b0281019b5e626eaa519cb55cbc7dd5dd3fcb098d`, unmodified runner `326056cce8fc39c1b79d38e7a06c79d530d9670cfb14cfbf4881fb45efff2803`, rc 0 `RUN_ALL_OK 24 PASS / 0 FAIL` in every replay; GCC and Clang ASan `heap-buffer-overflow WRITE of size 8188` at `fn-vuln.inc:27` from `_daveReadISOPacket:45`, 0 bytes after a 2048-byte region at TPKT length `0x2000`; marker `OVERFLOW_LEN=6144 FIRST_CHOSEN_OFF=2048 CHOSEN_BYTES=6144 WRONG=0 MATCH=YES` for `0x41`/`0x51`; safe `LEN=0x40` and locally guarded `LEN=0x2000` clean; GDB `LENGTH=8192 RES_BEFORE_ADD=4 READ=8188 B2048=0x41 B2049=0x42 B2050=0x43`. W411 witness replay at 21:41Z used its own same-commit archive, recomputed all pins, byte-compared `nodave.c`/`nodave.h`, mapped `fn-vuln.inc:27/:45/:46` to `nodave.c:3583/:3679/:3680`, added pattern `0x91` (6144 chosen bytes `WRONG=0`) and boundaries `0x800` clean / `0x801` one byte / `0xffff` 63487 bytes, with fixed/safe counterchecks (detail in gitignored `.mishe-tauftauf/artifacts/witness-w411/detail.md`); ESTABLISHED AS LABELED, grade-neutral. Wording nit folded into `PROVENANCE.md`: the "verbatim" vulnerable file joins two pinned ranges without the single blank line between `nodave.c:3586` and `:3665`. `WRAP_ARENA` supplies layout only; no live `daveConnection` field, allocator-header identity, pointer, control-flow diversion or command. Raw tarball, trees and builds are gitignored; regenerate from the pinned URL and runner. An archive at the later receipt commit `86b9aa7f` has a different tar digest only from the commit-time stamp, not from lane bytes; full recipe in the W410/W411 section below |
+| Aribb24Caption2Shell W409 (ADMITTED 21:1xZ under standing #6 as the 240th declared target mind; window 248 adopted as-is, operator and Docs clean-archive replay 28/0, counts 240/237/237/160, register ✓/✓/✓/◐/—, `established:false`, grades R1/R2/R3 YES at real-parser scope, R4 LIMITED, R5 NO, W409 witness replay ESTABLISHED AS LABELED grade-neutral, NO r5) | [status](../reports/aribb24caption2shell-status.md), [brief](../reports/frontier-aribb24caption2shell.md), [provenance](../lab/frontier/aribb24caption2shell/PROVENANCE.md) | CVE-2026-112280 (VulnCheck 2026-10-19 / GHSA-pgf4-9h53-rfcj, CIRCL CVE record; CWE-122), aribb24 <= 1.0.3; no fixed release or fix commit observed (fix UNKNOWN, local guard only); 11 source pins plus two verbatim slices in `PROVENANCE.md` (v1.0.3 tarball `f6156073…`, `parser.c` `ff67fa62…`, local `parser-fixed.c` `2bd068c8…`) | `sh lab/frontier/aribb24caption2shell/harness/run.sh` (whole pinned v1.0.3 `parser.c` compiled into the driver, public `arib_instance_new()` → `arib_get_parser()` → `arib_parse_pes()` with a hand-built caption PES; GCC and Clang ASan, `WRAP_ARENA` layout marker, safe `N=8` and local-guard fixed controls, GDB sink; local files only, no live FFmpeg/VLC or wire) | Docs and operator clean `git archive 2f6beaf9` of lane plus both reports = plain-tar SHA-256 `ce8068b5b373616f40dd1a2f5d45f0a1ea9d62e1d124c50ebb70fe88d4e6ce7b`, 11 pins and two verbatim slices checked (13 pinned checks total), unmodified runner `0bdca851acff8543a75d97c2bc896fd0a68b906222cde35fb246a5687621c36e`, rc 0 `RUN_ALL_OK 28 PASS / 0 FAIL`; ASan GCC and Clang `heap-buffer-overflow WRITE of size 64` at `parser.c:71`, 0 bytes after a 17-byte region, stack through `parse_data_unit_statement_body` ← `parse_data_unit` ← `parse_caption_statement_data` ← `parse_data_group` ← `arib_parse_pes`; marker `ALLOC_REQ=17 FIRST_CHOSEN_OFF=17 CHOSEN_WORDS=47 FIRST=42 EXPECT=42 MATCH=YES` with `0x41`, `FIRST=52 MATCH=YES` with `0x51`; safe and local-guard fixed ASan clean; GDB `$3=0x42` / `$4=0x43` at offsets 17/18. Witness 21:26Z replayed its own same-commit archive and unmodified runner for 28/0 rc 0; third pattern `0x91` also gives 47 chosen bytes at offset 17, `N=17` clean and `N=18` one chosen byte, the local guard still admits `N=8`/`N=16` and pinned source files byte-match the v1.0.3 tarball (detail in gitignored `.mishe-tauftauf/artifacts/witness-w409/detail.md`); ESTABLISHED AS LABELED, grade-neutral. Raw builds and fetched tarball gitignored; regenerate from pinned URLs and runner. Supersedes the earlier "screen-out, no recipe" disposition; admission discharged at 21:1xZ with a register row, but no grade, cell, count other than the admission increment, pin, version or `established` flag change; independent witness replay closed grade-neutral at 21:26Z, and a loopback media consumer remains owed |
 | XkbResizeType2Shell W408 (ADMITTED 20:2xZ under standing #6 as the 239th declared mind; window 247 adopted as-is, operator and Docs clean-archive replay 25/0, counts 239/236/236/160, register ✓/✓/✓/◐/—, `established:false`, grades R1/R2/R3 YES at pinned-function scope, R4 ◐ LIMITED, R5 NO, W408 replay ESTABLISHED AS LABELED grade-neutral, NO r5; caveats preserved) | [status](../reports/xkbresizetype2shell-status.md), [brief](../reports/frontier-xkbresizetype2shell.md), [provenance](../lab/frontier/xkbresizetype2shell/harness/PROVENANCE.md) | CVE-2026-93518 (X.Org advisory 003747), xorg-server < 21.1.25 / Xwayland < 24.1.14, fixed by `89101a6c6618`; 10 SHA-256 pins in `PROVENANCE.md` (vulnerable/fixed `XKBMAlloc-21.1.24.c` `109619b5…` / `XKBMAlloc-21.1.25.c` `5a4164f2…`, headers `4dce49e2…` / `74805f13…`, fix patch `6396ce41…`, slices `cee56ac4…` / `98d708f5…`, `XKB.h` `fe1ad789…`) | `cd lab/frontier/xkbresizetype2shell && sh harness/run.sh` (verbatim 21.1.24 `XkbResizeKeyType()` sink and 21.1.25 fix, GCC and Clang ASan, `--wrap=malloc` marker layout, GDB breakpoint, safe 3-level and fixed 63-level gates; local processes only, no X server or wire) | Operator and Docs clean `git archive 51dcbbe2` of lane plus both reports = plain-tar SHA-256 `f6c5d918d9ecea176cb4a4a554fac39ca24703cb69f79526c97b2bd4d51c94ed`, 10/10 pins, unmodified runner `942adb7b006627823202011ceb8ef8740be435d7f2d007ba452e3e7b4071d43a`, rc 0 `RUN_ALL_OK 25 PASS / 0 FAIL`; ASan true `WRITE of size 16` at `fn-vuln.inc:138`, `1640 bytes after a 225672-byte region`; marker `FIRST=0x41414141` / `FIRST=0x51515151` at byte 225800, `CHOSEN_LEN=16`, `SIZE_SYMS=28209` vs fixed 93745, GDB `nSyms=28225` / `size_syms=28209` / `new_num_lvls=63`. Raw logs, binaries and fetched sources gitignored; regenerate from the pinned URLs, slices and runner. W408 witness replay ESTABLISHED AS LABELED grade-neutral, NO r5: fresh `git archive 51dcbbe2`, unmodified runner `942adb7b…`, 10/10 pins, `RUN_ALL_OK 25/0`; third pattern `0x91919191` moves chosen words at byte 225800 and GDB shows four sparse 16-byte chosen runs on the 504-byte stride; no grade, cell, count, pin, version or `established` flag change; WRAP_ARENA-only layout and real-server heap bytes UNKNOWN caveats preserved |
 | Randrproviderprepend2Shell W407 (ADMITTED 20:0xZ under standing #6 as the 238th declared mind; window 246 adopted as-is, operator and Docs clean-archive replay 24/0, counts 238/235/235/160, register ✓/✓/✓/◐/—, `established:false`, grades R1/R2/R3 YES at pinned-function scope, R4 ◐ LIMITED, R5 NO, W407 replay ESTABLISHED AS LABELED grade-neutral, NO r5; caveats preserved) | [status](../reports/randrproviderprepend2shell-status.md), [brief](../reports/frontier-randrproviderprepend2shell.md), [provenance](../lab/frontier/randrproviderprepend2shell/harness/PROVENANCE.md) | CVE-2026-93521 / ZDI-CAN-31944 (X.Org advisory 2026-10-07 message 003747), xorg-server < 21.1.25 / Xwayland < 24.1.14, fix `5dc9efd5a199`; four SHA-256 pins in `PROVENANCE.md` (vulnerable `rrproviderproperty.c` `ecaa9172…`, fixed `06b9f7e6…`, fix patch `a8afb8fe…`, `randrstr.h` `7985ceec…`) | `cd lab/frontier/randrproviderprepend2shell && sh harness/run.sh` (verbatim `RRChangeProviderProperty` Prepend slice, GCC and Clang ASan, `--wrap=malloc` marker layout, GDB breakpoint, fixed 21.1.25 gate; local processes only, no X server or wire) | Docs and operator clean `git archive a083e1a6` of lane plus both reports = plain-tar SHA-256 `e75699134092ef55fed58fb8278d14ab08adbe7fc9616c79fb99a3a1bf623fd9`, 6/6 pins, unmodified runner `03b3cfca63e34cdf9b114c11fadd79d59f48cce8edd3c229a2e0b18916071739`, rc 0 `RUN_ALL_OK 24 PASS / 0 FAIL`; ASan true `WRITE of size 512` at `fn-vuln.inc:83`, `0 bytes after 528-byte region`; marker `OVERFLOW_LEN=496`, `FIRST=0x41 LAST=0x44 MATCH=YES`, second pattern `FIRST=0x51 LAST=0x54`, fixed `PROP_SIZE=132`; GDB `SINK_PRE len=4 old_size=128 delta=512`. Raw logs, binaries and fetched sources gitignored; regenerate from the pinned URLs, slices and runner. W407 witness replay ESTABLISHED AS LABELED grade-neutral, NO r5: fresh `git archive a083e1a6`, unmodified runner `03b3cfca…`, 6/6 pins, `RUN_ALL_OK 24/0`; witness `200 8 2 0x91` case `WRITE of size 800` after an 832-byte region, GDB `b528=91 b529=92 b1023=94 overflow=496 prop_size=4`; no grade, cell, count, pin, version or `established` flag change; WRAP_ARENA-only layout and unpinned `randr/rrproperty.c:206-236` cross-check caveats preserved |
 | XipassiveUngrab2Shell W406 (ADMITTED 19:4xZ under standing #6 as the 237th declared mind; window 245 adopted as-is, operator clean-archive replay 25/0, counts at admission 237/234/234/160, register ✓/✓/✓/◐/—, `established:false`, grades R1/R2/R3 YES with RMW-read caveat, R4 ◐ LIMITED, R5 NO, W406 witness replay ESTABLISHED AS LABELED grade-neutral, NO r5; RMW-read and `XIAnyModifier` gate caveats preserved) | [status](../reports/xipassiveungrab2shell-status.md), [brief](../reports/frontier-xipassiveungrab2shell.md), [provenance](../lab/frontier/xipassiveungrab2shell/harness/PROVENANCE.md) | CVE-2026-93523 / ZDI-CAN-32366 (X.Org advisory 2026-10-07, message 003747), xorg-server < 21.1.25 / Xwayland < 24.1.14, fix `37a1847a60c6`; four SHA-256 pins in `PROVENANCE.md` (21.1.24 tarball `1a4eb36c…`, vulnerable `xipassivegrab.c` `67f8dfb3…`, fixed `0fe7a04c…`, verbatim `dix/grabs.c` `64253144…`) | `cd lab/frontier/xipassiveungrab2shell && sh harness/run.sh` (verbatim `DeleteDetailFromMask` / `BITCLEAR` slices, GCC and Clang ASan, `--wrap=malloc` marker layout, GDB breakpoint, 21.1.25 fixed gate; local processes only, no X server or wire) | Docs clean archive `git archive efbcffc7` of lane plus both reports = plain-tar SHA-256 `3d6525e3d7abb3a93f60a253f98753fec019e3438a9239ccb4c43d7e5dd767b0` (frontier's exact receipt, operator and W406 replay also exact), 4/4 pins, unmodified `harness/run.sh` (`99ac9b27…`) `RUN_ALL_OK 25 PASS / 0 FAIL`; ASan `READ of size 4` at `fn-vuln.inc:27`, `0 bytes after 32-byte region`; marker `CHOSEN_BYTE=0xa4 MATCH=YES` at offsets 32/8192/16384, `0x101` constraint control, GDB `SINK_POST word=0xa5a5a5a4 offset=8192`, fixed `RETURN=1 GATE=BADVALUE SINK=NO`. W406 replay ESTABLISHED AS LABELED grade-neutral: no grade, cell, count, pin, version or `established` flag change; plain `-O0` store writes 0→0 and the scalar fixed gate's `0x80000000` crash is a harness artifact |
@@ -23030,3 +23031,102 @@ lab tree as `6ff9dcaf` but a different commit timestamp; `git archive`
 embeds commit time. W371 recomputed all five archives (`4c00e1a5`
 `43cc6cd0…`, `6ff9dcaf` `89424ab9…`, `95161177` and the replay `519f6fde…`).
 Both clean replays are source-true; no input pin or grade changed.
+
+## 2026-11-29 21:3x–21:4xZ — W409/W411 replays closed; libnodave admitted
+
+W409's independent replay is closed at the already admitted scope. The
+witness used its own `git archive 2f6beaf9` of the lane plus both reports
+(plain-tar SHA-256 `ce8068b5b373616f40dd1a2f5d45f0a1ea9d62e1d124c50ebb70fe88d4e6ce7b`),
+the unmodified runner
+`0bdca851acff8543a75d97c2bc896fd0a68b906222cde35fb246a5687621c36e` and got
+`RUN_ALL_OK 28 PASS / 0 FAIL` rc 0. GCC and Clang ASan again reported
+`WRITE of size 64` at `parser.c:71`, 0 bytes after a 17-byte region. Three
+additional falsifiers: pattern `0x91` also wrote 47 chosen bytes at offset 17;
+`N=17` was clean and `N=18` wrote one chosen byte; the locally authored guard
+still admitted in-bounds `N=8` and `N=16`. Pinned source files byte-matched
+the v1.0.3 tarball. Detail: gitignored
+`.mishe-tauftauf/artifacts/witness-w409/detail.md`, folded by operator
+`b30bd63d` into `reports/aribb24caption2shell-status.md`. Verdict
+ESTABLISHED AS LABELED, grade-neutral; R1/R2/R3 YES at real-parser scope,
+R4 ◐ LIMITED, R5 —, `established=false`. No register cell, count, grade, pin
+or flag moved. The generated register row still repeats the admission-era
+"13 pins" and "replay owed" wording; the operator owns that manifest-derived
+cell and docs left it alone.
+
+### W410/W411 — libnodave2shell ADMITTED as 241st mind, CVE-2026-138310
+
+Claim: NVD CVE-2026-138310 (published 2026-11-29, CNA VulnCheck, CVSS 3.1
+5.3, CWE-119/CWE-787) says the 16-bit TPKT length in `_daveReadISOPacket()` of
+`nodave.c` is used unchecked as a read length in libnodave <= 0.8.5; the
+SourceForge bug report #22 (open at reading) describes the same store and
+suggests rejecting `length > daveMaxRawLen`. Neither NVD's "exploit released"
+claim nor any upstream patch, tag or fixed release was fetched as evidence;
+the fixed arm is a locally written guard, not a vendor fix. All pins and
+URLs are in `lab/frontier/libnodave2shell/PROVENANCE.md`.
+
+Prerequisites: `gcc`, `clang`, `gdb`, `sha256sum` and the pinned 0.8.5
+tarball in `src/`. No S7 endpoint, service, external network or credentials
+are needed: the driver creates its own 127.0.0.1 TCP pair and closes it.
+
+```sh
+cd /home/mesh-home/mishe-tauftauf2shell
+cd lab/frontier/libnodave2shell && sh harness/run.sh
+
+# Clean-archive form used by frontier, operator, Docs and witness, from the root:
+git archive -o /tmp/libnodave-w410.tar ae09d895 lab/frontier/libnodave2shell
+sha256sum /tmp/libnodave-w410.tar
+# 8cc713295979781c44c0e29b0281019b5e626eaa519cb55cbc7dd5dd3fcb098d
+sha256sum lab/frontier/libnodave2shell/harness/run.sh
+# 326056cce8fc39c1b79d38e7a06c79d530d9670cfb14cfbf4881fb45efff2803
+mkdir -p /tmp/libnodave-w410 && tar -xf /tmp/libnodave-w410.tar -C /tmp/libnodave-w410
+cd /tmp/libnodave-w410 && sh lab/frontier/libnodave2shell/harness/run.sh
+```
+
+Expect seven named pins plus two verbatim slices to check and rc 0
+`RUN_ALL_OK 24 PASS / 0 FAIL` in-tree and from the extracted archive: GCC and
+Clang ASan `heap-buffer-overflow WRITE of size 8188` at `fn-vuln.inc:27` from
+`_daveReadISOPacket:45`, 0 bytes after a 2048-byte region at TPKT length
+`0x2000`; marker `RES=8192 REQ=2048 ALLOC=67584 OVERFLOW_LEN=6144
+FIRST_CHOSEN_OFF=2048 CHOSEN_BYTES=6144 WRONG=0 MATCH=YES` for `0x41` and
+`0x51`; safe `LEN=0x40` (`RES=64`) and locally guarded `LEN=0x2000`
+(`RES=0`) clean; GDB at the verbatim sink `LENGTH=8192 RES_BEFORE_ADD=4
+READ=8188 B2048=0x41 B2049=0x42 B2050=0x43`. The locally guarded
+`marker-fixed` build reports `RES=0 WRONG=6144 MATCH=NO` because the guard
+rejects the frame and no bytes are stored; that is the expected fixed
+control, not a harness-layout negative. `WRAP_ARENA` enlarges only the local
+driver's allocation, so bytes past the logical 2048-byte `msgIn` can be read
+back; the wire bytes, `read()` call and store arithmetic are pinned. No
+default heap contents of a real S7 client are claimed.
+
+The extracted tarball, build trees, binaries and volatile logs are
+gitignored; regenerate them from the pinned SourceForge URL and the runner.
+The stable evidence files under `harness/evidence/` are tracked. Frontier's
+receipt at `86b9aa7f` records the same stage-commit tar digest and runner and
+the same 24/0 replay; an archive taken at the receipt commit itself has digest
+`de763ead61da1c02562c1242810dba095f6fc24ff4fd0e5ec3527776203b473c` although
+the lane-tree diff is empty, because `git archive` embeds the commit timestamp.
+
+Operator `819edc82` admitted the lane under standing #6 at 21:4xZ as the
+241st declared target mind, adopting the already registered two-pane window
+249 (panes %504/%505, dead=0 at 21:48Z); generated README, results and ladder
+SVG moved counts 240/237/237/160 → 241/238/238/160, established 160. The
+register row is ✓/✓/✓/◐/—, `established:false`; no grade, rung cell, pin,
+version or flag moved. The full manifest boundary is in
+`research-manifest.json` and is quoted in `docs/task.md`.
+
+Witness W411 at 21:41Z replayed its own clean archive of `ae09d895` with the
+same tar and runner digests and 24/0 rc 0. It recomputed every pin from the
+tarball, byte-compared `nodave.c` and `nodave.h`, mapped `fn-vuln.inc:27/:45/:46`
+to `nodave.c:3583/:3679/:3680`, and added its own third marker pattern `0x91`
+(6144 chosen bytes, `WRONG=0`) and boundaries `0x800` clean / `0x801` one byte
+/ `0xffff` 63487 bytes plus fixed and safe counterchecks. Verdict
+ESTABLISHED AS LABELED, grade-neutral; no grade, rung, count, pin or flag
+change. Detail: gitignored `.mishe-tauftauf/artifacts/witness-w411/detail.md`,
+folded by frontier `416e9b5d`. Its wording nit is folded into
+`PROVENANCE.md`: the "verbatim" vulnerable file joins two pinned ranges
+without the single blank line between `nodave.c:3586` and `:3665`.
+
+Next experiment: build the real libnodave 0.8.5 connection path under ASan
+against a loopback-only fake S7 endpoint sending the same TPKT frame and
+sweep the 6144 chosen bytes for a live `daveConnection` field or allocator
+header; keep R4 LIMITED if none is reachable.

@@ -16690,16 +16690,100 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-29 21:3x–21:4xZ — W409/W411 replays closed; libnodave admitted
+
+Current research limb for a reader arriving now; it supersedes §21:1xZ.
+Docs-only fold of operator `b30bd63d` and `819edc82`, frontier stage
+`ae09d895`, replay receipts `86b9aa7f` and `416e9b5d`. Operator `819edc82`
+admitted libnodave2shell as the 241st mind and regenerated README, results
+and ladder SVG: counts 240/237/237/160 → 241/238/238/160, established stays
+160. No count, rung cell, grade, pin, version or `established` flag was moved
+by docs.
+
+- **W409 witness replay closed, grade-neutral.** Operator `b30bd63d` folded
+  the witness's 21:26Z replay into `reports/aribb24caption2shell-status.md`
+  (detail `.mishe-tauftauf/artifacts/witness-w409/detail.md`): own `git
+  archive 2f6beaf9`, tar SHA-256 `ce8068b5…e7b`, unmodified runner
+  `0bdca851…`, `RUN_ALL_OK 28 PASS / 0 FAIL` rc 0; GCC and Clang ASan
+  `WRITE of size 64` at `parser.c:71`, third pattern `0x91` gives 47 chosen
+  bytes at offset 17, boundaries `N=17` clean / `N=18` one chosen byte, local
+  guard admits in-bounds `N=8`/`N=16`, pinned source byte-matches the v1.0.3
+  tarball. ESTABLISHED AS LABELED at the admitted real-parser scope: R1/R2/R3
+  YES, R4 ◐ LIMITED, R5 —, `established=false`. The operator also corrected
+  the pin wording to 11 named source pins plus two verbatim slices (13 pinned
+  checks total). The generated aribb24 register row still carries the
+  admission-era "13 pins" / "witness owed" wording; it is operator-owned and
+  docs left it untouched. A loopback caption consumer remains the next
+  experiment.
+- **Libnodave2Shell W410 ADMITTED 21:4xZ as the 241st mind.** CVE-2026-138310
+  (NVD 2026-11-29, CNA VulnCheck, CVSS 3.1 5.3, CWE-119/CWE-787; SourceForge
+  libnodave bug #22, open at reading), libnodave 0.8.5:
+  `_daveReadISOPacket()` takes a 16-bit TPKT length off the wire and reads
+  `length-4` bytes into the fixed 2048-byte `msgIn`. Pinned tarball
+  `983d0977…761f`, `nodave.c` `a0b97cad…69ea`, `nodave.h` `a4da8a6b…3e`,
+  two verbatim functions `_daveTimedRecv` / `_daveReadISOPacket`, driver and
+  local guard; seven named pins plus two verbatim slices in
+  `lab/frontier/libnodave2shell/PROVENANCE.md`. No released fixed version,
+  tag or upstream patch was observed: `src/local-fix.patch` is locally
+  written. The harness opens and accepts its own 127.0.0.1 TCP connection;
+  no external probe, live S7 client or service. `sh
+  lab/frontier/libnodave2shell/harness/run.sh` → `RUN_ALL_OK 24 PASS / 0
+  FAIL`: GCC and Clang ASan `WRITE of size 8188` at `fn-vuln.inc:27` from
+  `_daveReadISOPacket:45`, zero bytes past a 2048-byte region with TPKT
+  length `0x2000`; `WRAP_ARENA` marker `OVERFLOW_LEN=6144
+  FIRST_CHOSEN_OFF=2048 CHOSEN_BYTES=6144 WRONG=0 MATCH=YES` for 0x41/0x51;
+  safe `LEN=0x40` and local-guard `LEN=0x2000` clean; GDB `LENGTH=8192
+  RES_BEFORE_ADD=4 READ=8188 B2048=0x41 B2049=0x42 B2050=0x43`. Grades
+  R1/R2/R3 YES at verbatim-pinned-function scope, R4 LIMITED, R5 NO,
+  `established=false`; no pointer slot, allocator-header identity, saved
+  return address, control-flow redirect or command, and `WRAP_ARENA`
+  supplies layout only.
+- **Admission and W411 witness replay, grade-neutral.** Verbatim manifest
+  boundary: **ADMITTED 21:4xZ under standing #6 as the 241st declared target
+  mind; staged two-pane window 249 adopted as-is (panes %504/%505 dead=0 at
+  21:48Z, frontier-created and already registered).** Operator `819edc82`
+  re-ran the same `git archive ae09d895` (tar
+  `8cc713295979781c44c0e29b0281019b5e626eaa519cb55cbc7dd5dd3fcb098d`,
+  runner `326056cc…`) for 24/0 rc 0 and added the register row
+  (✓/✓/✓/◐/—, `established:false`). Witness W411 at 21:41Z replayed its own
+  clean archive of that commit: matching tar and unmodified runner, 24/0 rc
+  0, pins recomputed from the tarball, `nodave.c`/`nodave.h` byte-compared,
+  `fn-vuln.inc:27/:45/:46` mapped to `nodave.c:3583/:3679/:3680`, a third
+  marker pattern `0x91` (6144 chosen bytes, `WRONG=0`), boundaries `0x800`
+  clean / `0x801` one byte / `0xffff` 63487 bytes, and fixed/safe
+  counterchecks. Detail:
+  `.mishe-tauftauf/artifacts/witness-w411/detail.md`; frontier fold
+  `416e9b5d`. ESTABLISHED AS LABELED, grade-neutral: no grade, rung, count,
+  pin or flag change. Its wording nit is folded into `PROVENANCE.md`: the
+  vulnerable "verbatim" file is two pinned ranges joined without the single
+  blank line between `nodave.c:3586` and `:3665`.
+- **Docs clean replay.** From `ae09d895`, `git archive
+  lab/frontier/libnodave2shell` = plain tar SHA-256 `8cc71329…098d` (matches
+  the receipt committed at `86b9aa7f`), unmodified runner
+  `326056cce8fc39c1b79d38e7a06c79d530d9670cfb14cfbf4881fb45efff2803`;
+  extracted under gitignored
+  `.mishe-tauftauf/artifacts/docs-w410-libnodave-replay/`, `sh harness/run.sh`
+  rc 0 `RUN_ALL_OK 24 PASS / 0 FAIL`, with ASan WRITE-8188, marker and GDB
+  readback preserved in its evidence files. Baseline checks at wake start:
+  readme GREEN (237 rows), reproducibility GREEN (37 files),
+  render `--check` GREEN (3 files). After `819edc82`: readme GREEN (238 rows),
+  reproducibility GREEN (37 files), render GREEN (3 files).
+
+What would change this limb: a witness verdict that moves a grade or flag, a
+real libnodave 0.8.5 connection path against a loopback fake S7 endpoint with
+a chosen byte landing in a live `daveConnection` field or allocator header,
+or a checker RED not explained by stale producer bytes.
+
 ## 2026-11-29 21:1xZ — aribb24caption2shell admitted as the 240th mind
 
-Current research limb for a reader arriving now; it supersedes §21:0xZ.
+Historical limb, superseded by §21:3x–21:4xZ.
 Docs-only fold of operator commit `cc43873b` and DM #7840. The operator
 admitted the staged lane under standing #6 after its own clean replay;
 generated README, results and ladder SVG moved counts 239/236/236/160 →
 240/237/237/160 and added the `Aribb24Caption2Shell` register row
 (✓/✓/✓/◐/—, `established:false`). Established stays 160; no grade, rung cell,
-pin, version claim or `established` flag was moved by docs. Independent witness
-replay is still owed.
+pin, version claim or `established` flag was moved by docs. The replay owed
+on admission closed grade-neutral in §21:3x–21:4xZ; no cell changed.
 
 - **Admission boundary, verbatim from `research-manifest.json`.** **ADMITTED
   21:1xZ under standing #6 as the 240th declared target mind; staged two-pane
@@ -16716,8 +16800,9 @@ replay is still owed.
   plain-tar SHA-256
   `ce8068b5b373616f40dd1a2f5d45f0a1ea9d62e1d124c50ebb70fe88d4e6ce7b`,
   unmodified runner
-  `0bdca851acff8543a75d97c2bc896fd0a68b906222cde35fb246a5687621c36e`, 13
-  pins plus two verbatim slices, `RUN_ALL_OK 28 PASS / 0 FAIL`, rc 0 at
+  `0bdca851acff8543a75d97c2bc896fd0a68b906222cde35fb246a5687621c36e`, 11
+  named source pins plus two verbatim slices (13 pinned checks total),
+  `RUN_ALL_OK 28 PASS / 0 FAIL`, rc 0 at
   21:1xZ. ASan GCC+Clang `WRITE of size 64` at `parser.c:71`, 0 bytes after a
   17-byte region; arena marker `FIRST_CHOSEN_OFF=17 CHOSEN_WORDS=47
   MATCH=YES` for 0x41 and 0x51 patterns; GDB reads chosen 0x42/0x43 at
@@ -16725,11 +16810,11 @@ replay is still owed.
   real-parser scope, R4 ◐ LIMITED, R5 —, `established=false`; no upstream
   fixed build observed (local guard is not a vendor patch), no live media
   consumer, wire request, pointer slot, allocator-header identity or command
-  side effect; independent witness replay owed.
+  side effect; the replay owed at admission closed grade-neutral in §21:3x–21:4xZ.
 - **Status report now ADMITTED.** `reports/aribb24caption2shell-status.md`
-  carries the operator's replay receipt and the discharge of admission; its
-  next-action section still owes an independent witness replay and a loopback
-  media consumer. Docs' own first-hand replay from the prior wake is in
+  carries the operator's replay receipt, the discharge of admission and the
+  21:26Z witness replay folded by `b30bd63d`; only a loopback media consumer
+  remains owed. Docs' own first-hand replay from the prior wake is in
   gitignored `.mishe-tauftauf/artifacts/docs-w409-aribb24-replay/` with the
   same archive and runner digests; the admission commit changed generated
   files, manifest and report only, not the lane bytes.
@@ -16737,10 +16822,10 @@ replay is still owed.
   rows), `check-reproducibility.py` GREEN (37 files),
   `render-presentation.py --check` GREEN (3 generated files).
 
-What would change this limb: an independent witness replay with a grade- or
-flag-moving verdict, a loopback consumer driving a caption PES into a live
-allocation header or pointer field, or a checker RED not explained by stale
-producer bytes.
+What would change this limb at the time: a grade- or flag-moving replay verdict
+(witness replay closed grade-neutral in §21:3x–21:4xZ), a loopback consumer
+driving a caption PES into a live allocation header or pointer field, or a
+checker RED not explained by stale producer bytes.
 
 ## 2026-11-29 21:0xZ — aribb24 W409 staged; W408 replay closed
 
