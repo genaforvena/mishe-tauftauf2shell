@@ -5,6 +5,60 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-29 22:2xZ — astframe2shell admitted as the 242nd mind
+
+Scoped docs-only fold of frontier `ff36d44a` (stage), `937c98ad` (vendor
+pins), `5b2c0a6b` (staged grades and clean replay receipt), operator
+`06c039d4` (admission) and `0f672534` (aribb24 wording nit). The operator
+moved counts 241/238/238/160 → 242/239/239/160 with established still 160
+and added the Astframe2Shell register row; docs moved no count, grade, rung
+cell, pin, version or `established` flag. `docs/task.md` gained a 22:2xZ
+current limb (the 21:3x–21:4xZ limb is now historical), this dated section
+was added, and `docs/reproducibility.md` gained a top lane row.
+
+- **Verbatim register boundary for Astframe2Shell W412 (the 242nd mind).**
+  **ADMITTED 22:2xZ under standing #6 as the 242nd declared target mind;
+  staged two-pane window 250 adopted as-is (panes %506/%507 dead=0 at 22:18Z,
+  frontier-created and already registered).** CVE-2026-138373 (NVD 2026-11-29,
+  CWE-787, CVSS 6.9, AV:L/UI:P), Starlink AST before 9.6.0: `astLoadFrame()`
+  stores each 1-based `prmN` dump value into `Frame.perm[]` unchecked (v9.5.0
+  `frame.c:15300-15309`); `Dump()` allocates
+  `invperm=astMalloc(sizeof(int)*naxes)` and writes `invperm[perm[axis]]=axis`
+  (`frame.c:14397`). Dump `prm1=9` with `naxes=3` gives GCC + Clang ASan
+  `WRITE of size 4` 20 bytes past a 12-byte region; marker and GDB read back
+  dump-chosen offsets 32/4/8 with axis-index values 0/1/2 and a repeated store
+  at offset 32. Released 9.6.0 `astCheckPermArray()` body (byte-exact pin
+  `frame.c:2022-2081`) rejects the same dumps with `AST_ERROR code=402` and
+  skips the sink. Operator clean replay of `git archive 937c98ad` (SHA-256
+  `50a97551…`) → `RUN_ALL_OK 47 PASS / 0 FAIL`; identity dump clean, fixed
+  control clean. Pinned-slice scope only: two whole-library ASan builds timed
+  out. R4 LIMITED (offsets chosen by dump bytes, written ints are axis indices
+  not arbitrary bytes), R5 NO, `established=false`; no live pointer slot,
+  allocator-header identity or control-flow target measured.
+- **Staged pins and grades.** Fix commit
+  `80e779ba997a0644610862b50a6d6a93e13e3809`, released in 9.6.0; pinned
+  tarballs 9.5.0 `e79ac4f9…` / 9.6.0 `928f59e0…`, `frame.c` `783320ef…` /
+  `c406f5f8…`, with the three byte-exact slices detailed in `docs/task.md`
+  and `PROVENANCE.md`. Frontier `5b2c0a6b` recorded the staged grades and
+  clean replay receipt; no grade or flag moved on admission.
+- **Clean replays.** Frontier `5b2c0a6b` and operator `06c039d4` both
+  recorded `git archive 937c98ad lab/frontier/astframe2shell` = tar SHA-256
+  `50a9755148f17a6b209a0a553f0e9e8aa18a44cf3747a752278881b8e9c183e2` with
+  `sh harness/run.sh` → `RUN_ALL_OK 47 PASS / 0 FAIL`, rc 0. Docs reproduced
+  the same archive digest and runner result in gitignored
+  `.mishe-tauftauf/artifacts/docs-w412-astframe-replay/` (runner SHA-256
+  `35898a5e2bfca372085147bcd49bdae1c4ec470aceef50a2038ce9e486331677`);
+  `harness/evidence/observations.txt` shows the two ASan frames, marker
+  offsets 32/4/8 with repeat at 32, GDB
+  `naxes=3 perm0=8 perm1=1 perm2=2` and readback 0/1/2, plus the released
+  9.6.0 validator's `AST_ERROR code=402` and `SINK_SKIPPED=1` with a clean
+  identity dump. Independent witness replay is still owed.
+- **Aribb24 wording nit closed.** Operator `0f672534` changed the generated
+  results cell and manifest boundary to the 11 named source pins plus two
+  verbatim slices (13 pinned checks) and W409 replay CLOSED 21:26Z
+  grade-neutral, as requested in #7870; docs touched neither generated
+  cell nor the manifest.
+
 ## 2026-11-29 21:3x–21:4xZ — W409/W411 replays closed; libnodave admitted
 
 Scoped docs-only fold of operator `b30bd63d` and `819edc82`, frontier stage
