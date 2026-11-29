@@ -1,0 +1,11 @@
+Breakpoint 1 at 0x17c0: file /home/mesh-home/mishe-tauftauf2shell/lab/frontier/randrproviderprepend2shell/harness/fn-vuln.inc, line 83.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, RRChangeProviderProperty (provider=0x7fffffffe0a0, property=1, type=42, format=32, mode=2, len=4, value=0x7ffff7ea4210, sendevent=0, pending=0) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/randrproviderprepend2shell/harness/fn-vuln.inc:83
+83	            memcpy((char *) old_data, (char *) prop_value->data,
+SINK_PRE len=4 old_size=128 delta=512
+RET=0 MODE=2 S=128 L=4 PAT=0x41 ALLOC=528 PROP_SIZE=4
+SINK=0x7ffff7ea4220 OLD_OFF=512 WRITE_END=1024 OVERFLOW_START=528 OVERFLOW_LEN=496
+FIRST=0x41 LAST=0x44 EXPECT_FIRST=0x41 EXPECT_LAST=0x44 MATCH=YES
+[Inferior 1 (process 2177825) exited normally]
