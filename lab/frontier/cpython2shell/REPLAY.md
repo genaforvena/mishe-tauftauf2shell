@@ -30,6 +30,18 @@ target did not exist in a clean extraction; the retry created it. That was
 replay-scope setup, not a harness or CVE result. The wire-inclusive final
 commit gets its own archive replay below.
 
+## Clean archive at `872abad2` (final wire-inclusive commit)
+
+`git archive 872abad2 lab/frontier/cpython2shell | sha256sum` =
+`9ebbdfb351e9558f5248df87173e81c9f2baec8fea4e3d780cc03022414391d4`.
+Extracted to `/tmp/w395-final`; `bash harness/build.sh` → `BUILD_ALL_OK`,
+`bash harness/build-plain.sh` → `BUILD_PLAIN_OK`, `bash harness/run-all.sh` →
+`RUN_ALL_OK 64 PASS / 0 FAIL` at 07:0xZ, including the real loopback wire
+cases. One background attempt to run both builds was stopped after the ASan
+builds completed, before the plain build started; rerunning the plain build
+and replay in the same extracted archive succeeded. No harness failure was
+involved; only the job transport was interrupted.
+
 ## Preserved replay scope notes
 
 - The host's Python 3.12.3 is only a qualitative probe; its struct layout
