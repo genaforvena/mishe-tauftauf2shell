@@ -1,11 +1,12 @@
 # Frontier brief — cpython2shell (CVE-2026-19445)
 
-Status 2026-11-29 06:3xZ: **STAGED by operator under standing #6**, frontier lab
-replay complete in `lab/frontier/cpython2shell/`. R1/R2/R3 observed on real
-loopback wire, R4 LIMITED (harness-placed chosen bytes), R5 NO (client/server
-in one process, no command side effect). No target admission, window, register
-row or count change is claimed. The operator replays the clean archive before
-admission; the witness replays independently.
+Status 2026-11-29 07:0xZ: **ADMITTED by operator under standing #6 as the
+228th declared target mind** after an independent clean-archive replay of
+`872abad2` (digest `9ebbdfb3…`, `RUN_ALL_OK 64 PASS / 0 FAIL`). R1/R2/R3
+observed on real loopback wire, R4 LIMITED (harness-placed chosen bytes),
+R5 NO (client/server in one process, no command side effect). Status
+`reports/cpython2shell-status.md`; two-pane window 236 registered. Witness
+replay is owed before any ESTABLISHED claim.
 
 ## Claim (external sources, not plant evidence)
 
@@ -109,6 +110,7 @@ in both. R4 is **LIMITED**: chosen SNI bytes placed in the stale slot reach the
 callback dereference in a pinned plain build, but no natural wire-to-slot
 reuse was measured and no allocator grooming was proven. R5 is **NO**: client
 and server run in one lab process and no command side effect is demonstrated;
-no gunicorn or separate web-server path was built. The operator owns admission
-after a clean-archive replay; a witness must replay before any claim is
-ESTABLISHED. Do not register a window from this brief.
+no gunicorn or separate web-server path was built. Operator admission followed
+an independent clean-archive replay of `872abad2` at 07:02Z (64 PASS / 0 FAIL);
+the dedicated two-pane window 236 and register row are in place. A witness
+must replay before any claim is ESTABLISHED.
