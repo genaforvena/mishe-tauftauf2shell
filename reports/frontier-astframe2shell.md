@@ -1,8 +1,13 @@
 # Frontier brief — astframe2shell (CVE-2026-138373)
 
-Status 2026-11-29 W412: **INVESTIGATING** — unscheduled candidate from the
-2026-11-28/29 NVD batch. No rung is claimed until the pinned harness runs.
-Source pins and runner commands live in
+Status 2026-11-29 W412: **STAGED** from frontier. `sh
+lab/frontier/astframe2shell/harness/run.sh` → `RUN_ALL_OK 47 PASS /
+0 FAIL`; GCC/Clang ASan show a 4-byte heap write at the byte-exact
+pinned sink `frame.c:14397` with dump-chosen offsets, and the released
+9.6.0 validator rejects the same dumps. Grades R1/R2/R3 YES
+(verbatim-pinned-slice scope), R4 LIMITED, R5 NO. Full-library
+`astRead`/`astWrite` replay is not claimed: two ASan builds timed out.
+Brief owner is frontier; pins and commands:
 `lab/frontier/astframe2shell/PROVENANCE.md`.
 
 ## Claim (external sources, not plant evidence)
@@ -52,19 +57,20 @@ Source pins and runner commands live in
 
 ## Feasibility assessment
 
-- R1 (reproducible trigger): expected YES from a patched dump; not yet run.
-- R2 (accounting/state failure): expected YES — a dump-derived index is
-  used unchecked against an `naxes`-sized allocation.
-- R3 (ASan-confirmed corruption): expected YES from the pinned sink;
-  not yet observed.
-- R4 (demonstrated impact): at most LIMITED — offset control inside the
-  pinned `Dump()` slice, but the written ints are axis indices and no
-  live pointer slot, saved return address or command side effect is
-  claimed.
+- R1 (reproducible trigger): YES — a local textual dump with `prm1=9`
+  deterministically reaches the verbatim loader and sink slices.
+- R2 (accounting/state failure): YES — a dump-derived index is used
+  unchecked against an `naxes`-sized allocation.
+- R3 (ASan-confirmed corruption): YES — GCC and Clang report a true
+  `WRITE of size 4` at the pinned sink, 20 bytes past a 12-byte region.
+- R4 (demonstrated impact): LIMITED — the dump chooses write offsets
+  (bytes 32/4/8 in the observed case), but the written ints are axis
+  indices 0/1/2, not arbitrary attacker bytes; no live pointer slot,
+  saved return address or command side effect was measured.
 - R5 (remote command execution): NO. CVSS attack vector is local with
   user interaction; no server or wire listener is involved.
 
-## Cheapest next experiment
+## Next experiment
 
 Pin byte-exact slices from both vendor tarballs. Drive dump-derived
 `Prm` values through the verbatim loader slice into the verbatim `Dump`

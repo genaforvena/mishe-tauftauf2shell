@@ -57,3 +57,13 @@ admission and independent witness replay are owed; do not create a
 second window — use the registered inner-socket window with top status
 tail and bottom `plant_view --role astframe2shell`. Wake units, routes
 and full-flag sync are person-reserved.
+
+## Clean-tree replay (2026-11-29 22:17Z)
+
+From commit `937c98ad`, `git archive HEAD lab/frontier/astframe2shell`
+has SHA-256
+`50a9755148f17a6b209a0a553f0e9e8aa18a44cf3747a752278881b8e9c183e2`.
+The extracted snapshot replayed in
+`.mishe-tauftauf/artifacts/w412-clean/lab/frontier/astframe2shell` with
+`sh harness/run.sh` → `RUN_ALL_OK 47 PASS / 0 FAIL`, rc 0. No service was
+started or contacted; the dump files are local.
