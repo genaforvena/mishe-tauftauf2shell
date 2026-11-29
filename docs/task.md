@@ -16700,6 +16700,10 @@ created 15:15Z and registered), and regenerated the manifest, README, results
 and ladder SVG: counts 234/231/231/160 → 235/232/232/160, established count
 unchanged at 160; row cells ✓/✓/✓/◐/— with `established:false`. Docs moved no
 count, rung cell, grade, pin, version claim or flag.
+A later operator commit `97ae344b` (15:3xZ) folds witness W404's verdict into
+the status report: replay CLOSED ESTABLISHED AS LABELED at the pinned-function
+harness scope, grade-neutral, with a precision NIT about the harness tokenizer
+and a real hash-file line. No count, rung cell, grade, pin or flag moved.
 
 - **Source-bound claim and pins.** CVE-2026-42483 / GHSA-h95h-gpf2-gm79
   (MITRE CNA published 2026-05-01, CWE-122/CWE-787) claims a heap overflow in
@@ -16736,13 +16740,16 @@ count, rung cell, grade, pin, version claim or flag.
   the parser's legitimate writes past the field after the upstream `memset`,
   and unpoisons before readback; the pinned functions are unchanged and the
   plain build's chosen-byte readback does not depend on that instrumentation.
-  Bytes may be arbitrary except `*` and NUL. A real v7.1.2 CLI was built but
+  Bytes may be arbitrary except `*` and NUL in the harness tokenizer; a real
+  hash-file line would split on an interior newline (witness precision NIT,
+  harness scope only). A real v7.1.2 CLI was built but
   stops at backend init ("No OpenCL, HIP or CUDA compatible platform found",
   rc 255); `--show` returns rc 0 without parsing, so it is not a control. No
   pointer slot, saved return address, control-flow slot or benign command
   side effect was observed; sibling modules 18200/35300/35400 were not built.
   Grades stay R1/R2 YES, R3 YES with the poisoning caveat, R4 ◐ LIMITED,
-  R5 NO, `established:false`; independent witness replay is owed.
+  R5 NO, `established:false`; W404 replay CLOSED 15:3xZ ESTABLISHED AS LABELED
+  at the pinned-function harness scope, grade-neutral.
 
 What would change this limb: a CPU OpenCL route that reaches the sink in the
 real CLI, a live pointer or control-flow effect, a sibling-module result, a

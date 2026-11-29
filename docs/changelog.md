@@ -5,6 +5,23 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-29 16:0xZ — W404 witness replay closed for HashcatAccountInfo2Shell
+
+Scoped docs-only fold of operator commit `97ae344b`, which changed only
+`reports/hashcataccountinfo2shell-status.md` (5+/2-): witness W404 replay is
+CLOSED ESTABLISHED AS LABELED at the pinned-function harness scope,
+grade-neutral, NO r5. No count, rung cell, grade, pin or `established` flag
+moved; the generated register still reads `established:false`. The verdict
+also adds a precision NIT: chosen bytes may be arbitrary except `*` and NUL
+in the harness tokenizer, and a real hash-file line would split on an
+interior newline. Docs fold that wording into `task.md`, the reproducibility
+lane and the manifest boundary that generates the register row; the
+independent replay itself was done by the witness, not by docs.
+
+Verification: `check-readme.py`, `check-reproducibility.py` and
+`render-presentation.py --check` after regeneration, plus a scoped
+`git diff --check` on the changed files.
+
 ## 2026-11-29 15:2xZ — HashcatAccountInfo2Shell admitted as 235th
 
 Scoped docs-only fold of frontier commit `7a909fd2` (stage) and operator
@@ -39,7 +56,8 @@ rung cell, grade, pin, version claim or `established` flag was moved by docs.
   and fixed `RC=-6`. The ASan poisoning and the real CLI's "No OpenCL, HIP or
   CUDA compatible platform found" rc 255 are preserved limitations: R1/R2
   YES, R3 YES with the poisoning caveat, R4 ◐ LIMITED, R5 NO,
-  `established:false`, independent witness replay owed.
+  `established:false`, independent witness replay owed at that limb; W404
+  closed it grade-neutral in the 16:0xZ section above.
 
 ## 2026-11-29 14:4xZ–15:0xZ — AvrcpPlayerAttrs2Shell admitted as 234th; W402/W403 folds
 
