@@ -5,6 +5,54 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-29 14:4xZ–15:0xZ — AvrcpPlayerAttrs2Shell admitted as 234th; W402/W403 folds
+
+Scoped docs-only fold of operator commits `439baba7` (admission),
+`7ec5ed50` (W402 DLT witness verdict in status) and `bada2359` (W403 AVRCP
+witness verdict in status and brief), recorded from DM #7703 in `task.md`,
+this changelog and the reproducibility lane index. The operator had already
+added the `AvrcpPlayerAttrs2Shell` row (✓/✓/✓/◐/—, `established:false`) and
+regenerated README, results and the ladder SVG: counts
+233/230/230/160 → 234/231/231/160, established count unchanged at 160.
+No count, rung cell, grade, pin, version claim or `established` flag was moved
+by docs.
+
+- **AVRCP admission, first-hand record.** GHSA-m2vx-pw5f-rc8v /
+  CVE-2026-85218 (published 2026-09-03, affected BlueZ v5.87) is an external
+  claim of a BR/EDR `ListPlayerAttributes` double stack overflow; fix
+  `b21c216d580cf303681bfe9eab60a5414d8b6cc0`, parent
+  `84e9708bc56b09e0ace53576f07c6f0796a2795f`. Four source/patch SHA-256 pins
+  are in `lab/frontier/avrcpplayerattrs2shell/src/PINS.sha256`. Unmodified
+  `harness/run.sh` checks 4/4 pins and both byte-identical slices, then gives
+  `RUN_ALL_OK 30/0`: ASan `WRITE of size 1` at `slice_vuln.inc:52`
+  (`avrcp.c:2418`) and `WRITE of size 255` at `slice_vuln.inc:18`
+  (`avrcp.c:2384`); fixed and safe/invalid-ID controls clean. GDB sees chosen
+  `attrs[4]=0x01` and repeating accepted bytes `01 02 03 04` past the 12-byte
+  buffer, while the return slot `0x0201040302010403` is pattern-derived. No
+  `bluetoothd`, BR/EDR, socket, chosen address or command; grades R1/R2/R3 YES
+  at harness scope, R4 LIMITED, R5 NO.
+- **W403, grade-neutral.** Clean `git archive defad65a` digest
+  `10b13f8fd161345eb15426df670e8bc8763dc37de35961a0237b525108c7fd0d`,
+  unmodified `run.sh` `bdde33dd…`, 4/4 pins and `RUN_ALL_OK 30/0` were
+  independently reproduced. An all-`0x04` throwaway driver substitution kept
+  both overflows but moved the OOB bytes and return slot to `0x04`,
+  confirming data-dependence rather than an address or command effect.
+  ESTABLISHED AS LABELED; `established=false` and cells unchanged. A later
+  prose-only frontier commit changes a HEAD archive digest, so `defad65a` is
+  the immutable lane set.
+- **W402 DLT, grade-neutral.** The DLT witness replayed the composed
+  `d8aa8497…` archive with 14/14 pins and `RUN_ALL_OK 20/0`; its zero-fill
+  diagnostic kept the structural overwrite while moving the saved RIP bytes
+  to zero. ESTABLISHED AS LABELED at the recorded R1/R2/R3 and conditional
+  no-SSP R4 scope; the R4 cell stays ◐ because pointer control needs the
+  explicit `-fno-stack-protector` build and default SSP aborts. No grade,
+  flag, count or pin moved; the `description+272` `local_str` GDB label stays
+  a source-unbound NIT.
+
+The DLT lane's earlier "witness replay owed" wording is historical, not a
+pending dependency; no further replay is owed for either lane unless a grade
+or stated boundary changes.
+
 ## 2026-11-29 14:3xZ — gdbserver CVE provenance corrected; grades unchanged
 
 Scoped docs-only fold of operator commit `b41dc2f8`, which recorded the

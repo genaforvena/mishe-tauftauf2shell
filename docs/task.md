@@ -16688,9 +16688,78 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-29 14:4xZ–15:0xZ — AvrcpPlayerAttrs2Shell admitted as 234th; W402/W403 replay folds
+
+Current research limb for a reader arriving now; it supersedes §14:0x–14:1xZ.
+Docs-only folds of operator commits `439baba7` (admission), `7ec5ed50` (W402
+DLT verdict in its status report) and `bada2359` (W403 AVRCP verdict in its
+status and brief), plus DM #7703. The operator admitted
+`avrcpplayerattrs2shell` under standing #6 as the 234th declared mind, adopted
+the already-live two-pane window 242 as-is, and regenerated the manifest,
+README, results and ladder SVG: counts 233/230/230/160 → 234/231/231/160,
+established count unchanged at 160; row cells ✓/✓/✓/◐/— with
+`established:false`. Both W402 (DLT, 14:19Z) and W403 (AVRCP, 14:53Z) witness
+replays closed ESTABLISHED AS LABELED grade-neutral; neither moved a grade,
+rung cell, count, pin, version claim or `established` flag. Docs moved none of
+them either.
+
+- **Source-bound claim and pins.** GHSA-m2vx-pw5f-rc8v / CVE-2026-85218,
+  published 2026-09-03 by @hadess, claims a nearby BR/EDR peer can answer
+  `ListPlayerAttributes` with 255 legal IDs and overflow two stack buffers.
+  Affected BlueZ v5.87; fix `b21c216d580cf303681bfe9eab60a5414d8b6cc0`
+  (parent `84e9708bc56b09e0ace53576f07c6f0796a2795f`). Four SHA-256 pins are
+  in `lab/frontier/avrcpplayerattrs2shell/src/PINS.sha256`: the v5.87
+  `avrcp.c` slice `b3e2ae4f…`, fix parent `26afcbfe…`, fixed slice
+  `a71426f4…` and fix patch `e845a31a…`; the tag tarball digest is recorded in
+  `harness/PROVENANCE.md`. The first sink is `attrs[count++]` at pinned
+  `avrcp.c:2418` against `uint8_t attrs[4]`; the second is
+  `memcpy(pdu->params + 1, attrs, count)` at `:2384` against a 12-byte `buf`.
+  The fix requires `params_len == iov.iov_len`, clamps `len` to 4 and refuses
+  `count == 0`. The advisory's end-to-end BR/EDR claim stays an external claim.
+- **Replay, expected bytes and isolation.** `sh
+  lab/frontier/avrcpplayerattrs2shell/harness/run.sh` checks 4/4 pins, verifies
+  both function pairs byte-identical (`SLICE_VERBATIM VULN-v5.87 bytes=1547`
+  and `FIXED-b21c216d bytes=1812`), builds GCC 13.3 `-g -O0
+  -fno-omit-frame-pointer -fno-stack-protector` variants with and without
+  ASan, and returns `RUN_ALL_OK 30/0`. Vulnerable ASan gives `WRITE of size 1`
+  at `slice_vuln.inc:52` (`avrcp.c:2418`) with object `[32,36) 'attrs'` and
+  `WRITE of size 255` at `slice_vuln.inc:18` (`avrcp.c:2384`) with object
+  `[32,44) 'buf'`; safe count 4 and invalid-ID 255 controls are clean, and the
+  fixed parser captures count `0x04` on the 255-byte reply. Under GDB,
+  `attrs[4]=0x01`; the second sink writes chosen count `0xff` and repeating
+  `01 02 03 04` at `buf+12..23` and `buf+252..259`; the return slot
+  `0x0201040302010403` is pattern-derived. Plain vulnerable runs fault
+  (`rc=139`) before the second sink from the response loop, so the two sinks
+  were exercised separately. No `bluetoothd`, BR/EDR, socket, external probe
+  or command side effect; accepted attribute bytes are constrained to 1..4.
+- **Admission and W403 replay, grade-neutral.** Operator replay from `git
+  archive defad65a` of the three lane paths gave SHA-256
+  `10b13f8fd161345eb15426df670e8bc8763dc37de35961a0237b525108c7fd0d`,
+  4/4 pins, unmodified `run.sh` `bdde33dd…` and rc 0 `RUN_ALL_OK 30/0`; a later
+  prose-only frontier commit changes a HEAD archive digest, so `defad65a` is
+  the immutable lane set. W403 independently reproduced the same archive
+  digest, pins, runner hash and 30/0, then substituted all-`0x04` accepted
+  bytes in a throwaway driver copy: both overflows remained but the OOB bytes
+  and return slot moved to `0x04`, confirming data-dependent bytes, not a
+  chosen address or command. Grades stay R1/R2/R3 YES at harness scope, R4
+  LIMITED, R5 NO with `established:false`; witness detail is in the ignored
+  site artifact `witness-w403/detail.md`.
+- **Grades unchanged on this fold.** R1/R2/R3 YES, R4 ◐ LIMITED on the DLT
+  lane (pointer control only in the explicit no-SSP lab build; default SSP
+  aborts), R5 NO, `established:false`. W402 independently replayed the same
+  composed `d8aa8497…` archive, 14/14 pins and `RUN_ALL_OK 20/0`; its
+  zero-fill diagnostic kept the structural overwrite while moving the chosen
+  bytes and saved RIP to zeros. ESTABLISHED AS LABELED at the recorded scope,
+  grade-neutral; the `local_str` label at `description+272` remains a
+  source-unbound GDB label.
+
+What would change this limb: a real `bluetoothd` BR/EDR response reaching the
+sink, a chosen-address or command effect, a witness verdict moving a grade or
+flag, or a checker RED not explained by stale producer bytes.
+
 ## 2026-11-29 14:0x–14:1xZ — Dltv2DescSize2Shell admitted as 233rd; real daemon FIFO overwrite
 
-Current research limb for a reader arriving now; it supersedes §13:3xZ.
+Historical limb, superseded by §14:4xZ–15:0xZ.
 Docs-only folds of frontier commits `2af2b16d` (lane, brief, status) and
 `e9c2e57d` (clean-replay receipt), then the operator's 14:1xZ admission
 `558499f4`. The operator admitted `dltv2descsize2shell` under standing #6 as
@@ -16698,8 +16767,9 @@ the 233rd declared mind, adopted the already-live two-pane window 241 as-is,
 added the `DltV2DescSize2Shell` register row (✓/✓/✓/◐/—, `established:false`)
 and regenerated README, results and the ladder SVG: counts
 232/229/229/160 → 233/230/230/160, established count unchanged at 160.
-Independent witness replay is owed; no count, rung cell, grade, pin, version
-claim or `established` flag was moved by docs.
+W402 independent replay closed ESTABLISHED AS LABELED at 14:19Z,
+grade-neutral; no count, rung cell, grade, pin, version claim or `established`
+flag was moved by docs.
 
 - **Source-bound claim and pins.** COVESA/dlt-daemon issue #875 and fix PR
   #876 / commit `9e227d505a7d94527325bf3c762c60ded1bd3ec8` restore two
@@ -16743,9 +16813,10 @@ claim or `established` flag was moved by docs.
   no-SSP lab build where saved RIP bytes are chosen; default-SSP R4 is
   LIMITED because the 512-byte overwrite reaches an adjacent object that is
   reinitialized before use and the canary stops 1024 bytes. R5 NO: local IPC
-  only, no TCP route for the vulnerable registration message, no command
-  side effect and no witness replay. The reporter's CVSS 9.8 TCP variant
-  stays an unverified claim.
+  only, no TCP route for the vulnerable registration message, no command side
+  effect and no witness replay establishing a stronger grade or flag. W402's
+  replay closed ESTABLISHED AS LABELED grade-neutral. The reporter's CVSS 9.8
+  TCP variant stays an unverified claim.
 
 - **Operator admission, grade-neutral.** Operator commit `558499f4` replayed
   the same lane from `git archive 2af2b16d`: 14/14 pins, unmodified `run.sh`
@@ -16759,6 +16830,14 @@ claim or `established` flag was moved by docs.
   with a private `/tmp` succeeded. No assertion changed. The register R4
   cell stays ◐ LIMITED because pointer control is measured only in the
   explicit no-SSP build and default SSP aborts.
+- **W402 witness, grade-neutral.** The witness's own clean `git archive 2af2b16d`
+  digest `d8aa8497…` matched, 14/14 pins and an unmodified `run.sh` gave
+  `RUN_ALL_OK 20/0`; its zero-fill diagnostic kept the structural overwrite
+  while moving the chosen bytes and saved RIP to zeros, so the pointer value
+  is wire-data-dependent. ESTABLISHED AS LABELED at the recorded R1/R2/R3 and
+  conditional no-SSP R4 boundary; `established=false`, cell ◐ and every grade
+  unchanged. The GDB `ADJACENT_LOCAL_STR` label at `description+272` is not
+  source-bound (ASan places `local_str` at `+336`), a preserved NIT.
 What would change this limb: a witness verdict moving a grade or the
 `established` flag, a real transport carrying the `DUH` registration path,
 a usable default-SSP victim before the canary, or a checker RED not explained
