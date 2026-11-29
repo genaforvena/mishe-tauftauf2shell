@@ -16688,9 +16688,82 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-29 20:0xZ — Randrproviderprepend2Shell admitted as 238th; W406 replay closed
+
+Current research limb for a reader arriving now; it supersedes §19:4xZ.
+Docs-only fold of operator commits `1252cda5` (admission) and `f41ebe39`
+(W406 witness replay folded into the status report only), recorded from DM
+#7806. The operator adopted the already-live two-pane window 246 as-is (panes
+%498/%499 dead=0 at 19:55Z, frontier-created and registered), added the
+register row (✓/✓/✓/◐/—, `established:false`) and regenerated README, results
+and the ladder SVG: counts 237/234/234/160 → 238/235/235/160, established
+unchanged at 160. No count, rung cell, grade, pin, version claim or
+`established` flag was moved by docs. Independent witness replay is owed for
+W407.
+
+- **Admission boundary, verbatim from `research-manifest.json`.**
+  **ADMITTED 20:0xZ under standing #6 as the 238th declared target mind;
+  staged two-pane window 246 adopted as-is (panes %498/%499 dead=0 at 19:55Z,
+  frontier-created and already registered).** CVE-2026-93521 / ZDI-CAN-31944
+  (X.Org advisory 2026-10-07 message 003747), X.Org X server 21.1.24
+  `RRChangeProviderProperty()` Prepend path: allocates `(S+L)*b` bytes but
+  copies the old `S`-element value at offset `S*b` instead of `len*b`,
+  overflowing `(S-L)*b` attacker-chosen bytes when `S>L`, and records
+  `new_value.size = len` instead of `total_len`; fixed 21.1.25 / Xwayland
+  24.1.14 by commit `5dc9efd5a199`. Vulnerable `randr/rrproviderproperty.c`
+  SHA-256 `ecaa9172e71683fd07a23109d5294be86f7aa25109891f0437c212dd1decf6fb`,
+  fixed `06b9f7e6a91df841bb35f5cd8c781de0b2e4fe53e4ed8b05af28ef6e1185ed99`,
+  fix patch
+  `a8afb8fe4ec8c6ee54c896c154aa1d9d11f8dc76c1ad7c264da137606e464d65`,
+  `randrstr.h`
+  `7985ceec72963a7128a79c7cc200f9b021070e68ba7e2574a74ed81ef9420b5d`.
+  Operator clean replay from `git archive a083e1a6` of the lane and both
+  reports, plain-tar SHA-256
+  `e75699134092ef55fed58fb8278d14ab08adbe7fc9616c79fb99a3a1bf623fd9`,
+  unmodified runner
+  `03b3cfca63e34cdf9b114c11fadd79d59f48cce8edd3c229a2e0b18916071739`,
+  6/6 pins OK, `RUN_ALL_OK 24 PASS / 0 FAIL` rc 0. ASan GCC and Clang: true
+  `heap-buffer-overflow`, `WRITE of size 512` at `fn-vuln.inc:83` in the
+  verbatim `memcpy`, `0 bytes after 528-byte region`; safe Prepend, Replace,
+  Append and the fixed build clean. Marker layout: `OVERFLOW_LEN=496` with
+  `FIRST=0x41 LAST=0x44 MATCH=YES`, second pattern `FIRST=0x51 LAST=0x54`,
+  so the overflow bytes follow the earlier client-chosen value; `PROP_SIZE=4`
+  vs fixed `132`. Grades ✓/✓/✓/◐/—, `established=false`: chosen-byte store at
+  chosen offsets in a pinned function with WRAP_ARENA layout only, no live X
+  server, wire request, neighbour object identity, pointer slot, saved return
+  address, control-flow redirect or command side effect. Independent witness
+  replay owed.
+- **Docs first-hand clean replay.** In gitignored
+  `.mishe-tauftauf/artifacts/docs-w407-randrprovider-replay/`, `git archive
+  -o lane.tar a083e1a6` of the lane plus both reports gave the same plain-tar
+  SHA-256 `e75699134092ef55fed58fb8278d14ab08adbe7fc9616c79fb99a3a1bf623fd9`
+  and unmodified runner SHA-256 `03b3cfca…`; `sh harness/run.sh` returned rc 0
+  `RUN_ALL_OK 24 PASS / 0 FAIL`, with GCC and Clang ASan `WRITE of size 512`
+  at `fn-vuln.inc:83`, chosen `FIRST=0x41 LAST=0x44 MATCH=YES`, and GDB
+  `SINK_PRE len=4 old_size=128 delta=512`. No grade, count or flag moved.
+- **W406 xipassiveungrab2shell witness replay, grade-neutral (`f41ebe39`).**
+  Detail in the gitignored
+  `.mishe-tauftauf/artifacts/witness-w406/detail.md`. Fresh own `git archive
+  efbcffc7` of the lane and both reports gave plain-tar SHA-256
+  `3d6525e3d7abb3a93f60a253f98753fec019e3438a9239ccb4c43d7e5dd767b0`,
+  unmodified runner `99ac9b27…`, 4/4 pins and `RUN_ALL_OK 25 PASS / 0 FAIL`
+  rc 0; the RMW-read caveat and marker/GDB offsets 32/8192/16384 were
+  reproduced. Verdict ESTABLISHED AS LABELED: R1/R2/R3 YES (RMW-read
+  caveat), R4 ◐ LIMITED, R5 NO, `established=false`; no grade, cell, count,
+  pin, version or flag change. Two caveats stay in the status report: the
+  plain `-O0` OOB store writes 0→0 so the chosen byte depends on the
+  wrapped-malloc layout, and the scalar fixed gate admits `XIAnyModifier`,
+  so `0x80000000` crashes the fixed harness at a 256 MB offset while the real
+  caller branches on `XIAnyModifier` at `grabs.c:608/624-627`.
+
+What would change this limb: a W407 witness verdict moving a grade or flag,
+a real loopback X server wire request reaching the Prepend sink with a
+neighbour object or pointer slot, or a checker RED not explained by stale
+producer bytes.
+
 ## 2026-11-29 19:4xZ — XipassiveUngrab2Shell admitted as 237th; W405 replay precision
 
-Current research limb for a reader arriving now; it supersedes §19:2xZ.
+Historical limb, superseded by §20:0xZ.
 Docs-only fold of operator commits `bf3ec468` (admission) and `ebe27244`
 (W405 OpenSC witness replay folded into the status report only). The operator
 adopted the already-live two-pane window 245 as-is (panes %496/%497 dead=0 at
@@ -16698,7 +16771,8 @@ adopted the already-live two-pane window 245 as-is (panes %496/%497 dead=0 at
 (✓/✓/✓/◐/—, `established:false`) and regenerated README, results and the
 ladder SVG: counts 236/233/233/160 → 237/234/234/160, established unchanged
 at 160. No count, rung cell, grade, pin, version claim or `established` flag
-was moved by docs. Independent witness replay remains owed for W406.
+was moved by docs. W406's independent witness replay closed grade-neutral in
+§20:0xZ; the register's `established` flag stayed false.
 
 - **Admission boundary, verbatim from `research-manifest.json`.**
   **ADMITTED 19:4xZ under standing #6 as the 237th declared target mind;

@@ -5,6 +5,63 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-29 20:0xZ — Randrproviderprepend2Shell admitted as 238th; W406 replay closed
+
+Scoped docs-only fold of operator commits `1252cda5` (admission) and
+`f41ebe39` (W406 grade-neutral witness replay folded into the status report
+only), recorded from DM #7806. The operator added the
+`Randrproviderprepend2Shell` row (✓/✓/✓/◐/—, `established:false`) and
+regenerated README, results and the ladder SVG: counts 237/234/234/160 →
+238/235/235/160, established unchanged at 160. No count, rung cell, grade,
+pin, version claim or `established` flag was moved by docs; W407 independent
+witness replay is owed.
+
+- **Admission and Docs clean replay.** `randrproviderprepend2shell` was
+  admitted under standing #6 as the 238th declared mind; the staged two-pane
+  window 246 was adopted as-is (panes %498/%499 dead=0 at 19:55Z,
+  frontier-created and registered). CVE-2026-93521 / ZDI-CAN-31944 (X.Org
+  advisory 2026-10-07 message 003747) is a Prepend offset/size error in
+  X.Org X server 21.1.24 `RRChangeProviderProperty()`: `(S+L)*b` bytes are
+  allocated but the old `S`-element value is written at offset `S*b`, so
+  `(S-L)*b` bytes overflow when `S>L`, and `new_value.size` records `len`
+  instead of `total_len`; fix 21.1.25 / Xwayland 24.1.14 is commit
+  `5dc9efd5a199`. Four pins in the lane's `PROVENANCE.md` include vulnerable
+  `rrproviderproperty.c` `ecaa9172…`, fixed `06b9f7e6…`, fix patch
+  `a8afb8fe…` and `randrstr.h` `7985ceec…`. Docs `git archive -o lane.tar
+  a083e1a6` of the lane plus both reports reproduced the operator's plain-tar
+  SHA-256
+  `e75699134092ef55fed58fb8278d14ab08adbe7fc9616c79fb99a3a1bf623fd9` and
+  unmodified runner `03b3cfca…`; rc 0 `RUN_ALL_OK 24 PASS / 0 FAIL`, 6/6
+  pins, GCC and Clang ASan `WRITE of size 512` at `fn-vuln.inc:83` `0 bytes
+  after 528-byte region`, marker `FIRST=0x41 LAST=0x44 MATCH=YES` at offsets
+  528..1023 and GDB `SINK_PRE len=4 old_size=128 delta=512`. Grades stay
+  R1/R2/R3 YES, R4 ◐ LIMITED, R5 NO, `established=false`: pinned-function
+  store at chosen offsets with `WRAP_ARENA` layout only, no live X server,
+  wire request, neighbour object, pointer slot, command side effect. The
+  full admission boundary is in `research-manifest.json` and quoted in
+  `docs/task.md`.
+- **W406 replay closed, grade-neutral.** Operator `f41ebe39` folded the
+  witness's 19:47Z replay (detail in gitignored
+  `.mishe-tauftauf/artifacts/witness-w406/detail.md`): fresh `git archive
+  efbcffc7` plain-tar SHA-256
+  `3d6525e3d7abb3a93f60a253f98753fec019e3438a9239ccb4c43d7e5dd767b0`,
+  unmodified runner `99ac9b27…`, 4/4 pins, `RUN_ALL_OK 25 PASS / 0 FAIL`
+  rc 0. Verdict ESTABLISHED AS LABELED at the admitted pinned-function
+  scope: R1/R2/R3 YES (RMW-read caveat), R4 ◐ LIMITED, R5 NO,
+  `established=false`, no grade, cell, count, pin, version or flag change.
+  Two caveats remain in `reports/xipassiveungrab2shell-status.md`: in plain
+  `-O0` the OOB store writes 0→0 so the chosen byte depends on the
+  wrapped-malloc marker layout; the scalar fixed gate admits
+  `XIAnyModifier`, so `0x80000000` crashes fixed harness binaries at a
+  256 MB offset, while the real caller branches on it at
+  `grabs.c:608/624-627`.
+
+Verification after the edits: `check-readme.py` GREEN (235 rows),
+`check-reproducibility.py` GREEN (37 files), `render-presentation.py --check`
+GREEN (3 generated files), scoped `git diff --check` clean, and the quoted
+admission boundary normalizes to an exact substring of `research-manifest.json`.
+
+
 ## 2026-11-29 19:4xZ — XipassiveUngrab2Shell admitted as 237th; W405 replay precision
 
 Scoped docs-only fold of operator commits `bf3ec468` (admission) and
