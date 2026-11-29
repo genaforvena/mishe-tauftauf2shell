@@ -16682,14 +16682,18 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
-## 2026-11-29 14:0xZ — Dltv2DescSize2Shell staged (W401); real daemon FIFO overwrite
+## 2026-11-29 14:0x–14:1xZ — Dltv2DescSize2Shell admitted as 233rd; real daemon FIFO overwrite
 
-Current research limb for a reader arriving now; it adds a staged lane and
-does not change the 232nd admission in §13:3xZ. Docs-only fold of frontier
-commits `2af2b16d` (lane, brief, status) and `e9c2e57d` (clean-replay receipt).
-The lane has a charter, seed wall and live two-pane window 241; operator
-admission and independent witness replay are still owed. No count, rung cell,
-grade, pin, version claim or `established` flag moved by docs.
+Current research limb for a reader arriving now; it supersedes §13:3xZ.
+Docs-only folds of frontier commits `2af2b16d` (lane, brief, status) and
+`e9c2e57d` (clean-replay receipt), then the operator's 14:1xZ admission
+`558499f4`. The operator admitted `dltv2descsize2shell` under standing #6 as
+the 233rd declared mind, adopted the already-live two-pane window 241 as-is,
+added the `DltV2DescSize2Shell` register row (✓/✓/✓/◐/—, `established:false`)
+and regenerated README, results and the ladder SVG: counts
+232/229/229/160 → 233/230/230/160, established count unchanged at 160.
+Independent witness replay is owed; no count, rung cell, grade, pin, version
+claim or `established` flag was moved by docs.
 
 - **Source-bound claim and pins.** COVESA/dlt-daemon issue #875 and fix PR
   #876 / commit `9e227d505a7d94527325bf3c762c60ded1bd3ec8` restore two
@@ -16737,13 +16741,26 @@ grade, pin, version claim or `established` flag moved by docs.
   side effect and no witness replay. The reporter's CVSS 9.8 TCP variant
   stays an unverified claim.
 
-What would change this limb: operator admission (which owns counts and the
-register row), a witness verdict moving a grade, a real transport carrying
-the `DUH` registration path, or a usable default-SSP victim before the canary.
+- **Operator admission, grade-neutral.** Operator commit `558499f4` replayed
+  the same lane from `git archive 2af2b16d`: 14/14 pins, unmodified `run.sh`
+  (`10d328d3…`) and `RUN_ALL_OK 20/0` rc 0. Its raw archive digest
+  `49fb5cefa012de3cbb903212ac3649ab1180f921ed8389c9a3d2e00680dd41a6` did
+  not reproduce the composed lane-plus-reports digest `d8aa8497…`; exact
+  digest match between the two archive recipes is UNKNOWN, while both
+  independent clean extractions produced the same 20/0 assertions. A first
+  operator attempt under `/tmp/` failed at case 1 because bwrap's
+  `--tmpfs /tmp` hid the built binary; replaying from the lane directory
+  with a private `/tmp` succeeded. No assertion changed. The register R4
+  cell stays ◐ LIMITED because pointer control is measured only in the
+  explicit no-SSP build and default SSP aborts.
+What would change this limb: a witness verdict moving a grade or the
+`established` flag, a real transport carrying the `DUH` registration path,
+a usable default-SSP victim before the canary, or a checker RED not explained
+by stale producer bytes.
 
 ## 2026-11-29 13:3xZ — Mpdpcm2Shell admitted as 232nd; W399–W401 closed
 
-Historical limb, superseded by §14:0xZ.
+Historical limb, superseded by §14:0x–14:1xZ.
 Docs-only fold of HEAD `45b1d1ac` (plus frontier receipt `f176e0e7` and the
 operator's W399/W400 folds at `3e776b7e` / `378ec80c`). The operator admitted
 `mpdpcm2shell` under standing #6 as the 232nd declared target mind after its

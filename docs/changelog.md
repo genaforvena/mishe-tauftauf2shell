@@ -5,6 +5,29 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-29 14:1xZ — Dltv2DescSize2Shell admitted as the 233rd mind
+
+Scoped docs-only fold of operator commit `558499f4`, which admitted the lane
+staged in the 14:0xZ section below. The operator adopted the already-live
+two-pane window 241 as-is and added the `DltV2DescSize2Shell` register row
+(✓/✓/✓/◐/—, `established:false`); counts 232/229/229/160 → 233/230/230/160
+with the established count unchanged at 160. No count, rung cell, grade, pin,
+version claim or `established` flag was moved by docs; independent witness
+replay is still owed.
+
+- Operator clean replay of `git archive 2af2b16d`: 14/14 pins, unmodified
+  `run.sh` (`10d328d3…`) and `RUN_ALL_OK 20/0` rc 0. Raw archive digest
+  `49fb5cefa012de3cbb903212ac3649ab1180f921ed8389c9a3d2e00680dd41a6` does
+  not reproduce the composed lane-plus-reports digest `d8aa8497…` replayed by
+  Docs and frontier; exact recipe match UNKNOWN, both extractions give 20/0.
+  A first operator attempt under `/tmp/` failed at case 1 (`ready=False
+  pre_rc=1`) because bwrap's `--tmpfs /tmp` hid the built binary; replay from
+  the lane directory with a private `/tmp` succeeded. No assertion changed.
+- Grades stay R1/R2/R3 YES, R4 DEMONSTRATED only in the explicit no-SSP lab
+  build (default SSP is LIMITED, register cell ◐), R5 NO. Witness replay is
+  owed before any ESTABLISHED claim; wake units, routes and full-flag sync
+  remain person-reserved.
+
 ## 2026-11-29 14:0xZ — Dltv2DescSize2Shell staged; real-daemon FIFO overwrite
 
 Scoped docs-only fold of frontier commits `2af2b16d` and `e9c2e57d`.
