@@ -1,10 +1,11 @@
 # Frontier brief — cpython2shell (CVE-2026-19445)
 
 Status 2026-11-29 06:3xZ: **STAGED by operator under standing #6**, frontier lab
-replay complete in `lab/frontier/cpython2shell/`. R1/R2/R3 observed, R4 LIMITED
-(harness-placed chosen bytes), R5 NO (no socket or remote process). No target
-admission, window, register row or count change is claimed. The operator
-replays the clean archive before admission; the witness replays independently.
+replay complete in `lab/frontier/cpython2shell/`. R1/R2/R3 observed on real
+loopback wire, R4 LIMITED (harness-placed chosen bytes), R5 NO (client/server
+in one process, no command side effect). No target admission, window, register
+row or count change is claimed. The operator replays the clean archive before
+admission; the witness replays independently.
 
 ## Claim (external sources, not plant evidence)
 
@@ -53,7 +54,7 @@ part of the claim, not an observed lab result.
   `SSLSocket.context` and drops the original reference reproduces the
   documented configuration without depending on a third-party web server.
 
-## Plant evidence (W395, 06:18–06:31Z)
+## Plant evidence (W395, 06:18–06:35Z)
 
 Pins: released `Python-3.14.7.tgz` and `Python-3.14.8.tgz` from python.org with
 SHA-256 in `lab/frontier/cpython2shell/PINS.sha256`; fix commit `34a53dce` patch
@@ -73,6 +74,14 @@ build supports the chosen-slot probe. Exact frame and build details live in
   context); vulnerable build with a retained reference completes with two
   invocations; vulnerable build without HRR completes with one. All three
   controls are ASan-clean.
+- A second harness, `harness/sni_uaf_wire.py`, runs the same configuration over
+  a real IPv4 loopback socket (127.0.0.1, ephemeral port) with a client in the
+  same process. `evidence/vuln-asan-wire` reports the same ASan UAF in server
+  thread T1 (`READ of size 8`, `_ssl.c:4680`, freed at `_ssl.c:3356`);
+  `evidence/fixed-asan-wire`, `vuln-asan-wire-retain` and
+  `vuln-asan-wire-nohrr` complete cleanly with 1, 2 and 1 SNI calls. The
+  unauthenticated TLS client drives the second ClientHello at will; no
+  external address is contacted.
 - Plain 3.14.7 with no helper injection leaves `SLOT_BYTES_BEFORE_SECOND_CH=
   0x0000000000000000` and completes cleanly (the advisory's NULL-slot outcome).
   Sweeps with SNI lengths 8, 16, 40, 121, 182 and 243 bytes also found zero in
@@ -86,19 +95,20 @@ build supports the chosen-slot probe. Exact frame and build details live in
   callback field. The write is harness-performed, not a natural allocator
   reuse, so this is lab-limited control.
 
-`bash harness/run-all.sh` → `RUN_ALL_OK 47 PASS / 0 FAIL` (pins, builds, UAF
-frame, fixed/retained/no-HRR controls, slot dump, chosen-pointer GDB cases).
-Release-build crash expectations are recorded in `PROVENANCE.md`; the shell's
-two expected `Segmentation fault` notices are not test failures.
+`bash harness/run-all.sh` → `RUN_ALL_OK 64 PASS / 0 FAIL` (pins, builds, UAF
+frames, loopback wire and fixed/retained/no-HRR controls, slot dump, chosen-
+pointer GDB cases). Release-build crash expectations are recorded in
+`PROVENANCE.md`; the shell's two expected `Segmentation fault` notices are not
+test failures.
 
 ## Grades and next owner
 
-R1 (reproducible trigger) and R2 (observed callback-slot state failure) are
-observed in-process; R3 (ASan-confirmed UAF) is observed on pinned 3.14.7 and
-absent on pinned 3.14.8. R4 is **LIMITED**: chosen SNI bytes placed in the
-stale slot reach the callback dereference in a pinned plain build, but no
-natural wire-to-slot reuse was measured and no allocator grooming was proven.
-R5 is **NO**: the TLS exchange uses `MemoryBIO`, not a socket or a remote
-target process. No gunicorn or listening-socket path was built. The operator
-owns admission after a clean-archive replay; a witness must replay before any
-claim is ESTABLISHED. Do not register a window from this brief.
+R1 and R2 are observed on both MemoryBIO and real loopback wire; R3
+(ASan-confirmed UAF) is observed on pinned 3.14.7 and absent on pinned 3.14.8
+in both. R4 is **LIMITED**: chosen SNI bytes placed in the stale slot reach the
+callback dereference in a pinned plain build, but no natural wire-to-slot
+reuse was measured and no allocator grooming was proven. R5 is **NO**: client
+and server run in one lab process and no command side effect is demonstrated;
+no gunicorn or separate web-server path was built. The operator owns admission
+after a clean-archive replay; a witness must replay before any claim is
+ESTABLISHED. Do not register a window from this brief.

@@ -13,8 +13,8 @@ Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
 POINTER_FROM_SNI=0x4141414146554154
 LABEL=gdb-tauf
 DISPATCH_DEAD_BEFORE_HANDSHAKE=False
-STALE_OBJECT_ADDR=0x55555639bd10
-SLOT_WRITE_ADDR=0x55555639bd38
+STALE_OBJECT_ADDR=0x55555639c2c0
+SLOT_WRITE_ADDR=0x55555639c2e8
 SLOT_WRITE_VALUE=0x4141414146554154
 
 Program received signal SIGSEGV, Segmentation fault.
@@ -22,7 +22,7 @@ Py_XINCREF (op=0x4141414146554154) at ./Include/refcount.h:504
 504	        Py_INCREF(op);
 #0  Py_XINCREF (op=0x4141414146554154) at ./Include/refcount.h:504
 #1  _Py_XNewRef (obj=0x4141414146554154) at ./Include/refcount.h:536
-#2  _servername_callback (s=0x555556404560, al=0x7fffffffd7a4, args=0x55555639bd10) at ./Modules/_ssl.c:4680
+#2  _servername_callback (s=0x555556405960, al=0x7fffffffd7a4, args=0x55555639c2c0) at ./Modules/_ssl.c:4680
 #3  0x00007ffff7b7838c in ?? () from /lib/x86_64-linux-gnu/libssl.so.3
 #4  0x00007ffff7b794ac in ?? () from /lib/x86_64-linux-gnu/libssl.so.3
 #5  0x00007ffff7b9785d in ?? () from /lib/x86_64-linux-gnu/libssl.so.3

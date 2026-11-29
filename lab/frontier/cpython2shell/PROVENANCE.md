@@ -62,11 +62,11 @@ client and server `SSLObject`. The certificate/key under `harness/` are a
 locally generated self-signed RSA-2048 fixture (CN and SAN `localhost`) and
 are gitignored; no private key is committed.
 
-## Results (06:21–06:31Z)
+## Results (06:21–06:35Z)
 
 `harness/build.sh` → `BUILD_ALL_OK` (ASan 3.14.7 and 3.14.8, 396.9 s on two
 cores). `harness/build-plain.sh` → `BUILD_PLAIN_OK` (plain 3.14.7, 114 s).
-`bash harness/run-all.sh` → `RUN_ALL_OK 47 PASS / 0 FAIL` (4.5 s).
+`bash harness/run-all.sh` → `RUN_ALL_OK 64 PASS / 0 FAIL` (10.7 s with wire cases).
 
 - `evidence/vuln-asan-hrr` (rc 1): `AddressSanitizer: heap-use-after-free`,
   `READ of size 8`, sink `_servername_callback Modules/_ssl.c:4680`, called
@@ -80,6 +80,13 @@ cores). `harness/build-plain.sh` → `BUILD_PLAIN_OK` (plain 3.14.7, 114 s).
   no callback. `evidence/vuln-asan-retain` is clean with `SNI_CALLS=2` and a
   live dispatch context; `evidence/vuln-asan-no-hrr` is clean with one call;
   fixed retain/no-HRR controls are also clean.
+- `harness/sni_uaf_wire.py` uses a real IPv4 loopback socket (127.0.0.1,
+  ephemeral port) and an unauthenticated client in the same process.
+  `evidence/vuln-asan-wire` (rc 1) reports the same UAF in server thread T1;
+  `evidence/fixed-asan-wire` (rc 0) is ASan-clean with one SNI call and a
+  completed client handshake; `vuln-asan-wire-retain` is clean with two SNI
+  calls and a live dispatch context; `vuln-asan-wire-nohrr` is clean with one
+  call. No address other than 127.0.0.1 is used.
 - `evidence/plain-slot-dump` (rc 0): after the first ClientHello frees the
   context and before the second arrives, the stale field reads
   `SLOT_BYTES_BEFORE_SECOND_CH=0x0000000000000000` and the handshake completes

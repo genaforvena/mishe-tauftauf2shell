@@ -1,0 +1,182 @@
+LABEL=vuln-asan-wire
+LOOPBACK_PORT=38207
+=================================================================
+==3032849==ERROR: AddressSanitizer: heap-use-after-free on address 0x5140000c1688 at pc 0x7d200ab9b224 bp 0x7d20080d7b50 sp 0x7d20080d7b40
+READ of size 8 at 0x5140000c1688 thread T1
+    #0 0x7d200ab9b223 in _servername_callback Modules/_ssl.c:4680
+    #1 0x7d20096aa38b  (/lib/x86_64-linux-gnu/libssl.so.3+0x5d38b) (BuildId: e33015d57b8e510a25d82399804f4bdd8d18453e)
+    #2 0x7d20096ab4ab  (/lib/x86_64-linux-gnu/libssl.so.3+0x5e4ab) (BuildId: e33015d57b8e510a25d82399804f4bdd8d18453e)
+    #3 0x7d20096c985c  (/lib/x86_64-linux-gnu/libssl.so.3+0x7c85c) (BuildId: e33015d57b8e510a25d82399804f4bdd8d18453e)
+    #4 0x7d20096b6594  (/lib/x86_64-linux-gnu/libssl.so.3+0x69594) (BuildId: e33015d57b8e510a25d82399804f4bdd8d18453e)
+    #5 0x7d200ab9b67e in _ssl__SSLSocket_do_handshake_impl Modules/_ssl.c:1042
+    #6 0x7d200ab9b67e in _ssl__SSLSocket_do_handshake Modules/clinic/_ssl.c.h:29
+    #7 0x5d31ce57dbb5 in _PyEval_EvalFrameDefault Python/generated_cases.c.h:3857
+    #8 0x5d31cea54ac5 in _PyEval_EvalFrame Include/internal/pycore_ceval.h:120
+    #9 0x5d31cea54ac5 in _PyEval_Vector Python/ceval.c:2113
+    #10 0x5d31ce6e0ead in _PyObject_VectorcallTstate Include/internal/pycore_call.h:177
+    #11 0x5d31ce6e0ead in _PyObject_VectorcallPrepend Objects/call.c:852
+    #12 0x5d31cea9ae17 in _PyObject_VectorcallTstate Include/internal/pycore_call.h:177
+    #13 0x5d31cea9ae17 in context_run Python/context.c:725
+    #14 0x5d31ce6de707 in _PyObject_VectorcallTstate Include/internal/pycore_call.h:177
+    #15 0x5d31ce6de707 in PyObject_Vectorcall Objects/call.c:327
+    #16 0x5d31ce5723ea in _PyEval_EvalFrameDefault Python/generated_cases.c.h:1621
+    #17 0x5d31cea54ac5 in _PyEval_EvalFrame Include/internal/pycore_ceval.h:120
+    #18 0x5d31cea54ac5 in _PyEval_Vector Python/ceval.c:2113
+    #19 0x5d31ce6e0ead in _PyObject_VectorcallTstate Include/internal/pycore_call.h:177
+    #20 0x5d31ce6e0ead in _PyObject_VectorcallPrepend Objects/call.c:852
+    #21 0x5d31ce6e43f6 in _PyVectorcall_Call Objects/call.c:273
+    #22 0x5d31ce6e43f6 in _PyObject_Call Objects/call.c:348
+    #23 0x5d31ce6e43f6 in PyObject_Call Objects/call.c:373
+    #24 0x5d31ced53458 in thread_run Modules/_threadmodule.c:359
+    #25 0x5d31cebdb4ff in pythread_wrapper Python/thread_pthread.h:242
+    #26 0x7d200bc5ea41 in asan_thread_start ../../../../src/libsanitizer/asan/asan_interceptors.cpp:234
+    #27 0x7d200b89cb63 in start_thread nptl/pthread_create.c:447
+    #28 0x7d200b929e8b in clone3 ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+0x5140000c1688 is located 72 bytes inside of 416-byte region [0x5140000c1640,0x5140000c17e0)
+freed by thread T1 here:
+    #0 0x7d200bcfc4d8 in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0x7d200ab928ba in context_dealloc Modules/_ssl.c:3356
+    #2 0x5d31ce7fc182 in _Py_Dealloc Objects/object.c:3215
+    #3 0x5d31ceadf9d9 in Py_DECREF_MORTAL Include/internal/pycore_object.h:482
+    #4 0x5d31ceadf9d9 in PyStackRef_XCLOSE Include/internal/pycore_stackref.h:682
+    #5 0x5d31ceadf9d9 in _PyFrame_ClearLocals Python/frame.c:101
+    #6 0x5d31ceadf9d9 in _PyFrame_ClearExceptCode Python/frame.c:126
+    #7 0x5d31cea49ad2 in clear_thread_frame Python/ceval.c:1938
+    #8 0x5d31cea49ad2 in _PyEval_FrameClearAndPop Python/ceval.c:1962
+    #9 0x5d31ce5851c6 in _PyEval_EvalFrameDefault Python/generated_cases.c.h:10620
+    #10 0x5d31cea54ac5 in _PyEval_EvalFrame Include/internal/pycore_ceval.h:120
+    #11 0x5d31cea54ac5 in _PyEval_Vector Python/ceval.c:2113
+    #12 0x5d31ce6dd882 in _PyObject_VectorcallTstate Include/internal/pycore_call.h:177
+    #13 0x5d31ce6dd882 in object_vacall Objects/call.c:820
+    #14 0x5d31ce6e20af in PyObject_CallFunctionObjArgs Objects/call.c:1004
+    #15 0x7d200ab9acde in _servername_callback Modules/_ssl.c:4736
+    #16 0x7d20096aa1d8  (/lib/x86_64-linux-gnu/libssl.so.3+0x5d1d8) (BuildId: e33015d57b8e510a25d82399804f4bdd8d18453e)
+    #17 0x7d20096ab4ab  (/lib/x86_64-linux-gnu/libssl.so.3+0x5e4ab) (BuildId: e33015d57b8e510a25d82399804f4bdd8d18453e)
+    #18 0x7d20096c985c  (/lib/x86_64-linux-gnu/libssl.so.3+0x7c85c) (BuildId: e33015d57b8e510a25d82399804f4bdd8d18453e)
+    #19 0x7d20096b6594  (/lib/x86_64-linux-gnu/libssl.so.3+0x69594) (BuildId: e33015d57b8e510a25d82399804f4bdd8d18453e)
+    #20 0x7d200ab9b67e in _ssl__SSLSocket_do_handshake_impl Modules/_ssl.c:1042
+    #21 0x7d200ab9b67e in _ssl__SSLSocket_do_handshake Modules/clinic/_ssl.c.h:29
+    #22 0x5d31ce57dbb5 in _PyEval_EvalFrameDefault Python/generated_cases.c.h:3857
+    #23 0x5d31cea54ac5 in _PyEval_EvalFrame Include/internal/pycore_ceval.h:120
+    #24 0x5d31cea54ac5 in _PyEval_Vector Python/ceval.c:2113
+    #25 0x5d31ce6e0ead in _PyObject_VectorcallTstate Include/internal/pycore_call.h:177
+    #26 0x5d31ce6e0ead in _PyObject_VectorcallPrepend Objects/call.c:852
+    #27 0x5d31cea9ae17 in _PyObject_VectorcallTstate Include/internal/pycore_call.h:177
+    #28 0x5d31cea9ae17 in context_run Python/context.c:725
+    #29 0x5d31ce6de707 in _PyObject_VectorcallTstate Include/internal/pycore_call.h:177
+    #30 0x5d31ce6de707 in PyObject_Vectorcall Objects/call.c:327
+    #31 0x5d31ce5723ea in _PyEval_EvalFrameDefault Python/generated_cases.c.h:1621
+    #32 0x5d31cea54ac5 in _PyEval_EvalFrame Include/internal/pycore_ceval.h:120
+    #33 0x5d31cea54ac5 in _PyEval_Vector Python/ceval.c:2113
+    #34 0x5d31ce6e0ead in _PyObject_VectorcallTstate Include/internal/pycore_call.h:177
+    #35 0x5d31ce6e0ead in _PyObject_VectorcallPrepend Objects/call.c:852
+    #36 0x5d31ce6e43f6 in _PyVectorcall_Call Objects/call.c:273
+    #37 0x5d31ce6e43f6 in _PyObject_Call Objects/call.c:348
+    #38 0x5d31ce6e43f6 in PyObject_Call Objects/call.c:373
+    #39 0x5d31ced53458 in thread_run Modules/_threadmodule.c:359
+    #40 0x5d31cebdb4ff in pythread_wrapper Python/thread_pthread.h:242
+    #41 0x7d200bc5ea41 in asan_thread_start ../../../../src/libsanitizer/asan/asan_interceptors.cpp:234
+    #42 0x7d200b89cb63 in start_thread nptl/pthread_create.c:447
+
+previously allocated by thread T1 here:
+    #0 0x7d200bcfd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x5d31ce8869fe in _PyObject_MallocWithType Include/internal/pycore_object_alloc.h:46
+    #2 0x5d31ce8869fe in _PyType_AllocNoTrack Objects/typeobject.c:2428
+    #3 0x5d31ce886c64 in PyType_GenericAlloc Objects/typeobject.c:2459
+    #4 0x7d200aba607e in _ssl__SSLContext_impl Modules/_ssl.c:3196
+    #5 0x7d200aba607e in _ssl__SSLContext Modules/clinic/_ssl.c.h:799
+    #6 0x5d31ce87f2d0 in tp_new_wrapper Objects/typeobject.c:9884
+    #7 0x5d31ce7ee32c in cfunction_call Objects/methodobject.c:564
+    #8 0x5d31ce6dce6c in _PyObject_MakeTpCall Objects/call.c:242
+    #9 0x5d31ce57d544 in _PyEval_EvalFrameDefault Python/generated_cases.c.h:4081
+    #10 0x5d31cea54ac5 in _PyEval_EvalFrame Include/internal/pycore_ceval.h:120
+    #11 0x5d31cea54ac5 in _PyEval_Vector Python/ceval.c:2113
+    #12 0x5d31ce6e2a03 in _PyObject_VectorcallDictTstate Objects/call.c:135
+    #13 0x5d31ce6e30bc in _PyObject_Call_Prepend Objects/call.c:504
+    #14 0x5d31ce86e0e0 in slot_tp_new Objects/typeobject.c:10597
+    #15 0x5d31ce87ece8 in type_call Objects/typeobject.c:2372
+    #16 0x5d31ce6dce6c in _PyObject_MakeTpCall Objects/call.c:242
+    #17 0x5d31ce5723ea in _PyEval_EvalFrameDefault Python/generated_cases.c.h:1621
+    #18 0x5d31cea54ac5 in _PyEval_EvalFrame Include/internal/pycore_ceval.h:120
+    #19 0x5d31cea54ac5 in _PyEval_Vector Python/ceval.c:2113
+    #20 0x5d31ce6e0ead in _PyObject_VectorcallTstate Include/internal/pycore_call.h:177
+    #21 0x5d31ce6e0ead in _PyObject_VectorcallPrepend Objects/call.c:852
+    #22 0x5d31cea9ae17 in _PyObject_VectorcallTstate Include/internal/pycore_call.h:177
+    #23 0x5d31cea9ae17 in context_run Python/context.c:725
+    #24 0x5d31ce6de707 in _PyObject_VectorcallTstate Include/internal/pycore_call.h:177
+    #25 0x5d31ce6de707 in PyObject_Vectorcall Objects/call.c:327
+    #26 0x5d31ce5723ea in _PyEval_EvalFrameDefault Python/generated_cases.c.h:1621
+    #27 0x5d31cea54ac5 in _PyEval_EvalFrame Include/internal/pycore_ceval.h:120
+    #28 0x5d31cea54ac5 in _PyEval_Vector Python/ceval.c:2113
+    #29 0x5d31ce6e0ead in _PyObject_VectorcallTstate Include/internal/pycore_call.h:177
+    #30 0x5d31ce6e0ead in _PyObject_VectorcallPrepend Objects/call.c:852
+    #31 0x5d31ce6e43f6 in _PyVectorcall_Call Objects/call.c:273
+    #32 0x5d31ce6e43f6 in _PyObject_Call Objects/call.c:348
+    #33 0x5d31ce6e43f6 in PyObject_Call Objects/call.c:373
+    #34 0x5d31ced53458 in thread_run Modules/_threadmodule.c:359
+    #35 0x5d31cebdb4ff in pythread_wrapper Python/thread_pthread.h:242
+    #36 0x7d200bc5ea41 in asan_thread_start ../../../../src/libsanitizer/asan/asan_interceptors.cpp:234
+    #37 0x7d200b89cb63 in start_thread nptl/pthread_create.c:447
+
+Thread T1 created by T0 here:
+    #0 0x7d200bcf51f9 in pthread_create ../../../../src/libsanitizer/asan/asan_interceptors.cpp:245
+    #1 0x5d31cebdb6db in do_start_joinable_thread Python/thread_pthread.h:289
+    #2 0x5d31cebdbc20 in PyThread_start_joinable_thread Python/thread_pthread.h:331
+    #3 0x5d31ced5577a in ThreadHandle_start Modules/_threadmodule.c:445
+    #4 0x5d31ced5577a in do_start_new_thread Modules/_threadmodule.c:1868
+    #5 0x5d31ced564cb in thread_PyThread_start_joinable_thread Modules/_threadmodule.c:1991
+    #6 0x5d31ce7ee32c in cfunction_call Objects/methodobject.c:564
+    #7 0x5d31ce6dce6c in _PyObject_MakeTpCall Objects/call.c:242
+    #8 0x5d31ce57e86a in _PyEval_EvalFrameDefault Python/generated_cases.c.h:2961
+    #9 0x5d31cea542f6 in _PyEval_EvalFrame Include/internal/pycore_ceval.h:120
+    #10 0x5d31cea542f6 in _PyEval_Vector Python/ceval.c:2113
+    #11 0x5d31cea542f6 in PyEval_EvalCode Python/ceval.c:984
+    #12 0x5d31ceb9781e in run_eval_code_obj Python/pythonrun.c:1396
+    #13 0x5d31ceb9781e in run_mod Python/pythonrun.c:1490
+    #14 0x5d31ceb9c6a2 in _PyRun_File Python/pythonrun.c:1323
+    #15 0x5d31ceb9c6a2 in _PyRun_SimpleFile Python/pythonrun.c:539
+    #16 0x5d31ceb9d06c in _PyRun_AnyFile Python/pythonrun.c:84
+    #17 0x5d31cec1c2d8 in pymain_run_file_obj Modules/main.c:436
+    #18 0x5d31cec1c2d8 in pymain_run_file Modules/main.c:457
+    #19 0x5d31cec1c2d8 in pymain_run_python Modules/main.c:752
+    #20 0x5d31cec1dede in Py_RunMain Modules/main.c:839
+    #21 0x5d31cec1dede in pymain_main Modules/main.c:869
+    #22 0x5d31cec1dede in Py_BytesMain Modules/main.c:893
+    #23 0x7d200b82a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #24 0x7d200b82a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #25 0x5d31ce5aee94 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/cpython2shell/build/Python-3.14.7/python+0x1fae94) (BuildId: 05dec51f302bc922a0982be61efa1992d8553017)
+
+SUMMARY: AddressSanitizer: heap-use-after-free Modules/_ssl.c:4680 in _servername_callback
+Shadow bytes around the buggy address:
+  0x5140000c1400: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd
+  0x5140000c1480: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x5140000c1500: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x5140000c1580: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fa
+  0x5140000c1600: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd
+=>0x5140000c1680: fd[fd]fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x5140000c1700: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x5140000c1780: fd fd fd fd fd fd fd fd fd fd fd fd fa fa fa fa
+  0x5140000c1800: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd
+  0x5140000c1880: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x5140000c1900: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==3032849==ABORTING

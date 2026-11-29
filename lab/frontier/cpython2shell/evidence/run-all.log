@@ -36,9 +36,27 @@ PASS fixed-retain-rc
 PASS fixed-nohrr-rc
 PASS fixed-retain-clean
 PASS fixed-nohrr-clean
+== real loopback wire: pinned vulnerable/fixed and safe controls ==
+PASS wire-vuln-rc
+PASS wire-vuln-report
+PASS wire-vuln-read
+PASS wire-vuln-sink
+PASS wire-vuln-port
+PASS wire-fixed-rc
+PASS wire-fixed-clean
+PASS wire-fixed-client
+PASS wire-fixed-one-call
+PASS wire-retain-rc
+PASS wire-retain-clean
+PASS wire-retain-two-calls
+PASS wire-nohrr-rc
+PASS wire-nohrr-clean
+PASS wire-nohrr-one-call
+PASS wire-fixed-retain-rc
+PASS wire-fixed-retain-clean
 == plain-build release-mode crash and chosen stale slot ==
-harness/run-all.sh: line 17: 3018184 Segmentation fault      PYTHONMALLOC=malloc ASAN_OPTIONS='detect_leaks=0:halt_on_error=1:symbolize=1' timeout 60 "$py" harness/sni_uaf.py --label "$name" "$@" > "$ev/$name" 2>&1
-harness/run-all.sh: line 17: 3018221 Segmentation fault      PYTHONMALLOC=malloc ASAN_OPTIONS='detect_leaks=0:halt_on_error=1:symbolize=1' timeout 60 "$py" harness/sni_uaf.py --label "$name" "$@" > "$ev/$name" 2>&1
+harness/run-all.sh: line 23: 3032982 Segmentation fault      PYTHONMALLOC=malloc ASAN_OPTIONS='detect_leaks=0:halt_on_error=1:symbolize=1' timeout 60 "$py" harness/sni_uaf.py --label "$name" "$@" > "$ev/$name" 2>&1
+harness/run-all.sh: line 23: 3033023 Segmentation fault      PYTHONMALLOC=malloc ASAN_OPTIONS='detect_leaks=0:halt_on_error=1:symbolize=1' timeout 60 "$py" harness/sni_uaf.py --label "$name" "$@" > "$ev/$name" 2>&1
 PASS plain-hrr-clean
 PASS plain-hrr-handshake
 PASS plain-tauf-crash
@@ -58,4 +76,4 @@ PASS gdb-tauf-segv
 PASS gdb-abcd-value
 PASS gdb-abcd-sink
 PASS gdb-abcd-segv
-RUN_ALL_OK 47 PASS / 0 FAIL
+RUN_ALL_OK 64 PASS / 0 FAIL

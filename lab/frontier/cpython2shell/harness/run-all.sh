@@ -29,6 +29,14 @@ run_case() {
     echo $? > "$ev/$name.rc"
 }
 rc_is() { test "$(cat "$ev/$1.rc")" -eq "$2"; }
+run_wire() {
+    local name=$1 py=$2
+    shift 2
+    PYTHONMALLOC=malloc ASAN_OPTIONS='detect_leaks=0:halt_on_error=1:symbolize=1' \
+        timeout 60 "$py" harness/sni_uaf_wire.py --label "$name" "$@" \
+        > "$ev/$name" 2>&1
+    echo $? > "$ev/$name.rc"
+}
 
 echo "== pins and builds =="
 ck pins "sha256sum -c PINS.sha256"
@@ -76,6 +84,29 @@ ck fixed-retain-rc "rc_is fixed-asan-retain 0"
 ck fixed-nohrr-rc "rc_is fixed-asan-no-hrr 0"
 ck fixed-retain-clean "! grep -q AddressSanitizer $ev/fixed-asan-retain"
 ck fixed-nohrr-clean "! grep -q AddressSanitizer $ev/fixed-asan-no-hrr"
+echo "== real loopback wire: pinned vulnerable/fixed and safe controls =="
+run_wire vuln-asan-wire "$vuln"
+run_wire fixed-asan-wire "$fixed"
+run_wire vuln-asan-wire-retain "$vuln" --retain
+run_wire vuln-asan-wire-nohrr "$vuln" --no-hrr
+run_wire fixed-asan-wire-retain "$fixed" --retain
+ck wire-vuln-rc "rc_is vuln-asan-wire 1"
+ck wire-vuln-report "grep -q 'ERROR: AddressSanitizer: heap-use-after-free' $ev/vuln-asan-wire"
+ck wire-vuln-read "grep -q 'READ of size 8 .* thread T1' $ev/vuln-asan-wire"
+ck wire-vuln-sink "grep -q '_servername_callback Modules/_ssl.c:4680' $ev/vuln-asan-wire"
+ck wire-vuln-port "grep -q '^LOOPBACK_PORT=' $ev/vuln-asan-wire"
+ck wire-fixed-rc "rc_is fixed-asan-wire 0"
+ck wire-fixed-clean "! grep -q AddressSanitizer $ev/fixed-asan-wire"
+ck wire-fixed-client "grep -q CLIENT_HANDSHAKE_OK=True $ev/fixed-asan-wire"
+ck wire-fixed-one-call "grep -q 'SERVER_SNI_CALLS=1' $ev/fixed-asan-wire"
+ck wire-retain-rc "rc_is vuln-asan-wire-retain 0"
+ck wire-retain-clean "! grep -q AddressSanitizer $ev/vuln-asan-wire-retain"
+ck wire-retain-two-calls "grep -q 'SERVER_SNI_CALLS=2' $ev/vuln-asan-wire-retain"
+ck wire-nohrr-rc "rc_is vuln-asan-wire-nohrr 0"
+ck wire-nohrr-clean "! grep -q AddressSanitizer $ev/vuln-asan-wire-nohrr"
+ck wire-nohrr-one-call "grep -q 'SERVER_SNI_CALLS=1' $ev/vuln-asan-wire-nohrr"
+ck wire-fixed-retain-rc "rc_is fixed-asan-wire-retain 0"
+ck wire-fixed-retain-clean "! grep -q AddressSanitizer $ev/fixed-asan-wire-retain"
 
 echo "== plain-build release-mode crash and chosen stale slot =="
 run_case plain-vuln-hrr "$plain"
