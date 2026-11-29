@@ -1,0 +1,10 @@
+--- a/nodave.c
++++ b/nodave.c
+@@ -3676,6 +3676,8 @@
+ 	    return (0); /* short packet */
+ 	}
+ 	length=b[3]+0x100*b[2];
++	if (length<4 || length>daveMaxRawLen) return 0; /* local guard, not upstream */
+ 	i=_daveTimedRecv(di, b+4, length-4);
+ 	res+=i;
+ 	if (daveDebug & daveDebugByte) {

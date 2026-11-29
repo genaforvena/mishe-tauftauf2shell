@@ -1,0 +1,52 @@
+=================================================================
+==4097932==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x51d000000880 at pc 0x74754f479d69 bp 0x7ffdb0655e20 sp 0x7ffdb06555d8
+WRITE of size 8188 at 0x51d000000880 thread T0
+    #0 0x74754f479d68 in read ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:978
+    #1 0x5f94d32ee8d5 in _daveTimedRecv /home/mesh-home/mishe-tauftauf2shell/lab/frontier/libnodave2shell/harness/fn-vuln.inc:27
+    #2 0x5f94d32eeb18 in _daveReadISOPacket /home/mesh-home/mishe-tauftauf2shell/lab/frontier/libnodave2shell/harness/fn-vuln.inc:45
+    #3 0x5f94d32ef5d7 in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/libnodave2shell/harness/driver.c:124
+    #4 0x74754f02a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #5 0x74754f02a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #6 0x5f94d32ee484 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/libnodave2shell/harness/driver-asan+0x2484) (BuildId: 7381e005ef8dad844875a3a51146e829d79893e6)
+
+0x51d000000880 is located 0 bytes after 2048-byte region [0x51d000000080,0x51d000000880)
+allocated by thread T0 here:
+    #0 0x74754f4fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x5f94d32ef5a1 in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/libnodave2shell/harness/driver.c:122
+    #2 0x74754f02a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #3 0x74754f02a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #4 0x5f94d32ee484 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/libnodave2shell/harness/driver-asan+0x2484) (BuildId: 7381e005ef8dad844875a3a51146e829d79893e6)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:978 in read
+Shadow bytes around the buggy address:
+  0x51d000000600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x51d000000680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x51d000000700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x51d000000780: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x51d000000800: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x51d000000880:[fa]fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x51d000000900: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x51d000000980: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x51d000000a00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x51d000000a80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x51d000000b00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==4097932==ABORTING

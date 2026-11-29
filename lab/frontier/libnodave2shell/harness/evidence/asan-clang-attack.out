@@ -1,0 +1,52 @@
+=================================================================
+==4098012==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x51d000000880 at pc 0x63abccd2ae08 bp 0x7ffe3ee3d4d0 sp 0x7ffe3ee3cca0
+WRITE of size 8188 at 0x51d000000880 thread T0
+    #0 0x63abccd2ae07 in read (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/libnodave2shell/harness/driver-clang-asan+0x49e07) (BuildId: 6772f80ababb05002859aa0cf32f110248108b3a)
+    #1 0x63abccde6c58 in _daveTimedRecv /home/mesh-home/mishe-tauftauf2shell/lab/frontier/libnodave2shell/harness/./fn-vuln.inc:27:9
+    #2 0x63abccde6f6f in _daveReadISOPacket /home/mesh-home/mishe-tauftauf2shell/lab/frontier/libnodave2shell/harness/./fn-vuln.inc:45:4
+    #3 0x63abccde78e7 in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/libnodave2shell/harness/driver.c:124:11
+    #4 0x714853e2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x714853e2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x63abccd0d3d4 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/libnodave2shell/harness/driver-clang-asan+0x2c3d4) (BuildId: 6772f80ababb05002859aa0cf32f110248108b3a)
+
+0x51d000000880 is located 0 bytes after 2048-byte region [0x51d000000080,0x51d000000880)
+allocated by thread T0 here:
+    #0 0x63abccda8223 in malloc (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/libnodave2shell/harness/driver-clang-asan+0xc7223) (BuildId: 6772f80ababb05002859aa0cf32f110248108b3a)
+    #1 0x63abccde78ba in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/libnodave2shell/harness/driver.c:122:28
+    #2 0x714853e2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x714853e2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x63abccd0d3d4 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/libnodave2shell/harness/driver-clang-asan+0x2c3d4) (BuildId: 6772f80ababb05002859aa0cf32f110248108b3a)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/libnodave2shell/harness/driver-clang-asan+0x49e07) (BuildId: 6772f80ababb05002859aa0cf32f110248108b3a) in read
+Shadow bytes around the buggy address:
+  0x51d000000600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x51d000000680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x51d000000700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x51d000000780: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x51d000000800: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x51d000000880:[fa]fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x51d000000900: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x51d000000980: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x51d000000a00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x51d000000a80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x51d000000b00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==4098012==ABORTING

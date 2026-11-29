@@ -1,0 +1,9 @@
+Breakpoint 1 at 0x163a: file /home/mesh-home/mishe-tauftauf2shell/lab/frontier/libnodave2shell/harness/fn-vuln.inc, line 46.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, _daveReadISOPacket (di=0x7fffffffe104, b=0x55555555b2b0 "\003") at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/libnodave2shell/harness/fn-vuln.inc:46
+46		res+=i;
+LENGTH=8192 RES_BEFORE_ADD=4 READ=8188 B2048=0x41 B2049=0x42 B2050=0x43
+WIRE=127.0.0.1 LEN=8192 PATTERN=0x41 RES=8192 REQ=2048 ALLOC=67584 OVERFLOW_LEN=6144 FIRST_CHOSEN_OFF=2048 CHOSEN_BYTES=6144 WRONG=0 FIRST=41 EXPECT=41 MATCH=YES
+[Inferior 1 (process 4098268) exited normally]

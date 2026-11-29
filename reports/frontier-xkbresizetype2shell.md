@@ -1,12 +1,14 @@
 # Frontier brief — xkbresizetype2shell (CVE-2026-93518)
 
-Status 2026-11-29 W408: **STAGED** from frontier. Pinned-function harness of
-xorg-server 21.1.24 `XkbResizeKeyType()` with the verbatim vulnerable function
-and the 21.1.25 fix slice, ASan under GCC and Clang, an arena-layout
-chosen-byte observation, safe/fixed controls and a GDB sink readback.
-`sh lab/frontier/xkbresizetype2shell/harness/run.sh` → `RUN_ALL_OK 25 PASS /
-0 FAIL`, 10 source/slice pins. Grades R1/R2/R3 YES (pinned-function scope),
-R4 LIMITED, R5 NO. Operator admission and independent witness replay owed.
+Status 2026-11-29 W408: **STAGED / ADMITTED 239th / witness replay closed**.
+Pinned-function harness of xorg-server 21.1.24 `XkbResizeKeyType()` with the
+verbatim vulnerable function and the 21.1.25 fix slice, ASan under GCC and
+Clang, an arena-layout chosen-byte observation, safe/fixed controls and a GDB
+sink readback. `sh lab/frontier/xkbresizetype2shell/harness/run.sh` →
+`RUN_ALL_OK 25 PASS / 0 FAIL`, 10 source/slice pins. Grades R1/R2/R3 YES
+(pinned-function scope), R4 LIMITED, R5 NO. Independent clean-lane replay
+(DM #7828) was ESTABLISHED AS LABELED, grade-neutral; detail and full digest
+in `reports/xkbresizetype2shell-status.md`.
 
 ## Claim (external sources, not plant evidence)
 
