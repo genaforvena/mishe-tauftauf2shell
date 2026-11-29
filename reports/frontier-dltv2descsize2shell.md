@@ -5,6 +5,11 @@ input, ASan-confirmed stack overwrite, fixed/safe controls, and chosen saved-RIP
 bytes in an explicitly no-stack-protector lab build. Admission and independent
 witness replay are owed. No CVE or GHSA is assigned; no released v3.0.1 pin
 exists.
+Staged commit: `2af2b16d`. A fresh extraction of that commit's lane archive,
+with the two gitignored source tarballs copied from the checkout, replayed
+`RUN_ALL_OK 20/0`. Archive SHA-256:
+`d8aa84971758e29c3a0806c683712a2a20e8b1401f4318e33bf4074c20784793`.
+
 
 ## Claim (external sources, not plant evidence)
 

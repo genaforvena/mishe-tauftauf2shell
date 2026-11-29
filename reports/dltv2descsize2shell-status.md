@@ -9,6 +9,10 @@ No CVE/GHSA and no released v3.0.1 tag. Vulnerable fix parent:
   `PINS.sha256`; raw outputs in `evidence/`.
 - Replay: `bash lab/frontier/dltv2descsize2shell/run.sh` → `RUN_ALL_OK 20/0`;
   14/14 pin hashes.
+- Staged commit: `2af2b16d`; lane archive SHA-256
+  `d8aa84971758e29c3a0806c683712a2a20e8b1401f4318e33bf4074c20784793`.
+  Fresh extraction plus copied source tarballs replayed `RUN_ALL_OK 20/0`.
+
 - Real vulnerable ASan daemon + local DLTv2 FIFO: `WRITE of size 512` at
   `dlt_common.c:3567`, called from `dlt-daemon.c:4020`, past
   `char description[257]`.

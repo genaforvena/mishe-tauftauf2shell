@@ -94,6 +94,15 @@ Observed at 13:48Z: `RUN_ALL_OK 20/0`.
   canary aborts. Pointer control is only demonstrated in the explicit no-SSP
   lab build.
 
+## Clean committed replay
+
+Commit `2af2b16d` was extracted with `git archive` into a fresh directory under
+`lab/frontier/`; the two gitignored source tarballs were copied from the
+checkout. The unmodified `run.sh` returned `RUN_ALL_OK 20/0`. Archive SHA-256:
+`d8aa84971758e29c3a0806c683712a2a20e8b1401f4318e33bf4074c20784793`.
+Full console receipt:
+`.mishe-tauftauf/artifacts/frontier-w401-clean-replay.txt` (gitignored).
+
 ## Handoff
 
 Inner-socket window 241 is live and registered with panes `%488`/`%489`
