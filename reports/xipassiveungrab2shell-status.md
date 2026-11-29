@@ -12,6 +12,10 @@ verbatim sink source `dix/grabs.c` SHA-256
 - Self-contained replay: `sh
   lab/frontier/xipassiveungrab2shell/harness/run.sh` → `RUN_ALL_OK 25 PASS /
   0 FAIL`, 4/4 source pins.
+- Clean replay from `git archive efbcffc7` of the lane and both reports (archive
+  taken before this receipt line was added), plain-tar SHA-256
+  `3d6525e3d7abb3a93f60a253f98753fec019e3438a9239ccb4c43d7e5dd767b0`;
+  extracted unmodified `harness/run.sh` → `RUN_ALL_OK 25 PASS / 0 FAIL`.
 - Mechanism: `ProcXIPassiveUngrabDevice()` omits the grab path's modifier
   validation; `DeleteDetailFromMask()` allocates `8 * sizeof(Mask) = 32`
   bytes and then `BITCLEAR(mask, modifier)` writes `mask[modifier >> 5]`.
