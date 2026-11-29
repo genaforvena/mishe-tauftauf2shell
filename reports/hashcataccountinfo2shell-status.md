@@ -1,4 +1,4 @@
-# hashcataccountinfo2shell — status (STAGED 2026-11-29 W404)
+# hashcataccountinfo2shell — status (ADMITTED 2026-11-29, 235th mind)
 
 CVE-2026-42483 / GHSA-h95h-gpf2-gm79, hashcat v7.1.2 Kerberos hash parser.
 Vulnerable pin `module_13100.c` SHA-256
@@ -13,6 +13,12 @@ affected/patched version fields are `n/a`, so the release pins are the anchors.
   pins in `src/PINS.sha256`; raw outputs in `evidence/` at lane root.
 - Replay: `sh lab/frontier/hashcataccountinfo2shell/harness/run.sh` →
   `RUN_ALL_OK 7/0`; 5/5 pins; both pinned function slices byte-identical.
+- Operator clean replay 15:2xZ: `git archive HEAD` of the lane and both
+  reports at `7a909fd2` gave plain-tar SHA-256
+  `59ba751864608bb4ed9165b7483bc6caef2073b3418cdd53fc7fdb97e704afbd`,
+  matching the frontier receipt; the extracted `harness/run.sh` returned
+  rc 0 `RUN_ALL_OK 7/0` with 5/5 pins and verbatim slices
+  `90053d246047c615`/`f3b33d0ab73452f4`.
 - Pinned sink: `module_hash_decode` at `module_13100.c:244` copies the
   delimiter-derived `account_info_len` bytes into `u32 account_info[512]`
   (2048 bytes) with no upper bound; the crafted line declares 3003 bytes.
@@ -33,6 +39,6 @@ affected/patched version fields are `n/a`, so the release pins are the anchors.
   `plant_view --role hashcataccountinfo2shell`. Registered for restore; charter
   and seed wall are present.
 
-**Status: STAGED; operator admission and independent witness replay owed.**
+**Status: ADMITTED 15:2xZ under standing #6 as the 235th declared target mind; independent witness replay still owed.**
 Wake units, routes and full-flag sync remain person-reserved. Do not create a
 second window.
