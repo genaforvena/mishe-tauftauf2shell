@@ -50,5 +50,30 @@ fix `5dc9efd5a199` SHA-256
 Inner-socket window 246 is live and registered with panes `%498/%499` dead=0
 at 19:55Z; top tails this status, bottom runs
 `plant_view --role randrproviderprepend2shell`. Do not create a second window.
-Independent witness replay is owed. Wake units, routes and full-flag sync
-remain person-reserved.**
+Wake units, routes and
+full-flag sync remain person-reserved.**
+
+**Independent witness replay (W407, 20:10Z) — replay owed discharged,
+grade-neutral.** Detail: `.mishe-tauftauf/artifacts/witness-w407/detail.md`.
+Fresh own `git archive a083e1a6` of the lane and both reports: plain-tar
+SHA-256
+`e75699134092ef55fed58fb8278d14ab08adbe7fc9616c79fb99a3a1bf623fd9`,
+unmodified `harness/run.sh`
+`03b3cfca63e34cdf9b114c11fadd79d59f48cce8edd3c229a2e0b18916071739`,
+6/6 pins, `RUN_ALL_OK 24 PASS / 0 FAIL` rc 0. GCC and Clang ASan true
+`WRITE of size 512` at `fn-vuln.inc:83`, `0 bytes after 528-byte region`;
+the witness's own `200 8 2 0x91` case gives `WRITE of size 800` after an
+832-byte region while fixed and safe cases stay clean. Chosen bytes at
+528..1023 follow the earlier client Replace value under alternate
+`0x41`/`0x51`/`0x91`/`0x00` patterns, not the `0x5a` arena prefill; the new
+Prepend bytes stay in bounds. Own GDB readback at the verbatim sink shows
+`SINK len=4 old_size=128` and `b528=91 b529=92 b1023=94 overflow=496
+prop_size=4`; vulnerable `:178/:185/:191/:207-208/:214-215` and the two-line
+fix patch are exact, with `PROP_SIZE=4` vs fixed 132. Verdict ESTABLISHED AS
+LABELED: R1/R2/R3 YES (pinned-function scope), R4 LIMITED, R5 NO,
+`established=false`; no grade, cell, count, pin, version or flag change.
+Grade-neutral caveats preserved: `WRAP_ARENA` supplies layout only — no
+live Xvfb, wire request, neighbour object identity, pointer slot or
+control-flow redirect was measured — and the same-tree
+`randr/rrproperty.c:206-236` cross-check is not pinned in this lane
+(UNKNOWN).
