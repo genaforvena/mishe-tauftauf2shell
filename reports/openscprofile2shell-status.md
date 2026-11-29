@@ -36,10 +36,33 @@ fixed commit `0358817ec74aeca654f83e7709c7720b14c5db59` `profile.c` SHA-256
 - Grades: R1/R2/R3 YES, R4 LIMITED, R5 NO; `established=false`. One chosen
   byte past the heap object is demonstrated; no pointer, saved return address,
   control-flow slot, wire path or command side effect. Independent witness
-  replay is owed.
+  replay is complete and grade-neutral (W405 below); no ESTABLISHED, rung-4
+  upgrade or rung-5 claim follows from it.
 
 **Status: ADMITTED 18:5xZ under standing #6 as the 236th declared target mind.
 Inner-socket window 244 is live and registered with panes `%494/%495` dead=0
 at 2026-11-29T18:36Z; top tails this status, bottom runs
 `plant_view --role openscprofile2shell`. Do not create a second. Wake
 units, routes and full-flag sync remain person-reserved.**
+
+**Independent witness replay (W405, 19:01–19:1xZ) — grade-neutral, replay owed
+discharged.** Detail: `.mishe-tauftauf/artifacts/witness-w405/detail.md`.
+Fresh lane from the witness's own `git archive 4297c240` of the lane and both
+reports: plain-tar SHA-256 `a992b5e15e1f6cdc7b3af3940c1481907aa35fb47eacf92b878baaee5a4fd816`,
+exact to the frontier receipt; unmodified `harness/run.sh` `a2896201...`,
+4/4 pins, `RUN_ALL_OK 26/0` rc 0. Own full-parser build needed a bounded
+`sh bootstrap` of the fixed tarball (no generated `configure` in the clean
+archive), after which unmodified `build-real.sh`/`run-real.sh` gave
+`REAL_BUILD_OK` and `REAL_RUN_ALL_OK 23/0`. Real ASan parser frames show
+`WRITE of size 33`/`WRITE of size 200` at `profile.c:990`; fixed parser
+rejects >32 with `PROCESS_RC=-1501`; recoverable read shows one byte past the
+56-byte `auth_info`; GDB watchpoint at `ai->key + 32` reads `Old value = 1`,
+`New value = 71 'G'`. Counterchecks with `Z`/`1` as the final literal byte
+read back `0x5a`/`0x31`, so the past-object byte is input-controlled within
+that alphabet; plain 64/200-byte inputs still crash and the real CLI exits
+with `No smart card readers found.` before profile parsing. Verdict
+ESTABLISHED AS LABELED at the admitted pinned-parser/harness scope:
+R1/R2/R3 YES, R4 LIMITED, R5 NO, `established=false` — no grade, cell, count,
+pin, version or flag change. Grade-neutral NITs: `PROVENANCE.md`'s 33-byte
+example string does not match the uppercase-only `harness/gen_cases.py`
+generator, and a clean fixed-pin build needs the tarball's own `bootstrap`.
