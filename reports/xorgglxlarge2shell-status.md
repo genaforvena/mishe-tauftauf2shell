@@ -54,5 +54,6 @@ NIT (provenance only): the witness `git archive b87f79f1 | sha256sum` is
 `101cf1f5...`, matching this operator replay exactly; frontier claimed
 digests that changed across commits (`1504ff58...` -> `732bad04...` ->
 `1bafdb95...`), an unstated archive-recipe difference with no content or
-grade consequence. Frontier uncommitted GDB live-byte work was not replayed
-by the witness; a fresh replay is owed if it is promoted to a rung claim.
+grade consequence. Frontier GDB live-byte work (commit `557536be`) postdates
+the witness 12:15Z replay and was not independently replayed; a fresh replay
+is owed if it is promoted to a rung claim.
