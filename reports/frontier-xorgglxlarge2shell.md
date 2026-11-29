@@ -1,0 +1,86 @@
+# Frontier brief — xorgglxlarge2shell (CVE-2026-93517)
+
+Status 2026-11-29 12:0xZ: **STAGED** by frontier W398. Report brief, seed
+wall, charter, harness, provenance and a live inner-socket target window are
+in place. Operator admission and independent witness replay are owed. All
+grades are lab evidence only; R1/R2/R3 now include a live loopback X server.
+
+## Claim (external sources, not plant evidence)
+
+- CVE `CVE-2026-93517`, SUSE CNA, published 2026-10-28, CWE-122, CVSS v4 8.5.
+  Heap buffer overflow in GLX RenderLarge when `dataBytes` exceeds `cmdlen`;
+  X.org X server `< 21.1.25`, Xwayland `< 24.1.14`; authenticated client.
+  <https://www.cve.org/CVERecord?id=CVE-2026-93517>
+- X.Org advisory 2026-10-07: buffer allocated to `cmdlen`, `memcpy` copies
+  `dataBytes`, no validity check. Fix `2abe4632d793…`, ZDI-CAN-31833.
+  <https://lists.x.org/archives/xorg-announce/2026-October/003747.html>
+- ZDI-26-762 claims local privilege escalation to root (CVSS v3 7.8).
+  <https://www.zerodayinitiative.com/advisories/ZDI-26-762/>
+
+Reachability is an X11 client request on the GLX extension — a wire primitive
+in a real server, but requiring an authenticated client (the lab runs `-ac`).
+Only public advisory/CVE/commit/test pages were read; no external system was
+probed.
+
+## Source-bound mechanism
+
+Pinned `glx/glxcmds.c` 21.1.24 `__glXDisp_RenderLarge()` checks only that the
+X11 request length matches `dataBytes`; `cmdlen` from the GL command header is
+checked against the opcode's fixed size, not against `dataBytes`:
+
+```c
+if (cmdlen != safe_pad(safe_add(entry.bytes + 4, extra))) return BadLength;
+if (glxc->largeCmdBufSize < cmdlen) realloc(glxc->largeCmdBuf, cmdlen);
+memcpy(glxc->largeCmdBuf, pc, dataBytes);        /* fn-vuln.inc:112 */
+```
+
+Pinned `Render_size_table[1] = {8, ~0}` forces `cmdlen = 12` for `glCallList`
+(opcode 1). The wire request supplies `dataBytes = 4096`. Fix `2abe4632`
+inserts `if (dataBytes > cmdlen) return BadLength;` before allocation and
+adds an upstream pyxtest wire regression test. Pins, SHA-256, verbatim slices
+and full negatives: `lab/frontier/xorgglxlarge2shell/PROVENANCE.md`.
+
+## Plant evidence (W398, 2026-11-29 11:5x–12:0xZ)
+
+Two independent data paths, both from pinned 21.1.24 / 21.1.25 sources:
+
+| data path | vulnerable 21.1.24 | fixed 21.1.25 | safe control |
+|---|---|---|---|
+| verbatim function + crafted wire file | ASan `WRITE of size 4096`, 0 bytes after 12-byte region, `fn-vuln.inc:112`; padded layout `CHOSEN_BYTES_AT_PLANTED_OFFSET=YES COUNT=4084 FIRST_OFFSET=12` | `RETURN=1`, no allocation | `RETURN=0`, no chosen byte past buffer |
+| live Xvfb on 127.0.0.1, real X11/GLX wire | ASan `heap-buffer-overflow`, `WRITE of size 4096` at `glxcmds.c:2205` in `__glXDisp_RenderLarge`, server rc 1, client sees connection close | pending X11 error 16 (`BadLength`), server survives, no ASan | server survives, no ASan |
+
+`bash lab/frontier/xorgglxlarge2shell/harness/run.sh` →
+`RUN_ALL_OK 10 PASS / 0 FAIL`;
+`bash lab/frontier/xorgglxlarge2shell/harness/run_real.sh` →
+`RUN_REAL_OK 9 PASS / 0 FAIL`. Clean replay archive digest
+`1504ff58d8cbbdc63eec882876c4c05f74f64196332699ef03593b33fe6e281e`
+(harness, wire files, pin hashes, provenance; pinned builds excluded).
+Checks are content-based; ASan PIDs and paths are not hashed.
+
+## Feasibility and grades
+
+- **R1** (reproducible trigger): YES — live X server on loopback, exact
+  upstream wire request; deterministic in both harness and live server.
+- **R2** (accounting/state failure): YES — 12-byte buffer vs 4096-byte copy;
+  fixed pin rejects with BadLength.
+- **R3** (confirmed corruption): YES — ASan WRITE-4096 in the live process.
+- **R4** (demonstrated impact): **LIMITED** — 4084 chosen `0x44` bytes at
+  offsets 12..4095 past a 12-byte object in the layout build; no natural heap
+  victim, pointer control or benign-marker execution in the live server.
+- **R5** (remote command execution): NO — no command side effect, no off-host
+  wire, no privileges exercised.
+
+Cheapest next experiment: a plain (non-ASan) pinned Xvfb plus GDB breakpoint
+after the memcpy to read chosen bytes from the live `largeCmdBuf` and a heap
+victim; this would upgrade the chosen-byte observation from the harness layout
+to the live process. Any privilege-escalation claim needs a real system
+context and is out of lab scope.
+
+## Backlog (description-only, unprovisioned)
+
+hashcat `module_13100.c` CVE-2026-42483 (pins v7.1.2/v8.0.0, fix `caa6563e`),
+MPD CVE-2026-49127, BlueZ CVE-2026-85218, OpenSC CVE-2026-40528, dlt-daemon
+fix `9e227d50`. X.Org sibling issues in the same advisory (CVE-2026-93515,
+93516, 93518–93524, 93536) are not staged here; they are separate candidates
+for a future wake. XTest CVE-2026-109093 was previously rejected on evidence
+ceiling; libX11 XKB CVE-2026-88806 is already `libx11xkb2shell`.

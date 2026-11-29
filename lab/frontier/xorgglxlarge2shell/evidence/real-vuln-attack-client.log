@@ -1,0 +1,6 @@
+SETUP resource_base=0x200000 mask=0x1fffff root_window=0x21f root_visual=0x21
+EXTENSION GLX present=1 major=149 first_event=94 first_error=156
+CONTEXT id=0x200001
+CURRENT context_tag=0x1
+SENT RenderLarge dataBytes=4096 cmdlen=12 opcode=1 wire_len=4112
+SERVER_ALIVE=NO (server closed connection)

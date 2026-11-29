@@ -1,0 +1,2 @@
+fn-vuln.inc 7304 bytes 216 lines sha256=4420cf2f821ccba8a54d34a9422b2db92a38013c4449b691a060a7e2a3338222 pin=21.1.24
+fn-fixed.inc 7367 bytes 219 lines sha256=0bdc9b6c490efa59a042fe9aad4de37ef5fa17b04b5443f824f3e25f9b53055b pin=21.1.25

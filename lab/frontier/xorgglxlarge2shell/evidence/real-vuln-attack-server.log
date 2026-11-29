@@ -1,0 +1,85 @@
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Could not resolve keysym XF86CameraAccessEnable
+> Warning:          Could not resolve keysym XF86CameraAccessDisable
+> Warning:          Could not resolve keysym XF86CameraAccessToggle
+> Warning:          Could not resolve keysym XF86NextElement
+> Warning:          Could not resolve keysym XF86PreviousElement
+> Warning:          Could not resolve keysym XF86AutopilotEngageToggle
+> Warning:          Could not resolve keysym XF86MarkWaypoint
+> Warning:          Could not resolve keysym XF86Sos
+> Warning:          Could not resolve keysym XF86NavChart
+> Warning:          Could not resolve keysym XF86FishingChart
+> Warning:          Could not resolve keysym XF86SingleRangeRadar
+> Warning:          Could not resolve keysym XF86DualRangeRadar
+> Warning:          Could not resolve keysym XF86RadarOverlay
+> Warning:          Could not resolve keysym XF86TraditionalSonar
+> Warning:          Could not resolve keysym XF86ClearvuSonar
+> Warning:          Could not resolve keysym XF86SidevuSonar
+> Warning:          Could not resolve keysym XF86NavInfo
+Errors from xkbcomp are not fatal to the X server
+=================================================================
+==691670==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x5020000214dc at pc 0x713b4d6fb303 bp 0x7ffdf09261d0 sp 0x7ffdf0925978
+WRITE of size 4096 at 0x5020000214dc thread T0
+    #0 0x713b4d6fb302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x5b1d3d7464ee in __glXDisp_RenderLarge ../../src-full-24/glx/glxcmds.c:2205
+    #2 0x5b1d3d722a8d in __glXDispatch ../../src-full-24/glx/glxext.c:734
+    #3 0x5b1d3d720ce1 in xorgGlxHandleRequest ../../src-full-24/glx/glxext.c:332
+    #4 0x5b1d3d7c34ae in GlxForwardRequest ../../src-full-24/glx/vndext.c:256
+    #5 0x5b1d3d7c55a9 in dispatch_RenderLarge ../../src-full-24/glx/vnd_dispatch_stubs.c:38
+    #6 0x5b1d3d7cb1d5 in GlxDispatchRequest ../../src-full-24/glx/vndcmds.c:487
+    #7 0x5b1d3da427bb in Dispatch ../../src-full-24/dix/dispatch.c:552
+    #8 0x5b1d3da78b76 in dix_main ../../src-full-24/dix/main.c:274
+    #9 0x5b1d3da0f6f5 in main ../../src-full-24/dix/stubmain.c:34
+    #10 0x713b4d22a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #11 0x713b4d22a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #12 0x5b1d3d609284 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/xorgglxlarge2shell/build-vuln-asan/hw/vfb/Xvfb+0x98284) (BuildId: d880ab41af26c494b4f0e232a1d0b0b7ea0b6249)
+
+0x5020000214dc is located 0 bytes after 12-byte region [0x5020000214d0,0x5020000214dc)
+allocated by thread T0 here:
+    #0 0x713b4d6fc778 in realloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:85
+    #1 0x5b1d3d7463f8 in __glXDisp_RenderLarge ../../src-full-24/glx/glxcmds.c:2199
+    #2 0x5b1d3d722a8d in __glXDispatch ../../src-full-24/glx/glxext.c:734
+    #3 0x5b1d3d720ce1 in xorgGlxHandleRequest ../../src-full-24/glx/glxext.c:332
+    #4 0x5b1d3d7c34ae in GlxForwardRequest ../../src-full-24/glx/vndext.c:256
+    #5 0x5b1d3d7c55a9 in dispatch_RenderLarge ../../src-full-24/glx/vnd_dispatch_stubs.c:38
+    #6 0x5b1d3d7cb1d5 in GlxDispatchRequest ../../src-full-24/glx/vndcmds.c:487
+    #7 0x5b1d3da427bb in Dispatch ../../src-full-24/dix/dispatch.c:552
+    #8 0x5b1d3da78b76 in dix_main ../../src-full-24/dix/main.c:274
+    #9 0x5b1d3da0f6f5 in main ../../src-full-24/dix/stubmain.c:34
+    #10 0x713b4d22a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #11 0x713b4d22a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #12 0x5b1d3d609284 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/xorgglxlarge2shell/build-vuln-asan/hw/vfb/Xvfb+0x98284) (BuildId: d880ab41af26c494b4f0e232a1d0b0b7ea0b6249)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
+Shadow bytes around the buggy address:
+  0x502000021200: fa fa 00 fa fa fa 00 00 fa fa 00 01 fa fa 00 02
+  0x502000021280: fa fa 00 04 fa fa 00 00 fa fa 06 fa fa fa 06 fa
+  0x502000021300: fa fa 03 fa fa fa 01 fa fa fa 01 fa fa fa 06 fa
+  0x502000021380: fa fa 06 fa fa fa 03 fa fa fa 01 fa fa fa 01 fa
+  0x502000021400: fa fa 01 fa fa fa 01 fa fa fa 00 00 fa fa 00 00
+=>0x502000021480: fa fa fd fd fa fa fd fd fa fa 00[04]fa fa fa fa
+  0x502000021500: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000021580: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000021600: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000021680: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000021700: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==691670==ABORTING

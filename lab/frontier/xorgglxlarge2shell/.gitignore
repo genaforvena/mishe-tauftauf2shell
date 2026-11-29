@@ -1,0 +1,14 @@
+build-vuln-asan/
+build-fixed-asan/
+src-full-24/
+src-full-25/
+src-21.1.24/
+src-21.1.25/
+install-vuln/
+install-fixed/
+pins/*.tar.gz
+pins/advisory-*.html
+harness/asan-*
+harness/layout-*
+configure-*.log
+make-*.log
