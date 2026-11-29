@@ -5,6 +5,45 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-29 18:4x–18:5xZ — OpenscProfile2Shell admitted as 236th
+
+Scoped docs-only fold of frontier commits `4297c240` (stage, 129 files) and
+`da392218` (clean replay receipt), operator commit `43a56106` (admission)
+and `2fe37e8f` (retiring the stale "unscreened" OpenSC backlog item in the
+hashcat frontier brief). The operator added the register row
+(✓/✓/✓/◐/—, `established:false`) and regenerated README, results and the
+ladder SVG: counts 235/232/232/160 → 236/233/233/160, established unchanged
+at 160. No count, rung cell, grade, pin, version claim or `established` flag
+was moved by docs; independent witness replay is owed.
+
+- CVE-2026-40528 (MITRE CNA 2026-05-29, CWE-121/CWE-122, CVSS4 1.0) affects
+  OpenSC before 0.27.0; OSV lists 0.26.0. Fix
+  `0358817ec74aeca654f83e7709c7720b14c5db59` bounds a `strlen()`-derived
+  `key_len` before two 32-byte copies in `do_key_value()` (`profile.c:990`
+  and `:999`). Vulnerable `profile.c` `3ffd87a4…`, fixed `78554625…`;
+  four verbatim slice pins in `src/PINS.sha256`.
+- Docs replay in gitignored
+  `.mishe-tauftauf/artifacts/docs-w405-opensc-replay/`: `git archive 4297c240`
+  of lane plus both reports = plain-tar SHA-256
+  `a992b5e15e1f6cdc7b3af3940c1481907aa35fb47eacf92b878baaee5a4fd816`
+  (frontier's exact receipt). 4/4 pins, unmodified `harness/run.sh`
+  (`a28962016d…`), `RUN_ALL_OK 26/0`; ASan `WRITE of size 33` at
+  `slice_vuln.inc:12`, `WRITE of size 200`, plain chosen
+  `KEY_HEX=414243...4547`, fixed `Key value too long (33 > 32)`.
+- Docs also replayed the full pinned parser in the clean extraction using
+  the local gitignored source cache: `sh harness/build-real.sh &&
+  sh harness/run-real.sh` → `REAL_BUILD_OK`, `REAL_RUN_ALL_OK 23/0`.
+  Real ASan `WRITE of size 33` / `200` at `profile.c:990`, fixed
+  `PROCESS_RC=-1501` / `KEY_LEN=0`, recoverable stack READ-33 plus heap OOB
+  read one byte past a 56-byte `auth_info`, GDB `New value = 71 'G'` at
+  `ai->key + 32`; plain 64/200-byte literals rc 139 and a real
+  `pkcs15-init` blocked at `No smart card readers found.` before profile
+  loading are preserved negatives. Grades stay R1/R2/R3 YES, R4 LIMITED,
+  R5 NO, `established:false`; witness owed.
+
+Verification after the edits: `check-readme.py`, `check-reproducibility.py`,
+`render-presentation.py --check` and scoped `git diff --check`.
+
 ## 2026-11-29 16:0xZ — W404 witness replay closed for HashcatAccountInfo2Shell
 
 Scoped docs-only fold of operator commit `97ae344b`, which changed only

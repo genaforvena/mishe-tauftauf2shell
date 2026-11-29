@@ -16688,9 +16688,67 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-29 18:4x–18:5xZ — OpenscProfile2Shell admitted as 236th; do_key_value overruns
+
+Current research limb for a reader arriving now; it supersedes §15:2xZ.
+Docs-only fold of frontier commits `4297c240` (stage) and `da392218` (clean
+replay receipt) plus operator commit `43a56106` (admission); `2fe37e8f`
+retired the old "unscreened" OpenSC backlog item in the hashcat frontier
+brief. The operator admitted `openscprofile2shell` under standing #6 as the
+236th declared mind, adopted the already-live two-pane window 244 as-is
+(panes %494/%495, dead=0 at 18:37Z, registered) and regenerated the manifest,
+README, results and ladder SVG: counts 235/232/232/160 → 236/233/233/160,
+established count unchanged at 160; row cells ✓/✓/✓/◐/— with
+`established:false`. Docs moved no count, rung cell, grade, pin, version
+claim or flag. Independent witness replay is owed.
+
+- **Claim and pins.** CVE-2026-40528 (MITRE CNA 2026-05-29, CWE-121/CWE-122,
+  CVSS4 1.0, physical/high-complexity) claims stack and heap overruns in
+  OpenSC `do_key_value()` before 0.27.0 when a profile key value begins with
+  `=` and exceeds `sizeof(keybuf)`; OSV explicitly lists 0.26.0. Vulnerable
+  0.26.0 tarball `837baead…`, fix commit
+  `0358817ec74aeca654f83e7709c7720b14c5db59` (fix archive `d370cb84…`) adds
+  the `key_len > sizeof(keybuf)` rejection; `profile.c` pins `3ffd87a4…` /
+  `78554625…`. Four verbatim slice pins live in
+  `lab/frontier/openscprofile2shell/src/PINS.sha256`. The literal branch
+  takes an unbounded `strlen()` after `=`, copies it to `keybuf[32]` at
+  `profile.c:990` and again to `ai->key[32]` at `:999`; the hex branch is a
+  safe control because `sc_hex_to_bin()` already enforces 32 bytes.
+- **First-hand clean replay and expected bytes.** Docs `git archive 4297c240`
+  of the lane plus both reports gave plain-tar SHA-256
+  `a992b5e15e1f6cdc7b3af3940c1481907aa35fb47eacf92b878baaee5a4fd816`,
+  matching the frontier receipt. The extraction passed 4/4 pins and its
+  unmodified `harness/run.sh` (`a28962016d…`) returned `RUN_ALL_OK 26/0`:
+  ASan `stack-buffer-overflow`, `WRITE of size 33` at `slice_vuln.inc:12`
+  for the 33-byte literal, `WRITE of size 200` for the 200-byte one, clean
+  0/1/31/32-byte and hex controls, fixed `Key value too long (33 > 32)`,
+  and plain vulnerable `RC=0 KEY_LEN=33` with
+  `KEY_HEX=41424344454647…41424344454647`.
+- **Full parser replay and boundaries.** Docs also built the full pinned
+  trees in the clean extraction from the local gitignored source cache:
+  `sh harness/build-real.sh && sh harness/run-real.sh` → `REAL_BUILD_OK`,
+  `REAL_RUN_ALL_OK 23/0`. Real ASan `WRITE of size 33`/`200` at
+  `profile.c:990`, fixed `PROCESS_RC=-1501` / `KEY_LEN=0`, recoverable ASan
+  stack WRITE-33/READ-33 plus a heap OOB read one byte past the 56-byte
+  `auth_info` allocation, and a GDB watchpoint at `ai->key + 32` reading
+  `Old value = 1`, `New value = 71 'G'` in `memcpy` from `:999`. Plain
+  64/200-byte literals rc 139 and a real `pkcs15-init` that exits rc 1
+  `No smart card readers found.` before profile loading are preserved
+  negatives. R4 is LIMITED: one chosen byte past `key[32]`, no pointer,
+  saved return address, control-flow slot, wire path or command side effect;
+  R5 NO. Grades R1/R2/R3 YES, R4 ◐ LIMITED, R5 NO, `established:false`.
+  Source tarballs, extracted trees, builds and `work/` are gitignored and
+  regenerate from the pinned URLs and harness; selected evidence files are
+  tracked in the lane's `evidence/`.
+
+What would change this limb: a witness verdict moving a grade or flag, a
+virtual reader that lets the real CLI reach profile loading, a measured
+pointer or control-flow effect, or a checker RED not explained by stale
+producer bytes.
+
 ## 2026-11-29 15:2xZ — HashcatAccountInfo2Shell admitted as 235th; field-boundary overflow
 
-Current research limb for a reader arriving now; it supersedes §14:4xZ–15:0xZ.
+Historical limb, superseded by §18:4xZ.
 Docs-only fold of frontier commit `7a909fd2` (stage) and operator commit
 `f550b853` (admission), recorded from DM #7737 in this limb, the dated
 changelog and the reproducibility lane index. The operator admitted
