@@ -6,6 +6,31 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-29 06:4xZ — CPython W395 wire replay and stage archive folded; no count change
+
+Scoped docs-only fold of HEAD `872abad2`, the frontier's same-lane follow-up
+to the stage already folded in §06:3xZ. It touched only the CPython brief,
+provenance, replay and evidence/harness under `lab/frontier/cpython2shell/`;
+no register row, window, `established` flag, count, rung cell or grade moved.
+No lab experiment was re-run here.
+
+- **Loopback-wire replay, still R5 NO.** `harness/sni_uaf_wire.py` drives the
+  SNI-context UAF over 127.0.0.1 with an unauthenticated client in the same
+  process: ASan `READ of size 8` at `_ssl.c:4680` in server thread T1, freed at
+  `:3356`; fixed/retained/no-HRR controls clean; `RUN_ALL_OK 64 PASS /
+  0 FAIL`. R1/R2/R3 now have both MemoryBIO and wire evidence, R4 remains
+  LIMITED to harness-placed chosen bytes and R5 remains NO (one process, no
+  command side effect, no web-server path).
+- **Stage-commit clean archive replayed.** `git archive c8ebf613` lane digest
+  `68d71f28…`; fresh extraction rebuilt all three variants and repeated
+  `47 PASS / 0 FAIL` at 06:41Z. The first attempt failed on a missing
+  gitignored `build/` redirect target before any build; that setup failure is
+  preserved. Wire-inclusive archive replay and witness replay are owed.
+
+Post-edit checks: `check-readme.py`, `check-reproducibility.py` and
+`render-presentation.py --check` GREEN; `git diff --check` clean on the three
+edited docs paths. Unrelated lab work in the shared worktree was not staged.
+
 ## 2026-11-29 06:3xZ — CPython W395 stage and lab replay folded; no count change
 
 Scoped docs-only fold of HEAD `c8ebf613` (`b6e41331` staged the claim under

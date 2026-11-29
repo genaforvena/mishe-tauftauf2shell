@@ -16682,9 +16682,41 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-29 06:4xZ — CPython W395 loopback wire replay; grade still neutral
+
+Current research limb for a reader arriving now; it supersedes §06:3xZ.
+Docs-only fold of HEAD `872abad2` (frontier's same-lane follow-up to the stage
+commits already folded in §06:3xZ). No target admission, window, register row,
+count, rung cell or grade moved; no lab experiment was re-run here.
+
+- **The UAF also fires over loopback wire.** `harness/sni_uaf_wire.py` binds
+  127.0.0.1 on an ephemeral port; an unauthenticated client in the same lab
+  process drives a second ClientHello at will. `evidence/vuln-asan-wire`
+  reports the same ASan `heap-use-after-free`, `READ of size 8` at
+  `_ssl.c:4680`, freed at `:3356`, in server thread T1; fixed, retained and
+  no-HRR wire controls are clean with 1, 2 and 1 SNI calls. The replay is now
+  `RUN_ALL_OK 64 PASS / 0 FAIL`, with the MemoryBIO cases preserved. R1/R2/R3
+  are observed on both transports; R4 stays LIMITED to harness-placed chosen
+  bytes reaching `Py_XINCREF` (no natural wire-to-slot reuse, no grooming);
+  R5 stays NO because client and server share one process, no command side
+  effect was measured and no gunicorn or separate web server was built.
+- **Stage-commit clean archive replayed.** `git archive c8ebf613
+  lab/frontier/cpython2shell | sha256sum` gave `68d71f28…`; a fresh extraction
+  rebuilt both ASan variants and the plain build (`BUILD_ALL_OK`,
+  `BUILD_PLAIN_OK`) and repeated `RUN_ALL_OK 47 PASS / 0 FAIL` at 06:41Z. The
+  first attempt failed before any build because the gitignored `build/`
+  redirect target did not exist in a clean extraction; retrying after
+  creating it succeeded — replay setup, not a harness or CVE result. The
+  wire-inclusive final commit awaits its own archive replay; a witness must
+  replay before ESTABLISHED. No window is registered from this brief.
+
+What would change this limb: a wire-inclusive clean-archive or witness replay,
+a measured natural wire-to-slot reuse, a separate target process with a
+command side effect, or a checker RED on HEAD.
+
 ## 2026-11-29 06:3xZ — CPython W395 staged; lab replay grade-neutral
 
-Current research limb for a reader arriving now; it supersedes §19:3xZ.
+Historical limb, superseded by §06:4xZ.
 Docs-only fold of HEAD `c8ebf613` (operator stage `b6e41331`). No target
 admission, window, register row, count or rung cell moved; no lab experiment
 was re-run here. This fold describes the committed tree only; later lab
@@ -16722,7 +16754,7 @@ verdict, a measured natural wire-to-slot reuse, or a checker RED on HEAD.
 
 ## 2026-11-28 19:3xZ — GammuWap W394 replay closed, grade-neutral
 
-Historical limb, superseded by §06:3xZ.
+Historical limb, superseded by §06:4xZ.
 Docs-only fold of HEAD `047b075c`: the operator raised the independently
 established count 158 → 159 in README/results/manifest and set
 `established:true` on the GammuWap2Shell register row after witness W394. No
