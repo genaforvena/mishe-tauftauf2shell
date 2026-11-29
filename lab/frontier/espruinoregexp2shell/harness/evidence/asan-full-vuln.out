@@ -1,0 +1,89 @@
+
+ ____                 _ 
+|  __|___ ___ ___ _ _|_|___ ___ 
+|  __|_ -| . |  _| | | |   | . |
+|____|___|  _|_| |___|_|_|_|___|
+         |_| espruino.com
+ 2v29 (c) 2025 G.Williams
+
+Espruino is Open Source. Our work is supported
+only by sales of official boards and donations:
+http://espruino.com/Donate
+
+=================================================================
+==1752498==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ce39ca01538 at pc 0x6453d6603654 bp 0x7ffe0522a000 sp 0x7ffe05229ff0
+WRITE of size 8 at 0x7ce39ca01538 thread T0
+    #0 0x6453d6603653 in matchhere src/jswrap_regexp.c:217
+    #1 0x6453d66037ad in matchhere src/jswrap_regexp.c:220
+    #2 0x6453d66037ad in matchhere src/jswrap_regexp.c:220
+    #3 0x6453d66037ad in matchhere src/jswrap_regexp.c:220
+    #4 0x6453d66037ad in matchhere src/jswrap_regexp.c:220
+    #5 0x6453d66037ad in matchhere src/jswrap_regexp.c:220
+    #6 0x6453d66037ad in matchhere src/jswrap_regexp.c:220
+    #7 0x6453d66037ad in matchhere src/jswrap_regexp.c:220
+    #8 0x6453d66037ad in matchhere src/jswrap_regexp.c:220
+    #9 0x6453d66037ad in matchhere src/jswrap_regexp.c:220
+    #10 0x6453d6601b12 in match src/jswrap_regexp.c:98
+    #11 0x6453d6604a90 in jswrap_regexp_exec src/jswrap_regexp.c:422
+    #12 0x6453d660632c in jswrap_string_match src/jswrap_string.c:295
+    #13 0x6453d658e09d in jsnCallFunction src/jsnative.c:230
+    #14 0x6453d6590071 in jspeFunctionCall src/jsparse.c:622
+    #15 0x6453d6591cc9 in jspeFactorFunctionCall src/jsparse.c:1284
+    #16 0x6453d659416f in jspePostfixExpression src/jsparse.c:1916
+    #17 0x6453d659430d in jspeUnaryExpression src/jsparse.c:1943
+    #18 0x6453d6594c9e in jspeBinaryExpression src/jsparse.c:2106
+    #19 0x6453d6594e8b in jspeConditionalExpression src/jsparse.c:2142
+    #20 0x6453d65951fe in jspeAssignmentExpression src/jsparse.c:2202
+    #21 0x6453d6595220 in jspeExpression src/jsparse.c:2208
+    #22 0x6453d6597bda in jspeStatement src/jsparse.c:3000
+    #23 0x6453d65954f4 in jspeBlockOrStatement src/jsparse.c:2297
+    #24 0x6453d659552a in jspParse src/jsparse.c:2308
+    #25 0x6453d659874c in jspEvaluateVar src/jsparse.c:3249
+    #26 0x6453d65988d8 in jspEvaluate src/jsparse.c:3280
+    #27 0x6453d65f1544 in main targets/linux/main.c:524
+    #28 0x7ce39e82a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #29 0x7ce39e82a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #30 0x6453d6573da4 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/espruinoregexp2shell/src/vuln/bin/espruino+0xbda4) (BuildId: b869d7122de4aeedf1319892ef76194d4a59ecd9)
+
+Address 0x7ce39ca01538 is located in stack of thread T0 at offset 312 in frame
+    #0 0x6453d6602d26 in matchhere src/jswrap_regexp.c:197
+
+  This frame has 3 object(s):
+    [32, 36) 'charLength' (line 228)
+    [48, 112) 'txtIt2' (line 237)
+    [144, 312) 'info' (line 197) <== Memory access at offset 312 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow src/jswrap_regexp.c:217 in matchhere
+Shadow bytes around the buggy address:
+  0x7ce39ca01280: f2 f2 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7ce39ca01300: 00 00 00 00 00 00 00 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0x7ce39ca01380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7ce39ca01400: f1 f1 f1 f1 04 f2 00 00 00 00 00 00 00 00 f2 f2
+  0x7ce39ca01480: f2 f2 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x7ce39ca01500: 00 00 00 00 00 00 00[f3]f3 f3 f3 f3 f3 f3 f3 f3
+  0x7ce39ca01580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7ce39ca01600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7ce39ca01680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7ce39ca01700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7ce39ca01780: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1752498==ABORTING

@@ -1,0 +1,60 @@
+=================================================================
+==1906597==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x705477201518 at pc 0x6092abe5fe8c bp 0x7ffd837a30d0 sp 0x7ffd837a30c0
+WRITE of size 8 at 0x705477201518 thread T0
+    #0 0x6092abe5fe8b in matchhere /home/mesh-home/mishe-tauftauf2shell/lab/frontier/espruinoregexp2shell/harness/jswrap_regexp-2v29.c:217
+    #1 0x6092abe5ffe0 in matchhere /home/mesh-home/mishe-tauftauf2shell/lab/frontier/espruinoregexp2shell/harness/jswrap_regexp-2v29.c:220
+    #2 0x6092abe5ffe0 in matchhere /home/mesh-home/mishe-tauftauf2shell/lab/frontier/espruinoregexp2shell/harness/jswrap_regexp-2v29.c:220
+    #3 0x6092abe5ffe0 in matchhere /home/mesh-home/mishe-tauftauf2shell/lab/frontier/espruinoregexp2shell/harness/jswrap_regexp-2v29.c:220
+    #4 0x6092abe5ffe0 in matchhere /home/mesh-home/mishe-tauftauf2shell/lab/frontier/espruinoregexp2shell/harness/jswrap_regexp-2v29.c:220
+    #5 0x6092abe5ffe0 in matchhere /home/mesh-home/mishe-tauftauf2shell/lab/frontier/espruinoregexp2shell/harness/jswrap_regexp-2v29.c:220
+    #6 0x6092abe5ffe0 in matchhere /home/mesh-home/mishe-tauftauf2shell/lab/frontier/espruinoregexp2shell/harness/jswrap_regexp-2v29.c:220
+    #7 0x6092abe5ffe0 in matchhere /home/mesh-home/mishe-tauftauf2shell/lab/frontier/espruinoregexp2shell/harness/jswrap_regexp-2v29.c:220
+    #8 0x6092abe5ffe0 in matchhere /home/mesh-home/mishe-tauftauf2shell/lab/frontier/espruinoregexp2shell/harness/jswrap_regexp-2v29.c:220
+    #9 0x6092abe5ffe0 in matchhere /home/mesh-home/mishe-tauftauf2shell/lab/frontier/espruinoregexp2shell/harness/jswrap_regexp-2v29.c:220
+    #10 0x6092abe60fce in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/espruinoregexp2shell/harness/driver.c:36
+    #11 0x70547902a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #12 0x70547902a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #13 0x6092abe5f2a4 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/espruinoregexp2shell/harness/driver-asan+0x12a4) (BuildId: a7025f7e03a70a2b5bb5beea89f83eb929ad501f)
+
+Address 0x705477201518 is located in stack of thread T0 at offset 280 in frame
+    #0 0x6092abe5f568 in matchhere /home/mesh-home/mishe-tauftauf2shell/lab/frontier/espruinoregexp2shell/harness/jswrap_regexp-2v29.c:197
+
+  This frame has 3 object(s):
+    [32, 36) 'charLength' (line 228)
+    [48, 72) 'txtIt2' (line 237)
+    [112, 280) 'info' (line 197) <== Memory access at offset 280 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow /home/mesh-home/mishe-tauftauf2shell/lab/frontier/espruinoregexp2shell/harness/jswrap_regexp-2v29.c:217 in matchhere
+Shadow bytes around the buggy address:
+  0x705477201280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x705477201300: 00 00 00 f3 f3 f3 f3 f3 f3 f3 f3 f3 00 00 00 00
+  0x705477201380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x705477201400: f1 f1 f1 f1 04 f2 00 00 00 f2 f2 f2 f2 f2 00 00
+  0x705477201480: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x705477201500: 00 00 00[f3]f3 f3 f3 f3 f3 f3 f3 f3 00 00 00 00
+  0x705477201580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x705477201600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x705477201680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x705477201700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x705477201780: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1906597==ABORTING

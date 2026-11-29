@@ -1,0 +1,31 @@
+warning: File "/home/mesh-home/mishe-tauftauf2shell/lab/frontier/espruinoregexp2shell/src/vuln/.gdbinit" auto-loading has been declined by your `auto-load safe-path' set to "$debugdir:$datadir/auto-load".
+To enable execution of this file add
+	add-auto-load-safe-path /home/mesh-home/mishe-tauftauf2shell/lab/frontier/espruinoregexp2shell/src/vuln/.gdbinit
+line to your configuration file "/home/mesh-home/.config/gdb/gdbinit".
+To completely disable this security protection add
+	set auto-load safe-path /
+line to your configuration file "/home/mesh-home/.config/gdb/gdbinit".
+For more information about this security protection see the
+"Auto-loading safe path" section in the GDB manual.  E.g., run from the shell:
+	info "(gdb)Auto-loading safe path"
+Breakpoint 1 at 0x98868: file src/jswrap_regexp.c, line 218.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+[New Thread 0x7ffff77ff6c0 (LWP 1788832)]
+
+ ____                 _ 
+|  __|___ ___ ___ _ _|_|___ ___ 
+|  __|_ -| . |  _| | | |   | . |
+|____|___|  _|_| |___|_|_|_|___|
+         |_| espruino.com
+ 2v29 (c) 2025 G.Williams
+
+Espruino is Open Source. Our work is supported
+only by sales of official boards and donations:
+http://espruino.com/Donate
+
+
+Thread 1 "espruino" hit Breakpoint 1, matchhere (regexp=0x7fffffffd829 "(x))))))))))", txtIt=0x7fffffffd710, info=...) at src/jswrap_regexp.c:218
+218	    if (info.groups<MAX_GROUPS) info.groups++;
+GDB_CHOSEN start9=65 end9=65 idx=65 groups=9
+$1 = {{65, 65, 65, 65, 65, 65, 65, 65, 65}, {65, 65, 65, 65, 65, 65, 65, 65, 65}, {65, 140737488344848, 140737488345128, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 12425296104103660032, 0}, {65, 140737488342192, 93824992856455, 93824993535680, 65, 38671482880, 65, 65, 65}, {65, 65, 65, 65, 65, 65, 65, 65, 65}, {65, 65, 65, 65, 65, 65, 93824992856195, 140737488344848, 140737488345127}, {163840, 5, 1773568, 2097152, 2093282, 2093282, 4096, 1773568, 1}, {2097152, 2121728, 2119368, 2174352, 12425296104103660032, 2093056, 16137898664834347, 140737488342528, 93824992856455}, {93824993535680, 65, 34376515584, 65, 65, 65, 65, 65, 65}}

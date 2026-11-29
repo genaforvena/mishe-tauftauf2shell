@@ -1,0 +1,24 @@
+PASS pin-vuln-src
+PASS pin-fixed-src
+PASS pin-vendor-patch
+PASS pin-driver
+PASS pin-scaffold
+PASS pin-poc
+PASS pin-safe
+PASS pin-chosen
+PASS pin-slice-struct
+PASS pin-slice-vuln
+PASS pin-slice-fixed
+PASS vendor-write-then-increment
+PASS vendor-fixed-guard
+PASS recorded-versions
+PASS asan-gcc-write8
+PASS asan-clang-write8
+PASS safe-nine-groups
+PASS vendor-fixed-clean
+PASS clang-vendor-fixed-clean
+PASS plain-attack-ran
+PASS gdb-chosen-65
+PASS gdb-chosen-81
+PASS recorded-observations
+RUN_ALL_OK 23 PASS / 0 FAIL

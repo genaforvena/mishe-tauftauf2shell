@@ -1,0 +1,12 @@
+CVE-2026-138304 Espruino 2v29 pinned-slice observed evidence
+==1906597==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x705477201518 at pc 0x6092abe5fe8c bp 0x7ffd837a30d0 sp 0x7ffd837a30c0
+WRITE of size 8 at 0x705477201518 thread T0
+    #0 0x6092abe5fe8b in matchhere /home/mesh-home/mishe-tauftauf2shell/lab/frontier/espruinoregexp2shell/harness/jswrap_regexp-2v29.c:217
+SUMMARY: AddressSanitizer: stack-buffer-overflow /home/mesh-home/mishe-tauftauf2shell/lab/frontier/espruinoregexp2shell/harness/jswrap_regexp-2v29.c:217 in matchhere
+==1906621==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7d24022012c8 at pc 0x6135650aa4d4 bp 0x7ffca2cd1890 sp 0x7ffca2cd1888
+WRITE of size 8 at 0x7d24022012c8 thread T0
+    #0 0x6135650aa4d3 in matchhere /home/mesh-home/mishe-tauftauf2shell/lab/frontier/espruinoregexp2shell/harness/jswrap_regexp-2v29.c:217:32
+SUMMARY: AddressSanitizer: stack-buffer-overflow /home/mesh-home/mishe-tauftauf2shell/lab/frontier/espruinoregexp2shell/harness/jswrap_regexp-2v29.c:217:32 in matchhere
+GDB_CHOSEN idx=65 start9=65 end9=65
+GDB_CHOSEN idx=81 start9=81 end9=81
+SAFE/FIXED: see evidence/asan-gcc-safe.out, fixed-asan-attack.out

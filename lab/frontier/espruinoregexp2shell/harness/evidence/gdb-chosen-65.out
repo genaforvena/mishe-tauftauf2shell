@@ -1,0 +1,7 @@
+Breakpoint 1 at 0x1784: file /home/mesh-home/mishe-tauftauf2shell/lab/frontier/espruinoregexp2shell/harness/jswrap_regexp-2v29.c, line 218.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, matchhere (regexp=0x7fffffffe0e9 "(", txtIt=0x7fffffffe010, info=...) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/espruinoregexp2shell/harness/jswrap_regexp-2v29.c:218
+218	    if (info.groups<MAX_GROUPS) info.groups++;
+GDB_CHOSEN idx=65 start9=65 end9=65

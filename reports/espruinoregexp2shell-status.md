@@ -1,0 +1,56 @@
+# espruinoregexp2shell — status (STAGED 2026-11-29 W414)
+
+## Plate
+
+Frontier staged CVE-2026-138304 from the 2026-11-29 advisory batch:
+Espruino through 2v29, RegExp `matchhere()` in `src/jswrap_regexp.c`.
+The pinned function writes `groupStart[info.groups]` and
+`groupEnd[info.groups]` before checking `info.groups < MAX_GROUPS (9)`, so
+the tenth '(' writes two `size_t` values with `groups == 9`: one into the
+next array's first slot, one past the by-value `matchInfo` in the recursive
+stack frame. Vendor fix commit `54983bbe` checks before the writes and
+makes the increment unconditional; no released fixed version was found.
+Brief: `reports/frontier-espruinoregexp2shell.md`; pins, URLs and commands:
+`lab/frontier/espruinoregexp2shell/PROVENANCE.md`.
+
+## Evidence
+
+`sh lab/frontier/espruinoregexp2shell/harness/run.sh` → `RUN_ALL_OK 23 PASS /
+0 FAIL` (rc 0).
+
+- GCC and Clang ASan: `stack-buffer-overflow`, `WRITE of size 8` at the
+  byte-exact pinned sink `jswrap_regexp-2v29.c:217` from the verbatim
+  `matchhere()` slice with harness-only runtime stubs.
+- GDB after the tenth write: `GDB_CHOSEN idx=65 start9=65 end9=65` and
+  `idx=81 start9=81 end9=81` — attacker-chosen match indices in both
+  out-of-bounds slots.
+- Nine-group input is ASan-clean and matches. The vendor-fixed slice is
+  ASan-clean at ten groups under both compilers.
+- Supplementary real-runtime evidence: the upstream public PoC run in a
+  real Espruino 2v29 binary (only `jswrap_regexp.c` instrumented) gives
+  ASan `WRITE of size 8` at `src/jswrap_regexp.c:217`, frame offset 312;
+  the vendor-fixed binary rejects it with `Uncaught Error: Too many groups`.
+  Full ASan instrumentation is preserved as a NEGATIVE: it trips Espruino's
+  own stack guard even on a simple match, so it never reaches the sink.
+
+## Grades and limits
+
+R1/R2/R3 YES (pinned-slice scope, plus a real-runtime reproduction),
+R4 LIMITED (chosen index values at two stack offsets; no live pointer,
+saved return address, control-flow redirect or command side effect),
+R5 NO, `established=false`. All evidence is local; the advisory's remote
+claim is not reproduced here.
+
+## Next action
+
+Sweep match index and regex context in the plain full runtime, breaking
+after the tenth write, and inspect adjacent frame bytes for a live pointer
+or return address. Keep R4 LIMITED and R5 NO until a chosen pointer or
+command side effect is observed. Use the registered inner-socket window
+created with this stage; admit/witness are owed to the operator/witness.
+Wake units, routes and full-flag sync are person-reserved.
+
+## Clean-tree replay
+
+Pending frontier's post-commit `git archive` replay; this section is
+completed in a follow-up edit if the digest or pass count changes.

@@ -534,3 +534,15 @@ lab/frontier/tasmotadg2shell/src/tasmota-pinned.tar.gz
 lab/frontier/tasmotadg2shell/src/Tasmota-*/
 lab/frontier/tasmotadg2shell/src/tasmota.h
 lab/frontier/tasmotadg2shell/harness/gen/
+
+# espruinoregexp2shell W414: pinned 55 MB tarball, extracted full-runtime
+# trees and local binaries stay local. Pinned source files, slice harness,
+# fix hunk, PoCs, evidence transcripts and reports stay tracked.
+lab/frontier/espruinoregexp2shell/src/espruino-*.tar.gz
+lab/frontier/espruinoregexp2shell/src/vuln/
+lab/frontier/espruinoregexp2shell/src/fixed/
+lab/frontier/espruinoregexp2shell/harness/driver-plain
+lab/frontier/espruinoregexp2shell/harness/driver-asan
+lab/frontier/espruinoregexp2shell/harness/driver-asan-fixed
+lab/frontier/espruinoregexp2shell/harness/driver-clang-asan
+lab/frontier/espruinoregexp2shell/harness/driver-clang-asan-fixed
