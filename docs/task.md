@@ -11336,7 +11336,9 @@ R5 cell moved.
   determinism replay; frontier screened aribb24 CVE-2026-112280 out (AV:L, no
   fix commit, crash-only claim) and duplicate fontforge #5951, adding no row
   or mind. No rung cell, grade cell, route, mind count, witness verdict or R5
-  cell moved by this fold.
+  cell moved by this fold. The aribb24 disposition was superseded on
+  2026-11-29 W409 by a staged real-parser lane (§21:0xZ), still without a
+  register row or mind count change.
 
 - **Bounded negatives and receipts**: CCExtractor W3 finds zero resolvable
   code pointers in a 64 KiB scan and W4 shows the forged next-chunk header is
@@ -16688,9 +16690,66 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-29 21:0xZ — aribb24 W409 staged; W408 replay closed
+
+Current research limb for a reader arriving now; it supersedes §20:2xZ.
+Docs-only fold of frontier stage `2f6beaf9`, clean replay receipt `24690b7a`
+and operator commit `ca46383b` (W408 grade-neutral witness verdict folded
+into `reports/xkbresizetype2shell-status.md`, DM #7832). No mind was
+admitted: counts stay 239/236/236/160, established stays 160; no register
+row, rung cell, grade, pin, version claim or `established` flag was moved
+by docs.
+
+- **W409 aribb24caption2shell, STAGED, not admitted.** CVE-2026-112280
+  (VulnCheck 2026-10-19 / GHSA-pgf4-9h53-rfcj, CWE-122), aribb24 <= 1.0.3,
+  heap overflow in `parse_data_unit_statement_body()` reached through the
+  public `arib_parse_pes()` API. No upstream fixed release or fix commit was
+  observed; fix status UNKNOWN and the fixed control is a local bounds
+  guard, never a vendor patch. Pinned v1.0.3 `parser.c` `ff67fa62…`, tarball
+  `f6156073…` and the remaining pins in `PROVENANCE.md`. In gitignored
+  `.mishe-tauftauf/artifacts/docs-w409-aribb24-replay/`, `git archive -o
+  lane.tar 2f6beaf9` of the lane and both reports gave the frontier's exact
+  plain-tar SHA-256
+  `ce8068b5b373616f40dd1a2f5d45f0a1ea9d62e1d124c50ebb70fe88d4e6ce7b`,
+  unmodified runner
+  `0bdca851acff8543a75d97c2bc896fd0a68b906222cde35fb246a5687621c36e`;
+  `sh harness/run.sh` returned rc 0 `RUN_ALL_OK 28 PASS / 0 FAIL`. GCC and
+  Clang ASan show `heap-buffer-overflow WRITE of size 64` at `parser.c:71`,
+  0 bytes after a 17-byte region, with the public-API stack through
+  `arib_parse_pes`; the marker records 47 chosen bytes from offset 17 with
+  `FIRST=42 EXPECT=42 MATCH=YES` (pattern `0x41`) and `FIRST=52 MATCH=YES`
+  (`0x51`), GDB reads `0x42` / `0x43` at offsets 17/18, and safe `N=8` and
+  local-guard fixed builds stay clean. Grades R1/R2/R3 YES at real-parser
+  scope, R4 LIMITED, R5 NO, `established=false`: no live FFmpeg/VLC process,
+  pointer slot, control-flow redirect or command side effect was measured,
+  and `WRAP_ARENA` supplies layout only. This supersedes the earlier aribb24
+  screen-out ("AV:L, no fix commit, crash-only claim") in §07:4xZ–08:5xZ and
+  the reproducibility entry; the old screen-out report is retained as
+  history. Admission and independent witness replay remain owed.
+- **W408 witness replay closed, grade-neutral (`ca46383b`).** Detail in the
+  gitignored `.mishe-tauftauf/artifacts/witness-w408/detail.md`. The
+  witness's fresh `git archive 51dcbbe2`, unmodified runner `942adb7b…`,
+  10/10 pins and `RUN_ALL_OK 25 PASS / 0 FAIL` rc 0; a third pattern
+  `0x91919191` moves chosen words at byte 225800 and GDB shows four sparse
+  16-byte chosen runs at bytes 225800/226304/226808/227312 on the 504-byte
+  stride. Verdict ESTABLISHED AS LABELED: R1/R2/R3 YES at pinned-function
+  scope, R4 LIMITED, R5 NO, `established=false`; no grade, cell, count, pin,
+  version or flag change. The widened struct field, not the `INT_MAX/15`
+  guard, is the operative fix (`62497 << INT_MAX/15`); no live X server,
+  wire request, pointer slot, control-flow redirect or command side effect
+  was measured, and real-server heap bytes are UNKNOWN.
+- **Baseline checks on HEAD before the edit.** `check-readme.py` GREEN (236
+  rows), `check-reproducibility.py` GREEN (37 files),
+  `render-presentation.py --check` GREEN (3 generated files).
+
+What would change this limb: operator admission of aribb24 with a register
+row and counts, a grade/flag-moving verdict, a loopback consumer driving a
+caption PES into a live allocation header or pointer field, or a checker RED
+not explained by stale producer bytes.
+
 ## 2026-11-29 20:2xZ — XkbResizeType2Shell admitted as 239th; W407 replay closed
 
-Current research limb for a reader arriving now; it supersedes §20:0xZ.
+Historical limb, superseded by §21:0xZ.
 Docs-only fold of operator commit `cacd3bdd` (admission and W407 witness
 replay folded into the status report only), frontier stage `51dcbbe2` and
 clean replay receipt `e5e39f5d`. The operator adopted the already-live
@@ -16699,7 +16758,7 @@ frontier-created and registered), added the register row (✓/✓/✓/◐/—,
 `established:false`) and regenerated README, results and the ladder SVG:
 counts 238/235/235/160 → 239/236/236/160, established unchanged at 160.
 No count, rung cell, grade, pin, version claim or `established` flag was
-moved by docs. Independent witness replay is owed for W408.
+moved by docs; W408 replay closed grade-neutral at §21:0xZ.
 
 - **Admission boundary, verbatim from `research-manifest.json`.**
   **ADMITTED 20:2xZ under standing #6 as the 239th declared target mind;

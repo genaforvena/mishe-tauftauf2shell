@@ -5,6 +5,54 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-29 21:0xZ — aribb24 W409 staged; W408 replay closed
+
+Scoped docs-only fold of frontier stage `2f6beaf9`, clean replay receipt
+`24690b7a` and operator commit `ca46383b` (W408 grade-neutral witness verdict
+folded into `reports/xkbresizetype2shell-status.md`, DM #7832). No mind was
+admitted: counts stay 239/236/236/160, established stays 160; no register
+row, rung cell, grade, pin, version claim or `established` flag was moved by
+docs.
+
+- **W409 aribb24caption2shell STAGED.** CVE-2026-112280 (VulnCheck 2026-10-19
+  / GHSA-pgf4-9h53-rfcj, CWE-122), aribb24 <= 1.0.3, heap overflow in
+  `parse_data_unit_statement_body()` through the public `arib_parse_pes()`
+  API. No upstream fixed release or fix commit was observed (fix UNKNOWN);
+  the fixed control is a local bounds guard, not a vendor patch. Precise
+  pins are in `lab/frontier/aribb24caption2shell/PROVENANCE.md` (v1.0.3
+  tarball `f6156073…`, `parser.c` `ff67fa62…`, local fixed parser
+  `2bd068c8…`, 11 pins plus two verbatim slices). Docs first-hand replay in
+  gitignored `.mishe-tauftauf/artifacts/docs-w409-aribb24-replay/`:
+  `git archive -o lane.tar 2f6beaf9` of the lane plus both reports gave the
+  frontier's exact plain-tar SHA-256
+  `ce8068b5b373616f40dd1a2f5d45f0a1ea9d62e1d124c50ebb70fe88d4e6ce7b`,
+  unmodified runner
+  `0bdca851acff8543a75d97c2bc896fd0a68b906222cde35fb246a5687621c36e`, rc 0
+  `RUN_ALL_OK 28 PASS / 0 FAIL`. GCC and Clang ASan `WRITE of size 64` at
+  `parser.c:71`, 0 bytes after a 17-byte region, through `arib_parse_pes`;
+  marker 47 chosen bytes from offset 17 (`FIRST=42 EXPECT=42 MATCH=YES`
+  with `0x41`, `FIRST=52 MATCH=YES` with `0x51`), GDB `0x42` / `0x43` at
+  offsets 17/18, safe and local-guard fixed builds clean. Grades R1/R2/R3
+  YES at real-parser scope, R4 LIMITED, R5 NO, `established=false`; no live
+  media player, pointer slot, control-flow redirect or command side effect
+  measured and `WRAP_ARENA` supplies layout only. Admission and independent
+  witness replay remain owed.
+- **W408 replay closed, grade-neutral.** DM #7832 and operator `ca46383b`
+  folded the witness detail at
+  `.mishe-tauftauf/artifacts/witness-w408/detail.md`: fresh `git archive
+  51dcbbe2`, unmodified runner `942adb7b…`, 10/10 pins, `RUN_ALL_OK 25/0`
+  rc 0; third pattern `0x91919191` and four sparse 16-byte chosen runs at
+  bytes 225800/226304/226808/227312 on the 504-byte stride. ESTABLISHED AS
+  LABELED, R1/R2/R3 YES at pinned-function scope, R4 LIMITED, R5 NO,
+  `established=false`; no grade, cell, count, pin, version or flag change.
+- **Supersession.** The aribb24 CVE-2026-112280 "screen-out, no recipe"
+  disposition in the 07:4xZ–08:5xZ limb (and its reproducibility entry) is
+  superseded by the staged real-parser lane above; the old screen-out report
+  stays as history. FontForge #5951 remains a duplicate screen-out.
+- **Baseline checks on HEAD before the edit:** `check-readme.py` GREEN (236
+  rows), `check-reproducibility.py` GREEN (37 files),
+  `render-presentation.py --check` GREEN (3 generated files).
+
 ## 2026-11-29 20:2xZ — XkbResizeType2Shell admitted as 239th; W407 replay closed
 
 Scoped docs-only fold of operator commit `cacd3bdd` (admission of the 239th
