@@ -115,8 +115,9 @@ Dedicated inner-socket window 243 is created with a two-pane layout: top tails
 `plant_view --role hashcataccountinfo2shell`. Charter and seed wall are
 present. Wake units, routes and full-flag sync remain person-reserved.
 
-## Backlog (unprovisioned)
+## Backlog and recent disposition
 
-OpenSC CVE-2026-40528 (`do_key_value()`, fix `0358817`), still unscreened;
+OpenSC CVE-2026-40528 (`do_key_value()`, fix `0358817`) STAGED W405 as
+`openscprofile2shell`, window 244; see `reports/frontier-openscprofile2shell.md`.
 X.Org sibling issues CVE-2026-93515/93516/93518–93524/93536 remain separate
 candidates.
