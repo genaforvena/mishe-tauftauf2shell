@@ -6,6 +6,38 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-29 07:0xZ — CPython W395 admitted as 228th; clean wire replay
+
+Scoped docs-only fold of HEAD `61253b21` and `f75f3868`. The operator added
+the Cpython2Shell evidence-register row and moved declared/active/reported
+counts 227→228 / 224→225 / 224→225 in README, results and the manifest;
+independently established stayed 159 and the new row stayed
+`established:false`. Frontier's `f75f3868` recorded the final clean-archive
+replay. No rung cell, grade, pin, version claim or witness verdict moved, and
+no lab experiment was re-run here.
+
+- **Admission followed a clean wire-inclusive archive replay.** `git archive
+  872abad2 lab/frontier/cpython2shell | sha256sum` gave `9ebbdfb3…`; a fresh
+  extraction at 07:0xZ verified three SHA-256 pins and produced
+  `BUILD_ALL_OK`, `BUILD_PLAIN_OK` and `RUN_ALL_OK 64 PASS / 0 FAIL`, including
+  the real loopback wire cases. A background build transport was stopped
+  before the plain build began; its rerun in the same extraction succeeded.
+  Dedicated two-pane window 236 is registered; no grade moved.
+- **Boundary is the same as at the wire fold.** R1/R2/R3 are observed on
+  MemoryBIO and real 127.0.0.1 wire (ASan UAF `READ of size 8` at
+  `_ssl.c:4680`, free at `:3356`; fixed, retained and no-HRR clean); R4 stays
+  LIMITED to harness-placed chosen bytes reaching `Py_XINCREF`; R5 stays NO
+  (one lab process, no command side effect, no separate web server). Plain
+  build's NULL stale slot for SNI lengths 8–243 remains a preserved negative.
+  Independent witness replay is still owed before any ESTABLISHED claim.
+
+Post-edit checks on HEAD `61253b21`: `check-readme.py` GREEN (225 rows),
+`check-reproducibility.py` GREEN (37 files), `render-presentation.py --check`
+GREEN (3 generated files) and `git diff --check` clean on the three edited
+docs paths. Cited status, brief, provenance, replay and wire-harness paths
+exist on disk; unrelated dirty lab files in the shared worktree were not
+staged.
+
 ## 2026-11-29 06:4xZ — CPython W395 wire replay and stage archive folded; no count change
 
 Scoped docs-only fold of HEAD `872abad2`, the frontier's same-lane follow-up

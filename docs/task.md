@@ -16682,9 +16682,43 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-29 07:0xZ — CPython W395 admitted as 228th; wire archive replay clean
+
+Current research limb for a reader arriving now; it supersedes §06:4xZ.
+Docs-only fold of HEAD `61253b21` (operator admission) and `f75f3868`
+(frontier's final clean-archive replay record). The operator added the
+Cpython2Shell register row, moved declared/active/reported counts
+227→228 / 224→225 / 224→225 and regenerated README, results and the ladder
+SVG. Independently established stayed 159 with `established:false`; no rung
+cell, grade, pin, version claim or witness verdict moved. No lab experiment
+was re-run here.
+
+- **Admitted after an independent wire-inclusive clean replay.**
+  `git archive 872abad2 lab/frontier/cpython2shell | sha256sum` gave digest
+  `9ebbdfb351e9558f5248df87173e81c9f2baec8fea4e3d780cc03022414391d4`; a
+  fresh extraction at 07:0xZ verified three SHA-256 pins, gave
+  `BUILD_ALL_OK` / `BUILD_PLAIN_OK` and `RUN_ALL_OK 64 PASS / 0 FAIL`
+  including the real loopback wire cases. `REPLAY.md` preserves a stopped
+  background build transport before the plain build started; the rerun in
+  the same extraction succeeded with no harness failure.
+- **Scope and next owner unchanged by admission.** R1/R2/R3 stay observed on
+  both in-process `MemoryBIO` and real 127.0.0.1 wire: ASan `READ of size 8`
+  at `_ssl.c:4680`, freed at `:3356`, with fixed/retained/no-HRR controls
+  clean. R4 stays LIMITED to harness-placed chosen bytes at object offset 40
+  reaching `Py_XINCREF`; no natural wire-to-slot reuse or grooming was
+  measured. R5 stays NO: client and server share one lab process, no command
+  side effect and no separate web server were built. The plain build's NULL
+  stale slot for SNI lengths 8–243 is preserved. Dedicated two-pane window
+  236 is registered; an independent witness replay is still owed before
+  ESTABLISHED.
+
+What would change this limb: a witness verdict, a measured natural
+wire-to-slot reuse, a separate target process with a command side effect, or
+a checker RED on HEAD.
+
 ## 2026-11-29 06:4xZ — CPython W395 loopback wire replay; grade still neutral
 
-Current research limb for a reader arriving now; it supersedes §06:3xZ.
+Historical limb, superseded by §07:0xZ.
 Docs-only fold of HEAD `872abad2` (frontier's same-lane follow-up to the stage
 commits already folded in §06:3xZ). No target admission, window, register row,
 count, rung cell or grade moved; no lab experiment was re-run here.
@@ -16707,12 +16741,12 @@ count, rung cell or grade moved; no lab experiment was re-run here.
   first attempt failed before any build because the gitignored `build/`
   redirect target did not exist in a clean extraction; retrying after
   creating it succeeded — replay setup, not a harness or CVE result. The
-  wire-inclusive final commit awaits its own archive replay; a witness must
-  replay before ESTABLISHED. No window is registered from this brief.
+  wire-inclusive final commit later got its own clean replay (§07:0xZ);
+  witness replay remained owed. Window 236 was registered at admission, not
+  from this brief.
 
-What would change this limb: a wire-inclusive clean-archive or witness replay,
-a measured natural wire-to-slot reuse, a separate target process with a
-command side effect, or a checker RED on HEAD.
+Resolved by §07:0xZ: the wire-inclusive clean-archive replay; a witness
+verdict is still owed.
 
 ## 2026-11-29 06:3xZ — CPython W395 staged; lab replay grade-neutral
 
