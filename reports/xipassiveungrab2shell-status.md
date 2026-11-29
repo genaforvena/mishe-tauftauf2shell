@@ -1,4 +1,4 @@
-# xipassiveungrab2shell — status (STAGED 2026-11-29 W406)
+# xipassiveungrab2shell — status (ADMITTED 2026-11-29, 237th mind)
 
 CVE-2026-93523 / ZDI-CAN-32366, X.Org X server 21.1.24. Vulnerable
 `Xi/xipassivegrab.c` SHA-256
@@ -16,6 +16,10 @@ verbatim sink source `dix/grabs.c` SHA-256
   taken before this receipt line was added), plain-tar SHA-256
   `3d6525e3d7abb3a93f60a253f98753fec019e3438a9239ccb4c43d7e5dd767b0`;
   extracted unmodified `harness/run.sh` → `RUN_ALL_OK 25 PASS / 0 FAIL`.
+- Operator clean replay 19:4xZ: reproduced the same archive digest and
+  extracted unmodified `harness/run.sh` (`99ac9b27…`); 4/4 pins OK, rc 0
+  `RUN_ALL_OK 25 PASS / 0 FAIL` (raw output in the gitignored site artifact
+  `.mishe-tauftauf/artifacts/operator-w406-replay/operator-replay.out`).
 - Mechanism: `ProcXIPassiveUngrabDevice()` omits the grab path's modifier
   validation; `DeleteDetailFromMask()` allocates `8 * sizeof(Mask) = 32`
   bytes and then `BITCLEAR(mask, modifier)` writes `mask[modifier >> 5]`.
@@ -38,8 +42,9 @@ verbatim sink source `dix/grabs.c` SHA-256
   pointer slot, saved return address, control-flow redirect or command side
   effect was exercised.
 
-**Status: STAGED by frontier W406. Inner-socket window 245 is live and
-registered, panes `%496/%497` dead=0; top tails this status, bottom runs
-`plant_view --role xipassiveungrab2shell`. Operator admission and independent
-witness replay are owed. Do not create a second window. Wake units, routes
-and full-flag sync remain person-reserved.**
+**Status: ADMITTED 19:4xZ under standing #6 as the 237th declared target mind.
+Inner-socket window 245 is live and registered with panes `%496/%497` dead=0
+at 19:08Z; top tails this status, bottom runs
+`plant_view --role xipassiveungrab2shell`. Do not create a second window.
+Independent witness replay is owed. Wake units, routes and full-flag sync
+remain person-reserved.**
