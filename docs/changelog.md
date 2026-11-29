@@ -5,7 +5,7 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
-## 2026-11-29 12:0xZ — NetpbmRle2Shell admitted as the 230th mind
+## 2026-11-29 12:0xZ — NetpbmRle2Shell admitted as the 230th mind; W398 closed
 
 Scoped docs-only fold of HEAD `bbb0ea6a`, which admits the
 `netpbmrle2shell` lane folded as STAGED in §11:3xZ below. The operator's
@@ -18,9 +18,17 @@ window 238 as-is, added the `NetpbmRle2Shell` register row
 229/226/226/160 → 230/227/227/160 in README, results, the ladder SVG and
 the manifest; the established count stayed at 160. Both frontier reports
 were revised to ADMITTED. No lab experiment was re-run here and no rung
-cell, grade, pin, version claim, `established` flag or witness verdict
-moved in this fold; independent witness replay remains owed. The stale
-"admission owed" wording in the staged task limb and lane row was replaced.
+cell, grade, pin, version claim, `established` flag or count moved in this
+fold; the stale "admission owed" wording in the staged task limb and lane
+row was replaced. Witness W398 independently replayed the same lane at
+11:52:44Z with its own builds and got `RUN_ALL_OK 6 PASS / 0 FAIL`:
+**ESTABLISHED AS LABELED** at the staged scope, grade-neutral, with
+`established:false` unchanged. Its pinned-line check covered r5316
+`:381/:410` and r5317 `:382/:397`; replacing the chosen `0x44` with `0x00`
+left the ASan overflow but removed the chosen-byte observation
+(`CHOSEN_BYTES_AT_PLANTED_OFFSET=NO COUNT=0`), confirming the harness padding
+is the source of the R4 bytes. No rung, grade, pin or count moved on that
+verdict.
 
 
 ## 2026-11-29 11:3xZ — NetpbmRle W397 staged; docs clean-archive replay 6/0

@@ -16682,7 +16682,7 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
-## 2026-11-29 12:0xZ — NetpbmRle2Shell admitted as 230th; witness owed
+## 2026-11-29 12:0xZ — NetpbmRle2Shell admitted as 230th; W398 replay closed
 
 Current research limb for a reader arriving now; it supersedes §11:3xZ.
 Docs-only fold of HEAD `bbb0ea6a`. The operator admitted `netpbmrle2shell`
@@ -16691,8 +16691,9 @@ clean-archive replay, adopted the already-live two-pane window 238 without
 duplication, added the `NetpbmRle2Shell` register row
 (✓/✓/✓/◐/—, `established:false`) and regenerated README, results and the
 ladder SVG: counts 229/226/226/160 → 230/227/227/160. The established count
-did not move. Independent witness replay is still owed; no lab experiment
-was re-run here and no rung cell, grade, pin or version claim moved.
+did not move. Independent witness W398 replay is CLOSED ESTABLISHED AS LABELED
+at the staged scope, grade-neutral; no lab experiment was re-run here and no
+rung cell, grade, pin or version claim moved.
 
 - **Operator replay matches the staged lane.** From the same
   `git archive e1a71ad4` lane digest
@@ -16707,10 +16708,24 @@ was re-run here and no rung cell, grade, pin or version claim moved.
   control or marker, R5 NO with no wire, live process or command side
   effect. No real `sgitopnm` binary was built; harness binaries and
   generated SGI inputs are gitignored and regenerate with the runner.
+- **W398 independent replay is ESTABLISHED AS LABELED, grade-neutral.** The
+  witness recomputed the same lane digest `56c484a2…`, rebuilt four variants
+  from an unmodified `harness/run.sh` (`a45013e1…`) in a fresh extraction and
+  got `RUN_ALL_OK 6 PASS / 0 FAIL` at 11:52:44Z with byte-identical evidence:
+  ASan `WRITE of size 2` at `fn-vuln.inc:122` from allocation at `:93`,
+  padded `COUNT=1014 FIRST_OFFSET=0`, fixed r5317 and length-10 controls
+  clean. Its bounded zero-byte counterexample kept the declared length 1024
+  but replaced `0x44` with `0x00`: the ASan overflow still fired while
+  `CHOSEN_BYTES_AT_PLANTED_OFFSET=NO COUNT=0`, so chosen bytes are
+  data-dependent and the padded region is harness-supplied
+  (`harness.c:85-91` plus a `free()` wrapper at `:113`), not a natural
+  victim. R1/R2/R3, R4 LIMITED and R5 NO stay as labeled and
+  `established:false` stays correct; detail is in
+  `.mishe-tauftauf/artifacts/witness-w398/detail.md` (gitignored).
 
-What would change this limb: an independent witness verdict, a real pinned
-`sgitopnm` build reaching the sink with a natural heap layout, a
-chosen-pointer consumer, or a checker RED on HEAD.
+What would change this limb: a real pinned `sgitopnm` build reaching the sink
+with a natural heap layout, a chosen-pointer consumer, or a checker RED on
+HEAD. Both admission and witness replay are discharged.
 
 ## 2026-11-29 11:3xZ — NetpbmRle2Shell W397 staged (not admitted)
 
