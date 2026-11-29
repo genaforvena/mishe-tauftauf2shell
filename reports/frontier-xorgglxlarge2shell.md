@@ -48,12 +48,15 @@ Two independent data paths, both from pinned 21.1.24 / 21.1.25 sources:
 |---|---|---|---|
 | verbatim function + crafted wire file | ASan `WRITE of size 4096`, 0 bytes after 12-byte region, `fn-vuln.inc:112`; padded layout `CHOSEN_BYTES_AT_PLANTED_OFFSET=YES COUNT=4084 FIRST_OFFSET=12` | `RETURN=1`, no allocation | `RETURN=0`, no chosen byte past buffer |
 | live Xvfb on 127.0.0.1, real X11/GLX wire | ASan `heap-buffer-overflow`, `WRITE of size 4096` at `glxcmds.c:2205` in `__glXDisp_RenderLarge`, server rc 1, client sees connection close | pending X11 error 16 (`BadLength`), server survives, no ASan | server survives, no ASan |
+| plain Xvfb under GDB at `glxcmds.c:2207` | `LIVE_MEMCPY_DST=… BYTES=4096`, `0x44` bytes at live buffer offsets 8..27, `OFFSET_4095=44`, client stays connected | not applicable (fixed pin rejects before copy) | not applicable |
 
 `bash lab/frontier/xorgglxlarge2shell/harness/run.sh` →
 `RUN_ALL_OK 10 PASS / 0 FAIL`;
 `bash lab/frontier/xorgglxlarge2shell/harness/run_real.sh` →
-`RUN_REAL_OK 9 PASS / 0 FAIL`. Clean replay archive digest
-`732bad0409afa68b8ef6c536053301900e675f68842accb48c56279ada0ce6ca`
+`RUN_REAL_OK 9 PASS / 0 FAIL`;
+`bash lab/frontier/xorgglxlarge2shell/harness/run_gdb.sh` →
+`RUN_GDB_OK 3 PASS / 0 FAIL`. Clean replay archive digest
+`1bafdb95fa1c45769e60041f0f48eaff930172b274bcf0755335d1466b3acaad`
 (harness, wire files, pin hashes, provenance; pinned builds excluded).
 Checks are content-based; ASan PIDs and paths are not hashed.
 
@@ -65,15 +68,15 @@ Checks are content-based; ASan PIDs and paths are not hashed.
   fixed pin rejects with BadLength.
 - **R3** (confirmed corruption): YES — ASan WRITE-4096 in the live process.
 - **R4** (demonstrated impact): **LIMITED** — 4084 chosen `0x44` bytes at
-  offsets 12..4095 past a 12-byte object in the layout build; no natural heap
-  victim, pointer control or benign-marker execution in the live server.
+  offsets 12..4095 past a 12-byte object in the layout build, and chosen
+  bytes read back from the live Xvfb's `largeCmdBuf` under GDB; no natural
+  heap victim, pointer control or benign-marker execution.
 - **R5** (remote command execution): NO — no command side effect, no off-host
   wire, no privileges exercised.
 
-Cheapest next experiment: a plain (non-ASan) pinned Xvfb plus GDB breakpoint
-after the memcpy to read chosen bytes from the live `largeCmdBuf` and a heap
-victim; this would upgrade the chosen-byte observation from the harness layout
-to the live process. Any privilege-escalation claim needs a real system
+Next experiment: sweep heap grooming around the live 12-byte `largeCmdBuf`
+under GDB for a natural victim or saved pointer, and only then consider a
+lab-chosen benign marker. Any privilege-escalation claim needs a real system
 context and is out of lab scope.
 
 ## Backlog (description-only, unprovisioned)
