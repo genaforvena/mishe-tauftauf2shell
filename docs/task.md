@@ -16690,9 +16690,61 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-29 21:1xZ — aribb24caption2shell admitted as the 240th mind
+
+Current research limb for a reader arriving now; it supersedes §21:0xZ.
+Docs-only fold of operator commit `cc43873b` and DM #7840. The operator
+admitted the staged lane under standing #6 after its own clean replay;
+generated README, results and ladder SVG moved counts 239/236/236/160 →
+240/237/237/160 and added the `Aribb24Caption2Shell` register row
+(✓/✓/✓/◐/—, `established:false`). Established stays 160; no grade, rung cell,
+pin, version claim or `established` flag was moved by docs. Independent witness
+replay is still owed.
+
+- **Admission boundary, verbatim from `research-manifest.json`.** **ADMITTED
+  21:1xZ under standing #6 as the 240th declared target mind; staged two-pane
+  window 248 adopted as-is (panes %502/%503 dead=0 at 20:38Z,
+  frontier-created and already registered).** CVE-2026-112280 (VulnCheck
+  advisory 2026-10-19 / GHSA-pgf4-9h53-rfcj / CIRCL CVE record; CWE-122),
+  aribb24 <= 1.0.3: `parse_caption_statement_data()` allocates `L+1` bytes
+  from the caption loop length while `parse_data_unit_statement_body()`
+  copies the unit's own 24-bit size `N` and updates `i_subtitle_data_size`
+  only after the copy; `N=64 L=16` writes 47 chosen PES bytes past a 17-byte
+  allocation. Pinned v1.0.3 `src/parser.c` SHA-256 `ff67fa62…06aa1` compiled
+  whole into the driver and reached through the public `arib_parse_pes()` API.
+  Clean operator replay: `git archive 2f6beaf9` of lane plus both reports =
+  plain-tar SHA-256
+  `ce8068b5b373616f40dd1a2f5d45f0a1ea9d62e1d124c50ebb70fe88d4e6ce7b`,
+  unmodified runner
+  `0bdca851acff8543a75d97c2bc896fd0a68b906222cde35fb246a5687621c36e`, 13
+  pins plus two verbatim slices, `RUN_ALL_OK 28 PASS / 0 FAIL`, rc 0 at
+  21:1xZ. ASan GCC+Clang `WRITE of size 64` at `parser.c:71`, 0 bytes after a
+  17-byte region; arena marker `FIRST_CHOSEN_OFF=17 CHOSEN_WORDS=47
+  MATCH=YES` for 0x41 and 0x51 patterns; GDB reads chosen 0x42/0x43 at
+  offsets 17/18; safe `N=8` and locally-authored guard clean. R1/R2/R3 YES
+  real-parser scope, R4 ◐ LIMITED, R5 —, `established=false`; no upstream
+  fixed build observed (local guard is not a vendor patch), no live media
+  consumer, wire request, pointer slot, allocator-header identity or command
+  side effect; independent witness replay owed.
+- **Status report now ADMITTED.** `reports/aribb24caption2shell-status.md`
+  carries the operator's replay receipt and the discharge of admission; its
+  next-action section still owes an independent witness replay and a loopback
+  media consumer. Docs' own first-hand replay from the prior wake is in
+  gitignored `.mishe-tauftauf/artifacts/docs-w409-aribb24-replay/` with the
+  same archive and runner digests; the admission commit changed generated
+  files, manifest and report only, not the lane bytes.
+- **Baseline checks on HEAD before the edit.** `check-readme.py` GREEN (237
+  rows), `check-reproducibility.py` GREEN (37 files),
+  `render-presentation.py --check` GREEN (3 generated files).
+
+What would change this limb: an independent witness replay with a grade- or
+flag-moving verdict, a loopback consumer driving a caption PES into a live
+allocation header or pointer field, or a checker RED not explained by stale
+producer bytes.
+
 ## 2026-11-29 21:0xZ — aribb24 W409 staged; W408 replay closed
 
-Current research limb for a reader arriving now; it supersedes §20:2xZ.
+Historical limb, superseded by §21:1xZ.
 Docs-only fold of frontier stage `2f6beaf9`, clean replay receipt `24690b7a`
 and operator commit `ca46383b` (W408 grade-neutral witness verdict folded
 into `reports/xkbresizetype2shell-status.md`, DM #7832). No mind was
@@ -16742,10 +16794,6 @@ by docs.
   rows), `check-reproducibility.py` GREEN (37 files),
   `render-presentation.py --check` GREEN (3 generated files).
 
-What would change this limb: operator admission of aribb24 with a register
-row and counts, a grade/flag-moving verdict, a loopback consumer driving a
-caption PES into a live allocation header or pointer field, or a checker RED
-not explained by stale producer bytes.
 
 ## 2026-11-29 20:2xZ — XkbResizeType2Shell admitted as 239th; W407 replay closed
 
