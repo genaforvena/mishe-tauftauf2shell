@@ -1,7 +1,8 @@
 # Frontier brief — avrcpplayerattrs2shell (BlueZ CVE-2026-85218)
 
-Status 2026-11-29 W402: **STAGED**, window 242 live and registered, operator
-admission and independent witness replay owed. This is a pinned-function,
+Status 2026-11-29 W403: **ADMITTED** 14:4xZ under standing #6 as the 234th
+declared mind; window 242 live and registered. Independent witness replay
+closed grade-neutral ESTABLISHED AS LABELED at 14:53Z. This is a pinned-function,
 file-only harness of two upstream sinks — not a real `bluetoothd` or BR/EDR
 reproduction. `sh lab/frontier/avrcpplayerattrs2shell/harness/run.sh` →
 `RUN_ALL_OK 30/0` with 4/4 pinned hashes and byte-identical verified slices.
@@ -91,7 +92,9 @@ and `PROVENANCE.md`.
   address. The filter forbids arbitrary bytes, and the second sink was
   exercised by direct call because the plain parser faults before reaching it.
 - **R5 working remote command execution: NO** — no live target process, no
-  network/BR/EDR delivery, no benign command side effect, no witness verdict.
+  network/BR/EDR delivery, no benign command side effect. W403 replay closed
+  ESTABLISHED AS LABELED, grade-neutral; the all-0x04 counterexample shows
+  bytes and return slot are data-dependent, not a chosen address.
 
 Cheapest next experiment for the target mind: compile the full `bluetoothd`
 AVRCP controller at v5.87 and confirm the first sink from a loopback-shimmed
@@ -104,7 +107,7 @@ or a benign command side effect is observed.
 Inner-socket window 242 is live and registered: top pane tails
 `reports/avrcpplayerattrs2shell-status.md`, bottom pane runs
 `plant_view --role avrcpplayerattrs2shell`. Charter and seed wall are present.
-Operator admission and independent witness replay are owed. Wake units, routes
+Admission (`439baba7`) and W403 witness replay are closed, grade-neutral. Wake units, routes
 and full-flag sync remain person-reserved. Do not create a second window.
 Live panes `%490` (top) and `%491` (bottom) were captured `dead=0` at 14:38Z.
 

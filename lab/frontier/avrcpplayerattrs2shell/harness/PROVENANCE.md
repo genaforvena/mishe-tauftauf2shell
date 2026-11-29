@@ -60,7 +60,7 @@ Bluetooth hardware, no BR/EDR, no sockets and no daemon were used locally.
 | `asan-vuln safe rsp 4` | clean; `CAPTURED len=12 params0=0x04`, bytes `01020304` |
 | `asan-vuln invalid 255` | clean; 0x05 bytes filtered, `CAPTURED_COUNT_BYTE=0x00` |
 | `asan-fixed rsp 255` | clean; parser clamps `len` to 4: `CAPTURED_COUNT_BYTE=0x04`, bytes `01020304` |
-| `plain-vuln sink2` | `params0=0xff`, `params1_4=01020304`, `oob_12_19=0102030401020304`, `oob_260_263=01020304` |
+| `plain-vuln sink2` | `params0=0xff`, `params1_4=01020304`, `oob_12_19=0102030401020304`, `oob_260_263=01020304`; W403 independent replay observed `rc=139` (overwritten return slot), capture before the fault |
 | `plain-vuln rsp 255` | `rc=139` (SIGSEGV) once the loop's own frame state is clobbered |
 | `plain-fixed rsp 255` | `CAPTURED_COUNT_BYTE=0x04`, clean |
 | GDB first sink | breakpoint after five writes: `attrs[0..3]=01 02 03 04`, `attrs[4]=0x01` (first chosen byte past the 4-byte array), `count=5` |
