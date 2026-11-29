@@ -16682,9 +16682,68 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-29 14:0xZ — Dltv2DescSize2Shell staged (W401); real daemon FIFO overwrite
+
+Current research limb for a reader arriving now; it adds a staged lane and
+does not change the 232nd admission in §13:3xZ. Docs-only fold of frontier
+commits `2af2b16d` (lane, brief, status) and `e9c2e57d` (clean-replay receipt).
+The lane has a charter, seed wall and live two-pane window 241; operator
+admission and independent witness replay are still owed. No count, rung cell,
+grade, pin, version claim or `established` flag moved by docs.
+
+- **Source-bound claim and pins.** COVESA/dlt-daemon issue #875 and fix PR
+  #876 / commit `9e227d505a7d94527325bf3c762c60ded1bd3ec8` restore two
+  commented-out `description_length` caps. No CVE or GHSA was assigned and no
+  v3.0.1 tag exists (the vulnerable parent already says version 3.0.1), so
+  commit pins are authoritative: vulnerable fix parent
+  `0da032b103706962067bd75120734cca2bb729d1`, fixed `9e227d50…`. In the
+  vulnerable pin `dlt-daemon_cfg.h:94-95` sets `DLT_DAEMON_DESCSIZE=256`,
+  `dlt-daemon.c:3945` declares `char description[257]`, the V2
+  REGISTER_APPLICATION length check at `:4012-4015` is commented out, and
+  `dlt_receiver_check_and_get(rec, description, len, …)` at `:4020` reaches
+  `memcpy(dest, src, to_get)` at `dlt_common.c:3567` with no destination
+  capacity. REGISTER_CONTEXT is a twin site. The fix changes only the two
+  caps. The reporter's TCP severity is an external claim: the measured entry
+  is the daemon's local FIFO, and the loopback TCP listener stays idle.
+- **Docs replay, first-hand.** `git archive 2af2b16d
+  lab/frontier/dltv2descsize2shell reports/dltv2descsize2shell-status.md
+  reports/frontier-dltv2descsize2shell.md | sha256sum` gave
+  `d8aa84971758e29c3a0806c683712a2a20e8b1401f4318e33bf4074c20784793`,
+  matching the frontier receipt. A fresh extraction with the two gitignored
+  upstream tarballs copied from the checkout verified 14/14 pins and an
+  unmodified `bash run.sh` gave `RUN_ALL_OK 20 PASS / 0 FAIL`. Real
+  `dlt-daemon` builds under bwrap with private `/tmp`: vulnerable ASan
+  `WRITE of size 512` at `dlt_common.c:3567` from
+  `dlt-daemon.c:4020`, object `description` `[496,753)` (line 3945) with
+  adjacent `local_str` `[832,1344)`; the 256-byte safe input and the fixed
+  512/256-byte inputs are clean and consumed by real registration. Default
+  stack protection aborts on the 1024-byte overwrite (`stack smashing
+  detected`); the explicit `-fno-stack-protector` build segfaults. Under GDB
+  at `dlt-daemon.c:4029`, chosen `0x44` bytes sit at `description+257` and in
+  the adjacent object and the saved RIP slot reads
+  `0x4444444444444444`. Payloads are 256 chosen `0x41` bytes followed by
+  256 chosen `0x44` bytes (512 case) or 768 (1024 case); the 533/1045-byte
+  wire messages and evidence outputs are tracked in the lane, while fetched
+  tarballs, extracted trees, builds and per-case logs are gitignored and
+  regenerate from `PINS.sha256` and `run.sh`.
+- **Grade boundary.** R1 YES (deterministic local FIFO message into a real
+  daemon, safe-length control clean), R2 YES (257-byte destination vs
+  attacker-chosen length; fixed cap removes it with the same sink), R3 YES
+  (ASan WRITE-512 in the real daemon), R4 DEMONSTRATED only for the explicit
+  no-SSP lab build where saved RIP bytes are chosen; default-SSP R4 is
+  LIMITED because the 512-byte overwrite reaches an adjacent object that is
+  reinitialized before use and the canary stops 1024 bytes. R5 NO: local IPC
+  only, no TCP route for the vulnerable registration message, no command
+  side effect and no witness replay. The reporter's CVSS 9.8 TCP variant
+  stays an unverified claim.
+
+What would change this limb: operator admission (which owns counts and the
+register row), a witness verdict moving a grade, a real transport carrying
+the `DUH` registration path, or a usable default-SSP victim before the canary.
+
 ## 2026-11-29 13:3xZ — Mpdpcm2Shell admitted as 232nd; W399–W401 closed
 
-Current research limb for a reader arriving now; it supersedes §12:2xZ.
+Historical limb, superseded by §14:0xZ.
 Docs-only fold of HEAD `45b1d1ac` (plus frontier receipt `f176e0e7` and the
 operator's W399/W400 folds at `3e776b7e` / `378ec80c`). The operator admitted
 `mpdpcm2shell` under standing #6 as the 232nd declared target mind after its

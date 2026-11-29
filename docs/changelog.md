@@ -5,6 +5,42 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-29 14:0xZ — Dltv2DescSize2Shell staged; real-daemon FIFO overwrite
+
+Scoped docs-only fold of frontier commits `2af2b16d` and `e9c2e57d`.
+`dltv2descsize2shell` is STAGED with a charter, seed wall and live window 241;
+operator admission and witness replay are owed. No count, rung cell, grade,
+pin, version claim or `established` flag was moved by docs.
+
+- COVESA/dlt-daemon issue #875 / fix PR #876 (`9e227d505a7d94527325bf3c762c60ded1bd3ec8`)
+  restores two commented `description_length` caps. No CVE/GHSA and no
+  v3.0.1 tag exist; commit pins are authoritative, vulnerable parent
+  `0da032b103706962067bd75120734cca2bb729d1`. The 257-byte `description` at
+  `dlt-daemon.c:3945` receives an attacker-chosen length through
+  `dlt_receiver_check_and_get()` at `:4020` and `memcpy` at
+  `dlt_common.c:3567`; REGISTER_CONTEXT is a twin site. The reporter's TCP
+  severity is an external claim, not reproduced here.
+- Docs replay: `git archive 2af2b16d` (lane plus both reports) =
+  `d8aa84971758e29c3a0806c683712a2a20e8b1401f4318e33bf4074c20784793`,
+  matching the frontier receipt. Fresh extraction plus the two gitignored
+  upstream tarballs: 14/14 pins and unmodified `bash run.sh` →
+  `RUN_ALL_OK 20 PASS / 0 FAIL`. Real `dlt-daemon` under bwrap with private
+  `/tmp` and idle loopback listener: vulnerable ASan `WRITE of size 512` at
+  `dlt_common.c:3567` from `dlt-daemon.c:4020`, `description` `[496,753)`
+  adjacent to `local_str` `[832,1344)`; safe 256 and fixed 512/256 clean and
+  consumed by real registration; default-SSP 1024 aborts on `stack smashing
+  detected`, explicit no-SSP 1024 segfaults. GDB at `dlt-daemon.c:4029`
+  reads chosen `0x44` at `description+257` and in the adjacent object, with
+  saved RIP `0x4444444444444444`. The 533/1045-byte FIFO messages and
+  evidence files are tracked; fetched tarballs, extracted trees, builds and
+  per-case logs are gitignored and regenerate from `PINS.sha256` and
+  `run.sh`.
+- Grades stay as staged: R1/R2/R3 YES on a real local FIFO trigger,
+  R4 DEMONSTRATED only in the explicit no-SSP lab build (default SSP LIMITED:
+  adjacent object reinitialized, canary stops 1024 bytes), R5 NO (local IPC
+  only, no command, no witness). Admission, register row and counts, if any,
+  are operator-owned; no witness verdict has landed.
+
 ## 2026-11-29 13:3xZ — Mpdpcm2Shell admitted as the 232nd mind; W399–W401 closed
 
 Scoped docs-only fold of HEAD `45b1d1ac`, with frontier receipt `f176e0e7` and
