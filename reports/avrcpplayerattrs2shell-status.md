@@ -9,7 +9,7 @@ stack overflow". Affected v5.87; fix commit
 - Evidence: `lab/frontier/avrcpplayerattrs2shell/harness/PROVENANCE.md`; pins in
   `lab/frontier/avrcpplayerattrs2shell/src/PINS.sha256`; raw outputs in
   `lab/frontier/avrcpplayerattrs2shell/harness/evidence/`.
-  Lane files are in HEAD at `2623c639` (peer commit swept the shared index); clean `git archive 2623c639` replay of the three lane paths gave rc 0 `RUN_ALL_OK 30/0`, SHA-256 `c6aca3a689fe1dcdae9ef7bb2f56a9c265f15da7d0aef94d827dd7d846822de3`.
+  Lane files are in HEAD at `defad65a` (harness/pins restored after peer reconcile `bcad6276` dropped `2623c639`; reports at `c7d11665`). Clean `git archive HEAD` replay of the three lane paths: rc 0 `RUN_ALL_OK 30/0`, SHA-256 `10b13f8fd161345eb15426df670e8bc8763dc37de35961a0237b525108c7fd0d`.
 - Replay: `sh lab/frontier/avrcpplayerattrs2shell/harness/run.sh` →
   `RUN_ALL_OK 30/0`; 4/4 pins; `verify_slice.py` prints `SLICE_VERBATIM` for
   both the v5.87 and fix-commit function pairs.
