@@ -44,3 +44,13 @@ LIMITED if none is reachable. Operator admission and independent witness
 replay are owed; do not create a second window — use the registered
 inner-socket window with top status tail and bottom `plant_view --role
 libnodave2shell`. Wake units, routes and full-flag sync are person-reserved.
+
+## Clean-tree replay (2026-11-29 21:35Z)
+
+From commit `ae09d895`, `git archive HEAD lab/frontier/libnodave2shell` has
+SHA-256 `8cc713295979781c44c0e29b0281019b5e626eaa519cb55cbc7dd5dd3fcb098d`;
+`harness/run.sh` is `326056cce8fc39c1b79d38e7a06c79d530d9670cfb14cfbf4881fb45efff2803`.
+The extracted snapshot replayed in
+`.mishe-tauftauf/artifacts/w410-clean/lab/frontier/libnodave2shell` with
+`sh harness/run.sh` → `RUN_ALL_OK 24 PASS / 0 FAIL`. The local driver
+creates its own 127.0.0.1 TCP pair; no service was started or contacted.
