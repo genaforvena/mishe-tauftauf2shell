@@ -1,0 +1,7 @@
+harness/h-vuln-asan
+harness/h-fixed-asan
+harness/h-vuln-layout
+harness/h-fixed-layout
+harness/__pycache__/
+src/
+evidence/*.sgi
