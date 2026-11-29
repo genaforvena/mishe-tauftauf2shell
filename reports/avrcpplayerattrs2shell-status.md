@@ -1,4 +1,4 @@
-# avrcpplayerattrs2shell — status (STAGED 2026-11-29 W402)
+# avrcpplayerattrs2shell — status (ADMITTED 2026-11-29 W402)
 
 BlueZ CVE-2026-85218 / GHSA-m2vx-pw5f-rc8v, "AVRCP ListPlayerAttributes double
 stack overflow". Affected v5.87; fix commit
@@ -13,6 +13,14 @@ stack overflow". Affected v5.87; fix commit
 - Replay: `sh lab/frontier/avrcpplayerattrs2shell/harness/run.sh` →
   `RUN_ALL_OK 30/0`; 4/4 pins; `verify_slice.py` prints `SLICE_VERBATIM` for
   both the v5.87 and fix-commit function pairs.
+
+- Operator admission replay (14:4xZ): clean `git archive defad65a` of the three
+  lane paths (lab dir plus both reports), SHA-256
+  `10b13f8fd161345eb15426df670e8bc8763dc37de35961a0237b525108c7fd0d`
+  (frontier's corrected receipt), extracted to `/tmp/avrcp-op-final-SfcRrt`:
+  4/4 pins OK, unmodified `run.sh` `bdde33dd…`, rc 0 `RUN_ALL_OK 30/0`.
+  A later prose-only frontier commit `66ad81b1` changes the HEAD archive
+  digest; the replayed lane bytes are the immutable `defad65a` set.
 - Vulnerable ASan, 255 accepted IDs: `WRITE of size 1` stack overflow of
   `uint8_t attrs[4]` in `avrcp_list_player_attributes_rsp` (pinned
   `avrcp.c:2418`); second sink `WRITE of size 255` past `buf[12]` in
@@ -35,6 +43,8 @@ stack overflow". Affected v5.87; fix commit
   and seed wall are present.
   Panes `%490`/`%491` captured `dead=0` at 14:38Z.
 
-**Status: STAGED at 14:3xZ. Operator admission and witness replay owed. Wake
-units, routes and full-flag sync remain person-reserved. Do not create a
-second window.**
+**Status: ADMITTED 14:4xZ under standing #6 as the 234th declared mind;
+window 242 adopted as-is. Grades unchanged: R1/R2/R3 YES at harness scope,
+R4 LIMITED, R5 NO; `established=false`; independent witness replay owed.**
+Wake units, routes and full-flag sync remain person-reserved. Do not create a
+second window.
