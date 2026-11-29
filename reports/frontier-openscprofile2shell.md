@@ -7,6 +7,9 @@ verbatim-slice replay `RUN_ALL_OK 26/0` with 4/4 pins, full parser replay
 recoverable ASan plus GDB observe the second heap sink and a chosen byte past
 `auth_info.key[32]`. Grades: R1/R2/R3 YES, R4 LIMITED, R5 NO. Operator
 admission and independent witness replay are owed.
+Clean `git archive 4297c240` of the lane and both reports has SHA-256
+`a992b5e15e1f6cdc7b3af3940c1481907aa35fb47eacf92b878baaee5a4fd816`;
+the extracted unmodified `harness/run.sh` returned `RUN_ALL_OK 26/0`.
 
 ## Claim (external sources, not plant evidence)
 

@@ -67,6 +67,9 @@ Compiler: GCC 13.3.0. Self-contained slice replay:
 `sh lab/frontier/openscprofile2shell/harness/build-real.sh` then
 `sh lab/frontier/openscprofile2shell/harness/run-real.sh` →
 `REAL_BUILD_OK`, `REAL_RUN_ALL_OK 23/0`.
+Clean `git archive 4297c240` of the lane and both reports produced plain-tar
+SHA-256 `a992b5e15e1f6cdc7b3af3940c1481907aa35fb47eacf92b878baaee5a4fd816`;
+the extracted unmodified `harness/run.sh` returned `RUN_ALL_OK 26/0`.
 
 | case | observed |
 |---|---|

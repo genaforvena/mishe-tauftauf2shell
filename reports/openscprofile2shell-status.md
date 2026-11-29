@@ -13,6 +13,9 @@ fixed commit `0358817ec74aeca654f83e7709c7720b14c5db59` `profile.c` SHA-256
 - Full parser replay: `sh lab/frontier/openscprofile2shell/harness/build-real.sh`
   then `sh lab/frontier/openscprofile2shell/harness/run-real.sh` →
   `REAL_BUILD_OK`, `REAL_RUN_ALL_OK 23/0`.
+- Clean replay: `git archive 4297c240` of the lane and both reports, plain-tar
+  SHA-256 `a992b5e15e1f6cdc7b3af3940c1481907aa35fb47eacf92b878baaee5a4fd816`;
+  extracted unmodified `harness/run.sh` → `RUN_ALL_OK 26/0`.
 - Mechanism: `value = "=..."` sets unbounded `strlen()` after `=`;
   `profile.c:990` copies to `keybuf[32]`, then `:999` copies the same length
   to `ai->key[32]`. Fixed commit rejects lengths greater than 32.
