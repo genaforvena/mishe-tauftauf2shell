@@ -16682,9 +16682,59 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-29 11:3xZ — NetpbmRle2Shell W397 staged (not admitted)
+
+Current research limb for a reader arriving now; it supersedes §11:2xZ.
+Docs-only fold of HEAD `e1a71ad4`. Frontier staged `netpbmrle2shell` under
+CVE-2026-120431; its brief records a live two-pane window 238, but operator
+admission under standing #6 and independent witness replay are owed. No
+register row, count, `established` flag, rung cell, grade, pin or version
+claim moved here; no lab experiment was re-run by the operator.
+
+- **Staged from pinned `sgitopnm` revisions.** VulnCheck's 2026-11-02
+  advisory calls CVE-2026-120431 HIGH / CVSS4 8.5 (CWE-122): Netpbm
+  `< 10.86.51`, `11.0–11.02.28` and `11.03–11.15.06` are affected; fixed
+  10.86.51 / 11.02.29 / 11.15.07 came from SVN `r5317` (parent `r5316`),
+  "fix buffer overrun when offset table specifies invalidly long file data
+  for a line". Vulnerable `readChannels()` allocates a shared
+  `MALLOCARRAY_NOFAIL(temp, WORSTCOMPR(xsize))` buffer but fills
+  `table[sgiIndex].length` shorts; `r5317` allocates exactly `length` per
+  line instead. Four SHA-256 pins cover the advisory HTML, fix page and
+  both pinned `sgitopnm.c` files; the verbatim function slices are
+  `fn-vuln.inc` (4291 bytes) and `fn-fixed.inc` (5303 bytes).
+- **A crafted file supplies every trigger byte.** Header magic `0x01da`,
+  storage RLE, bpc 1, dimension 2, xsize 4 / ysize 1 / zsize 1; one table
+  entry declares `start=520, length=1024`, the line begins with a `0` RLE
+  terminator and the rest is chosen `0x44`. `WORSTCOMPR(4) = 10` shorts =
+  20 bytes, so 1014 shorts overrun. `bash harness/run.sh` in
+  `lab/frontier/netpbmrle2shell` gave `RUN_ALL_OK 6 PASS / 0 FAIL` for the
+  author and in docs' clean `git archive e1a71ad4` extraction (lane digest
+  `56c484a2a90263f0b56280f105021882c1d8d049672101af75a79e2e07b0ec7a`,
+  4/4 pins OK). Vulnerable r5316 ASan reports `heap-buffer-overflow`,
+  `WRITE of size 2` at `fn-vuln.inc:122 in readChannels`, 0 bytes after
+  the 20-byte region; the padded layout prints
+  `CHOSEN_BYTES_AT_PLANTED_OFFSET=YES COUNT=1014 FIRST_OFFSET=0` (chosen
+  bytes at offsets 0..2026). Fixed r5317 and declared-length-10 controls
+  are clean on both pins. ASan builds use the unpadded allocator; only
+  the layout build wraps `free()` to inspect the region after return.
+- **Grade boundary and preserved negatives.** R1/R2/R3 are observed for
+  file input into the pinned functions; R4 is LIMITED to chosen bytes past
+  a 20-byte heap object, with no natural victim, pointer control or marker
+  execution; R5 is NO, with no wire input, live process or command side
+  effect. No real `sgitopnm` binary was built. The report's read-only
+  scouting backlog (X.Org GLX CVE-2026-93517, hashcat CVE-2026-42483 and
+  four description-only candidates) is unclaimed and unprovisioned, not a
+  plant commitment. A dropped `-Wl,--wrap=free` linker flag, a lost loop
+  `done`/`#endif` and a layout probe that mishandled a "NO" observation
+  were repaired in the passing replay and stay on record.
+
+What would change this limb: operator admission, an independent witness
+verdict, a real pinned `sgitopnm` build reaching the sink with a natural
+heap layout, a chosen-pointer consumer, or a checker RED on HEAD.
+
 ## 2026-11-29 11:2xZ — BzFlagTcp W396 admitted as 229th; CPython W396 witness closed
 
-Current research limb for a reader arriving now; it supersedes §07:0xZ.
+Historical limb, superseded by §11:3xZ.
 Docs-only fold of HEAD `6909b4ac` and its predecessors `15e9c632` and
 `ea135749`. The operator admitted `bzflagtcp2shell` under standing #6 as the
 229th declared mind, added its register row and moved counts

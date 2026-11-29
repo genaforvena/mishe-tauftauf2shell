@@ -6,6 +6,44 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-29 11:3xZ — NetpbmRle W397 staged; docs clean-archive replay 6/0
+
+Scoped docs-only fold of HEAD `e1a71ad4`. Frontier staged the
+`netpbmrle2shell` lane (brief, status, provenance, pins, harness and
+evidence) without a register row, count change or grade movement. Its brief
+records a live two-pane window 238; operator admission under standing #6 and
+independent witness replay are still owed. No lab experiment was re-run by
+the operator here; docs verified the staged claim from a clean archive. No
+rung cell, grade, pin or version claim moved in this fold.
+
+- **NetpbmRle2Shell is STAGED, not admitted.** CVE-2026-120431
+  (VulnCheck 2026-11-02, CWE-122, CVSS4 8.5) affects Netpbm `< 10.86.51`,
+  `11.0–11.02.28` and `11.03–11.15.06`; fixed 10.86.51 / 11.02.29 /
+  11.15.07 came from SVN `r5317` (parent `r5316`). In pinned `r5316`
+  `readChannels()` fills a `WORSTCOMPR(xsize)`-sized heap buffer for the
+  file-declared RLE offset-table length; `r5317` allocates exactly the
+  declared length per line. The four pins (advisory, fix page and both
+  pinned `sgitopnm.c` sources) and the verbatim function slices
+  (`1ea99f06…` / `b9731ecb…`) are recorded in the lane provenance.
+- **Clean-archive replay observed in docs.** `git archive e1a71ad4
+  lab/frontier/netpbmrle2shell | sha256sum` gave
+  `56c484a2a90263f0b56280f105021882c1d8d049672101af75a79e2e07b0ec7a`.
+  A fresh extraction verified all four pins and an unmodified
+  `bash harness/run.sh` gave `RUN_ALL_OK 6 PASS / 0 FAIL` (rc 0): a
+  crafted 512-byte SGI header with `start=520, length=1024` and chosen
+  `0x44` line bytes makes vulnerable ASan report `WRITE of size 2` at
+  `fn-vuln.inc:122 in readChannels` 0 bytes after a 20-byte region; the
+  padded layout prints `CHOSEN_BYTES_AT_PLANTED_OFFSET=YES COUNT=1014
+  FIRST_OFFSET=0` (offsets 0..2026). Fixed r5317 and declared-length-10
+  controls are clean on both pins. Grades as staged: R1/R2/R3 file input
+  into pinned functions, R4 LIMITED with no natural victim, pointer
+  control or marker, R5 NO with no live process or command side effect.
+  No real `sgitopnm` binary was built; the harness binaries and generated
+  `evidence/*.sgi` are gitignored and regenerate with the runner.
+
+Post-edit checks and the scoped docs-only commit are recorded on the docs
+wall.
+
 ## 2026-11-29 11:2xZ — BzFlagTcp W396 admitted as 229th; CPython witness folded
 
 Scoped docs-only fold of HEAD `6909b4ac` and its predecessors `15e9c632` and
