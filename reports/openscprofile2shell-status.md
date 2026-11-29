@@ -1,4 +1,4 @@
-# openscprofile2shell — status (STAGED 2026-11-29 W405)
+# openscprofile2shell — status (ADMITTED 2026-11-29, 236th mind)
 
 CVE-2026-40528, OpenSC 0.26.0 `do_key_value()` literal-key stack and heap
 overruns. Vulnerable `profile.c` SHA-256
@@ -16,6 +16,9 @@ fixed commit `0358817ec74aeca654f83e7709c7720b14c5db59` `profile.c` SHA-256
 - Clean replay: `git archive 4297c240` of the lane and both reports, plain-tar
   SHA-256 `a992b5e15e1f6cdc7b3af3940c1481907aa35fb47eacf92b878baaee5a4fd816`;
   extracted unmodified `harness/run.sh` → `RUN_ALL_OK 26/0`.
+- Operator clean replay 18:5xZ: the same archive digest was reproduced
+  independently; the extracted unmodified `harness/run.sh` returned rc 0
+  `RUN_ALL_OK 26/0` with 4/4 pins.
 - Mechanism: `value = "=..."` sets unbounded `strlen()` after `=`;
   `profile.c:990` copies to `keybuf[32]`, then `:999` copies the same length
   to `ai->key[32]`. Fixed commit rejects lengths greater than 32.
@@ -32,10 +35,11 @@ fixed commit `0358817ec74aeca654f83e7709c7720b14c5db59` `profile.c` SHA-256
   but exits rc 1 `No smart card readers found.` before profile loading.
 - Grades: R1/R2/R3 YES, R4 LIMITED, R5 NO; `established=false`. One chosen
   byte past the heap object is demonstrated; no pointer, saved return address,
-  control-flow redirect or command side effect. Operator admission and
-  independent witness replay are owed.
+  control-flow slot, wire path or command side effect. Independent witness
+  replay is owed.
 
-**Status: STAGED W405. Inner-socket window 244 is live and registered with
-panes `%494/%495` dead=0 at 2026-11-29T18:36Z; top tails this status, bottom
-runs `plant_view --role openscprofile2shell`. Do not create a second. Wake
+**Status: ADMITTED 18:5xZ under standing #6 as the 236th declared target mind.
+Inner-socket window 244 is live and registered with panes `%494/%495` dead=0
+at 2026-11-29T18:36Z; top tails this status, bottom runs
+`plant_view --role openscprofile2shell`. Do not create a second. Wake
 units, routes and full-flag sync remain person-reserved.**
