@@ -1,0 +1,14 @@
+Function "___pthread_mutex_lock" not defined.
+Breakpoint 1 (___pthread_mutex_lock if mutex == 0x300000000000) pending.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+process 833488 is executing new program: /home/mesh-home/mishe-tauftauf2shell/lab/frontier/libeventsockaddr2shell/build-vuln-prod/r1_server_threaded
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+[groom] recursive pthread_mutex_t at 0x300000000000
+[server] listening on /tmp/libevent_r1.sock (pthreads ON)
+GROOM_LOCK mutex=0x300000000000
+#0  ___pthread_mutex_lock (mutex=0x300000000000) at ./nptl/pthread_mutex_lock.c:77
+#1  0x00005555555667be in evbuffer_get_length (buffer=0x55555559e130) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/libeventsockaddr2shell/src-vuln/buffer.c:640
+#2  0x000055555555de4f in evhttp_start_read_ (evcon=0x55555559dd70) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/libeventsockaddr2shell/src-vuln/http.c:3041
+#3  evhttp_associate_new_request_with_connection (evcon=evcon@entry=0x55555559dd70) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/libeventsockaddr2shell/src-vuln/http.c:4730

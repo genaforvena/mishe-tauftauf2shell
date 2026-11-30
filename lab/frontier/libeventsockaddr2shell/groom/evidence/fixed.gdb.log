@@ -1,0 +1,9 @@
+Function "___pthread_mutex_lock" not defined.
+Breakpoint 1 (___pthread_mutex_lock if mutex == 0x300000000000) pending.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+process 835360 is executing new program: /home/mesh-home/mishe-tauftauf2shell/lab/frontier/libeventsockaddr2shell/build-fixed-prod/r1_server_threaded
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+[groom] recursive pthread_mutex_t at 0x300000000000
+[server] listening on /tmp/libevent_r1.sock (pthreads ON)

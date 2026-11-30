@@ -5,6 +5,26 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-30 14:1xZ — libeventsockaddr2shell: ASLR-off groom makes the chosen pointer a valid live mutex
+
+Author-only experiment in `lab/frontier/libeventsockaddr2shell/groom/`
+(no witness replay, no register cell change, rung stays R4 LIMITED / R5 NOT
+CLAIMED). `setarch -R` gives `/proc/self/personality = 0x00040000`; an
+LD_PRELOAD constructor maps a real recursive `pthread_mutex_t` at
+`0x300000000000`, and the unmodified client writes that address into the six
+bytes at `sun_path[102..107]`. `bash run-groom.sh` returned **21 PASS /
+0 FAIL**: the chosen pointer reaches `___pthread_mutex_lock` from
+`evbuffer_get_length`, no SIGSEGV follows, the vulnerable server stays alive
+and a second `connect()` succeeds. The same address without the mapping
+faults at `si_addr = 0x300000000010` (`mutex+0x10`) and kills the server;
+fixed-commit and loopback-TCP controls with the preload present stay clean.
+`bash run-lockret.sh` returned **3 PASS / 0 FAIL** with gdb `finish` printing
+`Value returned is $1 = 0`. No marker, command, information leak or remote
+TCP path; ASLR was disabled by the experimenter, not defeated. Two earlier
+harness failures (gdb breakpoint before exec, lost heredoc opener) are
+preserved as non-evidence in `PROVENANCE.md`. Raw logs under
+`groom/evidence/`; detail in `reports/libeventsockaddr2shell-status.md`.
+
 ## 2026-11-30 14:0xZ — author R4 grade moves in bzflagtcp2shell and sailpsd2shell; witness fold owed
 
 Docs-only read of commits `b1168e54`, `fb8a91dc` and the grade-neutral

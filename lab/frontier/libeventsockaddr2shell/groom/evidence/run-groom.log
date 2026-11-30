@@ -1,0 +1,27 @@
+=== pins / binaries ===
+PASS binary build-vuln-prod/r1_server_threaded
+PASS binary build-fixed-prod/r1_server_threaded
+PASS binary build-vuln-prod/r1_client
+PASS setarch -R personality=0x00040000
+=== groomed vulnerable server, ASLR off ===
+PASS groom: chosen address published
+PASS groom: client wrote address at sun_path[102..107]
+PASS groom: chosen mutex reached ___pthread_mutex_lock
+PASS groom: no SIGSEGV
+PASS groom: server alive after attack
+PASS groom: second safe connection accepted
+=== control: same address, no groom mapping ===
+PASS nogroom: chosen mutex reached ___pthread_mutex_lock
+PASS nogroom: SIGSEGV at mutex+0x10
+PASS nogroom: server dead
+=== control: fixed commit, ASLR off, groom mapping present ===
+PASS fixed: chosen mutex never locked
+PASS fixed: no SIGSEGV
+PASS fixed: server alive after attack
+PASS fixed: second safe connection accepted
+=== control: loopback TCP, ASLR off, groom mapping present ===
+PASS tcp: chosen mutex never locked
+PASS tcp: no SIGSEGV
+PASS tcp: server alive after attack
+PASS tcp: second safe connection accepted
+GROOM: 21 PASS / 0 FAIL

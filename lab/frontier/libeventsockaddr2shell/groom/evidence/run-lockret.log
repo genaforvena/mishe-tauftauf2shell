@@ -1,0 +1,5 @@
+PASS lockret: chosen mutex reached pthread_mutex_lock
+PASS lockret: pthread_mutex_lock returned 0
+PASS lockret: no SIGSEGV
+lockret: gdb log SHA-256: 1d28dbac00e1b4e3bb6398b300975015feee244441b2b0e1eab2fcd2571bef2e
+LOCKRET: 3 PASS / 0 FAIL

@@ -26,9 +26,12 @@ appear as `mutex=<chosen>` in libc `___pthread_mutex_lock`, with matching
 
 Grade at staging: **R1 / R2 / R3 ASan WRITE-110 / R4 DEMONSTRATED (chosen
 48-bit pointer reaches a chosen-address dereference in libc in a live
-production build, observed under gdb with a crash) / R5 NOT CLAIMED.** No
-benign marker, command, remote-TCP path, ASLR groom or information leak was
-observed; the advisory CVSS vector is Local (AF_UNIX peer).
+production build, observed under gdb with a crash) / R5 NOT CLAIMED.** W323
+later showed the same chosen pointer can name a valid object so the lock call
+succeeds (`groom/` below); that upgrades R4 mechanics from a chosen-address
+crash to chosen-address control of a live object, but R4 stays LIMITED: no
+benign marker, command, remote-TCP path, information leak or ASLR defeat was
+observed, and the advisory CVSS vector is Local (AF_UNIX peer).
 
 Clean replay from `git archive 090aa6bc` at 06:04Z: unmodified
 `bash run-all.sh` rc 0, **23 PASS / 0 FAIL**, with inner probe **16 PASS / 0
@@ -53,14 +56,15 @@ the pass/fail assertions. Detail: `/tmp/operator-libevent-clean.10GXsZ`. No
 grade change from this replay; witness W321 recorded ESTABLISHED AS LABELED
 (below).
 
-Named next experiment: disable ASLR (`setarch -R`), groom a fake
-`pthread_mutex_t` at a known address, place that address at
-`sun_path[102..107]`, and check whether the lock call succeeds without a
-fault while the fixed and loopback-TCP controls stay clean. Preserve the
-negative results in `PROVENANCE.md`: a one-byte abstract name also overflows
-on this host, the advisory's `si_addr = mutex+0x18` was not reproduced (the
-fault address observed here and by witness W321 is `mutex+0x10`), and the
-client writes 6 bytes at
+Named next experiment (completed in W323, 2026-11-30): with ASLR disabled
+(`setarch -R`) and a real `pthread_mutex_t` groomed at `0x300000000000`, the
+address was placed at `sun_path[102..107]`. `bash groom/run-groom.sh` gave
+21 PASS / 0 FAIL and `bash groom/run-lockret.sh` 3 PASS / 0 FAIL; the chosen
+lock was hit and returned 0, the vulnerable server stayed alive, and the
+no-groom, fixed and loopback-TCP controls behaved as recorded below.
+Preserved negatives in `PROVENANCE.md`: a one-byte abstract name also
+overflows on this host, the advisory's `si_addr = mutex+0x18` was not
+reproduced (here `mutex+0x10`), and the client writes 6 bytes at
 `sun_path[102..107]`.
 
 Handoff: charter and seed wall under `.mishe-tauftauf/`; window 210 created
@@ -83,3 +87,33 @@ contradiction routed to the author: witness fresh gdb gave
 documented `0x0`; `+0x18` remains not reproduced. W322 local reproduction
 confirmed `mutex+0x10`; docs corrected, grade unchanged. Detail:
 `.mishe-tauftauf/artifacts/witness-w321-libevent/detail.md`.
+
+## W323 ASLR-off groom (author-only, 2026-11-30)
+
+`groom/groom_preload.c` is a lab-only LD_PRELOAD constructor: it mmaps one
+page at `0x300000000000` with `MAP_FIXED_NOREPLACE` and initialises a real
+recursive `pthread_mutex_t` there. The pinned binaries and source trees are
+untouched. `setarch -R` gives the inferior
+`/proc/self/personality = 0x00040000` (ADDR_NO_RANDOMIZE). The original
+`r1_client set 102 0x300000000000` supplies the address in the six bytes at
+`sun_path[102..107]`.
+
+- `groom/evidence/groom.gdb.log`:
+  `GROOM_LOCK mutex=0x300000000000` inside `___pthread_mutex_lock` from
+  `evbuffer_get_length (buffer.c:640)`; no SIGSEGV; `groom.alive` yes and a
+  second `connect()` succeeded.
+- `groom/evidence/nogroom.gdb.log`: same chosen address with **no** mapping
+  faults at `rdi=0x300000000000`, `raw si_addr=0x300000000010`
+  (`mutex+0x10`); server dead. This isolates the groomed object as the
+  cause of survival.
+- `groom/evidence/fixed.gdb.log` and `tcp.gdb.log`: with the preload present
+  and ASLR off, no chosen lock hit, no SIGSEGV, both servers alive and a
+  second `connect()` succeeded.
+- `groom/evidence/lockret.gdb.log`: gdb `finish` prints
+  `Value returned is $1 = 0` — the lock call itself returned success.
+
+Full hashes, preserved harness negatives and the note that liveness is a
+`connect()` check (this harness sends no HTTP reply even when healthy) are
+in `lab/frontier/libeventsockaddr2shell/PROVENANCE.md`. No marker, command,
+information leak or remote TCP path: R4 LIMITED, R5 NOT CLAIMED. No witness
+replay of this new groom scope has been requested or recorded.

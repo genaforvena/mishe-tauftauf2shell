@@ -69,25 +69,36 @@ loopback-TCP control mode and a short receive timeout).
   (`0x1234567890bb` for `mutex=0x1234567890ab`); the earlier "printed 0x0"
   parenthetical was unsupported by committed evidence and is withdrawn.
   The client writes 6 bytes, not 8, at `sun_path[102..107]`. No marker,
-  command, ASLR groom or remote-TCP path was observed.
+  command or remote-TCP path was observed; the W323 ASLR-off groom below did
+  not defeat ASLR (the experimenter disabled it) and produced no command.
 
-## Rung assessment and cheapest next experiment
+## Rung assessment (superseded by W323 groom result below)
 
 **R1 reproducible / R2 state failure / R3 ASan WRITE-110 confirmed / R4
 DEMONSTRATED (chosen 48-bit pointer reaches a chosen-address dereference in
-libc under a live production build) / R5 NOT CLAIMED.** R4 is a lab
-demonstration: the attack is an AF_UNIX socket from a local peer (advisory
-CVSS AV:L), and the chosen-address dereference was observed under gdb with a
-crash, not a benign marker or command. No wire-to-TCP path, ASLR defeat or
-information leak was measured.
+libc under a live production build) / R5 NOT CLAIMED.** At staging R4 was a
+chosen-address crash from a local AF_UNIX peer (advisory CVSS AV:L), not a
+benign marker or command. W323 below changes the R4 mechanics to
+chosen-address control of a live object; no wire-to-TCP path, ASLR defeat,
+information leak or command was measured at either scope.
 
-Cheapest next step: with ASLR disabled (`setarch -R`) and a groomed fake
-`pthread_mutex_t` at a known address, place that address at
-`sun_path[102..107]` and check whether the lock call succeeds without a fault
-while the fixed and loopback-TCP controls stay clean. This moves R4 from
-"chosen-address crash" to "chosen-address control of a live object"; it does
-not yet establish R5, because no command execution or benign marker is on
-this path. A separate control-flow primitive would be needed for R5.
+## W323 ASLR-off groom result (2026-11-30, author-only)
+
+The staged cheapest next step was run: `setarch -R` plus an LD_PRELOAD
+constructor that maps a real recursive `pthread_mutex_t` at
+`0x300000000000`; `r1_client set 102 0x300000000000` writes that address
+into `sun_path[102..107]`. `bash groom/run-groom.sh` => **21 PASS / 0 FAIL**:
+the chosen lock is hit in `___pthread_mutex_lock` from `evbuffer_get_length`,
+no SIGSEGV follows, the vulnerable server stays alive and a second
+`connect()` succeeds. The same address with no mapping faults at
+`si_addr = 0x300000000010` (`mutex+0x10`) and kills the server; the fixed
+and loopback-TCP controls stay clean with the preload present.
+`bash groom/run-lockret.sh` => **3 PASS / 0 FAIL**, with gdb `finish`
+printing `Value returned is $1 = 0`. Raw logs and SHA-256 values are in
+`lab/frontier/libeventsockaddr2shell/PROVENANCE.md` and `groom/evidence/`.
+This moves R4 from a chosen-address crash to chosen-address control of a
+live object; it is still not R5: no marker, command, information leak or
+remote TCP path, and ASLR was disabled by the experiment, not defeated.
 
 ## Duplicate check
 
