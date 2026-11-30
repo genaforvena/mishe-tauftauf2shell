@@ -1,0 +1,31 @@
+Breakpoint 1 at 0x277a: file /home/mesh-home/mishe-tauftauf2shell/lab/frontier/svxlinkdirectory2shell/wire/EchoLinkStationData.cpp, line 218.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+WIRE_REQUEST_SENT bytes=15
+WIRE_RESPONSE_BYTES bytes=152
+WIRE_SETDATA_CALLED len=120
+
+Breakpoint 1, EchoLink::StationData::setData (this=0x55555555c060 <get_call_entry>, data=0x55555556f2bd 'A' <repeats 120 times>) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/svxlinkdirectory2shell/wire/EchoLinkStationData.cpp:218
+warning: 218	/home/mesh-home/mishe-tauftauf2shell/lab/frontier/svxlinkdirectory2shell/wire/EchoLinkStationData.cpp: No such file or directory
+WIRE_FRAME_READBACK 41414141414141414141414141414141
+$1 = 0x7fffffffcfb0
+$2 = 0x7fffffffcfdd
+Stack level 0, frame at 0x7fffffffd000:
+ rip = 0x55555555677a in EchoLink::StationData::setData (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/svxlinkdirectory2shell/wire/EchoLinkStationData.cpp:218); saved rip = 0x4141414141414141
+ called by frame at 0x7fffffffd008
+ source language c++.
+ Arglist at 0x7fffffffcff0, args: this=0x55555555c060 <get_call_entry>, data=0x55555556f2bd 'A' <repeats 120 times>
+ Locals at 0x7fffffffcff0, Previous frame's sp is 0x7fffffffd000
+ Saved registers:
+  rbp at 0x7fffffffcff0, rip at 0x7fffffffcff8
+0x7fffffffcfa0:	0x000055555556f2bd	0x000055555555c060
+0x7fffffffcfb0:	0x4141414141414141	0x4141414141414141
+0x7fffffffcfc0:	0x4141414141414141	0x4141414141414141
+0x7fffffffcfd0:	0x4141414141414141	0x4141414141414141
+0x7fffffffcfe0:	0x4141414141414141	0x4141414141414141
+0x7fffffffcff0:	0x4141414141414141	0x4141414141414141
+0x7fffffffd000:	0x4141414141414141	0x4141414141414141
+0x7fffffffd010:	0x4141414141414141	0x4141414141414141
+#0  EchoLink::StationData::setData (this=0x55555555c060 <get_call_entry>, data=0x55555556f2bd 'A' <repeats 120 times>) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/svxlinkdirectory2shell/wire/EchoLinkStationData.cpp:218
+#1  0x4141414141414141 in ?? ()
+#2  0x4141414141414141 in ?? ()

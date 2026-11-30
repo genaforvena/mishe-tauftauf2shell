@@ -1,0 +1,6 @@
+wire-vuln
+wire-fixed
+wire-vuln-plain
+evidence/*.port
+evidence/readback.gdb
+evidence/frame.gdb

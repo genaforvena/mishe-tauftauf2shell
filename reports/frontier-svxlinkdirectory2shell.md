@@ -6,7 +6,8 @@ change.** Claim: GHSA-5g48-xjmf-7p4q (Critical 9.8, CWE-121), a stack buffer
 overflow in EchoLink's `StationData::setData()`; the advisory says **No known
 CVE**, while OSV mirrors it as `UBUNTU-CVE-2026-73154` (record discrepancy —
 UNKNOWN). Lab: `lab/frontier/svxlinkdirectory2shell/`, provenance and pins in
-that tree. No live svxlink/qtel process or wire client was run.
+  that tree. No live svxlink/qtel process was run; a 2026-11-30 loopback
+wire harness is recorded under "Cheapest next rung" below.
 
 ## Verified ground truth
 
@@ -18,9 +19,9 @@ that tree. No live svxlink/qtel process or wire client was run.
   `d6451c1e5ff7070537fb5763d316b21ba6c68796`. The patch clamps `desc_len` to
   `MAXDATA-1` at `src/echolib/EchoLinkStationData.cpp:217-223`; both raw source
   files and the patch are SHA-256 pinned (`SHA256SUMS`, `PROVENANCE.md`).
-- Grade: R1/R2/R3 ✓; R4 LIMITED (chosen bytes at chosen stack offsets in the
-  direct-call harness); R5 NOT CLAIMED (no wire request, pointer/IP, marker or
-  command side effect).
+- Grade: R1/R2/R3 ✓; R4 YES with conditions (chosen wire bytes at chosen
+  stack offsets and saved-rip control in an unprotected lab harness);
+  R5 NOT CLAIMED (no live client, valid control-flow transfer or command).
 
 ## Source-bound mechanism
 
@@ -95,6 +96,18 @@ the return-target mapping and any command side effect, with fixed
 `26.05.0.99.0` and short-description controls. A wire crash with harness-only
 control-flow mechanics is the honest outcome; no rung 5 without an observed
 request-driven command.
+
+Result (2026-11-30 target wake, `lab/frontier/svxlinkdirectory2shell/wire/`):
+a 127.0.0.1 directory-server answer with a 120-byte chosen description
+reached the pinned sink through a bounded transcription of upstream
+`EchoLinkDirectory.cpp:465-539`. ASan reported `WRITE of size 120` at
+`EchoLinkStationData.cpp:217` with `handleCallList` in frame #2; the
+44-byte vulnerable arm and both fixed arms (44/120) were clean. At the
+wire-reached `:218` frame, read-only GDB printed 16 chosen bytes and
+`info frame` showed `saved rip = 0x4141414141414141` at `str+72`. This is a
+harness, not `qtel`/`ModuleEchoLink`: no Qt/libsigc++ dev packages, no
+`DIRECTORY_SERVERS` config, no marker/command, no listener left running.
+No rung 5; independent witness replay of this wire arm is UNKNOWN.
 
 ## Ranking context
 

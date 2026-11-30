@@ -39,6 +39,27 @@ source pins, 18 PASS / 0 FAIL, byte-identical summary; drifted advisory gave
 zero advisory fetches and identical drivers, absent advisory attempted the
 fetch, and a drifted source pin still exited 2. Core stage verdict unchanged.
 
+Loopback wire experiment (target mind wake 2026-11-30; full detail and
+reproduction in `lab/frontier/svxlinkdirectory2shell/wire/README.md`): a
+127.0.0.1 fake directory server answered a harness client's request with the
+advisory's seven-line station list, 120 chosen `A` bytes on line 4. The bytes
+reached the pinned sink through a bounded transcription of upstream
+`EchoLinkDirectory.cpp:465-539`: `WIRE_SETDATA_CALLED len=120` then ASan
+`stack-buffer-overflow`, `WRITE of size 120` at
+`EchoLinkStationData.cpp:217` with `handleCallList` in frame #2 (exit 134).
+The 44-byte vulnerable arm and both fixed arms (44/120 bytes) settled with
+`setdata_calls=1` and no ASan report. A plain `-O0 -fno-stack-protector`
+build under read-only GDB showed the same chosen bytes at the `:218` frame,
+`saved rip = 0x4141414141414141` at `str+72`: wire bytes control the saved
+return target in that lab build. **This is a harness, not a live
+`qtel`/`ModuleEchoLink`: this host has no Qt or libsigc++ dev packages, no
+`DIRECTORY_SERVERS` configuration was exercised, no marker/command ran and
+no listener was left running.** Grade: R1/R2/R3 unchanged; R4 raised from
+LIMITED to YES with conditions (chosen stack bytes and saved-rip control in
+an unprotected harness build); R5 NOT CLAIMED. Independent witness replay
+of this wire arm is UNKNOWN; the accepted stage/repair verdicts are not
+acceptance of it.
+
 Finding: GHSA-5g48-xjmf-7p4q (Critical 9.8, CWE-121; **No known CVE** in the
 GHSA, OSV mirrors `UBUNTU-CVE-2026-73154` — discrepancy UNKNOWN). Fix
 `8eb1008f822a97a42184097ee57e51a302181c75`, parent
@@ -46,20 +67,18 @@ GHSA, OSV mirrors `UBUNTU-CVE-2026-73154` — discrepancy UNKNOWN). Fix
 `EchoLinkStationData.h`, unclamped `strncpy(str, data, end_desc-data)` at
 `EchoLinkStationData.cpp:217` and NUL store at `:218`. Advisory source-bound
 path: directory-server TCP station list → `handleCallList`
-(`EchoLinkDirectory.cpp:534`) → `setData()`; no live client or wire run here.
+(`EchoLinkDirectory.cpp:534`) → `setData()`; wire bytes into that path were
+exercised in the harness above, not in a live client.
 
 Grade: R1/R2/R3 ✓ — ASan `WRITE of size 120` at the pinned `:217`, 0 bytes
 past the 45-byte `str`; 45-byte input gives attacker-offset `WRITE of size 1`
 at `:218`; vulnerable 44/31-byte and all fixed (44/45/120/4096) arms clean.
-R4 **LIMITED**: unprotected plain 120-byte input faults (SIGBUS), and a
-read-only GDB frame at `:218` shows 16 consecutive chosen `0x41` bytes at
-`str+45..+60`. No saved-IP control, marker, pointer target or command.
-R5 NOT CLAIMED — no live process, wire request or side effect.
+R4 **YES with conditions**: direct-call arm has chosen bytes at `str+45..+60`;
+the 2026-11-30 wire arm adds saved-rip control
+(`0x4141414141414141` at `str+72`) in a `-O0 -fno-stack-protector` harness.
+R5 NOT CLAIMED — no live client, valid control-flow transfer, marker or
+command side effect.
 
-Next (owned by the admitted target mind): a loopback fake EchoLink directory
-server and an ASan `qtel`/`ModuleEchoLink` client configured with
-`DIRECTORY_SERVERS=127.0.0.1`, answering a station-list request with the
-advisory's seven-line response and a 62–120 chosen-byte fourth line. Assert
-`setData()` is reached from the request; record the return mapping, crash and
-fixed/short-input controls. A wire crash with harness-only control-flow
-mechanics is the honest ceiling. Wake units and routes are person-reserved.
+Next: independent witness replay of the wire arm; a real `qtel` client build
+needs Qt and libsigc++ dev packages absent on this host (UNKNOWN here). Wake
+units and routes are person-reserved.

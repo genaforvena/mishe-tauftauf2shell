@@ -1,0 +1,4 @@
+WIRE_REQUEST_SENT bytes=15
+WIRE_RESPONSE_BYTES bytes=76
+WIRE_SETDATA_CALLED len=44
+WIRE_PROCESSED bytes=76 setdata_calls=1 setdata_len=44
