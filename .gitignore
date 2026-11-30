@@ -77,6 +77,26 @@ lab/frontier/freeradius2shell/fixed
 lab/frontier/freeradius2shell/canary
 lab/frontier/freeradius2shell/asan
 
+# Freeradius2shell live build output: source trees, installs and build logs are
+# reproducible; scripts, cited tickets, marker .so and evidence logs stay tracked.
+lab/freeradius2shell-live/debs/
+lab/freeradius2shell-live/freeradius-src/
+lab/freeradius2shell-live/freeradius-fixed/
+lab/freeradius2shell-live/install/
+lab/freeradius2shell-live/install-fixed/
+lab/freeradius2shell-live/talloc-prefix/
+lab/freeradius2shell-live/configure*.log
+lab/freeradius2shell-live/make*.log
+lab/freeradius2shell-live/install*.log
+lab/freeradius2shell-live/r4l-manual.log
+lab/freeradius2shell-live/*-peer.out
+lab/freeradius2shell-live/r4l-peer-*.out
+lab/freeradius2shell-live/w384-*
+lab/freeradius2shell-live/logs/*/req1.bin
+lab/freeradius2shell-live/logs/*/req2.bin
+lab/freeradius2shell-live/logs/w384-*/
+lab/freeradius2shell-live/logs/r4l-key-*/
+
 # Freeswitch2shell standalone harness build output (scripts stay tracked)
 lab/frontier/freeswitch2shell/vuln
 lab/frontier/freeswitch2shell/fixed
