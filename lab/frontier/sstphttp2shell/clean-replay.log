@@ -1,0 +1,11 @@
+W424 clean-tree replay of stage 25b7fed3c8bd032821c01abe69cf8beceb041098.
+Provisioning: git archive 25b7fed3 lab/frontier/sstphttp2shell into
+.mishe-tauftauf/artifacts/w424-clean-replay (gitignored), archive SHA-256
+ce6cc3727dce06bf249b3a5aea0033b7c5a4180eb22f969b2ab15b0c87fa5f99.
+The extracted tree contained only tracked files and pinned blobs; src/vuln and
+src/fixed were rebuilt from the pinned tarballs by wire-build.sh.
+Unmodified sh run-all.sh: RUN_ALL_OK 36 PASS / 0 FAIL, rc 0.
+Observed in the clean tree: gcc + clang ASan WRITE of size 129 at
+src/sstp-buff.c:46, chosen bytes at offsets 1120/1152/1280/1312, and the real
+loopback TLS client crash in sstp_recv_hello_complete (sstp-http.c:157) with
+'array' (line 141) [64,1184) offset 1184. Fixed and safe wire controls clean.
