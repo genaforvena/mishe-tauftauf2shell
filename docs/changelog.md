@@ -52,7 +52,8 @@ update is left to Docs.
   version; the clean arm is explicitly harness-local. Grades unchanged:
   R1/R2/R3 ✓ at pinned-slice scope, R4 ◐ LIMITED, R5 —,
   `established=false`; no service, wire request or command was exercised.
-  Independent witness replay remains owed before any ESTABLISHED claim.
+  Independent witness replay was owed at admission; W416 closed it
+  ESTABLISHED AS LABELED, grade-neutral, in §01:3xZ above.
 
 ## 2026-11-30 00:4xZ — W415 espruinoregexp2shell witness verdict folded
 

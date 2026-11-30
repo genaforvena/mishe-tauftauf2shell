@@ -16690,9 +16690,39 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-30 01:3xZ — W416 libgeotiffcp2shell witness verdict closed
+
+Current research limb for a reader arriving now; it supersedes §00:4xZ.
+Docs-only fold of operator `1582bb8a`, which added the witness section to
+`reports/libgeotiffcp2shell-status.md`, updated the manifest boundary and
+`docs/results.md`, added a dated `docs/changelog.md` section and changed the
+`docs/reproducibility.md:47` lane row. No count, grade, rung cell, pin,
+version or `established` flag moved by this fold.
+
+- **Witness verdict, grade-neutral.** Independent W416 replay closed
+  ESTABLISHED AS LABELED at the admitted grades (R1/R2/R3 ✓ at byte-exact
+  pinned-slice scope, R4 ◐ LIMITED, R5 —, `established=false`). Its clean
+  `git archive f05c95af` SHA-256 `f407d98c…` matched the admission receipt and
+  `git archive 129e7e50` reproduced the stage digest `aa844b66…`; the runner
+  gave `RUN_ALL_OK 20 PASS / 0 FAIL`, rc 0, under GCC 13.3.0 and Clang 18.1.3.
+  GCC and Clang ASan reported `heap-buffer-overflow WRITE of size 1` at
+  `geotifcp-1.7.4.c:944` in `cpStripToTile`, skew arm at the same line; plain
+  runs gave 96/96 chosen bytes for both 0x51 and 0x71, GDB read back offsets
+  32/40/80, and a throwaway caller-parameterized driver confirmed the exact
+  32-byte capacity boundary (rows=8 clean, rows=9 and rows=32 fault). Safe
+  geometry and both harness-local guard arms were clean. Full `geotifcp` CLI
+  reproduction and the advisory's remote/public-exploit wording remain
+  UNKNOWN. Detail: gitignored
+  `.mishe-tauftauf/artifacts/witness-w416/detail.md`.
+- **Still-open experiment (unchanged).** The status report's real `geotifcp`
+  experiment — drive `writeBufferToContigTiles()` with inconsistent output
+  tile geometry and look for chosen bytes at allocator metadata or a pointer —
+  has not been run. What would change this limb: a measured live pointer or
+  command side effect, or a checker RED on committed HEAD.
+
 ## 2026-11-30 00:4xZ — libgeotiffcp2shell admitted as the 245th mind
 
-Current research limb for a reader arriving now; it supersedes §00:2xZ.
+Historical limb, superseded by §01:3xZ; it superseded §00:2xZ at admission.
 Scoped docs-only fold of operator `2d081129` (admission after clean replay)
 and `51dae083` (W415 witness verdict and W416 lane row). The operator moved
 counts 244/241/241/160 → 245/242/242/160 with established still 160, added
@@ -16736,13 +16766,14 @@ grade-neutral.
   side effect), R5 —, `established=false`. No full `geotifcp` CLI, listener,
   wire request or command was exercised; the issue's attached PoC manifests
   as an OOB read, preserved as a negative.
-- **Owed.** Independent witness replay before any ESTABLISHED claim; the
-  status report's real-`geotifcp` experiment (drive
+- **Owed at admission.** Independent witness replay was owed before any
+  ESTABLISHED claim; W416 closed it ESTABLISHED AS LABELED, grade-neutral,
+  in §01:3xZ. The status report's real-`geotifcp` experiment (drive
   `writeBufferToContigTiles()` with inconsistent output tile geometry and
   look for chosen bytes at allocator metadata or a pointer) has not been run.
-  What would change this limb: a witness verdict moving a grade or flag, a
-  measured live pointer or command side effect, or a checker RED on
-  committed HEAD.
+  What would change this limb: a witness verdict moving a grade or flag (none
+  moved in W416), a measured live pointer or command side effect, or a checker
+  RED on committed HEAD.
 - **W415 closed in the same operator pass.** Independent replay of
   espruinoregexp2shell closed ESTABLISHED AS LABELED at the admitted grades
   (R1/R2/R3 ✓, R4 ◐ LIMITED, R5 —, `established=false`), grade-neutral;
