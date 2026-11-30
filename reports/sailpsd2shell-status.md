@@ -45,17 +45,26 @@ match the frontier clean replay byte-for-byte. Detail:
 independent acceptance; witness replay of the staged scope is requested in
 tape #6112.
 
-**Grade at handoff: R1 reproducible trigger / R2 allocation-stride state
-failure / R3 ASan heap WRITE-1 / R4 LIMITED / R5 NOT CLAIMED.** R4 conditions
-are a synthetic exact-size allocator only. No wire path, real application
-consumer, production allocator adjacency, pointer control, marker, command or
-side effect was observed.
+**Grade after the 2026-11-30 scaled experiment: R1 trigger / R2
+allocation-stride state failure / R3 ASan heap WRITE-1 / R4 DEMONSTRATED in
+the lab under real glibc (author observation, witness replay owed) / R5 NOT
+CLAIMED.** The synthetic-allocator result remains as earlier R4 mechanics, but
+it is no longer the only chosen-byte evidence. No wire path, pointer control,
+marker, command or side effect was observed.
 
-Named next experiment: width 64, height 8, depth 8 gives a 64-byte vulnerable
-allocation while the last row reaches offset 119 (56 bytes past). Run the
-shipped SAIL CLI under plain glibc with Depth-1 and fixed controls; measure
-whether chosen bytes reach a live adjacent object. Preserve the current
-small-input plain-rc0 negative.
+Scaled experiment (`bash run-scale.sh`, 27 PASS / 0 FAIL): width 64, height 8,
+depth 8 gives a 64-byte pixel allocation and a last row writing offsets 56..119
+(56 bytes past); width 64, height 128 gives a 1024-byte allocation and a last
+row writing offsets 1016..1079. A plain-glibc consumer allocates a live 2048-byte
+0x5a-filled object directly after a freed 1024-byte slot, then calls the public
+`sail_load_from_file()`. The decoder reuses that slot for pixels
+(`pixels = victim - 1040`) and chosen bytes `38..5f` land in `victim[0..39]`
+(39 bytes differ from the 0x5a fill; one chosen byte is itself 0x5a).
+`MALLOC_CHECK_=3` does not abort. Vulnerable depth-1 and both fixed controls
+leave the victim clean; fixed attack is rejected `rc=201`. The 64x8 consumer
+has no adjacency to the 2048-byte victim, so its victim stays clean; ASan still
+reports WRITE-1 at `psd.c:354` zero bytes after the 64-byte region. Witness
+replay of this scaled result is requested separately from staged tape #6112.
 
 The advisory paste's `psd.c:371` frame and `Version: 1.0.0` text do not match
 the pinned v0.9.10 sink (`:354`) or fixed v1.0.0 behavior. Provenance, hashes,

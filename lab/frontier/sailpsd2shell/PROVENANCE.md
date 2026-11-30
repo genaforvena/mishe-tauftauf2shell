@@ -42,6 +42,9 @@ No external system was probed. All decode inputs and builds stayed under
 | `run-probe.sh` | `a19c4f97a7a085c1cbc69dd73b9c4576de1e663cb34b66943061a7c9a86a52f5` |
 | `stubs/libavutil/pixfmt.h` | `b452ef37e3308339924e62eadf0ce7d4674732953927f745423b10ab60dd422e` |
 | `stubs/libswscale/swscale.h` | `b452ef37e3308339924e62eadf0ce7d4674732953927f745423b10ab60dd422e` |
+| `make-poc-scale.py` | `0a78623d3386963ebd0bba4b21eb81e8abaaa3ed4c54e3f0dcb44cac711c8332` |
+| `consumer-scale.c` | `8451733df5fbc00a84379ac3b80e8c08ff7b6d54583960981ec6f3e4ce5ef6e7` |
+| `run-scale.sh` | `2e8f84acb45bd075014a842a1ff6714299a249c62cd7b722a163c326d4fb1327` |
 
 Generated inputs:
 
@@ -49,6 +52,10 @@ Generated inputs:
 |---|---:|---|
 | `evidence/attack.psd` | 104 | `313b5a92436ab4f1ea66e64a2ab98734252a32be7dda4cd1be158c76c7326cd9` |
 | `evidence/safe-depth1.psd` | 48 | `a3c07560cfd8c693b68ad55602d425fed9dff80c3559ec5c8124bceaadf093ed` |
+| `evidence/attack-64x8.psd` | 552 | `e826990b33d4c3f0900dadaa5710b38574b119c869f66058adfb929438cbc2f8` |
+| `evidence/attack-64x128.psd` | 8232 | `93f7987229f7fb5f7f707ec439abcf40d823696e538df27fa89f8f335f7a5697` |
+| `evidence/safe-64x8-depth1.psd` | 104 | `c7672f94256c964cd5869a8a545f2adec3eacc15553a7c02c266a7950943fe68` |
+| `evidence/safe-64x128-depth1.psd` | 1064 | `6459c74bf2669f9f7b03b8ecef9fb027a5e1bff5f0596640f67799883e3f18a3` |
 
 The attack is the advisory's 8x8, one-channel, Bitmap-mode, depth-8,
 uncompressed PSD with the final eight payload bytes changed to
@@ -127,6 +134,35 @@ Replay log SHA-256:
 `61d43c7639b6d52dad30cf978f26d3bf00d60bb3d57a4f15a4d461f385855502`.
 Local artifact: `.mishe-tauftauf/artifacts/frontier-w315-sailpsd/`.
 
+## Scaled experiment (2026-11-30 W, real glibc consumer)
+
+`bash run-scale.sh` rc 0, **27 PASS / 0 FAIL**; log
+`evidence/run-scale.log`, raw outputs `evidence/scale-*.out`. The generator
+`make-poc-scale.py` keeps the advisory header layout and varies width/height.
+For width 64, `sail_bytes_per_line()` returns 8 for BPP1_INDEXED, so the pixel
+allocation is `8 * height` bytes while the final row writes offsets
+`8 * (height - 1) .. 8 * (height - 1) + 63`: at height 8 that is `56..119`
+against a 64-byte allocation, and at height 128 it is `1016..1079` against a
+1024-byte allocation. ASan reports WRITE-1 at `psd.c:354` zero bytes after
+the respective region. An earlier in-wake mental note that the stride was one
+byte regardless of width was wrong and is discarded; the ASan region sizes
+and the source's `sail_bytes_per_line()` call settle it.
+
+`consumer-scale.c` is an ordinary glibc caller, with no allocator wrapper or
+interposition. It allocates a live 2048-byte object filled with `0x5a`, then
+allocates and frees a 1024-byte slot immediately below it, then calls
+`sail_load_from_file()`. On `attack-64x128.psd` the decoder's 1024-byte pixel
+request reuses that slot; the run prints
+`pixels=0x... victim=0x... delta=-1040`, `victim_head=38393a...5e5f5a5a...`,
+`victim_changed_0_95=39`, `victim_clean=0`. Chosen bytes `38..5f` occupy
+`victim[0..39]`; one of them equals the `0x5a` fill, hence 39 differing bytes.
+`MALLOC_CHECK_=3` did not abort. `attack-64x8.psd` through the same consumer
+leaves the victim clean because its 64-byte pixel request does not reuse the
+1024-byte slot. Vulnerable depth-1 and fixed depth-1 controls are clean;
+the fixed 64x128 attack is rejected `rc=201` with the victim clean.
+This is author evidence, not independent acceptance: witness replay of the
+scaled scope was requested separately from staged tape #6112.
+
 ## Negatives, discrepancies and limits
 
 - The advisory's pasted ASan frame says `psd.c:371`; the pinned v0.9.10 raw
@@ -143,12 +179,11 @@ Local artifact: `.mishe-tauftauf/artifacts/frontier-w315-sailpsd/`.
   its garbage status and unchanged guards are preserved in ignored evidence.
   The corrected wrapper uses the real `sail_status_t sail_malloc(size_t,
   void**)` ABI. No result from the broken probe is claimed.
-- Rung 4 is LIMITED to chosen bytes at chosen offsets under a synthetic
-  exact-size allocator. No production allocator adjacency, live application
-  consumer, pointer control, indirect call, marker, command, network wire or
-  side effect was observed. R5 is NOT claimed.
-- Cheapest next experiment: scale the same PSD to width 64, height 8, depth 8.
-  The vulnerable allocation becomes 64 bytes while the last row reaches
-  offset 119 (56 bytes past); run the shipped SAIL CLI/plain glibc with safe
-  and fixed controls and measure whether chosen bytes reach a live adjacent
-  object. Preserve the current plain-small-input negative.
+- Rung 4 now has two tiers. The earlier synthetic exact-size probe is bounded
+  mechanics; the scaled run above demonstrates chosen bytes in a live adjacent
+  object through the real public API and plain glibc, with tcache grooming and
+  depth-1/fixed controls. No pointer control, indirect call, marker, command,
+  network wire or side effect was observed. R5 is NOT claimed.
+- The named next experiment is complete as an author observation. Independent
+  witness replay of the scaled scope is the remaining acceptance step; the
+  staged-scope replay request in tape #6112 still stands separately.

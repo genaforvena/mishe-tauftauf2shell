@@ -68,19 +68,30 @@ This is preserved as a claim/version discrepancy, not promoted to fact.
 Full hashes, raw outputs and failed-harness negatives are in
 `lab/frontier/sailpsd2shell/PROVENANCE.md`.
 
-## Rung assessment and cheapest next experiment
+## Scaled real-glibc consumer (2026-11-30)
 
-**R1 reproducible trigger / R2 allocation-stride state failure / R3 ASan
-heap WRITE-1 / R4 LIMITED / R5 NOT CLAIMED.** R4 is chosen bytes at chosen
-offsets under a synthetic exact-size allocator only. No production allocator
-adjacency, real application consumer, wire path, pointer control, marker,
-command or side effect was observed.
+`bash run-scale.sh`: rc 0, **27 PASS / 0 FAIL**, including the 42/0 base
+matrix. `make-poc-scale.py` builds uncompressed Bitmap PSDs of width 64 at
+heights 8 and 128, depth 8, with distinct final-row bytes `20..5f`. The stride
+is `bytes_per_line = 8`, so the last row writes offsets `56..119` (64-byte
+allocation) and `1016..1079` (1024-byte allocation): 56 bytes past in both.
+GCC ASan reports WRITE-1 at `psd.c:354` zero bytes after the 64-byte and
+1024-byte regions respectively.
 
-Cheapest next step: scale the same PSD to width 64, height 8, depth 8. The
-vulnerable allocation is 64 bytes while the last row reaches offset 119
-(56 bytes past). Run the shipped SAIL CLI under plain glibc, with depth-1 and
-fixed controls, and measure whether chosen bytes reach a live adjacent object.
-Preserve the current small-input plain-rc0 negative.
+`consumer-scale.c` uses no allocator wrapper or synthetic slot. It allocates a
+2048-byte 0x5a-filled live object, frees a 1024-byte slot placed just below it,
+and calls `sail_load_from_file()`. On the 64x128 attack the decoder reuses the
+slot for pixels (`pixels = victim - 1040`) and chosen bytes `38..5f` overwrite
+`victim[0..39]`; 39 bytes differ because one chosen byte equals the 0x5a fill.
+`MALLOC_CHECK_=3` does not abort. Vulnerable depth-1 and fixed controls leave
+the victim clean; the fixed build rejects the attack with `rc=201`. The plain
+64x8 consumer has no adjacency to the victim and stays clean.
+
+**Rung now: R1 / R2 / R3 / R4 demonstrated in the lab under real glibc for
+chosen bytes in a live adjacent object (author observation; independent
+witness replay owed), R5 NOT CLAIMED.** Conditions: vulnerable v0.9.10, plain
+glibc, a public-API consumer that grooms a 1024-byte tcache slot below a live
+object. No wire path, pointer control, marker, command or side effect.
 
 ## Screened alternatives / duplicate check
 
