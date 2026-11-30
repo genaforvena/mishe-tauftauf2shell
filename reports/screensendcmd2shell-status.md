@@ -14,6 +14,19 @@
   the commit time. `4c00e1a5` `43cc6cd0…`, `6ff9dcaf` `89424ab9…`, `95161177`
   `519f6fde…`; all five recomputed and detailed in `PROVENANCE.md`. Input
   pins and both clean replays are source-true.
+- **Second sink W380 (2026-11-30)**: `harness/findsocket.sh` reaches the
+  unchecked `FindSocket()` append at pinned `socket.c:196` from the same stock
+  `screen -X echo hi` binary with `STY` unset and a 255-byte directory-entry
+  name in a 3899-byte `SCREENDIR`: ASan `global-buffer-overflow`, `WRITE of
+  size 257`, 0 bytes after `SocketPath`, stack `FindSocket` ← `SendCmdMessage
+  attacher.c:424` ← `main screen.c:950`; fixed 5.0.2 skips the entry and safe
+  input is clean. Recover-ASan/GDB reads chosen `0x44` at sampled offsets
+  4096–4150 but the named neighbor stays zero. Pinned `RUN_FIND_OK 13 PASS /
+  0 FAIL` twice; original `run-all.sh` still 13/0. No listener, wire or shell.
+  Clean archive replay from commit `5433277e` (plain-tar SHA-256
+  `e8b2ab4a2a87b1ec045cd2bf0517e636f9072d72efe1ff9e395ed1b6a5ef9c4d`)
+  rebuilt the lab independently: `BUILD_OK`, `RUN_ALL_OK 13 PASS / 0 FAIL`,
+  `RUN_FIND_OK 13 PASS / 0 FAIL`.
 - **Evidence**: real 5.0.1 `screen -X` ASan `global-buffer-overflow`,
   `WRITE of size 302`, 0 bytes after the 4098-byte `SocketPath` and 62 bytes
   before the real global `attach_tty_name_in_ns`, at `attacher.c:434` ←
@@ -22,9 +35,11 @@
 - **Compiler negative**: Clang builds reproduce the ASan WRITE and sink/caller
   but not the named global neighbor or chosen victim bytes (11/2). R4 is
   GCC/layout-specific; GCC pins restored to 13/0 after the smoke.
-- **Grade**: R1/R2/R3 confirmed on the real client; R4 LIMITED to chosen bytes
-  in a real adjacent global of the ASan lab build; R5 NOT CLAIMED. Plain GCC
-  PIE and -no-pie builds abort under FORTIFY (rc 134) before any write; no
+- **Grade**: R1/R2/R3 confirmed on the real client through both the `STY`
+  append and the `FindSocket()` directory-name append; R4 LIMITED to chosen
+  bytes in a real adjacent global of the ASan lab build, with the `FindSocket()`
+  path reaching only the global tail; R5 NOT CLAIMED. Plain GCC PIE and
+  -no-pie builds abort under FORTIFY (rc 134) before any write; no
   plain-build chosen-byte write was measured. Witness NIT: run-all.sh pins
   check asserts only >=1 OK; witness verified 8/8 by hand.
 - **Window**: see operator registry entry for the two-pane target window;
