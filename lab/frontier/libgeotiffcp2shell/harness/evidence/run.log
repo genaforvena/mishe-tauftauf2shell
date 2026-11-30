@@ -1,0 +1,21 @@
+PASS pin-vendor-src
+PASS pin-driver
+PASS pin-local-guard
+PASS vendor-store-loop
+PASS local-guard-present
+PASS guard-not-in-vendor
+PASS recorded-versions
+PASS all-builds
+PASS asan-gcc-write
+PASS asan-clang-write
+PASS asan-skew-write
+PASS gcc-safe
+PASS clang-safe
+PASS gcc-local-guard
+PASS clang-local-guard
+PASS plain-chosen-51
+PASS plain-chosen-71
+PASS gdb-chosen-51
+PASS gdb-chosen-71
+PASS recorded-observations
+RUN_ALL_OK 20 PASS / 0 FAIL

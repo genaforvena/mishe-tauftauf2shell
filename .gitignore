@@ -546,3 +546,12 @@ lab/frontier/espruinoregexp2shell/harness/driver-asan
 lab/frontier/espruinoregexp2shell/harness/driver-asan-fixed
 lab/frontier/espruinoregexp2shell/harness/driver-clang-asan
 lab/frontier/espruinoregexp2shell/harness/driver-clang-asan-fixed
+
+# libgeotiffcp2shell W416: byte-exact pinned source, slice harness, local
+# guard, evidence transcripts and reports stay tracked; built binaries stay
+# local (rebuilt by harness/run.sh on replay).
+lab/frontier/libgeotiffcp2shell/harness/driver-plain
+lab/frontier/libgeotiffcp2shell/harness/driver-asan
+lab/frontier/libgeotiffcp2shell/harness/driver-clang-asan
+lab/frontier/libgeotiffcp2shell/harness/driver-guard-asan
+lab/frontier/libgeotiffcp2shell/harness/driver-clang-guard

@@ -1,0 +1,3 @@
+CHOSEN_COUNT chosen=96 of=96
+REPORT cap=32 off32=51 off33=51 off34=51 off35=51 off36=51 off37=51 off38=51 off39=51
+CASE_DONE mode=attack rows=32 cols=4 fill=51

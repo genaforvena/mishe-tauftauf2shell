@@ -1,0 +1,7 @@
+Breakpoint 1 at 0x12b2: file driver.c, line 25.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, report_written (base=0x5555555592a0 'A' <repeats 32 times>, 'q' <repeats 96 times>, cap=32) at driver.c:25
+25		printf("REPORT cap=%zu", cap);
+GDB_CHOSEN off32=71 off40=71 off80=71

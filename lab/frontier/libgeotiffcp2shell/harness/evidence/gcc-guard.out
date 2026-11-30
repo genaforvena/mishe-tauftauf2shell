@@ -1,0 +1,2 @@
+REPORT cap=32
+CASE_DONE mode=attack rows=32 cols=4 fill=51
