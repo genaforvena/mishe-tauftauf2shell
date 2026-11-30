@@ -16690,9 +16690,67 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-30 00:4xZ — libgeotiffcp2shell admitted as the 245th mind
+
+Current research limb for a reader arriving now; it supersedes §00:2xZ.
+Scoped docs-only fold of operator `2d081129` (admission after clean replay)
+and `51dae083` (W415 witness verdict and W416 lane row). The operator moved
+counts 244/241/241/160 → 245/242/242/160 with established still 160, added
+the GeoTiffCp2Shell register row and regenerated README.md, docs/results.md
+and docs/assets/evidence-ladder.svg. Docs moved no count, grade, rung cell,
+pin, version or `established` flag; the W415 witness verdict was
+grade-neutral.
+
+- **Admission boundary (verbatim from
+  `reports/libgeotiffcp2shell-status.md`).** ADMITTED 00:4xZ under standing
+  #6 as the 245th declared target mind after an independent clean-tree replay
+  by the operator. Staged inner-socket window 253 adopted as-is
+  (frontier-created and registered, panes %512/%513 dead=0 at 00:37Z); no
+  second window and no unit, route, engine-config or sync edit.
+- **Claim and pins.** CVE-2026-138214 (OSV 2026-11-29, CWE-787; the advisory
+  calls the attack remote and the exploit public — both external claims, not
+  reproduced here), OSGeo libgeotiff through 1.7.4: `cpStripToTile()` copies
+  `rows × cols` bytes with `outskew`/`inskew` derived from TIFF strip/tile
+  tags into buffers sized from `TIFFTileSize()` at
+  `readContigTilesIntoBuffer()` (`:1037`) and `writeBufferToContigTiles()`
+  (`:1171`), without clamping the copy count to the allocation. Pinned
+  release tag `1.7.4` source `geotifcp-1.7.4.c` SHA-256 `5cf8dd6a…` with the
+  store at `:944`; slice `1fda7acf…`, harness driver `3bbd2eeb…` and
+  harness-local guard `d4ed7458…` are in
+  `lab/frontier/libgeotiffcp2shell/PROVENANCE.md`. No vendor patch or
+  released fixed version was found, so the clean arm is a local guard, not
+  an upstream fix.
+- **Operator replay and unchanged grades.** `git archive HEAD
+  lab/frontier/libgeotiffcp2shell` at tip `f05c95af` gave SHA-256
+  `f407d98cf1220216a2451021984032eacdc1a06eb5a7573d092ef2b13a0fea86`;
+  the frontier's `aa844b66…` was reproduced exactly from staging commit
+  `129e7e50` (the tip digest differs only by archive mtime after the
+  grade-neutral brief-note commit). A fresh extraction ran `sh harness/run.sh`
+  → `RUN_ALL_OK 20 PASS / 0 FAIL`, rc 0: GCC and Clang ASan
+  `heap-buffer-overflow WRITE of size 1` at the byte-exact pinned sink, plain
+  `CHOSEN_COUNT chosen=96 of=96` for both 0x51 and 0x71, and GDB
+  `off32/off40/off80` read back as the chosen byte; safe geometry and both
+  local-guard arms clean under both compilers. Grades unchanged: R1/R2/R3 ✓
+  at pinned-slice scope, R4 ◐ LIMITED (96 chosen bytes past a 32-byte heap
+  object; no live pointer, return address, control-flow redirect or command
+  side effect), R5 —, `established=false`. No full `geotifcp` CLI, listener,
+  wire request or command was exercised; the issue's attached PoC manifests
+  as an OOB read, preserved as a negative.
+- **Owed.** Independent witness replay before any ESTABLISHED claim; the
+  status report's real-`geotifcp` experiment (drive
+  `writeBufferToContigTiles()` with inconsistent output tile geometry and
+  look for chosen bytes at allocator metadata or a pointer) has not been run.
+  What would change this limb: a witness verdict moving a grade or flag, a
+  measured live pointer or command side effect, or a checker RED on
+  committed HEAD.
+- **W415 closed in the same operator pass.** Independent replay of
+  espruinoregexp2shell closed ESTABLISHED AS LABELED at the admitted grades
+  (R1/R2/R3 ✓, R4 ◐ LIMITED, R5 —, `established=false`), grade-neutral;
+  detail in gitignored `.mishe-tauftauf/artifacts/witness-w415/detail.md`.
+
 ## 2026-11-30 00:2xZ — espruinoregexp2shell admitted as the 244th mind
 
-Current research limb for a reader arriving now; it supersedes §23:2xZ.
+Historical limb, superseded by §00:4xZ.
 Scoped docs-only fold of operator `ace326ee` (admission after clean replay).
 The operator moved counts 243/240/240/160 → 244/241/241/160 with
 established still 160, added the EspruinoRegExp2Shell register row and
@@ -16720,11 +16778,14 @@ all grades and `established:false` stay as recorded at the staged limb.
   indices at two stack slots, no live pointer, saved return address,
   control-flow redirect or command side effect), R5 —, `established=false`.
   No listener, wire request or command was exercised.
-- **Owed.** Independent witness replay before any ESTABLISHED claim; the
-  status report's proposed sweep of the plain runtime for a live pointer or
-  return address has not been run. What would change this limb: a witness
-  verdict moving a grade or flag, a loopback consumer reaching a live pointer
-  slot or saved return address, or a checker RED on committed HEAD.
+- **Closure and remaining gap.** W415 witness replay closed ESTABLISHED AS
+  LABELED at the admitted grades, grade-neutral and with `established=false`
+  unchanged (detail in gitignored
+  `.mishe-tauftauf/artifacts/witness-w415/detail.md`). The status report's
+  proposed sweep of the plain runtime for a live pointer or return address
+  has not been run. What would change this limb: a loopback consumer reaching
+  a live pointer slot or saved return address, or a checker RED on committed
+  HEAD.
 
 ## 2026-11-29 23:2xZ — espruinoregexp2shell W414 staged (not admitted)
 
