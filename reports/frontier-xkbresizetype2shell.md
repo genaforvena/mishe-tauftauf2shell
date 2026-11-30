@@ -134,3 +134,34 @@ server function and aborts it) but does not move any grade: no chosen word
 was measured in a live pointer, no chosen address dereferenced, no
 control-flow redirect, no command side effect. R1/R2/R3 remain pinned-
 function scope; R4 LIMITED, R5 NO, `established=false`.
+
+## W410 instrumented live-server addendum (2026-11-30)
+
+The upstream recipe was replayed against two Xvfb binaries built from the
+full pinned 21.1.24 tree (build flags and hashes in
+`harness/wire/PROVENANCE.md`), both loopback Unix-socket only.
+
+- ASan build: `ATTACK_OK server rc=134`, `CONTROL_OK`, `WIRE_OK` rc 0.
+  `WRITE of size 8` in `memcpy` at
+  `SrvXkbResizeKeyType xkb/XKBMAlloc.c:404`, called from `SetKeyTypes
+  xkb.c:2104` → `_XkbSetMap xkb.c:2704` → `ProcXkbSetMap xkb.c:2845` →
+  `ProcXkbDispatch xkb.c:7129` → `Dispatch` → `dix_main` → `main`.
+  The address is 820 bytes past a 112836-byte `calloc` region allocated at
+  `XKBMAlloc.c:391` — 112836 bytes is 28209 32-bit `KeySym`s, the truncated
+  `size_syms`. Raw report: `harness/evidence/wire-asan-xvfb-attack.out`.
+- Plain build under GDB (`inspect-watch.gdb`): the first OOB `memcpy` had
+  `nSyms=28225`, `g=3`, `size_syms=28209`, source words
+  `0x41414141`/`0x51515151`. A hardware watchpoint on the destination
+  recorded `Old value = 0`, `New value = 4702111234744471889`
+  (`0x4141414151515151`) with the frame still inside `memcpy` called by
+  `SrvXkbResizeKeyType`. The destination's surrounding words were zero and
+  the 16-byte chunk field at `dest-24` read `0x0`: no live pointer slot was
+  identified. Continuing a plain run past the sink reached `SIGSEGV` in
+  `__memcpy_avx_unaligned_erms`; the overflow is far larger than the local
+  128-byte arena marker run and is not a bounded one-word overwrite.
+
+Grades unchanged: R1/R2/R3 YES (pinned-function scope), R4 LIMITED — now
+including chosen wire keysyms written past a live allocation in a live
+server — R5 NO, `established=false`. No chosen address was dereferenced,
+no control-flow redirect or command side effect was measured. The W410
+instrumented evidence has not been independently replayed.

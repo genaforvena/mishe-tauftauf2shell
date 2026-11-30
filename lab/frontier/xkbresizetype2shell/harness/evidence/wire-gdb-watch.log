@@ -1,0 +1,28 @@
+Breakpoint 1 at 0x18b862: file ../../../../lab/frontier/xipassiveungrab2shell/src/pinned/xorg-server-21.1.24/xkb/XKBMAlloc.c, line 404.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+[Detaching after fork from child process 2236199]
+
+Breakpoint 1, SrvXkbResizeKeyType (xkb=0x55555581dd50, type_ndx=24, map_count=0, want_preserve=0, new_num_lvls=63) at ../../../../lab/frontier/xipassiveungrab2shell/src/pinned/xorg-server-21.1.24/xkb/XKBMAlloc.c:404
+404	                        memcpy(&newSyms[nSyms + (new_num_lvls * g)],
+FIRST_OOB dest=0x555555a15b38 src=0x5555559f18fc nSyms=28225 g=3 width=2 size_syms=28209
+0x5555559f18fc:	0x4141414151515151	0x4141414151515151
+0x5555559f190c:	0x4141414151515151	0x4141414151515151
+Hardware watchpoint 2: -location *(unsigned long *)$dest
+
+Hardware watchpoint 2: -location *(unsigned long *)$dest
+
+Old value = 0
+New value = 4702111234744471889
+__memcpy_avx_unaligned_erms () at ../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:367
+warning: 367	../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S: No such file or directory
+WATCH_HIT_PC
+0x555555a15ab8:	0x0000000000000000	0x0000000000000000
+0x555555a15ac8:	0x0000000000000000	0x0000000000000000
+0x555555a15ad8:	0x0000000000000000	0x0000000000000000
+0x555555a15ae8:	0x0000000000000000	0x0000000000000000
+#0  __memcpy_avx_unaligned_erms () at ../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:367
+#1  0x00005555556df8bc in SrvXkbResizeKeyType (xkb=0x55555581dd50, type_ndx=24, map_count=0, want_preserve=0, new_num_lvls=63) at ../../../../lab/frontier/xipassiveungrab2shell/src/pinned/xorg-server-21.1.24/xkb/XKBMAlloc.c:404
+#2  0x00005555556b1fd7 in SetKeyTypes (xkb=0x55555581dd50, req=0x5555559e5ad0, wire=0x5555559e5af4, changes=0x7fffffffe190) at ../../../../lab/frontier/xipassiveungrab2shell/src/pinned/xorg-server-21.1.24/xkb/xkb.c:2104
+#3  0x00005555556b434b in _XkbSetMap (client=0x5555559e5780, dev=0x555555823cc0, req=0x5555559e5ad0, values=0x5555559e5af4 "") at ../../../../lab/frontier/xipassiveungrab2shell/src/pinned/xorg-server-21.1.24/xkb/xkb.c:2704
+[Inferior 1 (process 2236189) killed]

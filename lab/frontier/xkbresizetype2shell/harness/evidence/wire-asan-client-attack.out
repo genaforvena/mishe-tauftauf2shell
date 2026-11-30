@@ -1,0 +1,11 @@
+XKB_OPCODE=135
+MIN_KEY=8 MAX_KEY=255 N_KEYS=248 N_TYPES=24 NEW_TYPE=24
+PHASE1_BYTES=9928 TOTAL_SYMS=1984 CHOSEN=0x41414141/0x51515151
+PHASE1_RESP=NoneType 
+PHASE2_RESP=NoneType 
+Traceback (most recent call last):
+  File "/home/mesh-home/mishe-tauftauf2shell/lab/frontier/xkbresizetype2shell/harness/wire/replay.py", line 69, in <module>
+    client.send_request(xkb.GetMapRequest(
+  File "/home/mesh-home/mishe-tauftauf2shell/lab/frontier/xkbresizetype2shell/harness/wire/xclient.py", line 271, in send_request
+    self.sock.sendall(data)
+BrokenPipeError: [Errno 32] Broken pipe

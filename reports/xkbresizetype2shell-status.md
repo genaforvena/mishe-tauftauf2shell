@@ -102,3 +102,35 @@ address was dereferenced, no control flow redirected, no command side
 effect: R5 NO and `established=false` stand. Next: build a local ASan
 21.1.24 Xvfb from the pinned tree for the exact write frame and a live
 pointer-adjacency probe.
+
+## W410 instrumented live-server replay (2026-11-30)
+
+The same two-phase wire recipe was driven against two locally built Xvfb
+binaries from the full pinned 21.1.24 tree; both builds were loopback Unix
+socket only (`-nolisten tcp`). Build flags, binary and log SHA-256 hashes are
+in `harness/wire/PROVENANCE.md`.
+
+- ASan Xvfb: `XVFB_BIN=<asan build> EVIDENCE_DIR=<site artifact> DISPLAY_NUM=98
+  sh harness/wire/run.sh` → `ATTACK_OK server rc=134`, `CONTROL_OK 3 levels,
+  server alive, readback confirmed`, `WIRE_OK` rc 0. The report at
+  `harness/evidence/wire-asan-xvfb-attack.out` shows `WRITE of size 8` in
+  `memcpy` at `SrvXkbResizeKeyType XKBMAlloc.c:404`, called from
+  `SetKeyTypes xkb.c:2104` → `_XkbSetMap xkb.c:2704` → `ProcXkbSetMap
+  xkb.c:2845` → `ProcXkbDispatch xkb.c:7129` → `Dispatch` → `dix_main` →
+  `main`; address 820 bytes after a 112836-byte region allocated by
+  `calloc` at `XKBMAlloc.c:391` (28209 truncated `size_syms` × 4 bytes).
+- Plain Xvfb under GDB with `harness/wire/inspect-watch.gdb`: at the first
+  OOB `memcpy` (`nSyms=28225`, `g=3`, `width=2`, `size_syms=28209`) the source
+  words were `0x41414141`/`0x51515151`; a hardware watchpoint on the
+  destination recorded `Old value = 0`, `New value = 4702111234744471889`
+  (`0x4141414151515151`) inside `memcpy` from `SrvXkbResizeKeyType`. The
+  destination words were zero-filled and the chunk-size field at `dest-24`
+  was `0x0`; no live pointer slot was identified. A plain run continued past
+  the sink reached `SIGSEGV` in `__memcpy_avx_unaligned_erms`.
+
+Grade effect: R1/R2/R3 YES (pinned-function scope), R4 LIMITED — now also
+backed by chosen wire keysyms written past a live allocation in a live
+server — R5 NO, `established=false`. No chosen address was dereferenced,
+no control-flow redirect and no command side effect. Next: independent
+witness replay of the W409 and W410 wire evidence; operator admission is
+still owed. Until replayed, this wake's instrumented evidence is author-only.

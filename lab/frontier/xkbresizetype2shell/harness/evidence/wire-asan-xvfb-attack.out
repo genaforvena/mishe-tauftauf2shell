@@ -1,0 +1,112 @@
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Could not resolve keysym XF86CameraAccessEnable
+> Warning:          Could not resolve keysym XF86CameraAccessDisable
+> Warning:          Could not resolve keysym XF86CameraAccessToggle
+> Warning:          Could not resolve keysym XF86NextElement
+> Warning:          Could not resolve keysym XF86PreviousElement
+> Warning:          Could not resolve keysym XF86AutopilotEngageToggle
+> Warning:          Could not resolve keysym XF86MarkWaypoint
+> Warning:          Could not resolve keysym XF86Sos
+> Warning:          Could not resolve keysym XF86NavChart
+> Warning:          Could not resolve keysym XF86FishingChart
+> Warning:          Could not resolve keysym XF86SingleRangeRadar
+> Warning:          Could not resolve keysym XF86DualRangeRadar
+> Warning:          Could not resolve keysym XF86RadarOverlay
+> Warning:          Could not resolve keysym XF86TraditionalSonar
+> Warning:          Could not resolve keysym XF86ClearvuSonar
+> Warning:          Could not resolve keysym XF86SidevuSonar
+> Warning:          Could not resolve keysym XF86NavInfo
+Errors from xkbcomp are not fatal to the X server
+=================================================================
+==2099358==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x53400001c3f8 at pc 0x725385cfb303 bp 0x7fff901b3620 sp 0x7fff901b2dc8
+WRITE of size 8 at 0x53400001c3f8 thread T0
+    #0 0x725385cfb302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x5c19fbaa7e0d in SrvXkbResizeKeyType ../../../../lab/frontier/xipassiveungrab2shell/src/pinned/xorg-server-21.1.24/xkb/XKBMAlloc.c:404
+    #2 0x5c19fba3e8fa in SetKeyTypes ../../../../lab/frontier/xipassiveungrab2shell/src/pinned/xorg-server-21.1.24/xkb/xkb.c:2104
+    #3 0x5c19fba3e8fa in _XkbSetMap ../../../../lab/frontier/xipassiveungrab2shell/src/pinned/xorg-server-21.1.24/xkb/xkb.c:2704
+    #4 0x5c19fba5920b in ProcXkbSetMap ../../../../lab/frontier/xipassiveungrab2shell/src/pinned/xorg-server-21.1.24/xkb/xkb.c:2845
+    #5 0x5c19fba66d9e in ProcXkbDispatch ../../../../lab/frontier/xipassiveungrab2shell/src/pinned/xorg-server-21.1.24/xkb/xkb.c:7129
+    #6 0x5c19fb8159c9 in Dispatch ../../../../lab/frontier/xipassiveungrab2shell/src/pinned/xorg-server-21.1.24/dix/dispatch.c:552
+    #7 0x5c19fb821ff1 in dix_main ../../../../lab/frontier/xipassiveungrab2shell/src/pinned/xorg-server-21.1.24/dix/main.c:274
+    #8 0x5c19fb74deb8 in main ../../../../lab/frontier/xipassiveungrab2shell/src/pinned/xorg-server-21.1.24/dix/stubmain.c:34
+    #9 0x72538582a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #10 0x72538582a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #11 0x5c19fb748964 in _start (/home/mesh-home/mishe-tauftauf2shell/.mishe-tauftauf/artifacts/w410-asan/build/hw/vfb/Xvfb+0x57964) (BuildId: 5bbc75916095a578d6ed4cbb5f21ef6cab6bba74)
+
+0x53400001c3f8 is located 820 bytes after 112836-byte region [0x534000000800,0x53400001c0c4)
+allocated by thread T0 here:
+    #0 0x725385cfd340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x5c19fbaa7c2a in SrvXkbResizeKeyType ../../../../lab/frontier/xipassiveungrab2shell/src/pinned/xorg-server-21.1.24/xkb/XKBMAlloc.c:391
+    #2 0x5c19fba3e8fa in SetKeyTypes ../../../../lab/frontier/xipassiveungrab2shell/src/pinned/xorg-server-21.1.24/xkb/xkb.c:2104
+    #3 0x5c19fba3e8fa in _XkbSetMap ../../../../lab/frontier/xipassiveungrab2shell/src/pinned/xorg-server-21.1.24/xkb/xkb.c:2704
+    #4 0x5c19fba5920b in ProcXkbSetMap ../../../../lab/frontier/xipassiveungrab2shell/src/pinned/xorg-server-21.1.24/xkb/xkb.c:2845
+    #5 0x5c19fba66d9e in ProcXkbDispatch ../../../../lab/frontier/xipassiveungrab2shell/src/pinned/xorg-server-21.1.24/xkb/xkb.c:7129
+    #6 0x5c19fb8159c9 in Dispatch ../../../../lab/frontier/xipassiveungrab2shell/src/pinned/xorg-server-21.1.24/dix/dispatch.c:552
+    #7 0x5c19fb821ff1 in dix_main ../../../../lab/frontier/xipassiveungrab2shell/src/pinned/xorg-server-21.1.24/dix/main.c:274
+    #8 0x5c19fb74deb8 in main ../../../../lab/frontier/xipassiveungrab2shell/src/pinned/xorg-server-21.1.24/dix/stubmain.c:34
+    #9 0x72538582a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #10 0x72538582a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #11 0x5c19fb748964 in _start (/home/mesh-home/mishe-tauftauf2shell/.mishe-tauftauf/artifacts/w410-asan/build/hw/vfb/Xvfb+0x57964) (BuildId: 5bbc75916095a578d6ed4cbb5f21ef6cab6bba74)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
+Shadow bytes around the buggy address:
+  0x53400001c100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x53400001c180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x53400001c200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x53400001c280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x53400001c300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+=>0x53400001c380: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa[fa]
+  0x53400001c400: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x53400001c480: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x53400001c500: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x53400001c580: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x53400001c600: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==2099358==ABORTING
+(EE) 
+(EE) Backtrace:
+(EE) 0: /lib/x86_64-linux-gnu/libasan.so.8 (0x725385c00000+0x831e0) [0x725385c831e0]
+(EE) 1: /home/mesh-home/mishe-tauftauf2shell/.mishe-tauftauf/artifacts/w410-asan/build/hw/vfb/Xvfb (0x5c19fb6f1000+0x3eb887) [0x5c19fbadc887]
+(EE) 2: /home/mesh-home/mishe-tauftauf2shell/.mishe-tauftauf/artifacts/w410-asan/build/hw/vfb/Xvfb (0x5c19fb6f1000+0x3f4c9c) [0x5c19fbae5c9c]
+(EE) 3: /lib/x86_64-linux-gnu/libc.so.6 (0x725385800000+0x45330) [0x725385845330]
+(EE) 4: /lib/x86_64-linux-gnu/libc.so.6 (pthread_kill+0x11c) [0x72538589ebec]
+(EE) 5: /lib/x86_64-linux-gnu/libc.so.6 (gsignal+0x1e) [0x72538584527e]
+(EE) 6: /lib/x86_64-linux-gnu/libc.so.6 (abort+0xdf) [0x7253858288ff]
+(EE) 7: /lib/x86_64-linux-gnu/libasan.so.8 (0x725385c00000+0x11fc30) [0x725385d1fc30]
+(EE) 8: /lib/x86_64-linux-gnu/libasan.so.8 (0x725385c00000+0x1307cd) [0x725385d307cd]
+(EE) 9: /lib/x86_64-linux-gnu/libasan.so.8 (0x725385c00000+0x1085a6) [0x725385d085a6]
+(EE) 10: /lib/x86_64-linux-gnu/libasan.so.8 (0x725385c00000+0x107b6d) [0x725385d07b6d]
+(EE) 11: /lib/x86_64-linux-gnu/libasan.so.8 (__interceptor_memcpy+0x325) [0x725385cfb325]
+(EE) 12: /home/mesh-home/mishe-tauftauf2shell/.mishe-tauftauf/artifacts/w410-asan/build/hw/vfb/Xvfb (0x5c19fb6f1000+0x3b6e0e) [0x5c19fbaa7e0e]
+(EE) 13: /home/mesh-home/mishe-tauftauf2shell/.mishe-tauftauf/artifacts/w410-asan/build/hw/vfb/Xvfb (0x5c19fb6f1000+0x34d8fb) [0x5c19fba3e8fb]
+(EE) 14: /home/mesh-home/mishe-tauftauf2shell/.mishe-tauftauf/artifacts/w410-asan/build/hw/vfb/Xvfb (0x5c19fb6f1000+0x36820c) [0x5c19fba5920c]
+(EE) 15: /home/mesh-home/mishe-tauftauf2shell/.mishe-tauftauf/artifacts/w410-asan/build/hw/vfb/Xvfb (0x5c19fb6f1000+0x375d9f) [0x5c19fba66d9f]
+(EE) 16: /home/mesh-home/mishe-tauftauf2shell/.mishe-tauftauf/artifacts/w410-asan/build/hw/vfb/Xvfb (0x5c19fb6f1000+0x1249ca) [0x5c19fb8159ca]
+(EE) 17: /home/mesh-home/mishe-tauftauf2shell/.mishe-tauftauf/artifacts/w410-asan/build/hw/vfb/Xvfb (0x5c19fb6f1000+0x130ff2) [0x5c19fb821ff2]
+(EE) 18: /home/mesh-home/mishe-tauftauf2shell/.mishe-tauftauf/artifacts/w410-asan/build/hw/vfb/Xvfb (0x5c19fb6f1000+0x5ceb9) [0x5c19fb74deb9]
+(EE) 19: /lib/x86_64-linux-gnu/libc.so.6 (0x725385800000+0x2a1ca) [0x72538582a1ca]
+(EE) 20: /lib/x86_64-linux-gnu/libc.so.6 (__libc_start_main+0x8b) [0x72538582a28b]
+(EE) 21: /home/mesh-home/mishe-tauftauf2shell/.mishe-tauftauf/artifacts/w410-asan/build/hw/vfb/Xvfb (0x5c19fb6f1000+0x57965) [0x5c19fb748965]
+(EE) 
+(EE) 
+Fatal server error:
+(EE) Caught signal 6 (Aborted). Server aborting
+(EE) 

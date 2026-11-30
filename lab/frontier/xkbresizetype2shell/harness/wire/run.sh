@@ -5,7 +5,7 @@
 # Usage: DISPLAY_NUM=99 sh wire/run.sh   (Xvfb, python3 required)
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
-EV="$HERE/../evidence"
+EV=${EVIDENCE_DIR:-"$HERE/../evidence"}
 D=${DISPLAY_NUM:-99}
 fail=0
 note() { printf '%s\n' "$*"; }
@@ -15,7 +15,7 @@ start_server() {
         note "LOCK_BUSY /tmp/.X${D}-lock"
         exit 2
     fi
-    Xvfb ":${D}" -nolisten tcp -screen 0 1024x768x24 >"$EV/wire-xvfb-$1.out" 2>&1 &
+    ${XVFB_BIN:-Xvfb} ":${D}" -nolisten tcp -screen 0 1024x768x24 >"$EV/wire-xvfb-$1.out" 2>&1 &
     SRV=$!
     sleep 3
 }
@@ -40,10 +40,11 @@ if ! kill -0 "$SRV" 2>/dev/null; then
     wait "$SRV" 2>/dev/null
     ATTACK_RC=$?
 fi
-if grep -q 'buffer overflow detected' "$EV/wire-xvfb-attack.out" &&
+if { grep -q 'buffer overflow detected' "$EV/wire-xvfb-attack.out" ||
+     grep -q 'ERROR: AddressSanitizer: heap-buffer-overflow' "$EV/wire-xvfb-attack.out"; } &&
    grep -q 'SrvXkbResizeKeyType' "$EV/wire-xvfb-attack.out" &&
    [ "$ATTACK_RC" -ne 0 ]; then
-    note "ATTACK_OK server rc=$ATTACK_RC fortify abort in SrvXkbResizeKeyType"
+    note "ATTACK_OK server rc=$ATTACK_RC sink overflow detected in SrvXkbResizeKeyType"
 else
     note "ATTACK_FAIL server rc=$ATTACK_RC"
     fail=$((fail + 1))
