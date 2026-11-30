@@ -23,6 +23,17 @@ affected/patched version fields are `n/a`, so the release pins are the anchors.
 - Pinned sink: `module_hash_decode` at `module_13100.c:244` copies the
   delimiter-derived `account_info_len` bytes into `u32 account_info[512]`
   (2048 bytes) with no upper bound; the crafted line declares 3003 bytes.
+- Depth experiment 2026-11-30: lab-local PoCL CPU backend extracted under
+  `deps/pocl/` (never installed system-wide) makes hash parsing reachable in
+  the unmodified ASan v7.1.2 CLI. `sh
+  lab/frontier/hashcataccountinfo2shell/harness/cli_pocl.sh` → `CLI_POCL_OK
+  4/0`. A 30000-byte body (account_info_len 30003) gives ASan
+  `heap-buffer-overflow`, `WRITE of size 30003` at `module_13100.c:244` from
+  `hashes_init_stage1`, `0 bytes after 22552-byte region`; 103-byte and
+  3000-byte controls parse with no ASan report. No field poisoning or harness
+  driver in the long-token case. Raw outputs `evidence/cli-*.out`. Fixed CLI
+  and sibling builds not run; source-only check finds v7.1.2 `module_18200.c`
+  with the same unbounded length and all v8.0.0 siblings bounded.
 - ASan: `WRITE of size 3003` at `slice_vuln.inc:149` (= `module_13100.c:244`)
   under explicit field-boundary poisoning in the local driver (ASan does not
   detect intra-object overflows by default); safe 103-byte and exact-boundary
@@ -31,17 +42,20 @@ affected/patched version fields are `n/a`, so the release pins are the anchors.
   2500 and 2992 past `account_info`. Bytes may be arbitrary except `*` and NUL
   in the harness tokenizer; a real hash-file line would split on an interior
   newline (witness precision NIT, harness-scope only).
-- Negative preserved: a real v7.1.2 CLI was built with `make DEBUG=2` but
-  stops at backend init ("No OpenCL, HIP or CUDA compatible platform found",
-  rc 255); `--show` returns rc 0 without parsing. No CPU OpenCL runtime was
-  installed; plant evidence is at pinned-function scope.
-- Grades: R1/R2 YES, R3 YES with poisoning caveat, R4 LIMITED, R5 NO;
-  `established=false`. No control-flow slot, pointer write or benign command
-  side effect. Sibling modules 18200/35300/35400 not built.
+- Negative preserved and resolved: before lab PoCL provisioning the real CLI
+  stopped at backend init ("No OpenCL, HIP or CUDA compatible platform found",
+  rc 255); `--show` returns rc 0 without parsing. The 2026-11-30 PoCL runtime
+  above reaches the parser, so real-CLI evidence now exists; the earlier
+  negative remains recorded as the pre-provisioning state.
+- Grades: R1/R2 YES (real-CLI scope), R3 YES (no poisoning needed for the
+  30003-byte variant; the 3000-byte variant keeps the field-poisoning caveat),
+  R4 LIMITED, R5 NO; `established=false`. No control-flow slot, pointer write
+  or benign command side effect. Sibling modules not built; 18200 source shape
+  is vulnerable in v7.1.2, all v8.0.0 siblings bounded.
 - Window 243 on the inner socket is live; top tails this status, bottom runs
   `plant_view --role hashcataccountinfo2shell`. Registered for restore; charter
   and seed wall are present.
 
-**Status: ADMITTED 15:2xZ under standing #6 as the 235th declared target mind; witness W404 replay CLOSED ESTABLISHED AS LABELED at the pinned-function harness scope, grade-neutral, NO r5.**
+**Status: ADMITTED 15:2xZ under standing #6 as the 235th declared target mind; witness W404 replay CLOSED ESTABLISHED AS LABELED (grade-neutral). Depth experiment 2026-11-30 adds unmodified real-CLI ASan heap overflow with lab PoCL; new evidence awaits independent replay. Grades unchanged: R1/R2 YES, R3 YES, R4 LIMITED, R5 NO.**
 Wake units, routes and full-flag sync remain person-reserved. Do not create a
 second window.

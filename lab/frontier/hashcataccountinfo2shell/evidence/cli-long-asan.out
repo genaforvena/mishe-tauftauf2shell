@@ -1,0 +1,70 @@
+hashcat (v7.1.2) starting
+
+Initializing bridges. Please be patient...Initialized bridgesInitializing backend runtimes. Please be patient...Initialized backend runtimesInitializing backend devices. Please be patient...Initialized backend devicesOpenCL API (OpenCL 3.0 PoCL 5.0+debian  Linux, None+Asserts, RELOC, SPIR, LLVM 16.0.6, SLEEF, DISTRO, POCL_DEBUG) - Platform #1 [The pocl project]
+==================================================================================================================================================
+* Device #01: cpu-haswell-AMD Ryzen 7 5700X 8-Core Processor, 14985/29971 MB (4096 MB allocatable), 16MCU
+
+Minimum password length supported by kernel: 0
+Maximum password length supported by kernel: 256
+Minimum salt length supported by kernel: 0
+Maximum salt length supported by kernel: 256
+
+Counting lines in work/long.hash. Please be patient...Counted lines in work/long.hash=================================================================
+==442360==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x52a00000ba18 at pc 0x7d9a74cfb303 bp 0x7ffe7aa559f0 sp 0x7ffe7aa55198
+WRITE of size 30003 at 0x52a00000ba18 thread T0
+    #0 0x7d9a74cfb302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x7d9a32f82379 in memcpy /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29
+    #2 0x7d9a32f82379 in module_hash_decode src/modules/module_13100.c:244
+    #3 0x651da510d8b1 in hashes_init_stage1 src/hashes.c:1695
+    #4 0x651da510234c in outer_loop src/hashcat.c:606
+    #5 0x651da51046cf in hashcat_session_execute src/hashcat.c:1859
+    #6 0x651da50fadf1 in main src/main.c:1465
+    #7 0x7d9a7442a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #8 0x7d9a7442a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #9 0x651da50f5984 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/hashcataccountinfo2shell/src/hashcat-7.1.2/hashcat+0x3d984) (BuildId: 61751b207084cdf4217281e87b6343b270cd52b9)
+
+0x52a00000ba18 is located 0 bytes after 22552-byte region [0x52a000006200,0x52a00000ba18)
+allocated by thread T0 here:
+    #0 0x7d9a74cfd340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x651da512953a in hccalloc src/memory.c:12
+    #2 0x651da5109db2 in hashes_init_stage1 src/hashes.c:1075
+    #3 0x651da510234c in outer_loop src/hashcat.c:606
+    #4 0x651da51046cf in hashcat_session_execute src/hashcat.c:1859
+    #5 0x651da50fadf1 in main src/main.c:1465
+    #6 0x7d9a7442a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #7 0x7d9a7442a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #8 0x651da50f5984 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/hashcataccountinfo2shell/src/hashcat-7.1.2/hashcat+0x3d984) (BuildId: 61751b207084cdf4217281e87b6343b270cd52b9)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
+Shadow bytes around the buggy address:
+  0x52a00000b780: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x52a00000b800: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x52a00000b880: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x52a00000b900: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x52a00000b980: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x52a00000ba00: 00 00 00[fa]fa fa fa fa fa fa fa fa fa fa fa fa
+  0x52a00000ba80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x52a00000bb00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x52a00000bb80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x52a00000bc00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x52a00000bc80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==442360==ABORTING

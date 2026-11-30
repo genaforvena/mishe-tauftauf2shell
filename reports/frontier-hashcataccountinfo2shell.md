@@ -1,13 +1,14 @@
 # Frontier brief — hashcataccountinfo2shell (CVE-2026-42483)
 
-Status 2026-11-29 W404: **STAGED** from frontier. Verbatim pinned-function
-harness of hashcat v7.1.2 `module_hash_decode` and the upstream tokenizer;
-`sh lab/frontier/hashcataccountinfo2shell/harness/run.sh` → `RUN_ALL_OK 7/0`,
-5/5 source pins, both parser slices byte-identical to their pinned releases.
-A real v7.1.2 CLI was built with ASan but cannot reach hash parsing on this
-host (no CPU/GPU OpenCL backend); that negative is preserved below. Grades:
-R1/R2 YES, R3 YES with explicit field-boundary instrumentation, R4 LIMITED,
-R5 NO. Operator admission and independent witness replay are owed.
+Status 2026-11-30: **ADMITTED**, depth experiment complete at real-CLI scope.
+The verbatim pinned-function harness still gives `RUN_ALL_OK 7/0` with 5/5
+source pins. A lab-local PoCL CPU backend now makes hash parsing reachable in
+the unmodified ASan v7.1.2 CLI: `sh harness/cli_pocl.sh` → `CLI_POCL_OK 4/0`,
+with ASan `heap-buffer-overflow`, `WRITE of size 30003` at
+`module_13100.c:244` from `hashes_init_stage1`. Grades: R1/R2 YES, R3 YES at
+real-CLI scope (field-poisoning caveat only for the 3000-byte variant), R4
+LIMITED, R5 NO. Witness replay of the original W404 evidence is CLOSED
+ESTABLISHED AS LABELED; the new real-CLI evidence awaits replay.
 
 ## Claim (external sources, not plant evidence)
 
@@ -82,31 +83,57 @@ checksum, 32 edata2 bytes, one `0x80` terminator) after the upstream `memset`
 and unpoisons before readback. Pinned functions are unchanged; the plain
 build's chosen-byte readback is independent of that instrumentation.
 
+## Real CLI reproduction (2026-11-30)
+
+PoCL 5.0, its LLVM 16 runtime and the OpenCL ICD loader were downloaded as
+`.deb` files and extracted **under `lab/`** (`deps/pocl/`), never installed
+system-wide. The previously built ASan v7.1.2 CLI then sees OpenCL platform
+`The pocl project` with the host CPU as a compute device. `sh
+lab/frontier/hashcataccountinfo2shell/harness/cli_pocl.sh` → `CLI_POCL_OK 4/0`;
+raw outputs are in `evidence/cli-*.out`. A 30000-byte account_info body
+(declared length 30003) in a real hash file makes the unmodified CLI abort in
+`hashes_init_stage1`:
+
+| case | observed |
+|---|---|
+| real ASan CLI, 30003-byte token | `AddressSanitizer: heap-buffer-overflow`, `WRITE of size 30003` at `module_13100.c:244`, `0 bytes after 22552-byte region` allocated by `hccalloc` in `hashes_init_stage1` |
+| real ASan CLI, 103-byte token | `Parsed Hashes: 1/1`, no ASan report |
+| real ASan CLI, 3000-byte token | `Parsed Hashes: 1/1`, no ASan report (intra-object write inside the 22552-byte esalt) |
+
+No field poisoning, harness driver or synthetic consumer is involved in the
+long-token case. The 103/3000-byte controls later stop at PoCL kernel compile
+(missing `share/pocl/include/pocl_types.h`) after parsing is complete; the
+long-token abort happens inside parsing. Source-only sibling check: v7.1.2
+`module_18200.c` has the same unbounded `account_info_len` at `:148` and
+memcpys at `:224`/`:233`; v8.0.0 modules 18200/35300/35400 all add the bound.
+Full commands, hashes and digests are in `harness/PROVENANCE.md`.
+
 ## Feasibility and grades
 
-- **R1 reproducible trigger: YES, pinned-function scope** — deterministic
-  crafted hash line reaches the verbatim upstream sink; safe and exact-boundary
-  controls are clean.
+- **R1 reproducible trigger: YES, real-CLI scope** — a crafted hash file
+  reaches the unmodified v7.1.2 `module_hash_decode` via
+  `hashes_init_stage1`; pinned-function controls remain clean.
 - **R2 accounting/state failure: YES** — no bound on a delimiter-derived
-  length; 3003 bytes are passed to a memcpy into a 2048-byte field.
-- **R3 confirmed memory corruption: YES with explicit caveat** — ASan
-  `WRITE of size 3003` at the pinned sink under field-boundary poisoning;
-  without poisoning the same write is visible as chosen bytes past the field.
+  length; 30003 bytes are passed to a memcpy into a 2048-byte field in the
+  real process.
+- **R3 confirmed memory corruption: YES** — unmodified ASan CLI reports a
+  heap-buffer-overflow, `WRITE of size 30003` at `module_13100.c:244`, 0 bytes
+  past the 22552-byte esalt allocation. Field poisoning is needed only for
+  the 3000-byte variant that stays inside that allocation.
 - **R4 demonstrated security impact: LIMITED** — chosen bytes (0x41..0x44,
   and generally any byte except `*` and NUL) land at measured offsets past
-  the field. No pointer slot, saved return address or control flow was
-  measured; the real CLI path was not exercised.
+  the field in the pinned harness. No pointer slot, saved return address or
+  control flow was measured; the real CLI aborts at the allocation boundary.
 - **R5 working remote command execution: NO** — no live target, no wire
   delivery, no benign command side effect.
 
-Cheapest next experiment: make hash parsing reachable without a GPU by
-provisioning a CPU OpenCL runtime in the lab or by driving the pinned
-`module_hash_decode` through hashcat's own hash-list loader with a stubbed
-backend, then observe the same ASan sink in the real CLI. In parallel, apply
-the same line to the sibling modules 18200/35300/35400, whose fix hunks are
-identical in shape, and measure whether any adjacent pointer or length field
-is reachable with a non-faulting token length. Keep R4 LIMITED and R5 NO
-until a control-flow slot or command side effect is observed.
+Next experiment: build the fixed v8.0.0 CLI with the same lab PoCL backend and
+confirm the crafted line is rejected at real-CLI scope; build the v7.1.2
+`module_18200` sibling and drive its unbounded length. To move R4 past LIMITED,
+measure a non-faulting token length that reaches a pointer or length slot in
+an adjacent allocation without tripping glibc metadata, then look for a
+chosen-byte marker at that slot. Keep R5 NO until a command side effect is
+observed and independently replayed.
 
 ## Staging note
 
