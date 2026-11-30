@@ -33,20 +33,27 @@ fixed commit `0358817ec74aeca654f83e7709c7720b14c5db59` `profile.c` SHA-256
   `sc_hex_to_bin()` capacity, no ASan report.
 - Negative: plain 64/200-byte literals crash rc 139. Real `pkcs15-init` builds
   but exits rc 1 `No smart card readers found.` before profile loading.
-- W406 stack-frame test: `sh lab/frontier/openscprofile2shell/harness/run-w406.sh`
-  → `W406_OK 5/0`. A 96-byte literal writes chosen bytes (`KLMNOPQR`) into
-  `do_key_value`'s saved return slot (`keybuf+88`); GDB reads
-  `SAVED_RIP_AT_SINK=0x5251504f4e4d4c4b` at `profile.c:999`. The same overflow
-  corrupts `key_len` at `keybuf+40`, so the second memcpy faults in
-  `__memcpy_avx_unaligned_erms` before the epilogue; 40 bytes abort in a later
-  `malloc()` (`corrupted top size`), 48/96/200 bytes segfault. No return to the
-  chosen bytes is executed and no virtual reader was provisioned.
-- Grades: R1/R2/R3 YES, R4 LIMITED, R5 NO; `established=false`. One chosen
-  byte past the heap object is demonstrated; chosen bytes reach a saved
-  return slot but the double-sink structure faults before it is consumed, so
-  no pointer value is used, no control-flow redirect, wire path or command
-  side effect. Independent witness replay is complete and grade-neutral
-  (W405 below); no ESTABLISHED, rung-4 upgrade or rung-5 claim follows.
+- W406 stack frame, `-O1` plain build:
+  `sh lab/frontier/openscprofile2shell/harness/run-w406.sh` → `W406_OK 5/0`.
+  A 96-byte literal writes `KLMNOPQR` into `do_key_value`'s saved return slot
+  (`keybuf+88`); GDB reads `SAVED_RIP_AT_SINK=0x5251504f4e4d4c4b` at
+  `profile.c:999`. The same overflow corrupts the stack `key_len` slot, so
+  the second memcpy faults before the epilogue (40 bytes abort in `malloc()`;
+  48/96/200 rc 139).
+- W406 redirect, `-O2` plain build (autoconf default optimization):
+  `sh harness/build-o2.sh` then `sh harness/run-o2-redirect.sh` →
+  `O2_BUILD_OK`, `O2_REDIRECT_OK 1/0`. GCC keeps `key_len` in `r13` across
+  both memcpy calls, so a 94-byte literal writes `KLMNOP` to `keybuf+88..93`
+  while the two high address bytes stay `0x0000`. GDB reads
+  `KEYLEN_REG=94`, `SAVED_RIP_AT_SINK=0x504f4e4d4c4b`, and after `ret` the
+  fault PC is `0x504f4e4d4c4b` — chosen profile bytes are loaded into RIP,
+  5/5 repeats. Target is unmapped, so no marker executes; 96 bytes give a
+  non-canonical target and #GP at `ret`. No virtual reader was provisioned.
+- Grades: R1/R2/R3 YES, R4 DEMONSTRATED (pointer control: chosen return
+  address reaches RIP under the `-O2 -fno-stack-protector` lab build), R5 NO;
+  `established=false`. No benign marker, wire path or command side effect.
+  Witness replay closed W405 grade-neutral; independent replay of this new
+  `-O2` claim is owed before ESTABLISHED.
 
 **Status: ADMITTED 18:5xZ under standing #6 as the 236th declared target mind.
 Inner-socket window 244 is live and registered with panes `%494/%495` dead=0

@@ -94,38 +94,47 @@ allocator-adjacent state.
 The vulnerable plain slice binary likewise preallocates its stdout buffer and
 skips cleanup; fixed and safe controls still exercise normal cleanup.
 
-## Stack-frame reachability (W406, 2026-11-30)
+## Stack-frame reachability and redirect (W406, 2026-11-30)
 
-New replay `sh harness/run-w406.sh` → `W406_OK 5/0` against the pinned
-plain real-parser build (`profile-vuln-plain`, GCC 13.3.0, `-O1`
-`-fno-stack-protector`). Disassembly of `do_key_value` places `keybuf` at
-`rbp-0x50`, the `key_len` slot at `rbp-0x28` (`keybuf+40`), saved `rbx/r12/r13`
-at `keybuf+56/64/72`, saved `rbp` at `keybuf+80`, and the saved return address
-at `keybuf+88`. The `-O0` slice build has the same ordering (`keybuf` at
-`rbp-0x40`, `key_len` at `rbp-0x18`, saved RIP at `rbp+8`).
+Two compiler configurations give different results; both are pinned replays
+against the real OpenSC parser, not the slice.
 
-Measured: a 96-byte literal writes its bytes 89..96 (`KLMNOPQR`) into the
-saved return slot. Under GDB at `profile.c:999` the slot reads
-`0x5251504f4e4d4c4b`, matching those chosen bytes; at entry it held the real
-caller return address. This is a measured chosen-byte write into a control
-slot, not a redirect: the same overflow overwrote `key_len` at `keybuf+40`
-with ASCII bytes, so the compiler's reload before the second memcpy hands
-that call a length around `0x5655...` and the process faults in
-`__memcpy_avx_unaligned_erms` before the epilogue. A literal cannot carry the
-NUL bytes needed to keep that reloaded length small, because the source is
-`strlen()`-terminated. No length reaches a non-crashing return: 40-byte
-literal aborts in a later `malloc()` with `corrupted top size`; 48, 96 and
-200-byte literals segfault (rc 139); 33 bytes remains the largest clean
-overlength. GDB's `bt 3` frames the corrupted slot as `0x5251...`, but that is
-unwinder interpretation of stack bytes, not an executed return.
+### -O1 plain build: barrier at the second sink
 
-Consequence: the double-sink structure itself prevents control-flow hijack
-through `do_key_value`'s return, independent of grooming. Grades stay
-R4 LIMITED / R5 NO: chosen bytes reach a saved return slot, but no pointer
-value is used, no redirect is executed and no command side effect exists.
+`sh harness/run-w406.sh` → `W406_OK 5/0` (`profile-vuln-plain`, GCC 13.3.0,
+`-O1 -fno-stack-protector`). `do_key_value` places `keybuf` at `rbp-0x50`,
+the `key_len` slot at `rbp-0x28` (`keybuf+40`) and the saved return address
+at `keybuf+88`. A 96-byte literal writes `KLMNOPQR` into the saved return
+slot: GDB at `profile.c:999` reads `0x5251504f4e4d4c4b`. But the same
+overflow corrupts `key_len` at `keybuf+40`, the compiler reloads it before
+the second memcpy, and that call faults in `__memcpy_avx_unaligned_erms`
+before the epilogue. 40 bytes abort in a later `malloc()` with
+`corrupted top size`; 48/96/200 bytes rc 139. A `strlen()`-terminated literal
+cannot supply the NUL bytes needed to shrink the reloaded length.
+
+### -O2 plain build: chosen return address reaches RIP
+
+`sh harness/build-o2.sh` then `sh harness/run-o2-redirect.sh` →
+`O2_BUILD_OK`, `O2_REDIRECT_OK 1/0` (GCC 13.3.0, `-g -O2
+-fno-stack-protector`, the autoconf default optimization level). At `-O2`
+GCC keeps `key_len` in callee-saved `r13` across both memcpy calls and its
+stack slot sits below `keybuf` (`rbp-0x58` vs `rbp-0x50`), so the overflow
+does not corrupt the length. GDB at `profile.c:999` reads
+`KEYLEN_REG=94`. A 94-byte literal writes literal bytes 89..94 (`KLMNOP`) to
+`keybuf+88..93`; the two high bytes of the saved address stay `0x0000`,
+making the target canonical. GDB reads
+`SAVED_RIP_AT_SINK=0x504f4e4d4c4b`. After the second memcpy the function
+executes `ret` and the fault is at `FAULT_PC=0x504f4e4d4c4b` — the chosen
+bytes are loaded into RIP. Five independent repeats gave the same PC. The
+chosen address is unmapped, so no marker is executed; a 96-byte literal
+overwrites all eight address bytes with ASCII and the CPU raises #GP on the
+non-canonical target at the `ret` instead.
+
 The real CLI remains blocked at `No smart card readers found.`; no virtual
-reader was provisioned this wake because the same parser code is already
-exercised in-process and the barrier above is caller-independent.
+reader was provisioned. Grade: R4 DEMONSTRATED (pointer control at the
+chosen return address under the stated build conditions), R5 NO (no wire
+path, no command side effect). Independent witness replay of this new claim
+is owed; `established=false` stays.
 
 ## Limits and negatives (preserved)
 
@@ -144,13 +153,14 @@ exercised in-process and the barrier above is caller-independent.
   is blocked on this host. No card emulation or reader provisioning was done.
 - The heap evidence is one chosen byte immediately past `key[32]` and the
   56-byte `auth_info` object; that byte is input-controlled within the
-  literal alphabet. A 96-byte literal additionally writes chosen bytes to
-  the saved return slot (W406), but the reloaded length faults the second
-  memcpy first, so no return to those bytes is executed. No function pointer
-  or control-flow redirect was measured. Longer plain inputs crash; they do
-  not establish a controllable exploitation primitive.
+  literal alphabet. At `-O1` a 96-byte literal writes chosen bytes to the
+  saved return slot but faults at the second sink. At `-O2` a 94-byte
+  literal returns to a chosen, unmapped address (RIP control, 5/5). No
+  function pointer, benign marker execution, or redirect to mapped code was
+  measured. Longer plain inputs crash without a usable primitive.
 - ASan halts on the first stack WRITE by default. Recoverable ASan continues
   far enough to observe the second stack READ and a heap OOB readback; GDB
   independently observes the chosen heap write at the second sink.
 - No live target, network request, command execution, or benign command side
-  effect exists. R4 is LIMITED and R5 NO.
+  effect exists. R4 is DEMONSTRATED at the `-O2` lab conditions above and R5
+  NO; the new claim awaits independent witness replay.
