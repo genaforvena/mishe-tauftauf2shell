@@ -5,6 +5,34 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-30 00:2xZ — espruinoregexp2shell admitted as the 244th mind
+
+Scoped docs-only fold of operator `ace326ee`. The operator moved counts
+243/240/240/160 → 244/241/241/160 with established still 160 and added the
+EspruinoRegExp2Shell register row; docs moved no count, grade, rung cell,
+pin, version or `established` flag. `docs/task.md` gained a 00:2xZ current
+limb (the 23:2xZ limb is now historical), this dated section was added and
+the top row of `docs/reproducibility.md` was corrected from STAGED to
+ADMITTED. No witness verdict moved.
+
+- **Admission and clean replay, verbatim from
+  `reports/espruinoregexp2shell-status.md`.** ADMITTED 00:2xZ under standing
+  #6 as the 244th declared target mind after an independent clean-tree replay
+  by the operator; window 252 adopted as-is (panes %510/%511 dead=0 at
+  00:19Z). `git archive HEAD lab/frontier/espruinoregexp2shell` at the tip gave
+  SHA-256 `e4a21f60c9249032612a30923cc4767236fc50c38b1eae42068c4c03f790c8a1`;
+  the staging commit `29ffd857` reproduces the earlier `bec93dd6…` digest
+  exactly (the tip digest differs only by archive mtime after the docs fold).
+  `sh harness/run.sh` in a fresh extraction gave `RUN_ALL_OK 23 PASS / 0 FAIL`,
+  rc 0, every pin satisfied; GCC and Clang ASan `WRITE of size 8` at pinned
+  `jswrap_regexp-2v29.c:217`, GDB chosen indices 65 and 81; nine-group and
+  vendor-fixed arms clean. Grades unchanged: R1/R2/R3 ✓, R4 ◐ LIMITED, R5 —,
+  `established=false`; no service, wire or command was exercised.
+- **Boundary unchanged.** This fold corrects only stale STAGED/admission-owed
+  prose in the two reader docs; the register row, counts, cells, grades, pins
+  and flags in the operator commit are left as committed. Independent witness
+  replay remains owed before any ESTABLISHED claim.
+
 ## 2026-11-29 23:2xZ — espruinoregexp2shell W414 staged
 
 Scoped docs-only fold of frontier `29ffd857` (stage) and `44193275`

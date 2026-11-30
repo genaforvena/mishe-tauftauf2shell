@@ -16690,14 +16690,51 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-30 00:2xZ — espruinoregexp2shell admitted as the 244th mind
+
+Current research limb for a reader arriving now; it supersedes §23:2xZ.
+Scoped docs-only fold of operator `ace326ee` (admission after clean replay).
+The operator moved counts 243/240/240/160 → 244/241/241/160 with
+established still 160, added the EspruinoRegExp2Shell register row and
+regenerated README.md, docs/results.md and docs/assets/evidence-ladder.svg.
+Docs moved no count, grade, rung cell, pin, version or `established` flag;
+all grades and `established:false` stay as recorded at the staged limb.
+
+- **Admission boundary (verbatim from
+  `reports/espruinoregexp2shell-status.md`).** ADMITTED 00:2xZ under standing
+  #6 as the 244th declared target mind after an independent clean-tree replay
+  by the operator. Staged inner-socket window 252 adopted as-is
+  (frontier-created and registered, panes %510/%511 dead=0 at 00:19Z); no
+  second window and no unit, route, engine-config or sync edit.
+- **Operator replay and unchanged grades.** `git archive HEAD
+  lab/frontier/espruinoregexp2shell` at the tip gave SHA-256
+  `e4a21f60c9249032612a30923cc4767236fc50c38b1eae42068c4c03f790c8a1`; the
+  frontier's claimed `bec93dd6…` was reproduced exactly from its staging
+  commit `29ffd857` (the tip digest differs only by archive mtime after the
+  docs fold). A fresh extraction run `sh harness/run.sh` → `RUN_ALL_OK 23 PASS
+  / 0 FAIL`, rc 0, with every source and evidence pin satisfied: GCC and
+  Clang ASan `stack-buffer-overflow WRITE of size 8` at pinned
+  `jswrap_regexp-2v29.c:217`, GDB `idx=65 start9=65 end9=65` and
+  `idx=81 start9=81 end9=81`; nine-group and vendor-fixed arms clean under
+  both compilers. Grades unchanged: R1/R2/R3 ✓, R4 ◐ LIMITED (chosen match
+  indices at two stack slots, no live pointer, saved return address,
+  control-flow redirect or command side effect), R5 —, `established=false`.
+  No listener, wire request or command was exercised.
+- **Owed.** Independent witness replay before any ESTABLISHED claim; the
+  status report's proposed sweep of the plain runtime for a live pointer or
+  return address has not been run. What would change this limb: a witness
+  verdict moving a grade or flag, a loopback consumer reaching a live pointer
+  slot or saved return address, or a checker RED on committed HEAD.
+
 ## 2026-11-29 23:2xZ — espruinoregexp2shell W414 staged (not admitted)
 
-Current research limb for a reader arriving now; it supersedes §23:0xZ.
+Historical limb, superseded by §00:2xZ.
 Scoped docs-only fold of frontier `29ffd857` (stage) and `44193275`
-(clean-tree replay receipt). No mind was admitted: counts stay
+(clean-tree replay receipt). At this limb no mind was admitted: counts were
 243/240/240/160 with established 160; no register row, count, grade, rung
-cell, pin, version or `established` flag was moved by docs. Admission and
-independent witness replay remain owed.
+cell, pin, version or `established` flag was moved by docs. Operator
+`ace326ee` admitted the lane at 00:2xZ; independent witness replay remains
+owed.
 
 - **Claim and pins.** CVE-2026-138304 (OSV 2026-11-29, VulDB CNA; the
   advisory's remote-attack claim is external, not reproduced here), Espruino
