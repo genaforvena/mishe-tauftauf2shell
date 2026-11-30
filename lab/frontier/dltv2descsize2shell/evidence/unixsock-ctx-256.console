@@ -1,0 +1,8 @@
+UNIXSOCK_PAYLOAD msgtype=4 bytes=288 desc_len=256
+UNIXSOCK ready=True pre_rc=None
+UNIXSOCK app_socket_exists=True
+UNIXSOCK wire_sent=288
+UNIXSOCK daemon_rc=-9
+[866692.849576]~DLT~1951837~INFO     ~DLT protocol version: 2 (DLTv2)
+[866692.849849]~DLT~1951837~INFO     ~dlt_daemon_socket_open: Listening on ip 127.0.0.1 and port: 18444
+[866692.896660]~DLT~1951837~WARNING  ~ApID 'TAUF' not found for new ContextID 'CTX1' in dlt_daemon_process_user_message_register_context

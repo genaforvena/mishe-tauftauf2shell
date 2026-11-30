@@ -1,0 +1,27 @@
+[866689.721223]~DLT~1950518~NOTICE   ~Starting DLT Daemon; DLT Package Version: 3.0.1 STABLE, Package Revision: , build on Nov 30 2026 15:23:11
+-SYSTEMD -SYSTEMD_WATCHDOG -TEST -SHM
+
+[866689.721251]~DLT~1950518~INFO     ~DLT protocol version: 2 (DLTv2)
+[866689.721348]~DLT~1950518~WARNING  ~dlt_daemon_unix_socket_open: unlink() failed: No such file or directory
+[866689.721453]~DLT~1950518~INFO     ~Activate connection type: 4
+[866689.721475]~DLT~1950518~INFO     ~dlt_daemon_socket_open: Socket created
+[866689.721499]~DLT~1950518~INFO     ~dlt_daemon_socket_open: Listening on ip 127.0.0.1 and port: 18444
+[866689.721513]~DLT~1950518~INFO     ~dlt_daemon_socket_open: Socket send queue size: 16384
+[866689.721542]~DLT~1950518~INFO     ~Activate connection type: 1
+[866689.721657]~DLT~1950518~INFO     ~Activate connection type: 9
+[866689.721684]~DLT~1950518~INFO     ~Cannot open configuration file: /tmp/dlt-runtime.cfg
+[866689.721689]~DLT~1950518~INFO     ~Ringbuffer configuration: 500000/10000000/500000
+[866689.721754]~DLT~1950518~DEBUG    ~dlt_buffer_init_dynamic: Buffer: Size 499988, Start address 7A1E80BF680C
+[866689.721993]~DLT~1950518~NOTICE   ~Failed to open ECU Software version file.
+[866689.722045]~DLT~1950518~WARNING  ~Unable to set send timeout Socket operation on non-socket.
+[866689.722053]~DLT~1950518~INFO     ~Activate connection type: 6
+[866689.722055]~DLT~1950518~INFO     ~Switched to buffer state for socket connections.
+[866689.722110]~DLT~1950518~WARNING  ~dlt_daemon_applications_load: cannot open file /tmp/dlt-runtime-application.cfg: No such file or directory
+[866689.768178]~DLT~1950518~INFO     ~Activate connection type: 5
+[866689.768381]~DLT~1950518~DEBUG    ~ApplicationID 'TAUF' registered for PID 1337, Description=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+[866689.768409]~DLT~1950518~INFO     ~Deactivate connection type: 5
+[866689.768434]~DLT~1950518~INFO     ~Switched to buffer state for socket connections.
+[866689.768491]~DLT~1950518~DEBUG    ~Client connection #7 closed. Total Clients : 0
+[866690.722060]~DLT~1950518~DEBUG    ~Timer timingpacket
+[866691.722057]~DLT~1950518~DEBUG    ~Timer timingpacket
+[866692.722054]~DLT~1950518~DEBUG    ~Timer timingpacket

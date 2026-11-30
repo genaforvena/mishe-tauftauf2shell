@@ -164,6 +164,33 @@ REGISTER_CONTEXT length 512 leaves the daemon alive (no canary abort,
 value was established on either default-build site; the register R4 cell
 stays ◐ LIMITED.
 
+## W408 addendum (2026-11-30): UNIX-socket APP_MSG transport confirmed empirically
+
+The W407 transport mapping was structural. It is now confirmed by execution.
+A second real vulnerable daemon was built from the same pinned vulnerable
+source with `-DDLT_IPC=UNIX_SOCKET` (build log:
+`lab/frontier/dltv2descsize2shell/evidence/build-vuln-unixsock-asan.log`,
+`DLT_IPC = UNIX_SOCKET(Path: /tmp)`). The probe
+`lab/frontier/dltv2descsize2shell/unixsock_probe.py` launches that daemon and
+the sender inside one `bwrap` namespace (private `/tmp`, loopback-only TCP
+listener at `127.0.0.1:18444`) and connects a `AF_UNIX` stream client to the
+daemon's application socket `/tmp/dlt`. `dlt_daemon_process_app_connect`
+(`dlt-daemon.c:3483-3526`) accepts the connection and creates
+`DLT_CONNECTION_APP_MSG` at `:3516`, the same handler the FIFO uses.
+
+| case | observed result |
+|---|---|
+| vulnerable ASan, REGISTER_APPLICATION (value 2), length 512 | `AddressSanitizer: stack-buffer-overflow`, `WRITE of size 512`, called from `dlt_daemon_process_user_message_register_application` at `dlt-daemon.c:4020`; daemon rc -6 |
+| vulnerable ASan, REGISTER_CONTEXT (value 4), length 512 | `AddressSanitizer: stack-buffer-overflow`, `WRITE of size 512`, called from `dlt_daemon_process_user_message_register_context` at `dlt-daemon.c:4309`; daemon rc -6 |
+| vulnerable ASan, REGISTER_APPLICATION, length 256 | clean; real log `ApplicationID 'TAUF' registered` |
+| vulnerable ASan, REGISTER_CONTEXT, length 256 | clean; `ApID 'TAUF' not found` (app lookup after copy, as on FIFO) |
+
+Raw evidence: `evidence/unixsock-{app,ctx}-{512,256}.{out,console,out.bin}`.
+This confirms a **second local transport** (UNIX-socket IPC) reaches both
+vulnerable copy sites; it is still not TCP, so the external CVSS 9.8 TCP
+variant remains unsupported. Grades unchanged: R1/R2/R3 YES; R4 DEMONSTRATED
+only for the explicit no-SSP lab build, default SSP LIMITED; R5 NO.
+
 ## Staging note
 
 Inner-socket window 241 is live and registered: panes `%488`/`%489`, both

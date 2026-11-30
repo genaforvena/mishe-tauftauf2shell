@@ -51,6 +51,20 @@ No CVE/GHSA and no released v3.0.1 tag. Vulnerable fix parent:
   grades unchanged, R5 NO. Evidence: `ctx_probe.py` and
   `evidence/ctx-*.{out,bin}` in the lane.
 
+- W408 addendum (2026-11-30, grade-neutral): the W407 transport mapping is
+  now confirmed by execution. A second real vulnerable daemon built with
+  `-DDLT_IPC=UNIX_SOCKET` accepts an `AF_UNIX` connection on `/tmp/dlt`;
+  `dlt_daemon_process_app_connect` creates `DLT_CONNECTION_APP_MSG` at
+  `dlt-daemon.c:3516`, the same handler the FIFO uses. Crafted DUH
+  REGISTER_APPLICATION (value 2) and REGISTER_CONTEXT (value 4) messages with
+  `description_length=512` each produce ASan `stack-buffer-overflow` /
+  `WRITE of size 512` from `dlt-daemon.c:4020` and `:4309` respectively;
+  length 256 is clean (APP registers `TAUF`, CTX logs app-not-found). This is
+  a second **local** transport, still not TCP — CVSS 9.8 TCP variant stays an
+  unsupported claim. Probe `unixsock_probe.py` / `unixsock_inside.py`;
+  raw evidence `evidence/unixsock-{app,ctx}-{512,256}.{out,console,out.bin}`.
+  Grades unchanged, R5 NO.
+
 - Window 241 on the inner socket is live (panes `%488`/`%489`, `dead=0`); top
   tails this status, bottom runs `plant_view --role dltv2descsize2shell`.
   Registered for restore; charter and seed wall are present.
