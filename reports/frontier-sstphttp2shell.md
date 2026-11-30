@@ -51,7 +51,7 @@ binds only `127.0.0.1:8443` and returns the crafted response over TLS.
 
 - R1 deterministic: gcc and clang ASan both abort on the nine-header response;
   safe one-header input is clean. `sh run-all.sh` →
-  `RUN_ALL_OK 36 PASS / 0 FAIL`, rc 0.
+  `RUN_ALL_OK 42 PASS / 0 FAIL`, rc 0 (clean-tree replay same).
 - R2 accounting observed (`evidence/asan-gcc.log`):
   `resp_bytes=1234 headers=9 value_len=128 array_slots=7 slot_bytes=160
   first_oob_offset=1120`.
@@ -74,6 +74,13 @@ binds only `127.0.0.1:8443` and returns the crafted response over TLS.
   harness's guarded contiguous block, **not** read back from the live client.
 - Upstream fix control: fixed pinned function gives `count=7`, no ASan report
   under gcc/clang, and `chosen_match name7=0 value7=0 canary8_intact=1`.
+- Live-client GDB readback (`evidence/gdb-readback.log`, non-ASan `sstpc`):
+  breakpoint at `sstp-http.c:158` immediately after the vulnerable call gives
+  `GDB_FRAME code=200 array=0x7fffffffd870 sizeof_array=1120`; the frame bytes
+  at `array+1120` are `48 30 37 00` ("H07\0"), at `array+1152` begin
+  `47 48 49 4a 4b 4c...` (the wire-supplied value), and at `array+1280` are
+  `48 30 38 00` ("H08\0"). Attacker-chosen bytes are now observed in the
+  **live client frame**, not only in the guarded harness block.
 
 Exact URLs, hashes, frames and limits: `PROVENANCE.md`.
 
@@ -82,21 +89,23 @@ Exact URLs, hashes, frames and limits: `PROVENANCE.md`.
 R1 is pinned in the verbatim function **and** measured on a real loopback TLS
 wire into the unmodified real client. R2/R3 are measured in both toolchains
 and on the wire. Rung 4 is **LIMITED**: attacker-chosen wire bytes land at
-chosen offsets past the fixed stack capacity, but the chosen-offset readback
-uses a guarded harness block; no chosen-byte observation in the live client
-frame, no pointer/IP/command control. Rung 5 is NO.
+chosen offsets past the fixed stack capacity, and GDB reads them back in the
+live client frame immediately after the call. There is still no observation
+of a downstream pointer, instruction pointer or command controlled by those
+bytes; no benign marker execution. Rung 5 is NO.
 
-Negative results preserved: live-client chosen-byte readback was not attempted
-(ASan aborts before the call returns); no non-ASan fate beyond the overflow was
-probed; cert verification was relaxed with `--cert-warn` against a locally
-generated loopback cert, so the wire result is pre-auth and unauthenticated-peer
-only; no upstream released fixed pin exists; `established=false` until a
-witness replays.
+Negative results preserved: the non-ASan live client was observed only at the
+first return from `sstp_http_get`; no later fate or downstream dereference of
+the overflowed slots was probed; cert verification was relaxed with
+`--cert-warn` against a locally generated loopback cert, so the wire result is
+pre-auth and unauthenticated-peer only; no upstream released fixed pin exists;
+`established=false` until a witness replays.
 
 ## Cheapest next experiment
 
-Replay `sh run-all.sh` from a clean git archive of the stage commit; then
-build a non-ASan real client and use GDB to read `array + 1120` after the
-`sstp_http_get` call in `sstp_recv_hello_complete` while the loopback server
-supplies a distinctive value pattern, to upgrade chosen-byte readback from
-harness-only to live-process. Do not claim R5 without a pointer/IP observation.
+Witness replay of `sh run-all.sh` from a clean git archive of the stage
+commit, including the GDB readback, is the next experiment. For depth, force
+the overflowed slots to be consumed by a later call in the same client (for
+example a second response or the header-lookup path `sstp_http_get_header`)
+and look for a chosen-byte-influenced pointer or branch. Do not claim R5
+without a pointer/IP observation.

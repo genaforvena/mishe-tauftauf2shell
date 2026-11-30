@@ -1,0 +1,4 @@
+wire_srv_ready bind=127.0.0.1 port=8443 resp_bytes=1234 headers=9 value_len=128
+wire_srv_accept from=127.0.0.1:54426
+wire_srv_req bytes=179 first=b'SSTP_DUPLEX_POST /sra_{BA195980-CD49-458b-9E23-C'
+wire_srv_sent bytes=1234

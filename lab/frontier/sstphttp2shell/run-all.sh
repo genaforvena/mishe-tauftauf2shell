@@ -78,5 +78,14 @@ check WIRE_FIXED_ASAN 0 "$(count "$(log wire-fixed)" 'ERROR: AddressSanitizer')"
 run wire-safe sh wire-run.sh wire-safe vuln 1 8
 check WIRE_SAFE_ASAN 0 "$(count "$(log wire-safe)" 'ERROR: AddressSanitizer')"
 check WIRE_SRV_REQ 1 "$(count "$(log wire-vuln-server)" 'wire_srv_req bytes=17[0-9]')"
+# --- GDB readback of chosen bytes in the LIVE client frame ----------------
+run gdb-build sh gdb-build.sh
+check GDB_BUILD 1 "$(count "$(log gdb-build)" 'GDB_BUILD_OK')"
+run gdb-readback sh gdb-run.sh
+check GDB_BREAKPOINT 1 "$(count "$(log gdb-readback)" 'Breakpoint 1, sstp_recv_hello_complete')"
+check GDB_FRAME 1 "$(count "$(log gdb-readback)" 'GDB_FRAME code=200 array=0x[0-9a-f]* sizeof_array=1120')"
+check GDB_CHOSEN_NAME7 1 "$(count "$(log gdb-readback)" '0x48.0x30.0x37.0x00')"
+check GDB_CHOSEN_VALUE7 2 "$(count "$(log gdb-readback)" '0x47.0x48.0x49.0x4a')"
+check GDB_CHOSEN_NAME8 1 "$(count "$(log gdb-readback)" '0x48.0x30.0x38.0x00')"
 echo "RUN_ALL_OK $PASS PASS / $FAIL FAIL"
 [ "$FAIL" -eq 0 ]

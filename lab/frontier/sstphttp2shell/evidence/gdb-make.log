@@ -1,0 +1,60 @@
+make  all-recursive
+make[1]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/sstphttp2shell/work/wire-vuln-plain'
+Making all in src/libsstp-log
+make[2]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/sstphttp2shell/work/wire-vuln-plain/src/libsstp-log'
+  CC       libsstp_log_la-sstp-log.lo
+  CC       libsstp_log_la-sstp-log-syslog.lo
+  CC       libsstp_log_la-sstp-log-std.lo
+  CC       libsstp_log_la-sstp-log-file.lo
+  CCLD     libsstp_log.la
+make[2]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/sstphttp2shell/work/wire-vuln-plain/src/libsstp-log'
+Making all in src/libsstp-api
+make[2]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/sstphttp2shell/work/wire-vuln-plain/src/libsstp-api'
+  CC       libsstp_api_la-sstp-api.lo
+  CCLD     libsstp_api.la
+make[2]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/sstphttp2shell/work/wire-vuln-plain/src/libsstp-api'
+Making all in src/libsstp-compat
+make[2]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/sstphttp2shell/work/wire-vuln-plain/src/libsstp-compat'
+  CC       libsstp_compat_la-sstp-compat.lo
+  CCLD     libsstp_compat.la
+make[2]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/sstphttp2shell/work/wire-vuln-plain/src/libsstp-compat'
+Making all in src/pppd-plugin
+make[2]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/sstphttp2shell/work/wire-vuln-plain/src/pppd-plugin'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/sstphttp2shell/work/wire-vuln-plain/src/pppd-plugin'
+Making all in include
+make[2]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/sstphttp2shell/work/wire-vuln-plain/include'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/sstphttp2shell/work/wire-vuln-plain/include'
+Making all in src
+make[2]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/sstphttp2shell/work/wire-vuln-plain/src'
+  CC       sstpc-sstp-client.o
+  CC       sstpc-sstp-option.o
+  CC       sstpc-sstp-stream.o
+  CC       sstpc-sstp-packet.o
+  CC       sstpc-sstp-dump.o
+  CC       sstpc-sstp-pppd.o
+  CC       sstpc-sstp-util.o
+  CC       sstpc-sstp-cmac.o
+  CC       sstpc-sstp-buff.o
+  CC       sstpc-sstp-http.o
+  CC       sstpc-sstp-task.o
+  CC       sstpc-sstp-event.o
+sstp-event.c: In function ‘sstp_event_create’:
+sstp-event.c:281:53: warning: ‘%s’ directive output truncated writing 113 bytes into a region of size 108 [-Wformat-truncation=]
+  281 |     snprintf(addr.sun_path, sizeof(addr.sun_path), "%s/sstpc-%s", SSTP_RUNTIME_DIR,
+      |                                                     ^~
+sstp-event.c:281:5: note: ‘snprintf’ output 129 or more bytes into a destination of size 108
+  281 |     snprintf(addr.sun_path, sizeof(addr.sun_path), "%s/sstpc-%s", SSTP_RUNTIME_DIR,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  282 |         (opts->ipparam) ? opts->ipparam : SSTP_SOCK_NAME);
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  CC       sstpc-sstp-state.o
+  CC       sstpc-sstp-chap.o
+  CC       sstpc-sstp-route.o
+  CC       sstpc-sstp-fcs.o
+  CCLD     sstpc
+make[2]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/sstphttp2shell/work/wire-vuln-plain/src'
+make[2]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/sstphttp2shell/work/wire-vuln-plain'
+make[2]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/sstphttp2shell/work/wire-vuln-plain'
+make[1]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/sstphttp2shell/work/wire-vuln-plain'

@@ -35,7 +35,9 @@ is never retyped; `harness.c` supplies only type shims and the crafted input.
 each pinned tree with `CFLAGS=-fsanitize=address -g -O0`; a one-day
 self-signed cert for `localhost` / `IP:127.0.0.1` is generated locally.
 `sh run-all.sh` produces all `evidence/*.log` and `evidence/*.rc`; final
-line `RUN_ALL_OK 36 PASS / 0 FAIL`, rc 0.
+line `RUN_ALL_OK 42 PASS / 0 FAIL`, rc 0. `gdb-build.sh` / `gdb-run.sh`
+build a non-ASan real client from the same pinned archive and break at
+`sstp-http.c:158` to read chosen bytes in the live frame.
 
 All wire traffic is loopback-only: `wire-server.py` binds
 `127.0.0.1:8443`, the real client is invoked as `localhost:8443`. No
@@ -43,8 +45,9 @@ external host is contacted by any runner.
 
 ## Known limits
 
-Chosen-byte readback uses the guarded contiguous harness block, not the
-live client frame (ASan aborts the client before return). The real-wire
-probe proves the same attacker-controlled bytes reach the vulnerable sink
-in the real process, but chosen-offset verification there is UNKNOWN.
-No GDB non-ASan readback, pointer/IP control or R5 claim.
+Chosen-byte readback is now observed in the live client frame with GDB after
+the call returns (`array=0x7fffffffd870`, `sizeof(array)=1120`, frame bytes
+`48 30 37 00` at +1120 and `47 48 49 4a…` at +1152); the guarded harness
+block remains a second, deterministic observation. No downstream pointer/IP
+control, no R5 claim. ASan aborts the instrumented client before return, so
+the live readback necessarily uses the non-ASan build.
