@@ -16733,8 +16733,13 @@ version or `established` flag.
   not a directly supplied negative length; that state is unreachable in the
   fixed program and the fixed slice is not a control for the derived
   underwrite case. An earlier screen-out for the >2 GB body stands at
-  real-wire scope (`reports/frontier-gammuwap2shell.md:143`). Independent
-  witness replay is owed before any ESTABLISHED claim; the next experiment is
+  real-wire scope (`reports/frontier-gammuwap2shell.md:143`). W418's independent
+  witness replay closed ESTABLISHED AS LABELED, grade-neutral, on the same
+  `b964db09` archive: 14/0 rc 0 under GCC and Clang ASan with all four pins
+  verified, own GDB no-realloc observation and chosen-byte readback, safe-append
+  and fixed-slice controls clean, no live neighbour object, reclaimed chunk,
+  pointer, marker, full client build, >2 GB wire body or command;
+  `established=false` and all cells unchanged. The next experiment is
   an ASan full client served a >2 GB loopback body. Also folded here: the
   W417 netserverssleay2shell witness verdict from operator `92680bea` —
   ESTABLISHED AS LABELED, grade-neutral, with the same 30/0 runner on both

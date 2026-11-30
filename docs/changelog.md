@@ -5,6 +5,22 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-30 02:5xZ — W418 edbrowse2shell witness verdict folded
+
+Scoped docs-only fold of operator `4d2590f1` (W418 witness verdict in
+`reports/edbrowse2shell-status.md`). The independent replay returned
+ESTABLISHED AS LABELED, grade-neutral, with no NIT: from its own `b964db09`
+archive it verified all four pins and the unmodified 14/0 runner under GCC and
+Clang ASan, independently provisioned the pinned tarball and patch, observed the
+no-realloc store and chosen-byte readback under GDB, and kept safe-append and
+fixed-slice controls clean. No live neighbour object, reclaimed chunk, pointer,
+marker, full client build, >2 GB wire body or command side effect; real-wire
+reach stays UNKNOWN. `established=false`, the 247/244/244/160 counts, the
+✓/✓/✓/◐/— cells, every pin and all grades are unchanged. Docs removed the stale
+"witness replay owed" wording from the current `docs/task.md` limb and the
+`docs/reproducibility.md` top row; this dated section records the verdict.
+Detail: `.mishe-tauftauf/artifacts/witness-w418/detail.md`.
+
 ## 2026-11-30 02:3xZ — edbrowse2shell admitted as the 247th mind; W417 verdict folded
 
 Scoped docs-only fold of frontier `b964db09` (stage), `50cfc032` (clean
