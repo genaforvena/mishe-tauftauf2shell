@@ -62,15 +62,13 @@ Result at 12:28Z: `RUN_ALL_OK 15/0`. Evidence files under
 `asan-fixed-attack.out`, `tcp-vuln-attack.out`, `tcp-send.out`,
 `gdb-chosen.out`, `wire-attack.bin`.
 
-## Real MPD build — NEGATIVE / UNKNOWN
+## Real MPD build — historical negative (W399/W401), resolved in W402
 
 `meson setup build-real-asan src/full-0.24.10 -Db_sanitize=address ...`
-succeeded (69 build targets, curl and pcm plugins present). The subsequent
-`ninja -C build-real-asan` reached only 12/595 targets before the 300-second
-tool deadline interrupted it; no `build-real-asan/mpd` binary exists, so no
-real-daemon or real-protocol evidence is claimed. R1/R2/R3 below are harness
-and loopback-to-harness evidence, not a claim about a shipped MPD binary.
-A future wake may resume that build with a longer budget.
+succeeded (69 build targets). An early `ninja` reached only 12/595 targets
+before a 300-second tool deadline, so no daemon binary then existed. W402
+resumed that build to completion; see the W402 section at the end. The early
+negative is preserved as history, not as the current state.
 
 ## W399 timeout reconciliation (2026-11-29 13:15-13:17Z)
 
@@ -116,7 +114,8 @@ panes `dead=0` after the replay.
 - R4 LIMITED — three chosen HTTP-body bytes land as a chosen 32-bit value in
   the stack slot one past `unpack_buffer` (GDB `0x444142`); no natural victim
   object, pointer, canary or benign marker was exercised in a real daemon.
-- R5 NO — no command execution, no real MPD process, no off-loopback input.
+- R5 NO — no command execution and no chosen benign marker; a real daemon was
+  driven in W402, but only on loopback and with no command side effect.
 
 ## Negatives preserved
 
@@ -125,5 +124,50 @@ panes `dead=0` after the replay.
   configuration and tail bytes before the sink call; not a product change.
 - First GDB expectation used `0x424144`; the pinned `ReadS24BE` argument
   order yields `0x444142`. Corrected the check, not the pinned sink.
-- Real MPD build timeout above: UNKNOWN for real-wire daemon behavior.
+- Early real-daemon build timeout (12/595 at 300s): UNKNOWN then, resolved by
+  the W402 builds. First fixed-daemon test carried a restored `/safe` queue
+  item; repeated with `clear`/`play 0` and a fresh state file. First safe
+  control used a stale 16384-byte HTTP server; repeated with a verified
+  4092-byte `/safe` body.
 - No attempt was made against any non-loopback address or live MPD service.
+
+## W402 real-daemon provisioning and results (2026-11-30 14:20-14:39Z)
+
+The vulnerable build resumed from the existing `build-real-asan` tree:
+`ninja -C build-real-asan -j2 mpd` → `584/584 Linking target mpd` at 14:29Z
+(`build-real-asan-w402.log`). The fixed build extracted `v0.24.11.tar.gz`
+into `src/full-0.24.11`, configured with the same options
+(`build-real-fixed-setup-w402.log`) and linked at 14:37Z
+(`build-real-fixed-w402.log`, `596/596`). Both daemons used `live/mpd.conf`
+(127.0.0.1:16600, no password, null output). The HTTP source
+`live/http_source.py` binds only 127.0.0.1:18444 and serves either 16384
+bytes (`/stream`) or 4092 bytes (`/safe`) with
+`Content-Type: audio/L24;rate=44100;channels=1`. The client `live/drive.py`
+sends `clear`, `add`, `play 0` without authentication.
+
+Vulnerable daemon (`live/mpd-daemon.log`, `live/drive-vuln.out`):
+ASan `stack-buffer-overflow READ of size 1` at `Pack.cxx:58 ReadS24BE` ←
+`Pack.cxx:86 pcm_unpack_24be` ← `PcmDecoderPlugin.cxx:187 pcm_stream_decode`;
+one byte past `buffer` at frame offset 5088 (`[976,5088) 'buffer' (line 160)
+<== Memory access at offset 5088 overflows this variable`). The frame lists
+`unpack_buffer` at `[5344,10804)`, a 256-byte gap after the FIFO.
+
+Fixed daemon (`live/mpd-daemon-fixed-attack2.log`,
+`live/drive-fixed-attack2.out`): the same READ at `Pack.cxx:58` from
+`PcmDecoderPlugin.cxx:188`; `unpack_buffer` is now `[5344,10808)` (1366
+slots). The upstream allocation fix removes the extra WRITE but not the OOB
+READ of FIFO bytes 4096/4097.
+
+Safe control (`live/mpd-daemon-safe2.log`, `live/drive-safe2.out`): 4092-byte
+body, zero ASan reports, daemon alive. Failed control
+`live/mpd-daemon-safe.log` (stale 16384-byte server) is preserved.
+
+Layout probes: `live/layout_probe.cpp` with the real member order and an
+exact 4096-byte source reports the READ first under ASan
+(`live/layout-probe-asan.out`); `live/layout_probe_plain.cpp` reads
+`past=0x00444241` after the sink with canaries unchanged
+(`live/layout-probe-plain.out`). Only FIFO byte 4095 is wire-controlled in a
+real daemon; the harness's three chosen bytes came from its 4098-byte
+source allocation. Grades remain as admitted (R1/R2/R3 harness, R4 LIMITED,
+R5 NO); the new real-daemon observations are author evidence and need
+witness replay before any ESTABLISHED claim.

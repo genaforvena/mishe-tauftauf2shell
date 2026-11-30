@@ -13,9 +13,8 @@ fixed by commit `59911028c020f84bc2e669da6a1ef88121301274`.
   `unpack_buffer[1365]`.
 - Fixed pin: 1366-slot allocation with the same attack body is clean;
   safe 4095-byte length is clean on the vulnerable allocation.
-- Real MPD build: UNKNOWN / negative this wake — meson configure succeeded,
-  ninja reached 12/595 targets before a 300-second deadline; no daemon
-  binary and no real-protocol evidence.
+- Real MPD build: W399/W401 were UNKNOWN/negative (ninja 12/595 at 300s);
+  W402 built both ASan daemons and drove them on loopback (details below).
 - W399 timeout reconciliation: lane was untracked and absent from the window
   registry; existing window 240 (`%486`/`%487`, `dead=0`) was retained and
   registered. Fresh replay passed all 9 pin hashes and `RUN_ALL_OK 15/0`.
@@ -69,6 +68,44 @@ writes `0x00000000` into slot 1365 and leaves an adjacent canary intact,
 so the chosen value is data-dependent. Grade-neutral NIT:
 `PROVENANCE:33` calls those three bytes HTTP-body bytes; here they come
 from a 4098-byte over-allocated `src` and wire, while production
-`StaticFifoBuffer` is 4096, so their real-daemon source is UNKNOWN. The
-real MPD daemon stays UNKNOWN / negative (no `build-real-asan/mpd`; ninja
-12/595 at 300s), so no shipped-daemon claim follows.
+`StaticFifoBuffer` is 4096, so the W401 harness's source for those bytes
+was UNKNOWN.
+The W399/W401 real-daemon negative is superseded by the W402 builds below;
+it is preserved as history, not as the current state. No shipped-daemon
+claim about the WRITE overflow follows from the harness replay alone.
+
+## W402 — real ASan daemons on loopback (2026-11-30 14:30-14:39Z)
+
+Build logs: `lab/frontier/mpdpcm2shell/build-real-asan-w402.log`
+(0.24.10, `584/584 Linking target mpd`) and `build-real-fixed-w402.log`
+(0.24.11, `596/596 Linking target mpd`). The loopback HTTP source served
+16384 bytes with `Content-Type: audio/L24;rate=44100;channels=1`; an
+unauthenticated client sent `clear`, `add`, `play 0` to 127.0.0.1:16600.
+
+- Vulnerable daemon: ASan `stack-buffer-overflow READ of size 1` at
+  `Pack.cxx:58 ReadS24BE` ← `Pack.cxx:86 pcm_unpack_24be` ←
+  `PcmDecoderPlugin.cxx:187 pcm_stream_decode`, one byte past `buffer`
+  (`[976,5088) <== Memory access at offset 5088 overflows this variable`).
+  `unpack_buffer` is `[5344,10804)`; the 1366th write would be past the last
+  stack object but ASan faults on the READ first. Log
+  `live/mpd-daemon.log`, client `live/drive-vuln.out`.
+- Fixed 0.24.11 daemon: the same READ at `Pack.cxx:58` from
+  `PcmDecoderPlugin.cxx:188`, with `unpack_buffer` `[5344,10808)` = 1366
+  slots. The upstream allocation fix removes the WRITE overflow but does
+  not remove the OOB read past the 4096-byte FIFO. Log
+  `live/mpd-daemon-fixed-attack2.log`, client
+  `live/drive-fixed-attack2.out`.
+- Safe control on the vulnerable daemon: 4092-byte `/safe` body, `OK`/`OK`,
+  zero ASan reports, daemon alive (`live/drive-safe2.out`,
+  `live/mpd-daemon-safe2.log`). `live/mpd-daemon-safe.log` is a failed
+  control with a stale 16384-byte server; preserved as a negative.
+- Layout probes `live/layout-probe-asan.out` and
+  `live/layout-probe-plain.out` reproduce the production member layout:
+  READ first under ASan; plain build writes `0x00444241` into the slot past
+  `unpack_buffer` with adjacent canaries unchanged. Only FIFO byte 4095 is
+  wire-controlled; the harness's `0x444142` came from its 4098-byte source.
+
+Grades unchanged (R1/R2/R3 as admitted, R4 LIMITED, R5 NO). These
+real-daemon results are author evidence; independent witness replay is
+owed before any ESTABLISHED claim for them. Next: non-ASan daemon under GDB
+to inspect memory after `unpack_buffer` for a live victim.

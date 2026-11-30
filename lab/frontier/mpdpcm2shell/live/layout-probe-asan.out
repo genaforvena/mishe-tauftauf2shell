@@ -1,0 +1,51 @@
+=================================================================
+==968517==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x707e4bd01040 at pc 0x58b3876e53b3 bp 0x7ffd6ffcd550 sp 0x7ffd6ffcd540
+READ of size 1 at 0x707e4bd01040 thread T0
+    #0 0x58b3876e53b2 in ReadS24BE /home/mesh-home/mishe-tauftauf2shell/lab/frontier/mpdpcm2shell/live/layout_probe.cpp:28
+    #1 0x58b3876e542d in pcm_unpack_24be(int*, unsigned char const*, unsigned char const*) /home/mesh-home/mishe-tauftauf2shell/lab/frontier/mpdpcm2shell/live/layout_probe.cpp:36
+    #2 0x58b3876e5786 in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/mpdpcm2shell/live/layout_probe.cpp:48
+    #3 0x707e4d62a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x707e4d62a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x58b3876e5224 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/mpdpcm2shell/live/layout-probe-asan+0x1224) (BuildId: 66b5151f0e9c91d51ad8b41b0635614ea96c424e)
+
+Address 0x707e4bd01040 is located in stack of thread T0 at offset 4160 in frame
+    #0 0x58b3876e5498 in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/mpdpcm2shell/live/layout_probe.cpp:41
+
+  This frame has 2 object(s):
+    [48, 4160) 'buffer' (line 42) <== Memory access at offset 4160 overflows this variable
+    [4416, 9876) 'unpack_buffer' (line 46)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow /home/mesh-home/mishe-tauftauf2shell/lab/frontier/mpdpcm2shell/live/layout_probe.cpp:28 in ReadS24BE
+Shadow bytes around the buggy address:
+  0x707e4bd00d80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x707e4bd00e00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x707e4bd00e80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x707e4bd00f00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x707e4bd00f80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x707e4bd01000: 00 00 00 00 00 00 00 00[f2]f2 f2 f2 f2 f2 f2 f2
+  0x707e4bd01080: f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2
+  0x707e4bd01100: f2 f2 f2 f2 f2 f2 f2 f2 00 00 00 00 00 00 00 00
+  0x707e4bd01180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x707e4bd01200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x707e4bd01280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==968517==ABORTING

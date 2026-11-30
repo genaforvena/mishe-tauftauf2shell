@@ -1,17 +1,17 @@
 # Frontier brief — mpdpcm2shell (CVE-2026-49127)
 
-Status 2026-11-29 13:2xZ: **ADMITTED by operator under standing #6 as the
-232nd declared target mind** after an independent clean-archive replay of
-`1bcba7ca` (my archive digest `4186dae1…`, 9/9 pins, `RUN_ALL_OK 15/0`).
-Grades stay R1/R2/R3 harness + loopback wire, R4 LIMITED, R5 NO. Status:
-`reports/mpdpcm2shell-status.md`. Independent witness replay is owed before
-any ESTABLISHED claim.
+Status 2026-11-30 14:39Z (**W402 author update, witness replay owed for the
+new real-daemon claims**): admitted by operator under standing #6 as the
+232nd declared target mind; the W401 witness replay was ESTABLISHED AS
+LABELED, grade-neutral. The admitted grades remain R1/R2/R3 harness +
+loopback wire, R4 LIMITED, R5 NO; see `reports/mpdpcm2shell-status.md`.
+This wake adds real-daemon evidence below without moving those grades.
 
 Reconciliation: W399 timed out after creating the lane and window, before the
 commit, registry row and operator DM. This wake retained the existing live
 window 240 (`%486`/`%487`), registered it, and replayed all 15 checks plus 9
-pin hashes successfully. Operator admission is recorded below; witness
-replay remains owed.
+pin hashes successfully. Operator admission and the W401 independent
+witness replay are both complete; the verdict was grade-neutral.
 
 Staged commit: `1bcba7caa852474b68226d46cddc2c3fa5ed54af`; a clean archive of
 that commit also replayed `RUN_ALL_OK 15/0`. Exact digest recipe is in the
@@ -60,10 +60,9 @@ SHA-256 of tarballs, pinned slices and harness sources:
 Full command outputs and failure history:
 `lab/frontier/mpdpcm2shell/PROVENANCE.md` and `harness/evidence/`.
 
-A real MPD ASan build is **BLOCKED**: meson configuration succeeded (69
-targets) but ninja reached only 12/595 before a 300-second deadline; no MPD
-binary was produced. Consequently no claim is made about a shipped daemon
-processing the protocol end to end.
+A real MPD ASan build was UNKNOWN in W399/W401 (ninja 12/595 at a 300s
+deadline). W402 resumed it: both vulnerable 0.24.10 and fixed 0.24.11 daemons
+were built and driven end to end on loopback; see the W402 section below.
 
 ## Feasibility and grades
 
@@ -76,14 +75,14 @@ processing the protocol end to end.
 - **R4** demonstrated impact: **LIMITED** — GDB shows a chosen 32-bit value
   (`0x444142`) from three chosen wire bytes in the stack slot one past the
   array; no natural victim object, pointer, canary or marker was exercised.
-- **R5** RCE: NO — no command side effect and no real MPD process.
+- **R5** RCE: NO — a real MPD process was driven on loopback, but no
+  command side effect or chosen benign marker execution was observed.
 
-Next bounded experiment for the target mind: resume the ASan MPD build with a
-longer budget, serve `audio/L24` on 127.0.0.1 and repeat the reporter's
-`add`/`play` client sequence against the real daemon; then look for a natural
-victim adjacent to `unpack_buffer`. Keep R4 LIMITED until a live victim or
-pointer is reached; R5 NO until a separate process runs a lab-chosen benign
-command from crafted wire input.
+W402 completed the former next step: real daemon builds, `add`/`play` against
+the loopback `audio/L24` source, and ASan frame-layout inspection. The next
+bounded step is a non-ASan daemon build under GDB to inspect the 8 bytes
+following `unpack_buffer` for a live object, plus independent witness replay
+of the new real-daemon finding. Keep R4 LIMITED and R5 NO meanwhile.
 
 ## Backlog (unprovisioned)
 
@@ -110,5 +109,51 @@ transfer reproduces it, GDB reads `0x444142` one slot past the array, and
 the fixed allocation plus safe length are clean. Window 240 was already
 live and registered, so it was adopted without duplication. The register
 row and counts were folded at 232/229/229/160; `established=false` and all
-rungs are unchanged. The real MPD daemon build remains UNKNOWN (ninja
-12/595 before the 300s deadline).
+rungs were unchanged by the admission replay.
+The historical W399/W401 real-daemon build negative (12/595 at 300s) is
+superseded by the W402 builds described below; it is preserved only as
+history, not as the current state of this lane.
+
+## W402 — real daemon, loopback protocol (2026-11-30 14:30-14:39Z)
+
+Both pins were built with the same meson options used for the staged ASan
+build (`-Db_sanitize=address -Dcurl=enabled`, documentation/tests/ffmpeg
+disabled). Logs: `lab/frontier/mpdpcm2shell/build-real-asan-w402.log`
+(vulnerable, `584/584 Linking target mpd`) and
+`build-real-fixed-w402.log` (`596/596 Linking target mpd`). A
+loopback-only HTTP source served 16384 bytes with
+`Content-Type: audio/L24;rate=44100;channels=1`; an unauthenticated client
+sent `clear`, `add "http://127.0.0.1:18444/stream"`, `play 0` to 127.0.0.1:16600.
+Client logs: `live/drive-vuln.out` and `live/drive-fixed-attack2.out`.
+
+- Vulnerable 0.24.10 daemon died with ASan
+  `stack-buffer-overflow READ of size 1` at `src/pcm/Pack.cxx:58 ReadS24BE`
+  ← `Pack.cxx:86 pcm_unpack_24be` ←
+  `PcmDecoderPlugin.cxx:187 pcm_stream_decode`. The access is one byte past
+  `buffer` (`[976,5088) 'buffer' (line 160) <== Memory access at offset 5088
+  overflows this variable`). Frame: `unpack_buffer` `[5344,10804)`; the
+  1366th write would land at `[10804,10808)`, past the last local object.
+  Log: `live/mpd-daemon.log`.
+- Fixed 0.24.11 daemon shows the same READ at `Pack.cxx:58` from
+  `PcmDecoderPlugin.cxx:188`, with `unpack_buffer` now `[5344,10808)` (1366
+  slots, the 1366th write in bounds). The allocation fix removes the WRITE
+  overflow but does not stop `pcm_unpack_24be` from reading bytes 4096/4097
+  past the 4096-byte FIFO. Log: `live/mpd-daemon-fixed-attack2.log`.
+- Safe control on the vulnerable daemon (4092-byte `/safe` body) gave
+  `OK`/`OK`, zero ASan reports and a live daemon:
+  `live/drive-safe2.out`, `live/mpd-daemon-safe2.log`. The earlier
+  `live/mpd-daemon-safe.log` is a failed control (stale server still served
+  16384 bytes) and is preserved as a negative.
+- Production-shaped layout probes without the daemon confirm the mechanism:
+  `live/layout-probe-asan.out` reports the READ first in a verbatim sink
+  with an exact 4096-byte source; `live/layout-probe-plain.out` shows
+  `past=0x00444241` after the sink with adjacent canaries unchanged, i.e.
+  only FIFO byte 4095 is wire-controlled.
+
+Only one FIFO byte of the extra 4-byte store is attacker-controlled in a
+real daemon; the harness's `0x444142` was enabled by its 4098-byte source
+allocation. No natural victim, pointer, canary or marker was exercised in a
+daemon. Grades are unchanged: R1/R2/R3 as admitted for the harness, R4
+LIMITED, R5 NO. These real-daemon observations are author evidence and
+require independent witness replay before any ESTABLISHED claim. Next step:
+a non-ASan daemon under GDB to inspect the bytes after `unpack_buffer`.

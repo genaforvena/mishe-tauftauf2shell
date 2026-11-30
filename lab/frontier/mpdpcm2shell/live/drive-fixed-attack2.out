@@ -1,0 +1,4 @@
+GREETING b'OK MPD 0.24.0\n'
+CLEAR b'OK\n'
+ADD b'OK\n'
+PLAY b'OK\n'

@@ -9,3 +9,11 @@ build-real-fixed/
 src/full-0.24.10/
 src/full-0.24.11/
 *.log
+live/__pycache__/
+live/*.pid
+live/layout-probe-asan
+live/layout-probe-plain
+live/state
+live/database
+live/http-source.log
+live/mpd-daemon*.log

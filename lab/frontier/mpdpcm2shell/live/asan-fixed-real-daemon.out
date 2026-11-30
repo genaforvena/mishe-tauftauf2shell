@@ -1,0 +1,158 @@
+config_file: loading file "live/mpd.conf"
+2026-11-30T14:39:04 vorbis: Xiph.Org libVorbis 1.3.7
+2026-11-30T14:39:04 opus: libopus 1.4
+2026-11-30T14:39:04 sndfile: libsndfile-1.2.2
+2026-11-30T14:39:04 exception: Failed to open "/home/mesh-home/mishe-tauftauf2shell/lab/frontier/mpdpcm2shell/live/database": No such file or directory
+2026-11-30T14:39:04 curl: version 8.5.0
+2026-11-30T14:39:04 curl: with OpenSSL/3.0.13
+2026-11-30T14:39:04 update: spawned thread for update job id 1
+2026-11-30T14:39:04 state_file: Loading state file /home/mesh-home/mishe-tauftauf2shell/lab/frontier/mpdpcm2shell/live/state
+2026-11-30T14:39:04 exception: Failed to open "/home/mesh-home/mishe-tauftauf2shell/lab/frontier/mpdpcm2shell/live/state": No such file or directory
+2026-11-30T14:39:04 update: starting
+2026-11-30T14:39:04 simple_db: removing empty directories from DB
+2026-11-30T14:39:04 simple_db: sorting DB
+2026-11-30T14:39:04 simple_db: writing DB
+2026-11-30T14:39:04 update: finished
+2026-11-30T14:39:04 event: RTIOThread could not get realtime scheduling, continuing anyway: sched_setscheduler failed: Operation not permitted
+2026-11-30T14:39:06 client: [127.0.0.1:45240] client connected
+2026-11-30T14:39:06 client: [127.0.0.1:45240] process command "clear"
+2026-11-30T14:39:06 client: [127.0.0.1:45240] command returned 0
+2026-11-30T14:39:06 client: [127.0.0.1:45240] process command "add \"http://127.0.0.1:18444/stream\""
+2026-11-30T14:39:06 client: [127.0.0.1:45240] command returned 0
+2026-11-30T14:39:07 client: [127.0.0.1:45240] process command "play 0"
+2026-11-30T14:39:07 playlist: play 0:"http://127.0.0.1:18444/stream"
+2026-11-30T14:39:07 client: [127.0.0.1:45240] command returned 0
+2026-11-30T14:39:07 decoder_thread: probing plugin pcm
+2026-11-30T14:39:07 decoder: audio_format=44100:24:1, seekable=true
+2026-11-30T14:39:07 output: OutputThread could not get realtime scheduling, continuing anyway: sched_setscheduler failed: Operation not permitted
+2026-11-30T14:39:07 output: opened "Null output" (null) audio_format=44100:24:1
+=================================================================
+==1219302==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x714b2f7013e0 at pc 0x590c81aec27f bp 0x714b30add350 sp 0x714b30add340
+READ of size 1 at 0x714b2f7013e0 thread T5
+    #0 0x590c81aec27e in ReadS24BE ../src/full-0.24.11/src/pcm/Pack.cxx:58
+    #1 0x590c81aec3af in pcm_unpack_24be(int*, unsigned char const*, unsigned char const*) ../src/full-0.24.11/src/pcm/Pack.cxx:86
+    #2 0x590c819942e2 in pcm_stream_decode ../src/full-0.24.11/src/decoder/plugins/PcmDecoderPlugin.cxx:188
+    #3 0x590c816453d0 in DecoderPlugin::StreamDecode(DecoderClient&, InputStream&) const (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/mpdpcm2shell/build-real-fixed/mpd+0x2873d0) (BuildId: 1a5462fc63d1e7c9ba73fbfad11aaffe625f4019)
+    #4 0x590c8163fae8 in decoder_stream_decode ../src/full-0.24.11/src/decoder/Thread.cxx:140
+    #5 0x590c816407cb in decoder_run_stream_plugin ../src/full-0.24.11/src/decoder/Thread.cxx:225
+    #6 0x590c81640b20 in decoder_run_stream_locked ../src/full-0.24.11/src/decoder/Thread.cxx:237
+    #7 0x590c8164178c in decoder_run_stream ../src/full-0.24.11/src/decoder/Thread.cxx:356
+    #8 0x590c81642b7b in DecoderUnlockedRunUri ../src/full-0.24.11/src/decoder/Thread.cxx:504
+    #9 0x590c8164370c in decoder_run_song ../src/full-0.24.11/src/decoder/Thread.cxx:577
+    #10 0x590c81643e16 in decoder_run ../src/full-0.24.11/src/decoder/Thread.cxx:622
+    #11 0x590c81644337 in DecoderControl::RunThread() ../src/full-0.24.11/src/decoder/Thread.cxx:647
+    #12 0x590c8164be00 in BindMethodDetail::WrapperGenerator<void (DecoderControl::*)() noexcept, &DecoderControl::RunThread>::Invoke(void*) ../src/full-0.24.11/src/util/BindMethod.hxx:102
+    #13 0x590c8180e531 in BoundMethod<void () noexcept>::operator()() const ../src/full-0.24.11/src/util/BindMethod.hxx:52
+    #14 0x590c8182a25d in Thread::Run() ../src/full-0.24.11/src/thread/Thread.cxx:53
+    #15 0x590c8182a1f3 in Thread::ThreadProc(void*) ../src/full-0.24.11/src/thread/Thread.cxx:82
+    #16 0x714b3b85ea41 in asan_thread_start ../../../../src/libsanitizer/asan/asan_interceptors.cpp:234
+    #17 0x714b3a49cb63 in start_thread nptl/pthread_create.c:447
+    #18 0x714b3a529e8b in clone3 ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Address 0x714b2f7013e0 is located in stack of thread T5 at offset 5088 in frame
+    #0 0x590c8199294b in pcm_stream_decode ../src/full-0.24.11/src/decoder/plugins/PcmDecoderPlugin.cxx:49
+
+  This frame has 30 object(s):
+    [48, 52) 'total_time' (line 154)
+    [64, 72) 'audio_format' (line 50)
+    [96, 104) 'mime' (line 56)
+    [128, 136) 'i' (line 83)
+    [160, 168) '<unknown>'
+    [192, 200) 's' (line 85)
+    [224, 232) 'endptr' (line 86)
+    [256, 264) '<unknown>'
+    [288, 296) '<unknown>'
+    [320, 328) 's' (line 107)
+    [352, 360) 'endptr' (line 108)
+    [384, 392) '<unknown>'
+    [416, 424) '<unknown>'
+    [448, 456) '<unknown>'
+    [480, 488) '<unknown>'
+    [512, 528) '<unknown>'
+    [544, 560) '<unknown>'
+    [576, 592) '<unknown>'
+    [608, 624) '<unknown>'
+    [640, 656) '<unknown>'
+    [672, 688) '<unknown>'
+    [704, 720) '<unknown>'
+    [736, 752) '<unknown>'
+    [768, 784) '<unknown>'
+    [800, 816) '<unknown>'
+    [832, 848) 'r' (line 172)
+    [864, 880) '<unknown>'
+    [896, 944) 'mime_parameters' (line 80)
+    [976, 5088) 'buffer' (line 161) <== Memory access at offset 5088 overflows this variable
+    [5344, 10808) 'unpack_buffer' (line 165)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+Thread T5 created by T4 here:
+    #0 0x714b3b8f51f9 in pthread_create ../../../../src/libsanitizer/asan/asan_interceptors.cpp:245
+    #1 0x590c81829fc0 in Thread::Start() ../src/full-0.24.11/src/thread/Thread.cxx:27
+    #2 0x590c81694d01 in DecoderControl::StartThread() (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/mpdpcm2shell/build-real-fixed/mpd+0x2d6d01) (BuildId: 1a5462fc63d1e7c9ba73fbfad11aaffe625f4019)
+    #3 0x590c8169355f in PlayerControl::RunThread() ../src/full-0.24.11/src/player/Thread.cxx:1263
+    #4 0x590c816a4d54 in BindMethodDetail::WrapperGenerator<void (PlayerControl::*)() noexcept, &PlayerControl::RunThread>::Invoke(void*) ../src/full-0.24.11/src/util/BindMethod.hxx:102
+    #5 0x590c8180e531 in BoundMethod<void () noexcept>::operator()() const ../src/full-0.24.11/src/util/BindMethod.hxx:52
+    #6 0x590c8182a25d in Thread::Run() ../src/full-0.24.11/src/thread/Thread.cxx:53
+    #7 0x590c8182a1f3 in Thread::ThreadProc(void*) ../src/full-0.24.11/src/thread/Thread.cxx:82
+    #8 0x714b3b85ea41 in asan_thread_start ../../../../src/libsanitizer/asan/asan_interceptors.cpp:234
+    #9 0x714b3a49cb63 in start_thread nptl/pthread_create.c:447
+
+Thread T4 created by T0 here:
+    #0 0x714b3b8f51f9 in pthread_create ../../../../src/libsanitizer/asan/asan_interceptors.cpp:245
+    #1 0x590c81829fc0 in Thread::Start() ../src/full-0.24.11/src/thread/Thread.cxx:27
+    #2 0x590c816a1cb7 in PlayerControl::Play(std::unique_ptr<DetachedSong, std::default_delete<DetachedSong> >) ../src/full-0.24.11/src/player/Control.cxx:46
+    #3 0x590c816e2413 in playlist::PlayOrder(PlayerControl&, unsigned int) ../src/full-0.24.11/src/queue/Playlist.cxx:175
+    #4 0x590c816e51fa in playlist::PlayPosition(PlayerControl&, int) ../src/full-0.24.11/src/queue/PlaylistControl.cxx:106
+    #5 0x590c8160d761 in Partition::PlayPosition(int) (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/mpdpcm2shell/build-real-fixed/mpd+0x24f761) (BuildId: 1a5462fc63d1e7c9ba73fbfad11aaffe625f4019)
+    #6 0x590c81607cfd in handle_play(Client&, Request, Response&) ../src/full-0.24.11/src/command/PlayerCommands.cxx:54
+    #7 0x590c815ff011 in command_process(Client&, unsigned int, char*) ../src/full-0.24.11/src/command/AllCommands.cxx:434
+    #8 0x590c816616a5 in Client::ProcessLine(char*) ../src/full-0.24.11/src/client/Process.cxx:131
+    #9 0x590c81665602 in Client::OnSocketInput(std::span<std::byte, 18446744073709551615ul>) ../src/full-0.24.11/src/client/Read.cxx:33
+    #10 0x590c81810a89 in BufferedSocket::ResumeInput() ../src/full-0.24.11/src/event/BufferedSocket.cxx:59
+    #11 0x590c81810e19 in BufferedSocket::OnSocketReady(unsigned int) ../src/full-0.24.11/src/event/BufferedSocket.cxx:96
+    #12 0x590c81812944 in FullyBufferedSocket::OnSocketReady(unsigned int) ../src/full-0.24.11/src/event/FullyBufferedSocket.cxx:89
+    #13 0x590c81660d8b in BindMethodDetail::WrapperGenerator<void (BufferedSocket::*)(unsigned int) noexcept, &BufferedSocket::OnSocketReady>::Invoke(void*, unsigned int) ../src/full-0.24.11/src/util/BindMethod.hxx:102
+    #14 0x590c8180fa5c in BoundMethod<void (unsigned int) noexcept>::operator()(unsigned int) const ../src/full-0.24.11/src/util/BindMethod.hxx:52
+    #15 0x590c818104a3 in SocketEvent::Dispatch() ../src/full-0.24.11/src/event/SocketEvent.cxx:105
+    #16 0x590c8181e945 in EventLoop::Run() ../src/full-0.24.11/src/event/Loop.cxx:546
+    #17 0x590c815ed088 in MainConfigured ../src/full-0.24.11/src/Main.cxx:520
+    #18 0x590c815ed70f in MainOrThrow ../src/full-0.24.11/src/Main.cxx:685
+    #19 0x590c815ed80c in mpd_main(int, char**) ../src/full-0.24.11/src/Main.cxx:691
+    #20 0x590c815ed9ce in main ../src/full-0.24.11/src/Main.cxx:712
+    #21 0x714b3a42a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #22 0x714b3a42a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #23 0x590c815ea424 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/mpdpcm2shell/build-real-fixed/mpd+0x22c424) (BuildId: 1a5462fc63d1e7c9ba73fbfad11aaffe625f4019)
+
+SUMMARY: AddressSanitizer: stack-buffer-overflow ../src/full-0.24.11/src/pcm/Pack.cxx:58 in ReadS24BE
+Shadow bytes around the buggy address:
+  0x714b2f701100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x714b2f701180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x714b2f701200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x714b2f701280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x714b2f701300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x714b2f701380: 00 00 00 00 00 00 00 00 00 00 00 00[f2]f2 f2 f2
+  0x714b2f701400: f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2
+  0x714b2f701480: f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 00 00 00 00
+  0x714b2f701500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x714b2f701580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x714b2f701600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1219302==ABORTING
