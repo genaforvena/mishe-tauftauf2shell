@@ -1,11 +1,19 @@
-W424 clean-tree replay of stage 25b7fed3c8bd032821c01abe69cf8beceb041098.
-Provisioning: git archive 25b7fed3 lab/frontier/sstphttp2shell into
-.mishe-tauftauf/artifacts/w424-clean-replay (gitignored), archive SHA-256
-ce6cc3727dce06bf249b3a5aea0033b7c5a4180eb22f969b2ab15b0c87fa5f99.
-The extracted tree contained only tracked files and pinned blobs; src/vuln and
-src/fixed were rebuilt from the pinned tarballs by wire-build.sh.
-Unmodified sh run-all.sh: RUN_ALL_OK 36 PASS / 0 FAIL, rc 0.
+W424 clean-tree replay of final stage 3c8f02003db0e5782dc67462f66694a24d1e993f.
+Provisioning: git archive 3c8f02003db0e5782dc67462f66694a24d1e993f
+lab/frontier/sstphttp2shell into .mishe-tauftauf/artifacts/w424c-clean-replay
+(gitignored), archive SHA-256
+08d539721e37638705cebb6d7a0d3516b7fbdf109da201d869b3258214161e35.
+The extracted tree contained only tracked files and pinned blobs; the real
+client source was rebuilt from the pinned tarballs by wire-build.sh and
+gdb-build.sh. Unmodified sh run-all.sh: RUN_ALL_OK 42 PASS / 0 FAIL, rc 0.
 Observed in the clean tree: gcc + clang ASan WRITE of size 129 at
-src/sstp-buff.c:46, chosen bytes at offsets 1120/1152/1280/1312, and the real
+src/sstp-buff.c:46; chosen bytes at harness offsets 1120/1152/1280/1312; real
 loopback TLS client crash in sstp_recv_hello_complete (sstp-http.c:157) with
-'array' (line 141) [64,1184) offset 1184. Fixed and safe wire controls clean.
+'array' [64,1184) offset 1184; non-ASan GDB readback in the live client frame
+at sstp-http.c:158 with code=200, sizeof(array)=1120, "H07\0" at array+1120,
+wire-supplied 0x47 0x48 0x49 0x4a... at array+1152 and "H08\0" at array+1280.
+Upstream fix and safe-wire controls clean. No pointer/IP control, R5 NO.
+
+Earlier stage receipt (superseded): stage 25b7fed3 / archive SHA-256
+ce6cc3727dce06bf249b3a5aea0033b7c5a4180eb22f969b2ab15b0c87fa5f99 ran
+RUN_ALL_OK 36 PASS / 0 FAIL before the GDB lane was added.
