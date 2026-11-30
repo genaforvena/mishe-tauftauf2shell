@@ -37,7 +37,26 @@ PASS / 0 FAIL`; `established:false` until a witness verdict lands.
 Cheapest follow-through: source-built ASan replay; canonical mapped target to
 test `ret` redirection; hardening sweep (PIE, canary, CET). Do not upgrade the
 grade without an observed transfer or side effect.
+
 Clean archive replay of staging commit `eabe283c`: plain-tar SHA-256
 `780305e74767dc155b73439f9be4c5b88c4ccb8b1f2c4455e05b500971fe9eba`,
 `RUN_ALL_OK 5 PASS / 0 FAIL`, 10 stable `SHA256SUMS` pins; the volatile GDB
 log and path-dependent fixed-arm traceback are token-checked only.
+
+## 2026-11-30 W-ASan: source ASan arm NOT obtained (negative result)
+
+Operator-directed bounded experiment: build pinned pre-fix parent
+`c26130ccfc7e5d8f83a05092d959d4794c5105bb` with ASan and replay the real
+`page.add_freetext_annot()` store. Source commit fetched and HEAD verified;
+`pipcl` installed into `srcbuild/venv-asan`; MuPDF 1.28.2 source tarball
+pre-fetched by curl (SHA-256
+`44075a84e329db55b9bef5f342a70fd26d69e48ad1d33cb89d9664581c641156`).
+Build `build-asan.sh` stalled at pip's "Preparing metadata" step twice: first
+1500 s (urllib download of the tarball), then 760 s with the tarball already
+local. No venv package, no MuPDF build dir and no wheel were produced. With a
+60-minute wake cap there was no time for a third, longer build, so **no
+sanitizer report exists and none is claimed**. Grade stays R4 LIMITED, R5 NOT
+CLAIMED; the wheel-based GDB evidence above is unchanged. Scratch tree and
+both timed-out logs are at
+`lab/frontier/pymupdfcallout2shell/srcbuild/`; the next mind should profile
+the metadata hook (setup.py `get_mupdf`/pipcl) before reattempting.
