@@ -91,20 +91,56 @@ for this stage as labeled (R4 at the local file-API scope).
 - Fixed build: the same 8200-byte direct pattern returns `-1` with no ASan
   report; the crafted file tree parses cleanly.
 
+## 2026-11-30 depth experiment — optimized builds and control-flow word
+
+`sh measure-opt.sh` (24 PASS / 0 FAIL, this checkout's summary SHA-256
+`c9e8b35b1f19408dbf788cd0991adcaba2b7a9eb32469d16e2c9aa45e2f06919`)
+rebuilds the pinned vulnerable parent with five flag sets and replays the
+direct and real-caller arms offline. GCC 13.3 on this host injects
+`_FORTIFY_SOURCE=3` at `-O1+`; `-U_FORTIFY_SOURCE` isolates the raw optimized
+layout. No pinned input or script was changed.
+
+- Raw `-O2`, no fortify/protector (`vuln-o2-raw`): an 8200-byte pattern still
+  returns `-1` (rc 0), but 8272 chosen `0x43` bytes give `saved rip =
+  0x4343434343434343` in GDB at `ec_glob.c:101` and SIGSEGV on return.
+  Measured frame layout: `&l_pattern = rsp+0x80`, saved `rbx` at
+  `l_pattern+8216`, saved `rip` at `l_pattern+8264`. At 8216 bytes the
+  corrupted `rbx` yields `free(): invalid pointer` (rc 134); from 8240 bytes,
+  SIGSEGV. No chosen pointer was dereferenced and no command ran.
+- Real caller `editorconfig_parse()` on the crafted tree under the same raw
+  `-O2` build: GDB reports `saved rip = 0x4141414141414141` and a backtrace
+  whose frame 1 is `0x4141414141414141 in ?? ()`; those bytes are the
+  attacker-supplied 4096-byte `.editorconfig` section name, not the path.
+  The process dies with SIGSEGV (rc 139).
+- Default `-O2` builds abort before the copy: `*** buffer overflow detected
+  ***` (rc 134) with toolchain-default fortify and with explicit
+  `-D_FORTIFY_SOURCE=2 -fstack-protector-strong`. With fortify disabled but
+  `-fstack-protector-strong` on, the canary aborts (`*** stack smashing
+  detected ***`, rc 134). Neither build exposes a chosen control word.
+- Consumer survey: no `libeditorconfig` shared library or `editorconfig` CLI
+  is installed on this host, and a bounded web search found no server-side
+  consumer passing request-controlled globs/paths to `editorconfig_parse()`;
+  language-server tooling uses independent parsers (e.g.
+  `oxc-project/editorconfig-parser`). A bounded negative, not proof of
+  absence elsewhere.
+
 ## Grade and cheapest next experiment
 
 R1 ✓ deterministic trigger, R2 ✓ observed state failure, R3 ✓ ASan-confirmed
 stack corruption. **R4 DEMONSTRATED at the lab/file-API scope**: chosen bytes
-at chosen stack offsets through the public `editorconfig_parse()` caller, in
-an in-process `0x43` fill. No saved RIP, function pointer, marker, command or
-external side effect. **R5 NOT CLAIMED**: local file plus local directory
-path; no socket, wire request, live editor process or command execution.
+at chosen stack offsets through the public `editorconfig_parse()` caller. The
+original `-O0` arm stops at twelve chosen bytes past `l_pattern` with no
+control word; the raw `-O2` arm overwrites the saved RIP entirely with chosen
+`.editorconfig` section bytes. No gadget was executed, no marker ran, and no
+command side effect was observed. **R5 NOT CLAIMED**: local file plus local
+directory path; no socket, wire request, live editor process or command
+execution.
 
-Next: check whether a server-side editor plugin or a language server passes
-untrusted section globs to `editorconfig_parse()` with an attacker-chosen
-path, and whether optimized/FORTIFY builds turn the write into a usable
-control-flow primitive. Without an observed command side effect in a live
-target, this stays rung 4.
+Next: find an actual server-side consumer with request-controlled
+`editorconfig_parse()` input (none found in the bounded survey above); a
+command side effect in that live process would be required for R5. Do not
+repeat the four-arm matrix, the plain-survives negative or the five-build
+optimization matrix unchanged.
 
 ## Ranking context and backups
 

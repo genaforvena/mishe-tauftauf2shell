@@ -1,0 +1,17 @@
+Breakpoint 1 at 0x17a4: file /home/mesh-home/mishe-tauftauf2shell/lab/frontier/editorconfigglob2shell/work/src-vuln/src/lib/ec_glob.c, line 101.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, ec_glob (pattern=<optimized out>, string=0x555555558012 "x") at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/editorconfigglob2shell/work/src-vuln/src/lib/ec_glob.c:108
+108	        for (c = l_pattern; *c; ++ c)
+$1 = (char (*)[8194]) 0x7fffffffc060
+Stack level 0, frame at 0x7fffffffe0b0:
+ rip = 0x5555555557a4 in ec_glob (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/editorconfigglob2shell/work/src-vuln/src/lib/ec_glob.c:108); saved rip = 0x4343434343434343
+ called by frame at 0x7fffffffe0b8
+ source language c.
+ Arglist at 0x7fffffff9fd8, args: pattern=<optimized out>, string=0x555555558012 "x"
+ Locals at 0x7fffffff9fd8, Previous frame's sp is 0x7fffffffe0b0
+ Saved registers:
+  rbx at 0x7fffffffe078, rbp at 0x7fffffffe080, r12 at 0x7fffffffe088, r13 at 0x7fffffffe090, r14 at 0x7fffffffe098, r15 at 0x7fffffffe0a0, rip at 0x7fffffffe0a8
+0x7fffffffe0a8:	0x43	0x43	0x43	0x43	0x43	0x43	0x43	0x43
+0x7fffffffe0b0:	0x00	0x00	0x00	0x00	0x00	0x00	0x00	0x00

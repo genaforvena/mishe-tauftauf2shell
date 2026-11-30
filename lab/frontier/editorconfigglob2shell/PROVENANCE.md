@@ -53,3 +53,14 @@ different ASan size as pin drift.
 
 No EditorConfig or `ec_glob` slug existed in `reports/`, `lab/frontier/` or
 the frontier wall's admitted/screened/backups lists before this wake.
+
+## 2026-11-30 optimized-build measurement
+
+`measure-opt.sh` is unpinned (like `run-all.sh`) and rebuilds only from the
+pinned parent archive; it writes new artifacts under `evidence/opt/` and
+`runs/opt-*.txt`. It compiles five flag sets, including
+`-U_FORTIFY_SOURCE -O2 -fno-stack-protector` to expose the raw stack layout:
+GCC 13.3 on this host injects `_FORTIFY_SOURCE=3` at `-O1+`, so an unmodified
+`-O2` build aborts with `*** buffer overflow detected ***` before the copy.
+No network I/O, no listener and no command side effect: all runs are local
+direct/file calls.

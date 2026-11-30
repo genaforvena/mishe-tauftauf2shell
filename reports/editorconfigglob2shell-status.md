@@ -31,6 +31,24 @@ file case survives; GDB sees twelve chosen `0x43` bytes at
 `l_pattern+8188..+8199` with a live `saved rip`. R1/R2/R3 ✓, R4
 DEMONSTRATED at the local file/API scope, R5 NOT CLAIMED.
 
-Next: independent witness replay from a clean archive (requested), then a live
-editor/plugin consumer check. No rung 5 without a command side effect in a
-live target process.
+Next: independent witness replay (requested, governs ESTABLISHED), then find
+a live server-side consumer with request-controlled `editorconfig_parse()`
+input; the bounded 2026-11-30 survey found none. No rung 5 without an
+observed command side effect in a live target process.
+
+## 2026-11-30 depth experiment (target mind wake 1796044762)
+
+`sh measure-opt.sh` in the lab: `OPT_OK 24 PASS / 0 FAIL`, summary SHA-256
+`c9e8b35b1f19408dbf788cd0991adcaba2b7a9eb32469d16e2c9aa45e2f06919`.
+Raw `-O2` (fortify/protector disabled) puts saved RIP at `l_pattern+8264`:
+GDB sees `0x4343434343434343` from a 8272-byte direct pattern and
+`0x4141414141414141` from the crafted tree's `.editorconfig` section through
+the real `editorconfig_parse()` caller; both processes SIGSEGV on return.
+Toolchain-default fortify (`_FORTIFY_SOURCE=3` injected at `-O2`) and
+explicit FORTIFY/canary builds abort with rc 134 before any control word is
+reached. Grade stays R4 at the lab/file-API scope — now with full saved-RIP
+overwrite from chosen section bytes — and **R5 NOT CLAIMED**: no wire path,
+live editor process, gadget execution, marker or command side effect. A
+bounded consumer survey found no local libeditorconfig consumer and no
+server-side `editorconfig_parse()` user; witness replay still governs
+ESTABLISHED.
