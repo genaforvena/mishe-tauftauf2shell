@@ -3,7 +3,7 @@
 set -u
 cd "$(dirname "$0")" || exit 2
 EV=evidence
-rm -f "$EV/frame.port"
+g++ -O0 -g -fno-stack-protector -std=c++11 -o wire-vuln-plain wire-vuln.cpp || exit 2
 python3 wire-server.py "$EV/frame.port" "$EV/frame.server.log" 120 A &
 spid=$!
 i=0
