@@ -156,6 +156,13 @@ the W402 witness's zero-fill diagnostic (saved-RIP slot wire-data-dependent)
 stands. Grades unchanged: R1/R2/R3 YES; R4 DEMONSTRATED only for the explicit
 no-SSP lab build, default SSP LIMITED (register cell ◐); R5 NO. Post-admission
 addendum only — the admitted lane replay digest and 14/14 pins are untouched.
+Default-SSP behavior on the second site matches the first: crafted
+REGISTER_CONTEXT length 512 leaves the daemon alive (no canary abort,
+`evidence/ctx-plain-ssp-512.out`), length 1024 ends in
+`*** stack smashing detected ***` / rc 134
+(`evidence/ctx-plain-ssp-1024.out`). No pre-canary victim with a controlled
+value was established on either default-build site; the register R4 cell
+stays ◐ LIMITED.
 
 ## Staging note
 
