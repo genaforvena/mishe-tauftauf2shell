@@ -4,7 +4,8 @@ Status 2026-11-30 W417: **STAGED** from frontier.
 `sh lab/frontier/netserverssleay2shell/harness/run.sh` → `RUN_ALL_OK 30 PASS /
 0 FAIL`. A real loopback TLS PSGI request makes Net::Server 2.018 call the
 vendor `Net::Server::Proto::SSLEAY::close()` twice on the same client. ASan
-reports `attempting double-free` in `SSL_free` for a 112-byte `SSL_new` object;
+reports `attempting double-free` in `SSL_free` for a 112-byte
+`X509_VERIFY_PARAM` allocated inside `SSL_new`;
 the plain server segfaults 3/3 times. The CPANSec-patched server and a
 single-close safe endpoint are clean. Grades R1/R2/R3 YES at real-wire scope,
 R4 NOT CLAIMED, R5 NO, `established=false`. Pins and commands are in

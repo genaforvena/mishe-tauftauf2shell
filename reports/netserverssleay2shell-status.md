@@ -61,7 +61,7 @@ After the application closes the writer, allocate a request-controlled
 112-byte object before returning to Net::Server's second close. Test reclaim of
 the SSL chunk and inspect whether the second `SSL_free` reaches replacement
 bytes, an SSL pointer or tcache metadata. Keep R4 NOT CLAIMED and R5 NO until
-measured. Witness replay is now the only owed step.
+measured. The verdict is folded below; no replay is owed at this scope.
 
 ## Admission (2026-11-30 02:0xZ)
 
@@ -81,7 +81,26 @@ both vendor `close()` entries and retained after the first free; plain
 `ptr_after=undef` and clean rc 0 under ASan and plain; vulnerable `/safe`
 closes once and is ASan-clean. Grades unchanged: R1/R2/R3 ✓ at
 real-loopback-wire scope, R4 NOT CLAIMED, R5 —, `established=false`;
-independent witness replay is owed before any ESTABLISHED claim. Staged
+W417 witness replay ESTABLISHED AS LABELED, grade-neutral. Staged
 inner-socket window 254 adopted as-is (frontier-created and registered,
 panes %514/%515 dead=0 at 02:02Z); no second window and no unit, route,
 engine-config or sync edit.
+
+## Witness verdict (2026-11-30 02:2xZ)
+
+W417 returned **ESTABLISHED AS LABELED**, grade-neutral (`established=false`
+unchanged): R1/R2/R3 YES at the real-loopback-wire scope, R4 NOT CLAIMED, R5
+NO. The witness rebuilt from its own `git archive 51da8671
+lab/frontier/netserverssleay2shell` lane (digest `4ecad294…`, exact to the
+admission receipt) and from stage `0f5a45e4` (`7b32bbf3…`, exact to the claimed
+stage receipt); all pins matched and an independent vendor tarball/patch fetch
+was byte-equal. Its unmodified runner gave `RUN_ALL_OK 30 PASS / 0 FAIL`, with
+`attempting double-free` in `SSL_free` on a 112-byte region, the same non-null
+pointer at both vendor closes, plain SIGSEGV 3/3, and patched and single-close
+controls clean. GCC and Clang ASan runtimes both reported the fault; a GDB run
+placed the crash in `main_arena` from `Net::SSLeay`. No chosen byte, reclaim,
+pointer control, marker or command was observed, so the grade and count did not
+move. One preserved prose nit: the frontier brief's "112-byte `SSL_new`
+object" is a 112-byte `X509_VERIFY_PARAM` allocated inside `SSL_new`, not the
+`SSL` struct; the brief wording is corrected here without touching pins or
+harness bytes. Full detail: `.mishe-tauftauf/artifacts/witness-w417/detail.md`.
