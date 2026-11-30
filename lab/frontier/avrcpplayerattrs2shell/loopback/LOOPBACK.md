@@ -83,6 +83,11 @@ pass/fail measure.
 
 ## Replay
 
+`sh provision.sh` copies the pinned untracked `../src/bluez-5.87` tree into
+`bluez/`, bootstraps it and builds the upstream AVCTP/shared objects; it never
+writes to the pinned tree. A fresh provision followed by both replays
+reproduced the hashes below exactly.
+
 `sh run.sh` and `sh run-plain.sh` rebuild from the pinned file and write
 normalised evidence (volatile PID and one volatile 32-bit residue field are
 masked). Two consecutive replays produced identical `evidence/sweep.out`
