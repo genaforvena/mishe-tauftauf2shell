@@ -1,0 +1,5 @@
+GEN_OK function_lines=715:777 clamp_lines=516:517 derived_lines=68
+7e321c668b237befb8699d31a8bbd3ee726e1858b5eb4b3614bdd327610eed3b  work/vuln-fn.inc
+254cd09067a35d70bfe2ab1f3efec1deb5e387e54322b76e2a939f055ae4fe70  work/fixed-fn.inc
+c194d055a55b74499452f157981255e0441ac60a2f306ecdeacc480ffaccba3c  work/derived-clamp.patch
+BUILD_OK gcc=bin/vuln-gpp,bin/fixed-gpp clang=bin/vuln-clangpp,bin/fixed-clangpp

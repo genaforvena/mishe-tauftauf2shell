@@ -1,0 +1,3 @@
+mode=safe claimed_pdu=3201000000010002000005ff
+wire_items=1 maxvars=20 ptr_slot_bytes=8
+result=1 answer_size=15 canary32=0xab

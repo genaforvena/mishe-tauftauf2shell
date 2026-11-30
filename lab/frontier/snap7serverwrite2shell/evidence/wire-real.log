@@ -1,0 +1,87 @@
+srv_setport rc=0 port=1102
+srv_register rc=0
+srv_start rc=0
+tcp_connect rc=0
+cotp_cc tpkt=03000016 len=22 cotp_type=11
+wire_pdu=0300001302f0803201000000010002000005ff
+wire_sent bytes=19
+=================================================================
+==1888644==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x720d352f50e0 at pc 0x55fd0f1f9817 bp 0x720d35ef3900 sp 0x720d35ef38f0
+WRITE of size 8 at 0x720d352f50e0 thread T2
+    #0 0x55fd0f1f9816 in TS7Worker::PerformFunctionWrite() work/upstream/snap7-30f37da3114024a71ba93f7fd855c680b97a406f/src/core/s7_server.cpp:738
+    #1 0x55fd0f1f5a7b in TS7Worker::PerformPDURequest(int&) work/upstream/snap7-30f37da3114024a71ba93f7fd855c680b97a406f/src/core/s7_server.cpp:208
+    #2 0x55fd0f1f58d9 in TS7Worker::IsoPerformCommand(int&) work/upstream/snap7-30f37da3114024a71ba93f7fd855c680b97a406f/src/core/s7_server.cpp:179
+    #3 0x55fd0f1f46c8 in TIsoTcpWorker::ExecuteRecv() work/upstream/snap7-30f37da3114024a71ba93f7fd855c680b97a406f/src/core/s7_server.cpp:59
+    #4 0x55fd0f1f4cdf in TS7Worker::ExecuteRecv() work/upstream/snap7-30f37da3114024a71ba93f7fd855c680b97a406f/src/core/s7_server.cpp:114
+    #5 0x55fd0f1f4aad in TIsoTcpWorker::Execute() work/upstream/snap7-30f37da3114024a71ba93f7fd855c680b97a406f/src/core/s7_server.cpp:97
+    #6 0x55fd0f215a34 in TMsgWorkerThread::Execute() work/upstream/snap7-30f37da3114024a71ba93f7fd855c680b97a406f/src/sys/snap_tcpsrvr.cpp:116
+    #7 0x55fd0f218faf in ThreadProc(void*) work/upstream/snap7-30f37da3114024a71ba93f7fd855c680b97a406f/src/sys/snap_threads.cpp:48
+    #8 0x720d3aa5ea41 in asan_thread_start ../../../../src/libsanitizer/asan/asan_interceptors.cpp:234
+    #9 0x720d3a29cb63 in start_thread nptl/pthread_create.c:447
+    #10 0x720d3a329e8b in clone3 ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Address 0x720d352f50e0 is located in stack of thread T2 at offset 224 in frame
+    #0 0x55fd0f1f955b in TS7Worker::PerformFunctionWrite() work/upstream/snap7-30f37da3114024a71ba93f7fd855c680b97a406f/src/core/s7_server.cpp:716
+
+  This frame has 3 object(s):
+    [32, 42) 'EV' (line 726)
+    [64, 224) 'ReqData' (line 718) <== Memory access at offset 224 overflows this variable
+    [288, 4384) 'Answer' (line 720)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+Thread T2 created by T1 here:
+    #0 0x720d3aaf51f9 in pthread_create ../../../../src/libsanitizer/asan/asan_interceptors.cpp:245
+    #1 0x55fd0f21940f in TSnapThread::ThreadCreate() work/upstream/snap7-30f37da3114024a71ba93f7fd855c680b97a406f/src/sys/snap_threads.cpp:102
+    #2 0x55fd0f2194d6 in TSnapThread::Start() work/upstream/snap7-30f37da3114024a71ba93f7fd855c680b97a406f/src/sys/snap_threads.cpp:121
+    #3 0x55fd0f217e9c in TCustomMsgServer::Incoming(int) work/upstream/snap7-30f37da3114024a71ba93f7fd855c680b97a406f/src/sys/snap_tcpsrvr.cpp:389
+    #4 0x55fd0f2162ec in TMsgListenerThread::Execute() work/upstream/snap7-30f37da3114024a71ba93f7fd855c680b97a406f/src/sys/snap_tcpsrvr.cpp:170
+    #5 0x55fd0f218faf in ThreadProc(void*) work/upstream/snap7-30f37da3114024a71ba93f7fd855c680b97a406f/src/sys/snap_threads.cpp:48
+    #6 0x720d3aa5ea41 in asan_thread_start ../../../../src/libsanitizer/asan/asan_interceptors.cpp:234
+    #7 0x720d3a29cb63 in start_thread nptl/pthread_create.c:447
+
+Thread T1 created by T0 here:
+    #0 0x720d3aaf51f9 in pthread_create ../../../../src/libsanitizer/asan/asan_interceptors.cpp:245
+    #1 0x55fd0f21940f in TSnapThread::ThreadCreate() work/upstream/snap7-30f37da3114024a71ba93f7fd855c680b97a406f/src/sys/snap_threads.cpp:102
+    #2 0x55fd0f2194d6 in TSnapThread::Start() work/upstream/snap7-30f37da3114024a71ba93f7fd855c680b97a406f/src/sys/snap_threads.cpp:121
+    #3 0x55fd0f216cbc in TCustomMsgServer::StartListener() work/upstream/snap7-30f37da3114024a71ba93f7fd855c680b97a406f/src/sys/snap_tcpsrvr.cpp:251
+    #4 0x55fd0f218112 in TCustomMsgServer::Start() work/upstream/snap7-30f37da3114024a71ba93f7fd855c680b97a406f/src/sys/snap_tcpsrvr.cpp:411
+    #5 0x55fd0f218417 in TCustomMsgServer::StartTo(char const*, unsigned short) work/upstream/snap7-30f37da3114024a71ba93f7fd855c680b97a406f/src/sys/snap_tcpsrvr.cpp:431
+    #6 0x55fd0f206b46 in TSnap7Server::StartTo(char const*) work/upstream/snap7-30f37da3114024a71ba93f7fd855c680b97a406f/src/core/s7_server.cpp:1920
+    #7 0x55fd0f1c107f in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/snap7serverwrite2shell/wire-probe.cpp:54
+    #8 0x720d3a22a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #9 0x720d3a22a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #10 0x55fd0f1c0be4 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/snap7serverwrite2shell/work/wire-probe+0x44be4) (BuildId: 27bb0e4f0070cb09f25cfff8a8ab05704e10f211)
+
+SUMMARY: AddressSanitizer: stack-buffer-overflow work/upstream/snap7-30f37da3114024a71ba93f7fd855c680b97a406f/src/core/s7_server.cpp:738 in TS7Worker::PerformFunctionWrite()
+Shadow bytes around the buggy address:
+  0x720d352f4e00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x720d352f4e80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x720d352f4f00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x720d352f4f80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x720d352f5000: f1 f1 f1 f1 00 02 f2 f2 00 00 00 00 00 00 00 00
+=>0x720d352f5080: 00 00 00 00 00 00 00 00 00 00 00 00[f2]f2 f2 f2
+  0x720d352f5100: f2 f2 f2 f2 00 00 00 00 00 00 00 00 00 00 00 00
+  0x720d352f5180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x720d352f5200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x720d352f5280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x720d352f5300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1888644==ABORTING

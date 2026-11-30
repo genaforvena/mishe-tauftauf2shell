@@ -1,0 +1,67 @@
+CLEAN REPLAY 2026-11-30 — exact staged-files archive via temporary git index.
+Command (from repository root /home/mesh-home/mishe-tauftauf2shell):
+
+  idx=$(mktemp /tmp/snap7w2-exact-index.XXXXXX)
+  GIT_INDEX_FILE=$idx git read-tree --empty
+  GIT_INDEX_FILE=$idx git add -A -- lab/frontier/snap7serverwrite2shell \
+    reports/frontier-snap7serverwrite2shell.md \
+    reports/snap7serverwrite2shell-status.md
+  tree=$(GIT_INDEX_FILE=$idx git write-tree)      # 9e5d8aca45268836c02e4f0a05e746a0863c3b3f
+  GIT_INDEX_FILE=$idx git archive --format=tar "$tree" > /tmp/snap7w2-exact.tar
+  rm -rf /tmp/snap7w2-clean-exact && mkdir -p /tmp/snap7w2-clean-exact
+  tar -xf /tmp/snap7w2-exact.tar -C /tmp/snap7w2-clean-exact
+  sh /tmp/snap7w2-clean-exact/lab/frontier/snap7serverwrite2shell/run-all.sh
+
+Archive contained exactly the 3 named paths (56 entries incl. directories).
+Runner rc=0. Actual stdout below, verbatim:
+
+PASS BUILD_TOOLCHAIN: 1
+PASS WIRE_BUILD: 1
+PASS PIN_TARBALL: 1
+PASS PIN_SINK_BLOB: 1
+PASS PIN_TYPES_BLOB: 1
+PASS GEN_VERBATIM: 1
+PASS GEN_FUNC_HASH: 1
+PASS GEN_DERIVED_PATCH_HASH: 1
+PASS GCC_ASAN_RC: 1
+PASS GCC_ASAN_CLASS: 1
+PASS GCC_ASAN_WRITE8: 1
+PASS GCC_ASAN_SITE: 2
+PASS GCC_ASAN_ARRAY: 1
+PASS GCC_WIRE_ACCOUNT: 1
+PASS GCC_OOB_ACCOUNT: 1
+PASS GCC_CLAIMED_PDU: 1
+PASS CLANG_ASAN_RC: 1
+PASS CLANG_ASAN_CLASS: 1
+PASS CLANG_ASAN_WRITE8: 1
+PASS CLANG_ASAN_SITE: 2
+PASS CLANG_ASAN_ARRAY: 1
+PASS CLANG_WIRE_ACCOUNT: 1
+PASS WIRE_RC: 1
+PASS WIRE_SRV_START: 1
+PASS WIRE_CONNECT: 1
+PASS WIRE_SENT: 1
+PASS WIRE_PDU: 1
+PASS WIRE_ASAN_WRITE8: 1
+PASS WIRE_ASAN_SINK: 2
+PASS WIRE_ASAN_DISPATCH: 1
+PASS WIRE_ASAN_ENTRY: 1
+PASS VULN_SAFE_RC: 0
+PASS VULN_SAFE_CLEAN: 0
+PASS VULN_SAFE_COUNT: 1
+PASS VULN_COUNT20_RC: 0
+PASS VULN_COUNT20_CLEAN: 0
+PASS VULN_COUNT20_BOUNDARY: 1
+PASS BYTES_RC: 0
+PASS BYTES_PLACEMENT: 1
+PASS BYTES2_RC: 0
+PASS BYTES2_PLACEMENT: 1
+PASS DERIVED_CLAMP_RC: 0
+PASS DERIVED_CLAMP_CLEAN: 0
+PASS DERIVED_CLAMP_WIRE: 1
+PASS DERIVED_CLAMP_EFFECT: 1
+PASS DERIVED_CLANG_RC: 0
+PASS DERIVED_CLANG_CLEAN: 0
+PASS DERIVED_SAFE_RC: 0
+PASS DERIVED_SAFE_CLEAN: 0
+RUN_ALL_OK 49 PASS / 0 FAIL

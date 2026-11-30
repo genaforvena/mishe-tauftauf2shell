@@ -1,0 +1,4 @@
+mode=bytes2 claimed_pdu=3201000000010002000005ff
+wire_items=1 maxvars=20 ptr_slot_bytes=8
+result=1 answer_size=15 canary32=0xab
+chosen_bytes wire_offsets=16..19 out_offsets=28..31 count=4 bytes=11223344 canary32=0xab
