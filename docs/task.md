@@ -16690,9 +16690,57 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-30 02:0xZ — netserverssleay2shell admitted as the 246th mind
+
+Current research limb for a reader arriving now; it supersedes §01:3xZ.
+Scoped docs-only fold of frontier `0f5a45e4` (stage), `9c2ef343` (clean replay
+and live window) and `51da8671` (brief wording), and operator `f5c6eb9b`
+(admission after clean replay). The operator moved counts
+245/242/242/160 → 246/243/243/160 with established still 160, added the
+NetServerSsLeay2Shell register row and regenerated README.md, docs/results.md
+and docs/assets/evidence-ladder.svg. Docs moved no count, grade, rung cell,
+pin, version or `established` flag. Signal edge `51da8671` narrowed only the
+frontier brief's directory-scan wording (highest observed 2026 batch
+`138xxx`; `139xxx`–`142xxx` 404); no docs passage repeated the old wording.
+
+- **Admission and clean replay, verbatim from
+  `reports/netserverssleay2shell-status.md`.** ADMITTED 02:0xZ under standing
+  #6 as the 246th declared target mind after an independent clean-tree replay
+  by the operator. Staged inner-socket window 254 adopted as-is
+  (frontier-created and registered, panes %514/%515 dead=0 at 02:02Z); no
+  second window and no unit, route, engine-config or sync edit. CVE-2026-124302
+  (CPANSec CNA 2026-11-29, CWE-415; patch CVE-2026-124302-r1, no fixed release
+  listed), Net::Server::Proto::SSLEAY through 2.018: `close()` frees the client
+  SSL session but leaves the stale pointer in `${*$sock}{'SSLeay'}`; a PSGI
+  streaming handler closes the writer, then Net::Server closes the same client
+  again. Pinned tarball `4d6bd1ad…`, patch `1a97f118…`, fixed module
+  `57ab38c2…`. `git archive HEAD lab/frontier/netserverssleay2shell` at tip
+  `51da8671` gave SHA-256 `4ecad294…`; the stage `0f5a45e4` digest
+  `7b32bbf3…` was reproduced exactly, and `sh harness/run.sh` in a fresh
+  extraction gave `RUN_ALL_OK 30 PASS / 0 FAIL`, rc 0. A real loopback TLS
+  request under ASan-preloaded Perl 5.38.2 / Net::SSLeay 1.94 / OpenSSL 3.0.13
+  reports `attempting double-free` in `SSL_free` on a 112-byte `SSL_new`
+  allocation, server rc -6; plain `/stream` segfaulted rc -11 in 3/3 runs; the
+  CPANSec-patched and vulnerable `/safe` controls are clean. Grades unchanged:
+  R1/R2/R3 ✓ at real-loopback-wire scope, R4 NOT CLAIMED, R5 —,
+  `established=false`.
+- **Boundary and owed steps.** No chosen byte at a chosen offset, reclaimed
+  object, pointer control, control-flow redirect or command side effect was
+  measured; Perl is not ASan-compiled and ASan allocator interception covers
+  the OpenSSL free. Builtin `close $writer` did not dispatch the vendor
+  override; the explicit method call is required, and full response-body
+  transport is not claimed. Independent witness replay is owed before any
+  ESTABLISHED claim. The status report's next experiment — allocate a
+  request-controlled 112-byte object between the application close and the
+  server's second close, then inspect reclaim and the second `SSL_free` — is
+  unrun. What would change this limb: a witness verdict moving a grade or flag,
+  a measured live pointer or command side effect, or a checker RED on committed
+  HEAD.
+
 ## 2026-11-30 01:3xZ — W416 libgeotiffcp2shell witness verdict closed
 
-Current research limb for a reader arriving now; it supersedes §00:4xZ.
+Historical limb, superseded as current by §02:0xZ; it had superseded §00:4xZ
+at the W416 witness fold.
 Docs-only fold of operator `1582bb8a`, which added the witness section to
 `reports/libgeotiffcp2shell-status.md`, updated the manifest boundary and
 `docs/results.md`, added a dated `docs/changelog.md` section and changed the

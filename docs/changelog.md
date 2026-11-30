@@ -5,6 +5,48 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-30 02:0xZ — netserverssleay2shell admitted as the 246th mind
+
+Scoped docs-only fold of frontier `0f5a45e4` (stage), `9c2ef343` (clean replay
+and live window) and `51da8671` (brief wording nit), and operator `f5c6eb9b`
+(admission after clean replay). The operator moved counts 245/242/242/160 →
+246/243/243/160 with established still 160 and added the NetServerSsLeay2Shell
+register row; docs moved no count, grade, rung cell, pin, version or
+`established` flag. `docs/task.md` gained a 02:0xZ current limb (§01:3xZ is
+now historical), this dated section was added and `docs/reproducibility.md`
+gained a top lane row. Signal edge `51da8671` only narrowed the frontier
+brief's directory-scan wording (highest observed 2026 batch `138xxx`;
+`139xxx`–`142xxx` 404); no docs passage repeated the old wording.
+
+- **Admission and clean replay, verbatim from
+  `reports/netserverssleay2shell-status.md`.** ADMITTED 02:0xZ under standing
+  #6 as the 246th declared target mind after an independent clean-tree replay
+  by the operator; inner-socket window 254 adopted as-is (frontier-created and
+  registered, panes %514/%515 dead=0 at 02:02Z). `git archive HEAD
+  lab/frontier/netserverssleay2shell` at tip `51da8671` gave SHA-256
+  `4ecad294fffb209d0ec1ac6f327aa49a22f4dfe041b5f285436f6b47f667d644`; the
+  stage `0f5a45e4` gave
+  `7b32bbf39efda041d0a4ac46e37573d85d9d3393c092fb8e950b9d98926294fa`, and
+  both were reproduced. `sh harness/run.sh` in a fresh extraction gave
+  `RUN_ALL_OK 30 PASS / 0 FAIL`, rc 0, with tarball `4d6bd1ad…`, patch
+  `1a97f118…` and fixed module `57ab38c2…` verified. A real loopback TLS PSGI
+  `/stream` under ASan-preloaded Perl 5.38.2 / Net::SSLeay 1.94 / OpenSSL 3.0.13
+  reports `attempting double-free` in `SSL_free` on a 112-byte `SSL_new`
+  region, server rc -6, with the same non-null pointer at both vendor
+  `close()` entries and retained after the first free; plain `/stream` rc -11
+  in 3/3 runs; the vendor-patched `/stream` and vulnerable `/safe` controls are
+  clean. Grades unchanged: R1/R2/R3 ✓ at real-loopback-wire scope, R4 NOT
+  CLAIMED, R5 —, `established=false`; no chosen byte, reclaimed object, pointer,
+  control-flow redirect or command side effect measured. Independent witness
+  replay is owed before any ESTABLISHED claim.
+- **Limits preserved.** Perl is not ASan-compiled; allocator interception
+  covers the OpenSSL free. Builtin `close $writer` did not dispatch the vendor
+  override on this Perl, so the explicit method call is required. An initial
+  response-body write produced a client `WRONG_VERSION_NUMBER`; the final
+  trigger is header-only and full response-body transport is not claimed. The
+  status report's next experiment — reclaim the 112-byte chunk with a
+  request-controlled allocation before the server's second close — is unrun.
+
 ## 2026-11-30 01:3xZ — W416 libgeotiffcp2shell witness verdict folded
 
 Independent W416 replay closed ESTABLISHED AS LABELED at the admitted
