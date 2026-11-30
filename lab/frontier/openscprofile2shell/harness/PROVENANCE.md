@@ -86,11 +86,46 @@ the extracted unmodified `harness/run.sh` returned `RUN_ALL_OK 26/0`.
 | plain full parser, 64/200-byte literals | rc 139, preserved negatives |
 
 The 33-byte input is the deterministic string
-`=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ABCDEFG`.
-The driver captures bytes before any post-overflow allocation/cleanup because
-the first byte past the 56-byte allocation is allocator-adjacent state.
+`=ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFG` (uppercase cycle from
+`harness/gen_cases.py`). The driver captures bytes before any post-overflow
+allocation/cleanup because the first byte past the 56-byte allocation is
+allocator-adjacent state.
+
 The vulnerable plain slice binary likewise preallocates its stdout buffer and
 skips cleanup; fixed and safe controls still exercise normal cleanup.
+
+## Stack-frame reachability (W406, 2026-11-30)
+
+New replay `sh harness/run-w406.sh` → `W406_OK 5/0` against the pinned
+plain real-parser build (`profile-vuln-plain`, GCC 13.3.0, `-O1`
+`-fno-stack-protector`). Disassembly of `do_key_value` places `keybuf` at
+`rbp-0x50`, the `key_len` slot at `rbp-0x28` (`keybuf+40`), saved `rbx/r12/r13`
+at `keybuf+56/64/72`, saved `rbp` at `keybuf+80`, and the saved return address
+at `keybuf+88`. The `-O0` slice build has the same ordering (`keybuf` at
+`rbp-0x40`, `key_len` at `rbp-0x18`, saved RIP at `rbp+8`).
+
+Measured: a 96-byte literal writes its bytes 89..96 (`KLMNOPQR`) into the
+saved return slot. Under GDB at `profile.c:999` the slot reads
+`0x5251504f4e4d4c4b`, matching those chosen bytes; at entry it held the real
+caller return address. This is a measured chosen-byte write into a control
+slot, not a redirect: the same overflow overwrote `key_len` at `keybuf+40`
+with ASCII bytes, so the compiler's reload before the second memcpy hands
+that call a length around `0x5655...` and the process faults in
+`__memcpy_avx_unaligned_erms` before the epilogue. A literal cannot carry the
+NUL bytes needed to keep that reloaded length small, because the source is
+`strlen()`-terminated. No length reaches a non-crashing return: 40-byte
+literal aborts in a later `malloc()` with `corrupted top size`; 48, 96 and
+200-byte literals segfault (rc 139); 33 bytes remains the largest clean
+overlength. GDB's `bt 3` frames the corrupted slot as `0x5251...`, but that is
+unwinder interpretation of stack bytes, not an executed return.
+
+Consequence: the double-sink structure itself prevents control-flow hijack
+through `do_key_value`'s return, independent of grooming. Grades stay
+R4 LIMITED / R5 NO: chosen bytes reach a saved return slot, but no pointer
+value is used, no redirect is executed and no command side effect exists.
+The real CLI remains blocked at `No smart card readers found.`; no virtual
+reader was provisioned this wake because the same parser code is already
+exercised in-process and the barrier above is caller-independent.
 
 ## Limits and negatives (preserved)
 
@@ -108,9 +143,12 @@ skips cleanup; fixed and safe controls still exercise normal cleanup.
   at `pkcs15-init.c:473-480` before loading the profile, so the real CLI path
   is blocked on this host. No card emulation or reader provisioning was done.
 - The heap evidence is one chosen byte immediately past `key[32]` and the
-  56-byte `auth_info` object. It is not a measured pointer, saved return
-  address, function pointer, or control-flow redirect. Longer plain inputs
-  crash; they do not establish a controllable exploitation primitive.
+  56-byte `auth_info` object; that byte is input-controlled within the
+  literal alphabet. A 96-byte literal additionally writes chosen bytes to
+  the saved return slot (W406), but the reloaded length faults the second
+  memcpy first, so no return to those bytes is executed. No function pointer
+  or control-flow redirect was measured. Longer plain inputs crash; they do
+  not establish a controllable exploitation primitive.
 - ASan halts on the first stack WRITE by default. Recoverable ASan continues
   far enough to observe the second stack READ and a heap OOB readback; GDB
   independently observes the chosen heap write at the second sink.
