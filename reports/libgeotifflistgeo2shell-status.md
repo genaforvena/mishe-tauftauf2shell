@@ -31,7 +31,7 @@ are regenerated on every run.
 - Real CLI: pinned commit built with GCC ASan; `listgeo ../poc/crash-input.bin`
   exits 1 with `WRITE of size 253` and the full `GTIFReportACorner →
   GTIFProj4ToLatLong → GTIFProj4AppendEllipsoid` stack; the negative control
-  exits 0 with no ASan output. Independently rerun 2026-11-30 02:56Z.
+  exits 0 with no ASan output. Frontier rerun 2026-11-30 02:56Z (not a witness verdict).
 
 ## Grades and owed work
 

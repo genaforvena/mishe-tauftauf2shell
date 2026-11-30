@@ -109,13 +109,14 @@ the caller appends a second large `%.3f`, so the total exceeds 256.
   256-byte plain readback window hit unmapped stack; reduced to the 64 bytes
   actually written. No upstream fixed release, so no fixed-binary control.
 
-- Real CLI (independently rerun at 02:56Z): pinned commit built with GCC 13.3
-  ASan via the recorded cmake command in `realcli/PROVENANCE.md`;
-  `ASAN_OPTIONS=detect_leaks=0 ./build-asan/bin/listgeo ../poc/crash-input.bin`
-  exits 1 with `WRITE of size 253`, frames `GTIFProj4AppendEllipsoid
-  geotiff_proj4.c:47` ← `GTIFProj4ToLatLong :1433` ← `GTIFReportACorner
-  listgeo.c:197` ← `main listgeo.c:141`. The negative control exits 0 with
-  no ASan output. No fixed build was attempted (no upstream fix exists).
+- Real CLI (frontier rerun at 02:56Z, not a witness verdict): pinned commit
+  built with GCC 13.3 ASan via the recorded cmake command in
+  `realcli/PROVENANCE.md`; `ASAN_OPTIONS=detect_leaks=0
+  ./build-asan/bin/listgeo ../poc/crash-input.bin` exits 1 with `WRITE of
+  size 253`, frames `GTIFProj4AppendEllipsoid geotiff_proj4.c:47` ←
+  `GTIFProj4ToLatLong :1433` ← `GTIFReportACorner listgeo.c:197` ←
+  `main listgeo.c:141`. The negative control exits 0 with no ASan output.
+  No fixed build was attempted (no upstream fix exists).
 
 ## Feasibility assessment
 
