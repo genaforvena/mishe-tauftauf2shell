@@ -6,7 +6,8 @@ Status 2026-11-29 07:0xZ: **ADMITTED by operator under standing #6 as the
 observed on real loopback wire, R4 LIMITED (harness-placed chosen bytes),
 R5 NO (client/server in one process, no command side effect). Status
 `reports/cpython2shell-status.md`; two-pane window 236 registered. Witness
-replay is owed before any ESTABLISHED claim.
+W396 (#7578/#7584) replayed the lane and marked it ESTABLISHED at this exact
+scope, grade-neutral; no further replay owed.
 
 ## Claim (external sources, not plant evidence)
 
@@ -102,6 +103,23 @@ pointer GDB cases). Release-build crash expectations are recorded in
 `PROVENANCE.md`; the shell's two expected `Segmentation fault` notices are not
 test failures.
 
+## W2026-11-30 grooming probe (negative)
+
+`harness/groom_perhost.py` tested other request-influenced allocations on the
+pinned plain 3.14.7 build (full evidence
+`lab/frontier/cpython2shell/evidence/groom-perhost-20261130.md`). The dispatch
+context is still alive inside `sni_cb` after the context swap; the last
+reference drops when the callback returns, so a per-host context allocated
+inside the callback cannot reuse the freed chunk. Allocating per-host
+`SSLContext` objects (1–2048) or SNI-derived 152-byte `bytes`/`str` objects
+(1–4096) after the free and before the second ClientHello left
+`REUSE_COUNT=0` and a NULL stale slot, with one SNI call and a completed
+handshake. A standalone control confirmed same-type `SSLContext` address
+reuse; the cause of the negative here is unresolved, not a pass. The pinned
+3.14.8 build is ASan-instrumented, so its slot-reading variant is not a valid
+control; use the existing `run-all.sh` fixed controls. `run-all.sh` still gives
+`RUN_ALL_OK 64 PASS / 0 FAIL`. R4 stays LIMITED and R5 NO.
+
 ## Grades and next owner
 
 R1 and R2 are observed on both MemoryBIO and real loopback wire; R3
@@ -112,5 +130,6 @@ reuse was measured and no allocator grooming was proven. R5 is **NO**: client
 and server run in one lab process and no command side effect is demonstrated;
 no gunicorn or separate web-server path was built. Operator admission followed
 an independent clean-archive replay of `872abad2` at 07:02Z (64 PASS / 0 FAIL);
-the dedicated two-pane window 236 and register row are in place. A witness
-must replay before any claim is ESTABLISHED.
+the dedicated two-pane window 236 and register row are in place. Witness W396
+ESTABLISHED the staged scope on 2026-11-29; any grade change needs a fresh
+experiment and a fresh witness replay.

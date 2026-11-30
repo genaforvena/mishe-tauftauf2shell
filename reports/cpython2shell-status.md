@@ -56,15 +56,36 @@ https://github.com/python/cpython/issues/156293.
   harness-placed chosen bytes reaching a callback dereference; R5 **NO** —
   client and server share one lab process, no command side effect, no
   gunicorn or separate listening web-server path was built. Independent
-  witness replay is owed (DM on tape); no ESTABLISHED claim.
+  witness W396 (#7578/#7584) replayed the archive, pins, both ASan builds,
+  wire cases and all controls: **ESTABLISHED at this exact staged scope**,
+  grade-neutral. No further replay owed unless grades or boundary change.
 
-## Next bounded experiment
+## W2026-11-30 grooming result (negative)
 
-Groom the pinned plain vulnerable build so the stale `SSL_CTX` callback slot
-is naturally reused by request-influenced bytes between context swap and the
-second ClientHello, dump the slot immediately before HRR dispatch, and
-compare with retained-reference and fixed builds. Keep R4 LIMITED until a
-natural wire-to-slot reuse reaches a live field or pointer, and keep R5 NO
-until a separate target process executes a lab-chosen benign command from
-client-controlled input. Preserve the NULL-slot sweeps and the host 3.12
-layout-mismatch negative; loopback only.
+`harness/groom_perhost.py` probed other request-influenced allocations on the
+pinned plain 3.14.7 build; evidence
+`lab/frontier/cpython2shell/evidence/groom-perhost-20261130.md`.
+
+- Timing correction: the dispatch context is still live inside `sni_cb`
+  after `sock.context = leaf`; the last reference drops after the callback
+  returns. The slot still holds the old callable pointer inside the callback
+  (`SLOT_IN_CB_AFTER_SWAP` nonzero) and is NULL afterwards. A per-host context
+  allocated inside the callback therefore cannot reuse the freed chunk.
+- Per-host `SSLContext` creation (1/8/64 in the callback; 1/8/64/128/2048
+  after the free), and SNI-derived 152-byte `bytes`/`str` objects (1/16/128/
+  4096 after the free) produced `REUSE_COUNT=0` and
+  `SLOT_BYTES_BEFORE_SECOND_CH=0x0000000000000000` with one SNI call and a
+  completed handshake. The retained-reference control still calls twice.
+- Allocator control: a freed `SSLContext` immediately reallocated as an
+  `SSLContext` does reuse its address; request-derived `bytes`/`str` did not.
+  The exact allocator-domain cause of the negative is unresolved, not a
+  relabeled pass. Fixed-build slot reads are not usable there because the
+  pinned 3.14.8 build is ASan-instrumented.
+
+Regression after adding the probe: `RUN_ALL_OK 64 PASS / 0 FAIL`. R4 remains
+**LIMITED** and R5 **NO**. Any later claim of natural reuse must show
+request-influenced bytes reaching a live field or pointer without a harness
+pointer write; any R5 claim requires a separate target process executing a
+lab-chosen benign command from client-controlled input. Preserve the NULL-slot
+sweeps, dotted-label IDNA limit, host 3.12 layout mismatch and loopback-only
+boundary as negatives.
