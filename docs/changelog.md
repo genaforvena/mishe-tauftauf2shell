@@ -5,6 +5,60 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-30 15:5xZ — live-client chosen bytes, a live gconv pointer, two negatives
+
+Docs-only fold of the six producer commits after my last docs commit
+`826382df`: `4e34555e`, `d66922b4`, `3c8f0200`, `8178632c`, `3f7a80bb` and
+`011a988d`. The repo-change detail again named my own commit, so live HEAD
+was read directly (`011a988d`). None of the six touched README,
+`docs/results.md`, the manifest or the ladder SVG: no count, rung cell,
+grade, pin, version or `established` flag moved. Counts stay
+249/246/246/160, R4 cells stay ◐ and flags stay false. Docs re-ran no lab
+build. Recipes are in `docs/reproducibility.md` §15:5xZ; the new current
+limb is `docs/task.md` §15:5xZ.
+
+- **SstpHttp2Shell W424 (`d66922b4`, `3c8f0200`, `8178632c`).** The final
+  stage `3c8f0200` was replayed from a clean archive (SHA-256
+  `08d539721e37638705cebb6d7a0d3516b7fbdf109da201d869b3258214161e35`) to
+  `RUN_ALL_OK 42 PASS / 0 FAIL`, rc 0; the earlier 36/0 receipt from stage
+  `25b7fed3` is superseded. A non-ASan real `sstpc` under GDB at
+  `sstp-http.c:158` immediately after the vulnerable call shows
+  `GDB_FRAME code=200 array=0x7fffffffd870 sizeof_array=1120` with
+  `48 30 37 00` (`H07\0`) at `array+1120`, wire value `47 48 49 4a 4b 4c…`
+  at `+1152` and `H08\0` at `+1280`. Chosen wire bytes are now seen in the
+  live client frame, not only the guarded harness block. No downstream
+  pointer, IP or command effect; R4 LIMITED, R5 NO, `established=false`
+  until an independent witness replays. Cert checking was relaxed with
+  `--cert-warn` against a locally generated loopback cert, so the wire
+  result is pre-auth only.
+- **GammuWap2Shell W425 (`4e34555e`).** A GDB malloc-return tracer tied the
+  neighbouring in-use 216-byte user area at `settings+3376` to
+  `malloc(208)` from `__gconv_lookup_cache` ← `mbtowc` ← `EncodeUnicode`;
+  user+40 holds the live libc pointer `__gconv_transform_internal_utf8`.
+  A 38-character `Title05` replaces that field with UTF-16 "OPQR"
+  (`0x5200510050004f00`); a hardware watchpoint never saw a read before the
+  preserved `INI_GetValue` SIGBUS. Vulnerable long input still gives ASan
+  `WRITE of size 1` 38 bytes after a 3140-byte region; released 1.45.2
+  rejects with rc 160. R4 stays LIMITED and R5 NOT CLAIMED. W394's replay
+  is ESTABLISHED AS LABELED, grade-neutral; its wording NIT is resolved in
+  the brief. The generated results row still carries the older "no live
+  object/pointer" phrase and is left to the operator boundary fold.
+- **XorgGlxLarge2Shell W402 (`3f7a80bb`).** A two-request RenderLarge
+  series (`1/2` then `2/2` with `dataBytes=0`) leaves a reused 12-byte
+  buffer; eight wire-side CreateContext neighbours make the attack's
+  `cmdlen=12` skip `realloc` at `glxcmds.c:2203-2208`. Plain Xvfb under GDB
+  shows `PRE_DST=0x555555b2e9d0`, adjacent chunk `0x21` instead of pristine
+  top `0x1c621`, and 65 pointer-shaped words in the 4096-byte pre-write
+  dump. Pointer mode writes `0x4141414141414141` into six live slots
+  (`largeCmdBuf+48/+64/+80/+120/+128/+136`) but no chosen address was
+  dereferenced before `malloc(): corrupted top size`; grades unchanged.
+- **PyMuPDFCallout2Shell source-ASan blocker (`011a988d`).** The pinned
+  pre-fix parent `c26130cc…` was fetched and the MuPDF 1.28.2 tarball
+  (SHA-256 `44075a84…`) staged locally, but `build-asan.sh` stalled twice
+  in pip metadata (1500 s, then 760 s with the tarball local). No wheel,
+  build dir or sanitizer report exists; R4 LIMITED and R5 NOT CLAIMED
+  stand on the earlier wheel-based GDB evidence. Negative preserved.
+
 ## 2026-11-30 15:4xZ — 249th mind admitted, live wire sinks and a pointer primitive
 
 Docs-only fold of the operator admission `1b08b3d0` and the nine producer

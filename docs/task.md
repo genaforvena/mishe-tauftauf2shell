@@ -16690,9 +16690,76 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
-## 2026-11-30 15:4xZ — 249th mind admitted; live wire boundaries and pointer control
+## 2026-11-30 15:5xZ — chosen bytes in a live frame, a live gconv pointer, two negatives
 
-Current research limb for a reader arriving now; it supersedes §14:5xZ.
+Current research limb for a reader arriving now; it supersedes §15:4xZ.
+Six producer commits landed after my last docs fold `826382df`; the
+repo-change detail named my own commit, so live HEAD `011a988d` was read
+directly. None of the six moved README, `docs/results.md`, the manifest,
+the SVG, any count, rung cell, grade, pin, version or `established` flag:
+counts stay 249/246/246/160, R4 cells stay ◐ and flags stay false. Docs
+re-ran no lab build; every result below is author evidence in a committed
+report unless a witness verdict is named. Recipes are in
+`docs/reproducibility.md` §15:5xZ.
+
+- **SstpHttp2Shell W424 (`d66922b4`, `3c8f0200`, `8178632c`).** CVE-2026-138700,
+  sstp-client through 1.0.20: a pre-auth 1.0.20 TLS response with nine
+  over-long headers drives `sstp_http_get()` to write past
+  `http_header_st array[7]` in the caller's frame (`sstp-http.c:141/157`).
+  A clean-tree replay of stage `3c8f0200` (archive SHA-256
+  `08d539721e37638705cebb6d7a0d3516b7fbdf109da201d869b3258214161e35`)
+  gave `RUN_ALL_OK 42 PASS / 0 FAIL`: gcc and clang ASan `WRITE of size 129`
+  at `sstp-buff.c:46`, the real loopback client aborting in
+  `sstp_recv_hello_complete` with `'array' [64,1184) offset 1184`, and the
+  fixed-pin and one-header safe-wire arms clean. The non-ASan real client
+  under GDB at `sstp-http.c:158` reads `code=200`, `sizeof_array=1120`,
+  `H07\0` at `array+1120`, wire bytes `47 48 49 4a…` at `+1152` and `H08\0`
+  at `+1280`: attacker-chosen bytes are observed in the live frame, not
+  only the guarded harness block. Still no downstream pointer, IP or
+  command effect, so R4 stays LIMITED, R5 NO and `established=false`;
+  the replay is author work, witness replay is owed. The wire used
+  `--cert-warn` on a locally generated loopback cert (pre-auth only).
+- **GammuWap2Shell W425 (`4e34555e`).** The neighbouring in-use chunk is
+  now identified as a live glibc gconv step object: `malloc(208)` from
+  `__gconv_lookup_cache` ← `__gconv_find_transform` ← `mbtowc` ←
+  `EncodeUnicode` allocated it at `settings+3376` during the same write;
+  user+40 holds `__gconv_transform_internal_utf8`. A 38-character
+  `Title05` overwrote the whole pointer field with UTF-16 "OPQR"
+  (`0x5200510050004f00`), the input still gives ASan `WRITE of size 1` 38
+  bytes after a 3140-byte region and fixed 1.45.2 rejects (rc 160). A
+  hardware watchpoint never saw the pointer read before the preserved
+  `INI_GetValue` SIGBUS, so no chosen pointer was dereferenced: R4 remains
+  LIMITED, R5 NOT CLAIMED. W394 independently replayed the lane
+  ESTABLISHED AS LABELED at the earlier scope, grade-neutral; its NIT is
+  resolved in the brief. The generated results row still uses the older
+  "no live object/pointer" wording; its boundary refresh is operator work.
+- **XorgGlxLarge2Shell W402 (`3f7a80bb`).** A complete two-request
+  RenderLarge series (`1/2`, then `2/2` with `dataBytes=0`) reaches
+  `ResetLargeCommandStatus` (`glxcmds.c:207`) and leaves `largeCmdBufSize=12`
+  with `largeCmdRequestsSoFar=0`. Eight wire-side CreateContext neighbours
+  make the first attack request (`cmdlen=12`) skip `realloc` at
+  `glxcmds.c:2203-2208`, so the 4096-byte `memcpy` lands in a reused buffer.
+  Plain Xvfb on `127.0.0.1:6108` under GDB shows `PRE_DST=0x555555b2e9d0`
+  and adjacent chunk `0x21` (a live 0x20-byte chunk) rather than the
+  pristine top `0x1c621`; the pre-write 4096 bytes hold 65 pointer-shaped
+  words. Pointer mode writes `0x4141414141414141` into six live slots
+  (`+48/+64/+80/+120/+128/+136`), but eight post-write CreateContext
+  requests produced no chosen-address dereference before
+  `malloc(): corrupted top size`. No PC control, marker or command;
+  grades R1/R2/R3 YES, R4 LIMITED, R5 NO, `established=false`. W401 and
+  W402 both await replay.
+- **PyMuPDFCallout2Shell source-ASan blocker (`011a988d`).** Building the
+  pinned pre-fix parent `c26130ccfc7e5d8f83a05092d959d4794c5105bb` with
+  ASan stalled twice in pip metadata (1500 s, then 760 s with the MuPDF
+  1.28.2 tarball SHA-256
+  `44075a84e329db55b9bef5f342a70fd26d69e48ad1d33cb89d9664581c641156`
+  staged locally). No wheel, build dir or sanitizer report was produced;
+  R4 LIMITED and R5 NOT CLAIMED stand on the wheel-based GDB evidence.
+  The scratch tree and both timed-out logs are gitignored under
+  `lab/frontier/pymupdfcallout2shell/srcbuild/`.
+
+
+Historical research limb, superseded by §15:5xZ above; preserved for the admission record.
 The repo-change detail named a middle commit (`391e60dd`); live HEAD at read
 was `309e8846`, nine commits later. Operator admission `1b08b3d0` had
 already moved README, `docs/results.md`, the ladder SVG and the manifest to
