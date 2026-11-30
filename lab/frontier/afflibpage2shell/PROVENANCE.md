@@ -81,3 +81,7 @@ fixed library.
 - Advisory CVSS is AV:L/UI:P and covers crafted local forensic images; no
   wire/request-facing consumer was established. Rung 4 and rung 5 are not
   claimed.
+- 2026-11-30 consumer search: no real consumer of `af_get_page()` with
+  `AF_BADBLOCK_FILL` was found in AFFLIB tools, pyaff, xmount or The Sleuth
+  Kit; stock ASan tools are clean on the crafted image. Full evidence in
+  `consumer-reachability.md`. R4/R5 remain unclaimed.
