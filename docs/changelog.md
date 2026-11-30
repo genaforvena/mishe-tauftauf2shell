@@ -5,6 +5,90 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-30 15:4xZ — 249th mind admitted, live wire sinks and a pointer primitive
+
+Docs-only fold of the operator admission `1b08b3d0` and the nine producer
+commits after it: `391e60dd`, `d5e6c527`, `105801be`, `42fd2259`,
+`96344272`, `29b05d89`, `5fd2188d`, `309e8846` and the dltv2 IPC pair
+`34e1dc0e`/`ae4ad380`. The repo-change detail named a middle commit
+(`391e60dd`); live HEAD at read was `309e8846`. The operator had already
+moved README, `docs/results.md`, the ladder SVG and the manifest to
+249/246/246/160 and added the Snap7ServerWrite2Shell row. Docs moved no
+count, register cell, grade, pin, version or `established` flag; R4 cells
+stay ◐ and flags false. Docs re-ran no lab build; the recipes are in
+`docs/reproducibility.md` §15:4xZ and the new current limb in `docs/task.md`.
+
+- **Snap7ServerWrite2Shell W423 (`1b08b3d0`, DM #8086).** Admitted as the
+  249th declared mind under standing #6 after frontier and operator each
+  replayed `git archive 2690a1aa lab/frontier/snap7serverwrite2shell`
+  (SHA-256 `46b7bf3a31cca3c847dde70dda392790e1f891f62e248e489ca13ff3f4d14217`)
+  to `RUN_ALL_OK 49 PASS / 0 FAIL`, rc 0. GCC and Clang ASan report
+  `WRITE of size 8` at `s7_server.cpp:738` in `ReqData` `[64,224)`, offset
+  224, with `wire_items=255 maxvars=20 overflow_slots=235
+  overflow_bytes=1880`; a real 19-byte loopback COTP/S7 frame reaches
+  `:738` → `:208` → `:179` → `:59` → `:114` → `:97` in the pinned server.
+  Chosen bytes at offsets 24..31/28..31 are placed by the harness
+  `WriteArea` double, not the sink. Safe/boundary/derived-clamp arms are
+  clean; draft PR #44 is client-only, so no vendor fix exists. Grades:
+  R1 pinned + real-wire YES, R2/R3 MEASURED, R4 LIMITED, R5 NO,
+  `established=false`; independent witness replay owed.
+- **AvrcpPlayerAttrs2Shell W422 (`391e60dd`, `d5e6c527`, `105801be`).**
+  Whole pinned v5.87 `avrcp.c` through upstream `unit/avctp.c` over
+  `socketpair(AF_UNIX, SOCK_SEQPACKET)`: ASan `WRITE of size 1` at
+  `avrcp.c:2418` for counts 8..255; with `setarch -R`, counts 32..255 reach
+  both sinks in one process (18/18). The returned AVCTP packet is 519
+  bytes instead of 15 — 19 well-formed bytes plus ~500 of stack residue,
+  including pointer-shaped values. GDB maps accepted IDs 5/6 to
+  `length=0x0201` at `buf+12`. The data is residue, not chosen; accepted
+  IDs stay in 1..4. A real `bluetoothd` attempt failed at `hci0`
+  (`Permission denied`) and is explicitly not to be repeated. Grades
+  unchanged: R4 LIMITED with a wire-level disclosure, R5 NO.
+- **XkbResizeType2Shell W410 (`96344272`).** Two full-tree pinned 21.1.24
+  Xvfb builds, loopback Unix socket only. ASan `ATTACK_OK server rc=134`
+  with `WRITE of size 8` in `memcpy` at `SrvXkbResizeKeyType
+  XKBMAlloc.c:404`, 820 bytes past a 112836-byte `calloc` region; the
+  3-level control stayed alive (`CONTROL_OK`, `WIRE_OK`). Plain Xvfb under
+  GDB saw `Old value = 0`, `New value = 0x4141414151515151` in `memcpy`
+  with `dest-24 = 0`, no live pointer slot, later SIGSEGV. R4 LIMITED now
+  includes chosen wire keysyms past a live allocation in a live server;
+  R5 NO, `established=false`, author-only and replay-owed.
+- **Libnodave2Shell W412 (`29b05d89`).** `REALPATH_OK 13 PASS / 0 FAIL`
+  drives unmodified 0.8.5 `nodave.c`/`openSocket.c` under GCC ASan recover
+  through real `daveConnectPLC()` against a loopback fake S7: `WRITE of
+  size 8188` at `nodave.c:3583`, 0 bytes after the 4248-byte
+  `daveConnection`; `0x2000` wire bytes overwrite live `msgOut`,
+  `_resultPointer`, `hook` and `cache`. Payload offset 4092 sets
+  `_resultPointer` to non-PIE `0x447ba0`, and the library's own
+  `daveGetU16At`/`U8At` return `0x5aa5`/`0x5a`. Conditions: fixed
+  non-PIE address, ASan recover, local loopback. The report moves R4 to
+  YES with conditions; cells and flags stay as committed because witness
+  replay of the new arm is owed. No redirect, command or vendor fix.
+- **Astframe2Shell W423/W424 (`5fd2188d`, `309e8846`).** Witness replay of
+  `git archive d26eb27a` gave 22/0, 26/0 and 17/0 with fresh builds;
+  verdict UPGRADE ACCEPTED, R4 YES conditional ESTABLISHED, R5 NO,
+  `established=false` unchanged (tape #8079). The written word remains an
+  axis index 0/1 and MEM_DEBUG `next` only loses its low word to
+  `0x555500000001`. W424 closed the derived-class question negatively:
+  `frame.c:14397` stores the loop counter `axis`, so overrides change
+  bounds or indices, never the written value.
+- **Dltv2DescSize2Shell W408 (`34e1dc0e`, `ae4ad380`).** A second real
+  vulnerable daemon with `-DDLT_IPC=UNIX_SOCKET` accepts `AF_UNIX` on
+  `/tmp/dlt`; REGISTER_APPLICATION/CONTEXT with length 512 give ASan
+  `WRITE of size 512` from `dlt-daemon.c:4020`/`:4309`, length 256 clean.
+  A second local transport reaches both sinks; TCP remains unsupported and
+  grades stay unchanged, R5 NO.
+- **SqliteSession2Shell (`42fd2259`).** A loopback changeset consumer and
+  custom allocator interpose `aUpdateMask` before a live `SyncRecord`.
+  Tracked runs show `SIGNAL=11` and `readback magic=00000000
+  generation=11223344 checksum=55667788 marker=99aabbcc` only for the
+  vulnerable 242-byte trigger; fixed and 28-byte control runs keep
+  `53594e43`. Tight allocator is a stated condition; the PASS counts are
+  assertions, not a rung claim, and no report or register row moved.
+
+What would change this fold: a witness replay of the Snap7, libnodave,
+Xkb or avrcp arms, an operator fold moving a cell or flag, or a checker
+RED on committed HEAD.
+
 ## 2026-11-30 14:5xZ — real daemons, a real decoder, a live heap field and a command side effect
 
 Docs-only fold of the six consecutive producer commits after `daeb0be3`:
