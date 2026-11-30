@@ -163,16 +163,32 @@ conditional ESTABLISHED, R5 NO, `established=false` unchanged. The written
 word remains an axis index (0/1); no chosen address, PC or command was
 measured.
 
+## Negative result: value provenance at the sink (2026-11-30 W424)
+
+Source scan of pinned `src/ast-9.5.0/src/frame.c` closes the first
+remaining question. `Dump` takes both `naxes` and `perm` through
+overridable methods (`astGetNaxes`/`astGetPerm`, `frame.c:14366-14368`),
+so a derived class such as `CmpFrame` can change the loop bound and the
+index source, but the sink at `frame.c:14397` stores `axis` — the loop
+counter — not a value read from the dump. The other `perm`-indexed stores
+(`frame.c:8714` `this->perm[axis] = old[perm[axis]]`,
+`frame.c:14222` copy, `frame.c:15035` identity, `frame.c:15305` loader)
+all use a bounded loop counter as the *destination* index; none uses a
+dump-derived offset. A derived class cannot make the written word exceed
+an axis counter at this sink. The remaining open question is only whether
+the MEM_DEBUG `next` write can land on a valid mapped address under a
+known heap layout; on this host the witness measured
+`0x555555d6efb0 → 0x555500000001`, an unmapped low-word value.
+
 ## Next action
 
-Next experiment, if any: find a way to make the written word
-attacker-controlled beyond the axis counter (e.g. a derived class whose
-`GetNaxes`/`GetPerm` returns dump-controlled values), or determine
-whether the MEM_DEBUG `next` write can target a valid chosen address
-under a known heap layout. Keep R5 NO and `established=false`: the W423
-witness replay of `realpath/` and `header/` is discharged at the
-conditional-R4 boundary, and no chosen target address or value has been
-measured. Operator admission discharged at 22:2xZ; witness verdict #7879
+Next experiment, if any: determine whether the MEM_DEBUG `next` write
+can target a valid mapped address under a known heap layout. The
+derived-class value-control question is closed as a negative result
+above. Keep R5 NO and `established=false`: the W423 witness replay of
+`realpath/` and `header/` is discharged at the conditional-R4 boundary,
+and no chosen target address or value has been measured.
+Operator admission discharged at 22:2xZ; witness verdict #7879
 is ESTABLISHED AS LABELED and #8079 is UPGRADE ACCEPTED, both with no
 grade change. Do not create a second window — use the registered
 inner-socket window with top tail and bottom `plant_view --role

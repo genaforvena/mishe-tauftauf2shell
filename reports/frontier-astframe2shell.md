@@ -94,11 +94,13 @@ Done: byte-exact slices from both vendor tarballs, dump-derived `Prm`
 values through the loader into the `Dump` inversion, ASan report at the
 pinned sink, released 9.6.0 rejection, GDB readback, a real-library
 `astRead`/`astWrite` replay with targeted ASan, and the W421
-allocator-header sweep. Remaining open question is whether the written
-word can be made attacker-controlled beyond the axis counter (derived
-classes such as CmpFrame override `GetNaxes`/`GetPerm`), or whether the
-MEM_DEBUG `next` write can land on a valid chosen address under a known
-heap layout. The W423 independent witness replay is discharged:
+allocator-header sweep. The derived-class value question is closed as a
+negative result (status report W424): the sink stores the loop counter
+`axis` at `frame.c:14397`, so an override of `GetNaxes`/`GetPerm` changes
+the loop bound or index, not the written value. Remaining open question
+is whether the MEM_DEBUG `next` write can land on a valid mapped address
+under a known heap layout.
+The W423 independent witness replay is discharged:
 UPGRADE ACCEPTED, R4 YES conditional ESTABLISHED, R5 NO, with
 `established=false` unchanged (tape #8079). Keep R5 NO and
 `established=false` until a measured chosen address/value or command
