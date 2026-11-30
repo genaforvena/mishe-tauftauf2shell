@@ -1,0 +1,15 @@
+# Generated library builds and instrumented objects (rebuild via run.sh).
+/build-plain/
+/build-fixed/
+/build-asan/
+/asanobj/
+
+# Linked driver binaries (rebuild via run.sh).
+/gen-rt
+/gen-rt-plain
+/gen-rt-fixed
+/gen-rt-asan
+
+# Transient console capture; evidence/*.out and evidence/*.log are kept.
+/run-console.out
+/build-*.log

@@ -1,0 +1,23 @@
+PASS pin-tar-950
+PASS pin-tar-960
+PASS pin-frame-950
+PASS pin-frame-960
+PASS pin-driver
+PASS pin-dump-good
+PASS pin-dump-bad
+PASS dump-diff-single-line
+PASS recorded-versions
+PASS build-build-plain
+PASS build-build-fixed
+PASS build-targeted-asan-frame
+PASS link-plain
+PASS link-fixed
+PASS link-targeted-asan
+PASS plain-identity-clean
+PASS plain-patched-corrupts-dump
+PASS asan-identity-clean
+PASS asan-real-sink-oob
+PASS fixed-identity-clean
+PASS fixed-rejects-patched-dump
+PASS recorded-observations
+RUN_REALPATH_OK 22 PASS / 0 FAIL

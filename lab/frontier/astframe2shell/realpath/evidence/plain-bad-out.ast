@@ -1,0 +1,4 @@
+ Begin Frame 	# Coordinate system description
+    Title = "lab frame" 	# Title of coordinate system
+    Naxes = 3 	# Number of coordinate axes
+    Domain = "GRID" 	# Coordinate system domain

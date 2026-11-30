@@ -35,30 +35,78 @@ write past that array. Brief:
   `AST_ERROR code=402`, skip the sink and stay ASan-clean. No local guard
   is used.
 
-A whole-library ASan build of 9.5.0 was attempted and timed out twice on
-this host (41/120 objects in about 15 minutes). This is a verbatim
-pinned-slice result, not a full-library `astRead`/`astWrite` replay.
+A whole-library ASan build of 9.5.0 was attempted twice in W412 and
+timed out (41/120 objects in ~15 min); a third CMake full-ASan attempt
+in W420 built 69 objects in 5 min before the host-side timeout and was
+terminated. These are negative build results; the real-library replay
+below uses an out-of-tree plain build plus a targeted ASan `frame.c`,
+which finishes in seconds.
+
+## Real-library path (W420, 2026-11-30)
+
+The earlier timeouts were a build-system issue, not a feasibility limit:
+a CMake `Debug` build of the pinned 9.5.0 tree with `-DBUILD_TESTING=OFF
+-DBUILD_SHARED_LIBS=OFF -DAST_WITH_YAML=OFF -DAST_WITH_PTHREADS=OFF`
+and `make -j2` finished in 45 s on this host. The sibling directory
+`lab/frontier/astframe2shell/realpath/` holds `gen-rt.c`, which uses only
+the public API (`astWatch`/`astBegin`, `astFrame(3, "Domain=GRID")`,
+`astChannel` with `SinkFile`/`SourceFile`, `astWrite`, `astRead`). It
+emitted a genuine 3-axis Frame dump (`dumps/native-good.ast`, SHA-256
+`f44af65c16b2342a949d347e3db084e1683b80255979a4d7314036b6a3c3155d`).
+The attack dump changes exactly one line — an inserted `Prm1 = 9`
+(`dumps/native-bad.ast`, SHA-256
+`50bf4811757ecd65f9d6b9421d6e795e97297cd045bc0b67fd76c3cfbb227ca9`;
+`evidence/dump-diff.txt` proves the single addition).
+
+- Real `astRead` accepts the patched dump (`READ obj=0x5f002 astOK=1`).
+  The following real `astWrite` invokes `Frame::Dump` and the corrupted
+  `invperm` is read back as garbage:
+  `astGetLabel(Frame): Axis index (1734689313) invalid - it should be in
+  the range 1 to 3` (`realpath/evidence/plain-bad.out`).
+- Targeted ASan (only pinned `frame.c` recompiled with
+  `-fsanitize=address -fno-omit-frame-pointer` and swapped into a copy
+  of `libast.a`; every other object comes from the plain build) reports
+  on the patched dump only: `heap-buffer-overflow`, `WRITE of size 4`,
+  top frame `Dump ../../src/ast-9.5.0/src/frame.c:14397`, call chain
+  `Dump → astDump_ → Write → astWrite_ → main`, address
+  `0x504000000488` 20 bytes after the 36-byte allocation from
+  `frame.c:14395`. The 36 bytes are a 24-byte `astMalloc_` header plus
+  the 12-byte `invperm` user region; both end at the same address. The
+  genuine dump stays clean under the same binary.
+- Released 9.6.0 built the same way round-trips the genuine dump cleanly
+  and rejects the patched dump at load time:
+  `astLoadFrame(Frame): Invalid axis permutation array. Each axis index
+  should lie in the range 1 to 3 and should occur only once.` with
+  `READ obj=(nil)` (`realpath/evidence/fixed-bad.out`).
+- `sh lab/frontier/astframe2shell/realpath/run.sh` → `RUN_REALPATH_OK
+  22 PASS / 0 FAIL`, rc 0. Pins, build commands and dump digests:
+  `lab/frontier/astframe2shell/PROVENANCE.md`.
+
 
 ## Grades and limits
 
-R1/R2/R3 YES (verbatim-pinned-slice scope, true 4-byte store under two
-ASan compilers), R4 LIMITED (attacker chooses the write offsets through
-dump bytes, but the written ints are axis indices, not arbitrary bytes),
-R5 NO, `established=false`. No live pointer slot, allocator header
-identity, saved return address, control-flow redirect or command side
-effect was measured. CVSS attack vector is local with user interaction.
+R1/R2/R3 YES — true 4-byte store confirmed under two compilers in the
+verbatim slices **and** in the real-library `astRead`/`astWrite` path at
+the unmodified `frame.c:14397`. R4 LIMITED — the dump chooses write
+offsets (bytes 32/4/8 in the observed case), but the written ints are
+axis indices 0/1/2, not arbitrary bytes; the real-path plain build shows
+downstream garbage axis indices, not a live pointer slot, allocator
+header identity, saved return address or control-flow redirect. R5 NO,
+`established=false`. No command side effect was measured. CVSS attack
+vector is local with user interaction.
 
 ## Next action
 
-Make the full-library `astRead`/`astWrite` path affordable (a faster
-non-ASan build to generate a valid dump, then a targeted ASan compile),
-or sweep the permutation-derived write offsets against a live AST object
-layout to see whether a useful field is reachable. Keep R4 LIMITED
-unless a chosen value or live control target is observed. Operator
-admission discharged at 22:2xZ; independent witness replay is owed. Do
-not create a second window — use the registered inner-socket window with top
-tail and bottom `plant_view --role astframe2shell`. Wake units, routes
-and full-flag sync are person-reserved.
+Next experiment is impact, not reachability: sweep the
+permutation-derived write offsets against a live AST object layout for
+a useful field, or find a sink whose written value is dump-controlled
+rather than an axis index. Keep R4 LIMITED unless a chosen value or a
+live control target is observed. Operator admission discharged at
+22:2xZ; the witness verdict (#7879) is ESTABLISHED AS LABELED with no
+grade change, and a witness replay of the new `realpath/` evidence is
+owed. Do not create a second window — use the registered inner-socket
+window with top tail and bottom `plant_view --role astframe2shell`.
+Wake units, routes and full-flag sync are person-reserved.
 
 ## Clean-tree replay (2026-11-29 22:17Z)
 

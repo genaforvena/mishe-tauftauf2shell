@@ -1,0 +1,10 @@
+--- dumps/native-good.ast	2026-11-30 13:24:27.903403983 +0000
++++ dumps/native-bad.ast	2026-11-30 13:23:57.270096204 +0000
+@@ -1,6 +1,7 @@
+  Begin Frame 	# Coordinate system description
+     Title = "lab frame" 	# Title of coordinate system
+     Naxes = 3 	# Number of coordinate axes
++    Prm1 = 9 	# Axis 1 permutation (attacker-set out-of-range)
+     Domain = "GRID" 	# Coordinate system domain
+ #   Lbl1 = "Axis 1" 	# Label for axis 1
+ #   Lbl2 = "Axis 2" 	# Label for axis 2

@@ -1,0 +1,60 @@
+=================================================================
+==227441==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x504000000448 at pc 0x62ff1fda8328 bp 0x7ffd60cbb8c0 sp 0x7ffd60cbb8b0
+WRITE of size 4 at 0x504000000448 thread T0
+    #0 0x62ff1fda8327 in Dump ../../src/ast-9.5.0/src/frame.c:14397
+    #1 0x62ff2018b0dc in Dump /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/src/ast-9.5.0/src/object.c:1751
+    #2 0x62ff2018f547 in astDump_ /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/src/ast-9.5.0/src/object.c:6034
+    #3 0x62ff1fd7ca96 in Write /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/src/ast-9.5.0/src/channel.c:4229
+    #4 0x62ff1fd804da in astWrite_ /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/src/ast-9.5.0/src/channel.c:6854
+    #5 0x62ff1fd784d5 in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/realpath/gen-rt.c:50
+    #6 0x7885b702a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #7 0x7885b702a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #8 0x62ff1fd77b44 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/realpath/gen-rt-asan+0xab44) (BuildId: 0767b7eadcae9a5187a616b87761a09b42e1726c)
+
+0x504000000448 is located 20 bytes after 36-byte region [0x504000000410,0x504000000434)
+allocated by thread T0 here:
+    #0 0x7885b74fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x62ff2014ca7a in astMalloc_ /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/src/ast-9.5.0/src/memory.c:2949
+    #2 0x62ff1fda8226 in Dump ../../src/ast-9.5.0/src/frame.c:14395
+    #3 0x62ff2018b0dc in Dump /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/src/ast-9.5.0/src/object.c:1751
+    #4 0x62ff2018f547 in astDump_ /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/src/ast-9.5.0/src/object.c:6034
+    #5 0x62ff1fd7ca96 in Write /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/src/ast-9.5.0/src/channel.c:4229
+    #6 0x62ff1fd804da in astWrite_ /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/src/ast-9.5.0/src/channel.c:6854
+    #7 0x62ff1fd784d5 in main /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/realpath/gen-rt.c:50
+    #8 0x7885b702a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #9 0x7885b702a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #10 0x62ff1fd77b44 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/realpath/gen-rt-asan+0xab44) (BuildId: 0767b7eadcae9a5187a616b87761a09b42e1726c)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow ../../src/ast-9.5.0/src/frame.c:14397 in Dump
+Shadow bytes around the buggy address:
+  0x504000000180: fa fa 00 00 00 00 00 fa fa fa 00 00 00 00 00 fa
+  0x504000000200: fa fa 00 00 00 00 04 fa fa fa fd fd fd fd fd fa
+  0x504000000280: fa fa fd fd fd fd fd fa fa fa fd fd fd fd fd fa
+  0x504000000300: fa fa 00 00 00 00 04 fa fa fa 00 00 00 00 00 00
+  0x504000000380: fa fa fd fd fd fd fd fa fa fa fd fd fd fd fd fa
+=>0x504000000400: fa fa 00 00 00 00 04 fa fa[fa]fa fa fa fa fa fa
+  0x504000000480: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x504000000500: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x504000000580: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x504000000600: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x504000000680: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==227441==ABORTING

@@ -47,3 +47,35 @@ indices (0, 1, 2), not arbitrary attacker bytes. The released 9.6.0
 validator rejects the same dumps with `AST_ERROR code=402` and skips the
 sink; identity input stays clean. Marker/GDB readback and all pins are in
 `harness/evidence/`.
+
+## Real-library replay (2026-11-30 W420)
+
+New directory `harness/../realpath/` (sibling of `harness/`), all builds
+out-of-tree against the same pinned unpacked sources:
+
+| artifact | SHA-256 |
+|---|---|
+| `realpath/gen-rt.c` | `fa5d745b355de401eea64fb1de46643c0cccf3dc51ca48a07078b11cd6ef2186` |
+| `realpath/dumps/native-good.ast` | `f44af65c16b2342a949d347e3db084e1683b80255979a4d7314036b6a3c3155d` |
+| `realpath/dumps/native-bad.ast` | `50bf4811757ecd65f9d6b9421d6e795e97297cd045bc0b67fd76c3cfbb227ca9` |
+
+Commands (all local; no network probe):
+
+```
+cd lab/frontier/astframe2shell/realpath
+cmake -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=OFF \
+  -DBUILD_SHARED_LIBS=OFF -DAST_WITH_YAML=OFF \
+  -DAST_WITH_PTHREADS=OFF -DAST_ENABLE_WARNINGS=OFF \
+  ../../src/ast-9.5.0       # in build-plain; likewise ast-9.6.0 in build-fixed
+make -j2
+cc ... -fsanitize=address -fno-omit-frame-pointer -c frame.c -o asanobj/frame.c.o
+cp build-plain/libast.a build-plain/libast-asanframe.a
+ar r build-plain/libast-asanframe.a asanobj/frame.c.o && ranlib ...
+sh run.sh
+```
+
+`native-good.ast` is emitted by `gen-rt gen` through the public API;
+`native-bad.ast` is that file plus one inserted `Prm1 = 9` line (verified
+by `evidence/dump-diff.txt`). The driver uses `astWatch`/`astBegin`,
+`astChannel` with `SourceFile`/`SinkFile`, `astRead` and `astWrite` only.
+Outputs are pinned by `run.sh` and kept in `realpath/evidence/`.

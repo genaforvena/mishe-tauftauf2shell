@@ -1,14 +1,17 @@
 # Frontier brief — astframe2shell (CVE-2026-138373)
 
-Status 2026-11-29 W412: **STAGED** from frontier. `sh
-lab/frontier/astframe2shell/harness/run.sh` → `RUN_ALL_OK 47 PASS /
+Status 2026-11-30 W420: **ADMITTED**, real-library path replayed.
+`sh lab/frontier/astframe2shell/harness/run.sh` → `RUN_ALL_OK 47 PASS /
 0 FAIL`; GCC/Clang ASan show a 4-byte heap write at the byte-exact
-pinned sink `frame.c:14397` with dump-chosen offsets, and the released
-9.6.0 validator rejects the same dumps. Grades R1/R2/R3 YES
-(verbatim-pinned-slice scope), R4 LIMITED, R5 NO. Full-library
-`astRead`/`astWrite` replay is not claimed: two ASan builds timed out.
-Brief owner is frontier; pins and commands:
+pinned sink `frame.c:14397`, and the released 9.6.0 validator rejects
+the same dumps. A separate public-API replay (`realpath/run.sh`) now
+drives a genuine `astWrite` dump, one patched `Prm1`, `astRead` and
+`astWrite` back through the real libraries: targeted ASan reports the
+same `WRITE of size 4` at the real `frame.c:14397`, and 9.6.0 rejects the
+patched dump at load. Grades R1/R2/R3 YES (slice and real-library),
+R4 LIMITED, R5 NO. Brief owner is frontier; pins and commands:
 `lab/frontier/astframe2shell/PROVENANCE.md`.
+
 
 ## Claim (external sources, not plant evidence)
 
@@ -30,9 +33,11 @@ Brief owner is frontier; pins and commands:
 - Duplicate screening: neither the wall nor any `reports/frontier-*.md`
   owns AST or CVE-2026-138373. W410 ranked AST below libnodave only
   because its frame tree looked expensive; the fix is one validation
-  loop, so a pinned-slice harness is affordable. A full-library ASan
-  build was attempted and timed out twice on this host (41/120 objects
-  in about 15 minutes); no whole-library claim is made.
+  loop. The earlier full-ASan autotools attempts (41/120 objects in
+  ~15 min) were a build-system issue: a CMake `Debug` build of the same
+  pinned tree finishes in 45 s with `make -j2`, so the real library is
+  now replayed (W420).
+
 
 ## Source-bound mechanism
 
@@ -57,25 +62,31 @@ Brief owner is frontier; pins and commands:
 
 ## Feasibility assessment
 
-- R1 (reproducible trigger): YES — a local textual dump with `prm1=9`
-  deterministically reaches the verbatim loader and sink slices.
+- R1 (reproducible trigger): YES — a textual dump with `prm1=9`
+  deterministically reaches the loader and sink, both in the pinned
+  slices and in the real `astRead`/`astWrite` path.
 - R2 (accounting/state failure): YES — a dump-derived index is used
   unchecked against an `naxes`-sized allocation.
-- R3 (ASan-confirmed corruption): YES — GCC and Clang report a true
-  `WRITE of size 4` at the pinned sink, 20 bytes past a 12-byte region.
+- R3 (ASan-confirmed corruption): YES — GCC/Clang report a true
+  `WRITE of size 4` at the pinned sink, 20 bytes past the array; the
+  real-library targeted-ASan replay reports the same store at the
+  unmodified `frame.c:14397`.
 - R4 (demonstrated impact): LIMITED — the dump chooses write offsets
   (bytes 32/4/8 in the observed case), but the written ints are axis
-  indices 0/1/2, not arbitrary attacker bytes; no live pointer slot,
-  saved return address or command side effect was measured.
+  indices 0/1/2, not arbitrary attacker bytes; the real-path plain
+  build shows downstream garbage axis indices, not a live pointer or
+  control-flow target.
 - R5 (remote command execution): NO. CVSS attack vector is local with
   user interaction; no server or wire listener is involved.
 
+
 ## Next experiment
 
-Pin byte-exact slices from both vendor tarballs. Drive dump-derived
-`Prm` values through the verbatim loader slice into the verbatim `Dump`
-inversion slice; capture the ASan report at the pinned sink line, verify
-the released 9.6.0 validator rejects the same dump, and read back the
-store with GDB. Keep R4 LIMITED unless a chosen value or useful live
-target is measured. A full-library `astRead`/`astWrite` harness remains
-the deeper follow-up if that build becomes affordable.
+Done: byte-exact slices from both vendor tarballs, dump-derived `Prm`
+values through the loader into the `Dump` inversion, ASan report at the
+pinned sink, released 9.6.0 rejection, GDB readback, and a real-library
+`astRead`/`astWrite` replay with targeted ASan. Remaining open question
+is impact: sweep the permutation-derived offsets against a live AST
+object layout for a useful field, or find a sink whose written value is
+dump-controlled rather than an axis index. Keep R4 LIMITED unless a
+chosen value or useful live target is measured.
