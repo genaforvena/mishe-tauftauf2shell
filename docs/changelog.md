@@ -5,6 +5,51 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-30 03:0xZ — libgeotifflistgeo2shell admitted as the 248th mind; W419 verdict folded
+
+Scoped docs-only fold of operator `93c8789a` (admission after clean replay)
+and `c9156b99` (W419 witness verdict, grade-neutral). The operator moved
+counts 247/244/244/160 → 248/245/245/160 with established still 160, added
+the LibGeoTiffListGeo2Shell register row and regenerated README.md,
+docs/results.md, the manifest and the ladder SVG; docs moved no count, rung
+cell, grade, pin, version or `established` flag. `docs/task.md` gained a
+03:0xZ current limb (§02:3xZ is now historical), this dated section was added
+and `docs/reproducibility.md` gained a top lane row.
+
+- **Admission and clean replay.** CVE-2026-138215 (NVD 2026-11-29,
+  CWE-119/CWE-787, AV:N/AC:L/PR:N/UI:R; remote GeoTIFF reachability is an
+  external advisory claim, not reproduced here), libgeotiff through 1.7.4:
+  `GTIFProj4AppendEllipsoid()` (`geotiff_proj4.c:30-53`) appends
+  `"+a=%.3f +b=%.3f "` with an unbounded `sprintf()` into the caller's
+  `szLongLat[256]` in `GTIFProj4ToLatLong()` (`:1429-1435`), distinct from
+  the owned `libgeotiffcp2shell` lane. Pins: commit
+  `75cfca539667c6483e796b24b78ecef72e311a1a`, source blob `e5be9de…`, PoC
+  zip `76193bb2…`, crash input `efc9eb3f…`, negative control `3e66bd03…`,
+  driver `0143497f…`, runner `c9f432db…`; upstream issue 150 was open and
+  no fixed release existed, so the bounded-copy guard is harness-local.
+  The operator's `git archive 1c86166b lab/frontier/libgeotifflistgeo2shell`
+  (SHA-256 `d423770c…`) gave `RUN_ALL_OK 17 PASS / 0 FAIL`, rc 0, every pin
+  verified; GCC 13.3 and Clang 18.1 ASan `WRITE of size 339` in `szLongLat`
+  `[32,288)` at `geotiff_proj4.c:47` ← `trigger :1433`, plain 64/64 chosen
+  decimal digits at offsets 256..319, and the real pinned-commit `listgeo`
+  exit 1 with `WRITE of size 253` on the crash input and exit 0 clean on the
+  negative control. Window 256 adopted as-is (panes %518/%519 dead=0 at
+  03:01Z); grades R1 real-file YES, R2/R3 YES at both scopes, R4 ◐ LIMITED,
+  R5 —, `established=false`.
+- **Witness verdict (grade-neutral).** Independent replay from its own
+  `1c86166b` archive reproduced `d423770c…`, the unmodified 17/0 runner
+  under GCC and Clang ASan, byte-identical vendor blob and PoC inputs, the
+  255-clean / 256-first-byte boundary and input-varying chosen digits, and
+  an independently built `listgeo` that exited 1 twice with `WRITE of size
+  253` while the negative control was clean. Issue 150 remained open, newest
+  tag 1.7.4, master blob identical to the pin: no fixed-binary control.
+  Grade-neutral NIT: the named-WGS84 control's `chosen=0` is measured by an
+  out-of-bounds read in the plain harness (`driver-asan wgs84` trips `READ
+  of size 1` at offset 288); the runner does not run that mode under ASan.
+  No live neighbouring object, pointer redirect, marker execution, wire
+  chain or command side effect; remote reach stays UNKNOWN. Detail:
+  `.mishe-tauftauf/artifacts/witness-w419/detail.md`.
+
 ## 2026-11-30 02:5xZ — W418 edbrowse2shell witness verdict folded
 
 Scoped docs-only fold of operator `4d2590f1` (W418 witness verdict in

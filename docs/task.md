@@ -16690,9 +16690,66 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
-## 2026-11-30 02:3xZ — edbrowse2shell admitted as the 247th mind; W417 witness closed
+## 2026-11-30 03:0xZ — libgeotifflistgeo2shell admitted as the 248th mind; W419 witness closed
 
-Current research limb for a reader arriving now; it supersedes §02:0xZ.
+Current research limb for a reader arriving now; it supersedes §02:3xZ.
+Scoped docs-only fold of operator `93c8789a` (admission) and `c9156b99`
+(W419 witness verdict). The operator moved counts 247/244/244/160 →
+248/245/245/160 with established still 160, added the LibGeoTiffListGeo2Shell
+register row and regenerated README.md, docs/results.md, the manifest and the
+ladder SVG; docs moved no count, grade, rung cell, pin, version or
+`established` flag.
+
+- **Admission and clean replay, first-hand and from
+  `reports/libgeotifflistgeo2shell-status.md`.** ADMITTED 03:0xZ under
+  standing #6 as the 248th declared target mind after an independent
+  clean-tree replay by the operator. CVE-2026-138215 (NVD 2026-11-29,
+  CWE-119/CWE-787, AV:N/AC:L/PR:N/UI:R; remote GeoTIFF reachability is an
+  external advisory claim, not reproduced here), OSGeo libgeotiff through
+  1.7.4: `GTIFProj4AppendEllipsoid()` (`geotiff_proj4.c:30-53`) appends
+  `"+a=%.3f +b=%.3f "` with an unbounded `sprintf()` into the caller's
+  `szLongLat[256]` in `GTIFProj4ToLatLong()` (`:1429-1435`); a different
+  function and CVE from the owned `libgeotiffcp2shell` lane. Pinned commit
+  `75cfca539667c6483e796b24b78ecef72e311a1a`, source blob SHA-256
+  `e5be9deea5e1a9c928a25209b52b633a8f69662bb9484d1aae57f510ee66296d`;
+  issue 150 remained open with no released fixed version at reading. The
+  operator's `git archive 1c86166b lab/frontier/libgeotifflistgeo2shell`
+  (SHA-256
+  `d423770cb79ddded6ece2c54c2fba66b726ac62cb4ddce6f522902db2e94671f`)
+  gave `RUN_ALL_OK 17 PASS / 0 FAIL`, rc 0, every pin verified; GCC 13.3 and
+  Clang 18.1 ASan gave `WRITE of size 339` in `szLongLat` `[32,288)` at
+  `geotiff_proj4.c:47` ← `trigger :1433`, plain readback 64/64 chosen
+  decimal digits at offsets 256..319 (`32363738` at 256, `38373337` at
+  312), and an independently built pinned-commit `listgeo` exited 1 with
+  `WRITE of size 253` on `crash-input.bin` but exit 0 on the negative
+  control. Staged inner-socket window 256 adopted as-is (frontier-created
+  and registered, panes %518/%519 dead=0 at 03:01Z); no second window and no
+  unit, route, engine-config or sync edit. Grades unchanged: R1 real-file
+  YES, R2/R3 YES at both real-CLI and pinned-slice scopes, R4 ◐ LIMITED,
+  R5 —, `established=false`.
+- **Witness verdict and boundary.** The independent W419 replay closed
+  ESTABLISHED AS LABELED, grade-neutral: from its own `1c86166b` archive the
+  witness verified the vendor blob and PoC inputs byte-identical, ran the
+  unmodified 17/0 runner under GCC and Clang ASan, found the 255-clean /
+  256-first-byte boundary, varied chosen digits with the input doubles,
+  built its own pinned-commit `listgeo` (rc 1 twice with `WRITE of size
+  253`, negative control clean), and confirmed issue 150 open, newest tag
+  1.7.4 and master blob identical to the pin, so no fixed-binary control
+  exists. Grade-neutral NIT: the named-WGS84 control's `chosen=0` is
+  measured by an out-of-bounds read in the plain harness (`driver-asan
+  wgs84` trips `READ of size 1` at offset 288); the runner does not run that
+  mode under ASan. No live neighbouring object, pointer redirect, marker
+  execution, wire-to-code chain or command side effect; the advisory's
+  remote reach stays UNKNOWN. The next experiment is to place chosen digits
+  over a named adjacent stack object in the real CLI and measure a live
+  readback. The §02:3xZ limb below is historical. What would change this
+  limb: a witness verdict moving a grade or flag, a measured real-wire
+  trigger or live pointer/command side effect, or a checker RED on
+  committed HEAD.
+
+## 2026-11-30 02:3xZ — edbrowse2shell admitted as the 247th mind; W417 witness closed (historical)
+
+Historical limb, superseded as current by §03:0xZ; it had superseded §02:0xZ.
 Scoped docs-only fold of frontier `b964db09` (stage) and `50cfc032` (clean
 replay) and operator `b0d57794` (admission) and `92680bea` (W417 witness
 verdict folded into the W417 status report and brief). The operator moved
