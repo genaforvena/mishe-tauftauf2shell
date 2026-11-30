@@ -8,8 +8,13 @@ ROOT=$(pwd)
 
 for variant in vuln fixed; do
   D="work/wire-$variant"
-  rm -rf "$D"
-  cp -a "src/$variant" "$D"
+  rm -rf "$D"; mkdir -p "$D"
+  if [ "$variant" = vuln ]; then
+    TAR=sstp-client-1.0.20-dd243124.tar.gz
+  else
+    TAR=sstp-client-fix-289866a4.tar.gz
+  fi
+  tar -xzf "$TAR" -C "$D"
   (cd "$D" && autoreconf -fi > "$ROOT/evidence/wire-autoreconf-$variant.log" 2>&1
    ./configure --disable-ppp-plugin --prefix="$ROOT/work/inst-$variant" \
      CFLAGS='-fsanitize=address -g -O0 -fno-omit-frame-pointer' \
