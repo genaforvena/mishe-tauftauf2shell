@@ -112,3 +112,26 @@ lines, but names no adjacent global; under Clang's recover build the
 observation is therefore GCC/layout-specific, not a portable primitive; the
 R4 grade already says LIMITED. GCC arms were rebuilt afterwards and the pinned
 evidence restored to `RUN_ALL_OK 13 PASS / 0 FAIL`.
+
+## W380 addition (2026-11-30): second real-client sink
+
+- `harness/findsocket.sh` plus `harness/gdb-findsocket.cmd` are additive; the
+  three pinned tarballs, `SHA256SUMS`, `harness/build.sh` and `harness/run-all.sh`
+  are unchanged. The new harness builds its own two 3899-byte `SCREENDIR` trees
+  under the gitignored `probe/`, creates one 255-byte `D` filename relative to
+  the deep directory (an absolute path would exceed `PATH_MAX`), and runs the
+  existing binaries with `env -u STY`.
+- Stable path-independent results are pinned in
+  `evidence/findsocket/SHA256SUMS` (4 `.out` files and 4 rc files); volatile
+  ASan/GDB logs stay in gitignored `probe/find-*.raw`. Three consecutive
+  replays gave `RUN_FIND_OK 13 PASS / 0 FAIL` with pins enforced on the last
+  two; a same-wake `harness/run-all.sh` gave `RUN_ALL_OK 13 PASS / 0 FAIL`.
+- 5.0.1 ASan: `WRITE of size 257` at `socket.c:196`, `FindSocket` ←
+  `SendCmdMessage attacher.c:424` ← `main screen.c:950`; first bad byte 0 bytes
+  after `SocketPath`, 62 bytes before `attach_tty_name_in_ns`. 5.0.2 skips the
+  overlong entry (`No screen session found.`); one-byte entry is clean.
+- Recover-ASan + GDB after the append: `SDIRLEN=3899 SOCKETPATH_LEN=4155
+  NAMELEN=255`, chosen `0x44` at sampled offsets 4096–4150 in the global tail,
+  named-neighbor bytes zero. The 255-byte `NAME_MAX` cap limits this path to
+  4155 bytes, about 307 bytes short of the named global: a measured negative,
+  not a failed attempt at the `STY` path.

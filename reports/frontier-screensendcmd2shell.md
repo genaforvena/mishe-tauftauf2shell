@@ -70,13 +70,36 @@ it. No server, listener, wire request, shell or command is used.
   after regeneration; two consecutive replays gave `RUN_ALL_OK 13 PASS / 0 FAIL`.
   Volatile PID/address logs are gitignored.
 
+## Second real-client sink: `FindSocket()` (W380, 2026-11-30)
+
+`harness/findsocket.sh` drives the same stock 5.0.1 binary with `STY` unset, so
+`SendCmdMessage(NULL, ...)` calls `FindSocket()` (`attacher.c:424`). With
+`SCREENDIR` exactly 3899 bytes and one locally created 255-byte directory-entry
+name in it, the unchecked append at `socket.c:196` writes 257 bytes at the end
+of `SocketPath`: ASan `global-buffer-overflow`, `WRITE of size 257`, 0 bytes
+after `SocketPath` and 62 bytes before `attach_tty_name_in_ns`, stack
+`FindSocket socket.c:196` ← `SendCmdMessage attacher.c:424` ← `main screen.c:950`.
+The 5.0.2 arm skips the overlong entry (`No screen session found.`, no ASan);
+the safe control with a one-byte entry is clean. Recover-ASan + GDB after the
+append reads `SDIRLEN=3899 SOCKETPATH_LEN=4155 NAMELEN=255` and chosen `0x44`
+at sampled offsets 4096, 4097, 4098, 4100, 4110, 4120, 4140 and 4150 in the
+global tail/redzone, while `attach_tty_name_in_ns` offsets 0, 16, 64, 200, 239
+and 240 stay zero: a 255-byte name caps the append at 4155, about 307 bytes
+short of that named neighbor, so this path cannot reach it. Three consecutive
+replays gave `RUN_FIND_OK 13 PASS / 0 FAIL` with stable evidence pinned in
+`evidence/findsocket/SHA256SUMS`; the original `run-all.sh` still reports
+`RUN_ALL_OK 13 PASS / 0 FAIL`. No listener, wire request or shell: the inputs
+are local environment and a locally created directory entry.
+
+
 
 ## Rung assessment and scope
 
 - R1: deterministic trigger through the unmodified `screen -X` client binary.
 - R2: attacker-chosen `STY` bytes land at chosen offsets of the real adjacent
   global; the offset is set by `SCREENDIR` length.
-- R3: ASan-confirmed global-buffer-overflow WRITE on the real binary.
+- R3: ASan-confirmed global-buffer-overflow WRITE on the real binary, through
+  both `SendCmdMessage()` (`STY`) and `FindSocket()` (directory-entry name).
 - R4 **LIMITED**: GDB observes chosen `0x43` at nine distinct offsets in the
   real `attach_tty_name_in_ns` global of the ASan lab build. No function
   pointer, callback, control-flow transfer, shell or command was exercised;
@@ -85,7 +108,9 @@ it. No server, listener, wire request, shell or command is used.
   preserved negative, not a pass; no plain-build chosen-byte write was
   measured.
 - R5: NOT CLAIMED. No loopback service, wire/request input or command side
-  effect; the input is local attacker-controlled environment.
+  effect; the inputs are local attacker-controlled environment and directory
+  entries. The `FindSocket()` path lands chosen bytes only in the global tail
+  and leaves the named neighbor untouched, so it does not raise R4.
 
 
 ## Cheapest next experiments for the dedicated mind
@@ -95,8 +120,9 @@ it. No server, listener, wire request, shell or command is used.
    the current ASan-real-neighbor and plain-build FORTIFY-abort negatives.
 2. Reach `SendCreateMsg()` (5.0.2, fixed in 5.0.3) through `screen -X` with a
    crafted new-window command and replay the same ASan/GDB pair.
-3. Examine `FindSocket()`'s `socket.c:196` sink with directory entries whose
-   names exceed the remaining `SocketPath` space.
+3. ~~Examine `FindSocket()`'s `socket.c:196` sink with directory entries whose
+   names exceed the remaining `SocketPath` space.~~ Done W380: see above; the
+   named neighbor stays untouched.
 4. Only after a real consumer transfer is measured, test a benign command side
    effect with vulnerable/fixed/safe controls.
 
