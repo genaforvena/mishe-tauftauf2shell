@@ -1,0 +1,11 @@
+Breakpoint 1 at 0x1a8d: file ../harness/driver.c, line 136.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+MODE rsp declared=128 operand_count=136
+
+Breakpoint 1, main (argc=3, argv=0x7fffffffe228) at ../harness/driver.c:136
+136			avrcp_list_player_attributes_rsp(session.conn, AVC_CTYPE_STATUS,
+
+Program received signal SIGSEGV, Segmentation fault.
+0x0000555555555715 in avrcp_list_player_attributes_rsp (conn=0x555555558480 <__compound_literal.0>, code=1 '\001', subunit=0 '\000', transaction=0 '\000', operands=0x555555558280 <operands> "", operand_count=136, user_data=0x555555558010 <session>) at ../harness/slice_vuln.inc:48
+48			if (pdu->params[i + 1] == AVRCP_ATTRIBUTE_ILEGAL ||

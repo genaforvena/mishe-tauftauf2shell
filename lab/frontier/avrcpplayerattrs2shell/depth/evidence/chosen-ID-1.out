@@ -1,0 +1,12 @@
+Breakpoint 1 at 0x1a8d: file ../harness/driver.c, line 136.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+MODE rsp declared=128 operand_count=136
+
+Breakpoint 1, main (argc=3, argv=0x7fffffffe228) at ../harness/driver.c:136
+136			avrcp_list_player_attributes_rsp(session.conn, AVC_CTYPE_STATUS,
+CAPTURED len=257 params0=0x06 params_len=7
+CAPTURED_BYTES params1_4=01020304 oob_12_19=01013adfffffff7f oob_260_263=
+PARSER_RETURNED
+CAPTURED_COUNT_BYTE=0x06 CAPTURED_LEN=257
+[Inferior 1 (process 168159) exited normally]

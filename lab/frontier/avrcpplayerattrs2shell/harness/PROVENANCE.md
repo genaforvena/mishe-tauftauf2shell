@@ -92,3 +92,19 @@ Bluetooth hardware, no BR/EDR, no sockets and no daemon were used locally.
   the count (0xff here) which is written as `params[0]`. The overwritten
   return slot observed under GDB is a repetition of accepted bytes, not a
   controlled address. R4 is therefore LIMITED; R5 NO.
+
+## W420 depth experiment (separate from the immutable harness lane)
+
+`../depth/run.sh` compiles the whole pinned `avrcp-v587.c` with local stubs
+and a capture `avctp_send_vendordep_req`, then sweeps response counts with
+`setarch -R` and dumps GDB frames. Outputs are in `../depth/evidence/`.
+Observed: count 4 clean (`len=12`, `params0=0x04`); count 5 count byte 0x00;
+counts 8/16/32/64/96/128/255 reach both sinks in one process with captured
+count 0x06, `params_len=7` and outbound length 769 (`0x0301`), 21/21 ASLR-
+pinned runs. Without ASLR pinning, 10 direct runs at 128 reached sink 2 in
+3 and faulted in 7; at 255, 2 reached and 8 faulted — stack-layout dependent,
+not a stable oracle. GDB: parser `attrs=…e0a4`, `&i=attrs+20`,
+`&count=attrs+26`, `&len=attrs+27`; sink `&length=buf+12`. Patching the
+fifth accepted ID to 0x02/0x03/0x04 faults before sink 2, so no chosen
+length. No real `bluetoothd`, sockets, BR/EDR or external system; grades
+unchanged (R4 LIMITED, R5 NO).

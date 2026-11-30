@@ -42,6 +42,15 @@ stack overflow". Affected v5.87; fix commit
 - Scope limit: pinned-function file-only harness. No real `bluetoothd`, no
   BR/EDR, no sockets; the advisory's end-to-end claim is not reproduced here.
   Accepted bytes are constrained to 1..4 by the upstream filter.
+- W420 depth experiment (`lab/frontier/avrcpplayerattrs2shell/depth/DEPTH.md`):
+  the whole pinned v5.87 `avrcp.c` compiled with local stubs reaches both
+  sinks in one process for count 8..255 under ASLR pinning, with captured
+  count `0x06` and outbound length `769` (`0x0301`); the pinned-function
+  harness yields count `0x00` for 5..96, count `0x06` with length `257` at
+  128, and `rc=139` at 255. GDB maps parser `&i=attrs+20`,
+  `&count=attrs+26`, `&len=attrs+27` and sink `&length=buf+12`; changing the
+  5th accepted ID from 0x01 to 0x02..0x04 faults before sink 2. No `0xff`
+  at sink 2, no arbitrary byte/pointer and no daemon/BR-EDR; grades unchanged.
 - Grades: R1/R2/R3 YES at harness scope; R4 LIMITED; R5 NO.
   `established=false`; W403 replay closed ESTABLISHED AS LABELED,
   grade-neutral: no grade, cell, count or flag changed.

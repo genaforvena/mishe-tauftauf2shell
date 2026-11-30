@@ -1,0 +1,57 @@
+# full pinned avrcp.c, ASLR pinned, 3 runs per count
+# format: count rc parser_returned captured_line
+n=4   rc=0   returned=1 CAPTURED len=12 params0=0x04 params_len=5
+n=4   rc=0   returned=1 CAPTURED len=12 params0=0x04 params_len=5
+n=4   rc=0   returned=1 CAPTURED len=12 params0=0x04 params_len=5
+n=5   rc=0   returned=1 CAPTURED len=1 params0=0x00 params_len=0
+n=5   rc=0   returned=1 CAPTURED len=1 params0=0x00 params_len=0
+n=5   rc=0   returned=1 CAPTURED len=1 params0=0x00 params_len=0
+n=8   rc=0   returned=1 CAPTURED len=769 params0=0x06 params_len=7
+n=8   rc=0   returned=1 CAPTURED len=769 params0=0x06 params_len=7
+n=8   rc=0   returned=1 CAPTURED len=769 params0=0x06 params_len=7
+n=16  rc=0   returned=1 CAPTURED len=769 params0=0x06 params_len=7
+n=16  rc=0   returned=1 CAPTURED len=769 params0=0x06 params_len=7
+n=16  rc=0   returned=1 CAPTURED len=769 params0=0x06 params_len=7
+n=32  rc=0   returned=1 CAPTURED len=769 params0=0x06 params_len=7
+n=32  rc=0   returned=1 CAPTURED len=769 params0=0x06 params_len=7
+n=32  rc=0   returned=1 CAPTURED len=769 params0=0x06 params_len=7
+n=64  rc=0   returned=1 CAPTURED len=769 params0=0x06 params_len=7
+n=64  rc=0   returned=1 CAPTURED len=769 params0=0x06 params_len=7
+n=64  rc=0   returned=1 CAPTURED len=769 params0=0x06 params_len=7
+n=96  rc=0   returned=1 CAPTURED len=769 params0=0x06 params_len=7
+n=96  rc=0   returned=1 CAPTURED len=769 params0=0x06 params_len=7
+n=96  rc=0   returned=1 CAPTURED len=769 params0=0x06 params_len=7
+n=128 rc=0   returned=1 CAPTURED len=769 params0=0x06 params_len=7
+n=128 rc=0   returned=1 CAPTURED len=769 params0=0x06 params_len=7
+n=128 rc=0   returned=1 CAPTURED len=769 params0=0x06 params_len=7
+n=255 rc=0   returned=1 CAPTURED len=769 params0=0x06 params_len=7
+n=255 rc=0   returned=1 CAPTURED len=769 params0=0x06 params_len=7
+n=255 rc=0   returned=1 CAPTURED len=769 params0=0x06 params_len=7
+# pinned-function harness (driver.c verbatim), 3 runs per count
+n=4   rc=0   returned=1 CAPTURED len=12 params0=0x04 params_len=5
+n=4   rc=0   returned=1 CAPTURED len=12 params0=0x04 params_len=5
+n=4   rc=0   returned=1 CAPTURED len=12 params0=0x04 params_len=5
+n=5   rc=0   returned=1 CAPTURED len=1 params0=0x00 params_len=6
+n=5   rc=0   returned=1 CAPTURED len=1 params0=0x00 params_len=6
+n=5   rc=0   returned=1 CAPTURED len=1 params0=0x00 params_len=6
+n=8   rc=0   returned=1 CAPTURED len=1 params0=0x00 params_len=6
+n=8   rc=0   returned=1 CAPTURED len=1 params0=0x00 params_len=6
+n=8   rc=0   returned=1 CAPTURED len=1 params0=0x00 params_len=6
+n=16  rc=0   returned=1 CAPTURED len=1 params0=0x00 params_len=6
+n=16  rc=0   returned=1 CAPTURED len=1 params0=0x00 params_len=6
+n=16  rc=0   returned=1 CAPTURED len=1 params0=0x00 params_len=6
+n=32  rc=0   returned=1 CAPTURED len=1 params0=0x00 params_len=6
+n=32  rc=0   returned=1 CAPTURED len=1 params0=0x00 params_len=6
+n=32  rc=0   returned=1 CAPTURED len=1 params0=0x00 params_len=6
+n=64  rc=0   returned=1 CAPTURED len=1 params0=0x00 params_len=6
+n=64  rc=0   returned=1 CAPTURED len=1 params0=0x00 params_len=6
+n=64  rc=0   returned=1 CAPTURED len=1 params0=0x00 params_len=6
+n=96  rc=0   returned=1 CAPTURED len=1 params0=0x00 params_len=6
+n=96  rc=0   returned=1 CAPTURED len=1 params0=0x00 params_len=6
+n=96  rc=0   returned=1 CAPTURED len=1 params0=0x00 params_len=6
+n=128 rc=0   returned=1 CAPTURED len=257 params0=0x06 params_len=7
+n=128 rc=0   returned=1 CAPTURED len=257 params0=0x06 params_len=7
+n=128 rc=0   returned=1 CAPTURED len=257 params0=0x06 params_len=7
+n=255 rc=139 returned=0 
+n=255 rc=139 returned=0 
+n=255 rc=139 returned=0 

@@ -1,0 +1,19 @@
+Breakpoint 1 at 0x6638: file ../src/avrcp-v587.c, line 2386.
+Breakpoint 2 at 0x6754: file ../src/avrcp-v587.c, line 2418.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+FULL_WRITE k=0 byte=01 i=0 len=128 attrs=0x7fffffffe0a4 &i=0x7fffffffe0b8 &len=0x7fffffffe0bf &count=0x7fffffffe0be
+FULL_WRITE k=1 byte=02 i=1 len=127 attrs=0x7fffffffe0a4 &i=0x7fffffffe0b8 &len=0x7fffffffe0bf &count=0x7fffffffe0be
+FULL_WRITE k=2 byte=03 i=2 len=126 attrs=0x7fffffffe0a4 &i=0x7fffffffe0b8 &len=0x7fffffffe0bf &count=0x7fffffffe0be
+FULL_WRITE k=3 byte=04 i=3 len=125 attrs=0x7fffffffe0a4 &i=0x7fffffffe0b8 &len=0x7fffffffe0bf &count=0x7fffffffe0be
+FULL_WRITE k=4 byte=01 i=4 len=124 attrs=0x7fffffffe0a4 &i=0x7fffffffe0b8 &len=0x7fffffffe0bf &count=0x7fffffffe0be
+FULL_WRITE k=5 byte=03 i=5 len=123 attrs=0x7fffffffe0a4 &i=0x7fffffffe0b8 &len=0x7fffffffe0bf &count=0x7fffffffe0be
+FULL_SEND count=6 length=769 buf=0x7fffffffe04a &buf=0x7fffffffe04a &length=0x7fffffffe056 attrs=0x7fffffffe0a4
+0x7fffffffe04a:	0x00	0x19	0x58	0x13	0x00	0x00	0x07	0x06
+0x7fffffffe052:	0x01	0x02	0x03	0x04	0x01	0x03	0x4a	0xe0
+0x7fffffffe05a:	0xff	0xff	0xff	0x7f
+FULLFILE declared=128
+CAPTURED len=769 params0=0x06 params_len=7
+CAPTURED_BYTES params1_4=01020304
+PARSER_RETURNED CAPTURED_LEN=769
+[Inferior 1 (process 168145) exited normally]

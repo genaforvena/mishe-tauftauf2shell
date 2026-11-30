@@ -96,11 +96,14 @@ and `PROVENANCE.md`.
   ESTABLISHED AS LABELED, grade-neutral; the all-0x04 counterexample shows
   bytes and return slot are data-dependent, not a chosen address.
 
-Cheapest next experiment for the target mind: compile the full `bluetoothd`
-AVRCP controller at v5.87 and confirm the first sink from a loopback-shimmed
-AVRCP response, then measure whether a non-crashing count can reach the second
-sink in one process. Keep R4 LIMITED and R5 NO until an arbitrary chosen byte
-or a benign command side effect is observed.
+W420 follow-up: a whole-file pinned `avrcp.c` shim (no daemon, no sockets)
+showed both sinks in one process for counts 8..255 under ASLR pinning, with
+count truncated to `0x06` and outbound length corrupted to `0x0301`; a real
+`bluetoothd` with a loopback-shimmed response and BR/EDR delivery remain
+unexercised. Accepted-byte substitution 0x02..0x04 at the fifth OOB position
+faults before sink 2. Keep R4 LIMITED and R5 NO until an arbitrary chosen
+byte or benign command side effect is observed. Details
+`lab/frontier/avrcpplayerattrs2shell/depth/DEPTH.md`.
 
 ## Staging note
 
