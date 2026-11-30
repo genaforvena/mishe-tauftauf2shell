@@ -112,6 +112,50 @@ victim before the canary. Then measure whether any real IPC transport can carry
 the `DUH` registration path; do not infer TCP reachability from the idle TCP
 listener. Keep R5 NO until a separate process executes a lab-chosen benign
 command from crafted input with vulnerable/fixed/safe controls.
+## W407 addendum (2026-11-30): second vulnerable site and transport mapping
+
+Independent W402 replay closed ESTABLISHED AS LABELED, grade-neutral
+(d8aa8497… archive, 14/14 pins, `RUN_ALL_OK 20/0`, saved RIP
+`0x4444444444444444` replayed). No grade or cell changed. Two bounded
+experiments were run in this wake; neither moves a grade.
+
+**Second vulnerable site — REGISTER_CONTEXT is reachable from the same local
+FIFO DUH path.** A crafted `DUH\x01` message value 4 with apid `TAUF`, ctid
+`CTX1`, and `description_length=512` was sent to the real daemon's FIFO using
+the same harness pattern (`lab/frontier/dltv2descsize2shell/ctx_probe.py`).
+Vulnerable ASan build: `AddressSanitizer: stack-buffer-overflow`,
+`WRITE of size 512` at `dlt_common.c:3567` in `memcpy`, called from
+`dlt_daemon_process_user_message_register_context` at `dlt-daemon.c:4309`
+(frame entry `:4202`), past the 257-byte `description[257]` at `:4205`.
+Fixed ASan build with the same 512-byte wire input: clean, warning
+`Context description exceeds limit: 512`; the restored cap at `:4300-4303`
+holds. Vulnerable build with length 256: no ASan fault. Limitation: the
+REGISTER_CONTEXT handler looks up the application after the copy, so the
+safe/fixed runs log `ApID 'TAUF' not found for new ContextID 'CTX1'` and do
+not complete registration; they establish cap/no-overflow, not a registered
+context. Raw logs/payloads: `evidence/ctx-vuln-asan-512.{out,bin}`,
+`ctx-vuln-asan-safe.{out,bin}`, `ctx-fixed-asan-512b.{out,bin}`.
+
+**Transport mapping — the DUH registration handler is local-IPC-only in this
+build; TCP cannot carry it.** `src/daemon/dlt_daemon_connection.c:297` maps
+`DLT_CONNECTION_CLIENT_MSG_TCP` to `dlt_daemon_process_client_messages`,
+whose V2 loop parses `dlt_message_read_v2` log/control messages only
+(`dlt-daemon.c:3235-3347`); it never calls the `process_user_func` table at
+`:3666`. That table is dispatched only by `dlt_daemon_process_user_messages`
+(`:3685-3775`), mapped at `dlt_daemon_connection.c:308` to
+`DLT_CONNECTION_APP_MSG`. APP_MSG connections are created for the local FIFO
+(`dlt-daemon.c:2037`) and for accepted local UNIX-socket IPC connections
+(`dlt-daemon.c:3516`); VSOCK is a compile-time option. The TCP listener
+verified at `127.0.0.1:18444` is a CLIENT_MSG_TCP port and structurally cannot
+deliver a DUH registration message. The external CVSS 9.8 "TCP variant"
+remains an unsupported claim; no TCP reachability is inferred from the idle
+listener.
+
+No default-SSP pre-canary victim with a command side effect was established;
+the W402 witness's zero-fill diagnostic (saved-RIP slot wire-data-dependent)
+stands. Grades unchanged: R1/R2/R3 YES; R4 DEMONSTRATED only for the explicit
+no-SSP lab build, default SSP LIMITED (register cell ◐); R5 NO. Post-admission
+addendum only — the admitted lane replay digest and 14/14 pins are untouched.
 
 ## Staging note
 

@@ -37,6 +37,19 @@ No CVE/GHSA and no released v3.0.1 tag. Vulnerable fix parent:
   the author's "R4 DEMONSTRATED conditional" claim is kept at that scope.
   Independent W402 replay closed 14:19Z ESTABLISHED AS LABELED, grade-neutral:
   no grade, cell, count or flag changed.
+- W407 addendum (2026-11-30, grade-neutral): the second vulnerable site
+  REGISTER_CONTEXT (`dlt-daemon.c:4205`, copy `:4309`) overflows from the same
+  crafted DUH FIFO message — ASan `WRITE of size 512` at `dlt_common.c:3567`
+  from `register_context`; fixed caps with `Context description exceeds
+  limit: 512`; vulnerable length 256 clean (app lookup after copy, so no
+  registered context). Transport mapping: TCP clients go through
+  `dlt_daemon_process_client_messages` (`dlt_message_read_v2`), never the
+  `process_user_func` table; the DUH dispatcher is reached only on
+  `DLT_CONNECTION_APP_MSG` (local FIFO / UNIX-socket IPC / VSOCK). TCP cannot
+  carry the vulnerable registration message; the CVSS 9.8 TCP variant stays
+  an unsupported claim. No default-SSP pre-canary victim with side effect;
+  grades unchanged, R5 NO. Evidence: `ctx_probe.py` and
+  `evidence/ctx-*.{out,bin}` in the lane.
 
 - Window 241 on the inner socket is live (panes `%488`/`%489`, `dead=0`); top
   tails this status, bottom runs `plant_view --role dltv2descsize2shell`.
