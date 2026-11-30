@@ -1,0 +1,91 @@
+bluetoothd[2247087]: Bluetooth daemon 5.87
+bluetoothd[2247087]: src/adapter.c:adapter_init() sending read version command
+bluetoothd[2247087]: Starting SDP server
+bluetoothd[2247087]: src/sdpd-server.c:init_server() binding L2CAP socket: Permission denied
+bluetoothd[2247087]: src/sdpd-server.c:start_sdp_server() Server initialization failed
+bluetoothd[2247087]: src/sdpd-service.c:register_device_id() Adding device id record for 0002:1d6b:0246:0557
+bluetoothd[2247087]: src/plugin.c:plugin_init() Loading builtin plugins
+bluetoothd[2247087]: src/plugin.c:add_plugin() Loading rap plugin
+bluetoothd[2247087]: src/profile.c:btd_profile_register() D-Bus experimental not enabled
+bluetoothd[2247087]: src/plugin.c:init_plugin() System does not support rap plugin
+bluetoothd[2247087]: src/plugin.c:add_plugin() Loading battery plugin
+bluetoothd[2247087]: src/plugin.c:add_plugin() Plugin battery loaded
+bluetoothd[2247087]: src/plugin.c:add_plugin() Loading deviceinfo plugin
+bluetoothd[2247087]: src/plugin.c:add_plugin() Plugin deviceinfo loaded
+bluetoothd[2247087]: src/plugin.c:add_plugin() Loading scanparam plugin
+bluetoothd[2247087]: src/plugin.c:add_plugin() Plugin scanparam loaded
+bluetoothd[2247087]: src/plugin.c:add_plugin() Loading gap plugin
+bluetoothd[2247087]: src/plugin.c:add_plugin() Plugin gap loaded
+bluetoothd[2247087]: src/plugin.c:add_plugin() Loading avrcp plugin
+bluetoothd[2247087]: profiles/audio/avrcp-player.c:avrcp_player_init() 
+bluetoothd[2247087]: src/plugin.c:add_plugin() Plugin avrcp loaded
+bluetoothd[2247087]: src/plugin.c:add_plugin() Loading a2dp plugin
+bluetoothd[2247087]: src/plugin.c:add_plugin() Plugin a2dp loaded
+bluetoothd[2247087]: src/plugin.c:add_plugin() Loading policy plugin
+bluetoothd[2247087]: src/plugin.c:add_plugin() Plugin policy loaded
+bluetoothd[2247087]: src/plugin.c:add_plugin() Loading autopair plugin
+bluetoothd[2247087]: src/plugin.c:add_plugin() Plugin autopair loaded
+bluetoothd[2247087]: src/plugin.c:add_plugin() Loading hostname plugin
+bluetoothd[2247087]: plugins/hostname.c:read_dmi_fallback() chassis: desktop
+bluetoothd[2247087]: plugins/hostname.c:read_dmi_fallback() major: 0x01 minor: 0x01
+bluetoothd[2247087]: plugins/hostname.c:read_transient_hostname() read transient hostname: 'mesh-home'
+bluetoothd[2247087]: [signal] org.freedesktop.DBus.ObjectManager.InterfacesAdded
+bluetoothd[2247087]: [org.freedesktop.DBus:method_call] < org.freedesktop.DBus.AddMatch
+bluetoothd[2247087]: [org.freedesktop.DBus:method_call] < org.freedesktop.DBus.StartServiceByName
+bluetoothd[2247087]: src/plugin.c:add_plugin() Plugin hostname loaded
+bluetoothd[2247087]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device: Permission denied
+bluetoothd[2247087]: src/main.c:main() Entering main loop
+bluetoothd[2247087]: src/shared/mgmt.c:send_request() [0xffff] command 0x0001
+bluetoothd[2247087]: src/shared/mgmt.c:can_read_data() [0xffff] command 0x0001 complete: 0x00
+bluetoothd[2247087]: Bluetooth management interface 1.22 initialized
+bluetoothd[2247087]: src/adapter.c:read_version_complete() sending read supported commands command
+bluetoothd[2247087]: src/adapter.c:read_version_complete() sending read index list command
+bluetoothd[2247087]: src/shared/mgmt.c:send_request() [0xffff] command 0x0002
+bluetoothd[2247087]: src/shared/mgmt.c:can_read_data() [0xffff] command 0x0002 complete: 0x00
+bluetoothd[2247087]: src/adapter.c:read_commands_complete() Number of commands: 10
+bluetoothd[2247087]: src/adapter.c:read_commands_complete() Number of events: 12
+bluetoothd[2247087]: src/adapter.c:read_commands_complete() kernel supports controller cap command
+bluetoothd[2247087]: src/adapter.c:read_commands_complete() kernel supports exp features
+bluetoothd[2247087]: src/shared/mgmt.c:send_request() [0xffff] command 0x0003
+bluetoothd[2247087]: src/shared/mgmt.c:can_read_data() [0xffff] command 0x0003 complete: 0x00
+bluetoothd[2247087]: src/adapter.c:read_index_list_complete() Number of controllers: 1
+bluetoothd[2247087]: src/adapter.c:read_index_list_complete() Found index 0
+bluetoothd[2247087]: src/adapter.c:index_added() index 0
+bluetoothd[2247087]: src/adapter.c:reset_adv_monitors() sending remove Adv Monitor command with handle 0
+bluetoothd[2247087]: src/rfkill.c:rfkill_get_blocked() Failed to open RFKILL control device
+bluetoothd[2247087]: src/adapter.c:btd_adapter_new() System name: BlueZ 5.87
+bluetoothd[2247087]: src/adapter.c:btd_adapter_new() Major class: 0
+bluetoothd[2247087]: src/adapter.c:btd_adapter_new() Minor class: 0
+bluetoothd[2247087]: src/adapter.c:btd_adapter_new() Modalias: usb:v1D6Bp0246d0557
+bluetoothd[2247087]: src/adapter.c:btd_adapter_new() Discoverable timeout: 180 seconds
+bluetoothd[2247087]: src/adapter.c:btd_adapter_new() Pairable timeout: 0 seconds
+bluetoothd[2247087]: src/shared/mgmt.c:send_request() [0x0000] command 0x0053
+bluetoothd[2247087]: src/shared/mgmt.c:can_read_data() [0x0000] command 0x53 status: 0x14
+bluetoothd[2247087]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Permission Denied (0x14)
+bluetoothd[2247087]: src/shared/mgmt.c:send_request() [0x0000] command 0x0049
+bluetoothd[2247087]: src/shared/mgmt.c:can_read_data() [0x0000] command 0x0049 complete: 0x00
+bluetoothd[2247087]: src/adapter.c:read_exp_features_complete() index 0 status 0x00
+bluetoothd[2247087]: src/adapter.c:read_exp_features_complete() 6fbaf188-05e0-496a-9885-d6ddfdb4e03e flags 0 action 0
+bluetoothd[2247087]: src/adapter.c:read_info() sending read info command for index 0
+bluetoothd[2247087]: src/shared/mgmt.c:send_request() [0x0000] command 0x0004
+bluetoothd[2247087]: src/shared/mgmt.c:can_read_data() [0x0000] command 0x0004 complete: 0x00
+bluetoothd[2247087]: src/adapter.c:read_info_complete() index 0 status 0x00
+bluetoothd[2247087]: src/adapter.c:clear_uuids() sending clear uuids command for index 0
+bluetoothd[2247087]: src/adapter.c:set_privacy() sending set privacy command for index 0
+bluetoothd[2247087]: src/adapter.c:set_privacy() setting privacy mode 0x00 for index 0
+bluetoothd[2247087]: src/battery.c:manager_new() 
+bluetoothd[2247087]: Battery Provider Manager created
+bluetoothd[2247087]: src/gatt-database.c:btd_gatt_database_new() Failed to start listening: l2cap_bind: Permission denied (13)
+bluetoothd[2247087]: Failed to create GATT database for adapter
+bluetoothd[2247087]: Unable to register new adapter
+bluetoothd[2247087]: src/adapter.c:btd_adapter_unref() Freeing adapter /org/bluez/hci0
+bluetoothd[2247087]: src/adapter.c:adapter_free() 0x513000000040
+bluetoothd[2247087]: [signal] org.freedesktop.DBus.ObjectManager.InterfacesAdded
+bluetoothd[2247087]: Terminating
+bluetoothd[2247087]: src/adapter.c:adapter_shutdown() 
+bluetoothd[2247087]: src/plugin.c:plugin_cleanup() Cleanup plugins
+bluetoothd[2247087]: profiles/audio/avrcp-player.c:avrcp_player_exit() 
+bluetoothd[2247087]: [org.freedesktop.DBus:method_call] < org.freedesktop.DBus.RemoveMatch
+bluetoothd[2247087]: [signal] org.freedesktop.DBus.ObjectManager.InterfacesRemoved
+bluetoothd[2247087]: Stopping SDP server
+bluetoothd[2247087]: Exit

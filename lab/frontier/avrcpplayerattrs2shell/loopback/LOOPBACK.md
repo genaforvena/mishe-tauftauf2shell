@@ -68,6 +68,18 @@ at count 32, 1 of 3 reached sink 2; at 64, 1 of 3; at 255, 1 of 3; the rest
 faulted. Pinned replays are the durable oracle; unpinned outcomes are not a
 pass/fail measure.
 
+## Real-daemon boundary (negative, do not repeat)
+
+The pinned tree also builds a real ASan `src/bluetoothd` (`make src/builtin.h
+&& make src/bluetoothd`). One unprivileged run on a private D-Bus session bus
+(`evidence/bluetoothd-start.out`) loaded the AVRCP plugin, then failed to
+register the host's `hci0`: L2CAP bind and GATT listen were `Permission
+denied`, `Unable to register new adapter`, process terminated. Because that
+run reached a host adapter that this plant does not own and sent mgmt commands
+toward it, **do not repeat it**: no HCI/BR-EDR path is available inside this
+lab, and the loopback socketpair transport above is the boundary. No session,
+AVRCP PDU or command side effect was observed in that daemon run.
+
 ## Limits and grades
 
 - Accepted bytes remain in the upstream filter alphabet 1..4. The leaked
