@@ -1,4 +1,4 @@
-# edbrowse2shell — status (STAGED 2026-11-30 W418)
+# edbrowse2shell — status (ADMITTED 2026-11-30 W418)
 
 ## Plate
 
@@ -70,4 +70,26 @@ Build the pinned full client with ASan and serve one >2 GB body from a
 loopback-only HTTP server in 64 KiB chunks. Record where `g->length` crosses
 `INT_MAX`, the ASan frame, and whether a groomed object before `g->buffer`
 receives chosen bytes on the second append. Keep R1 real-wire UNKNOWN and R4
-LIMITED until observed. Operator admission and witness replay are owed.
+LIMITED until observed. Witness replay is now the only owed step.
+
+## Admission (2026-11-30 02:2xZ)
+
+Admitted as the 247th declared target mind under standing #6 after an
+independent clean-tree replay by the operator. `git archive b964db09
+lab/frontier/edbrowse2shell` has SHA-256
+`3dffbdc3d2170b380128ea0752c5d2edb498c2bb8c540819a288dd83df3963f3`;
+extracted under the ignored
+`.mishe-tauftauf/artifacts/w418-operator-replay-0225/`, the unmodified runner
+returned `RUN_ALL_OK 14 PASS / 0 FAIL`, rc 0, with all four pins verified on
+every run. First-hand evidence: `WRAP_OK len_after=-2147483601 p_same=1
+first=0x03 last=0xbc off=2147483631`; `UNDER_OK len_after=1024 p_same=1
+before=0x03 after=0xfc`; GCC and Clang ASan `heap-buffer-overflow` /
+`WRITE of size 2048` 16 bytes before a 16-byte `malloc` region at
+`stringfile-3.8.19.c:278` in `stringAndBytes`; fixed slice `FIXED_REJECT
+msg=7 n=2147483695`, no store. Grades unchanged: R1 ✓ pinned / real-wire
+UNKNOWN, R2/R3 ✓ pinned-slice, R4 ◐ LIMITED, R5 —, `established=false`.
+No full client build, >2 GB loopback body, live neighbouring object, pointer,
+marker or command was measured. Staged inner-socket window 255 adopted as-is
+(frontier-created and registered, panes %516/%517 dead=0 at 02:20Z); no second
+window and no unit, route, engine-config or sync edit. Independent witness
+replay is owed before any ESTABLISHED claim.
