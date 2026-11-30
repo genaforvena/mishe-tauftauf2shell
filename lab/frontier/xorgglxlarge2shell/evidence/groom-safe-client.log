@@ -1,0 +1,6 @@
+SETUP resource_base=0x200000 mask=0x1fffff root_window=0x21f root_visual=0x21
+EXTENSION GLX present=1 major=149 first_event=94 first_error=156
+GROOM_MODE=safe FIELD_OFFSET=24 FIELD_VALUE=0x0000000000000000 SENT RenderLarge dataBytes=12 cmdlen=12 opcode=1 wire_len=28
+STRESS_SEND=YES contexts=8
+SERVER_ALIVE=YES
+FINAL_ALIVE=YES

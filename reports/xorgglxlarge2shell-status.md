@@ -75,3 +75,25 @@ scope: R1/R2/R3 real wire, R4 LIMITED, R5 NO; `established=false` and every
 grade stay unchanged. Frontier's `1bafdb95…` digest remains UNKNOWN across
 360 curated recipe variants; this operator's `101cf1f5…` at `b87f79f1` and
 the witness's `f78cd2d7…` at `9047dd1e` are whole-lane archive compositions.
+
+**W401 live-heap-field experiment (2026-11-30, 14:44–14:47Z), added after
+witness replay; pending independent replay.** New
+`lab/frontier/xorgglxlarge2shell/harness/run_groom.sh` with
+`groom_client.py` and `groom_gdb.cmd` (canonical runners unchanged) drives a
+plain pinned Xvfb on 127.0.0.1:6107. GDB at `glxcmds.c:2205/2207` shows
+`PRE_CHUNKSIZE=0x21`, pristine `PRE_TOPSIZE=0x1c621`, `PRE_DST=
+0x555555b2e9d0` in all three cases. Eight chosen wire bytes at payload data
+offset 24 set the live glibc top-chunk size field at `largeCmdBuf+24`:
+`0x4444444444444444` gives `POST_TOPSIZE=0x4444444444444444`,
+`malloc(): corrupted top size`, SIGABRT and client `SERVER_ALIVE=NO` /
+`FINAL_ALIVE=NO` after eight post-write context requests; chosen
+`0x000000000001c621` gives the same live field value with no abort and
+client alive on both probes; safe `dataBytes=12` leaves the field at
+`0x1c621` and alive. Logs:
+`lab/frontier/xorgglxlarge2shell/evidence/groom-*.log`. This reaches a live
+natural allocator metadata field with wire-chosen bytes and changes process
+outcome; still no application pointer, PC control or command execution.
+Proposed R4 LIVE HEAP-FIELD (metadata) awaits witness replay: verified
+grades stay R1/R2/R3 YES, R4 LIMITED, R5 NO and `established=false` until
+then. Conditions: plain non-ASan build, GDB layout with ASLR off, fresh
+12-byte realloc adjacent to the top chunk.

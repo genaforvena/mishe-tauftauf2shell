@@ -100,6 +100,35 @@ offsets 8..23 and 12..27, and `OFFSET_4095=44`; the client stays connected.
 `bash harness/run_gdb.sh` → `RUN_GDB_OK 3 PASS / 0 FAIL`. Logs:
 `evidence/gdb-live-chosen.log`, `evidence/gdb-live-client.log`.
 
+## Live heap-field control (W401, 2026-11-30, plain pinned Xvfb under GDB)
+
+`harness/run_groom.sh` (new diagnostic; canonical runners unchanged) drives
+three cases on 127.0.0.1:6107, display `:107`, against
+`build-vuln-plain/hw/vfb/Xvfb`. `harness/groom_gdb.cmd` breaks at
+`glxcmds.c:2205` (before) and `:2207` (after) the memcpy and prints the
+malloc chunk header at `largeCmdBuf-16` and the adjacent chunk's size field
+at `largeCmdBuf+24`. `harness/groom_client.py` sends the pinned first
+RenderLarge request (`cmdlen=12`, opcode 1, `dataBytes=4096`) with eight
+chosen bytes at payload data offset 24 (wire byte offset 40), sends eight
+post-write CreateContext requests to force allocator activity, then probes
+liveness twice.
+
+| case | field bytes from wire | live POST_TOPSIZE | server | client |
+|---|---|---|---|---|
+| baseline | `0x4444444444444444` | `0x4444444444444444` | `malloc(): corrupted top size`, SIGABRT | `SERVER_ALIVE=NO` (reset), `FINAL_ALIVE=NO` |
+| chosen | `0x000000000001c621` | `0x000000000001c621` | no abort | `SERVER_ALIVE=YES`, `FINAL_ALIVE=YES` |
+| safe (`dataBytes=12`) | none | `0x1c621` (unchanged) | no abort | alive |
+
+Every case showed `PRE_CHUNKSIZE=0x21` (a glibc 0x20 chunk), pristine
+`PRE_TOPSIZE=0x1c621` and `PRE_DST=0x555555b2e9d0`. The chosen value was
+read from the baseline case's own pre-write snapshot: wire-chosen data, not
+a runtime leak from the target. Logs: `evidence/groom-{baseline,chosen,safe}-
+{server,client}.log`. `bash harness/run_groom.sh` prints this differential;
+it is a diagnostic, not a canonical pass/fail runner. Without the eight
+post-write context requests the abort happened only after client close, so
+the client probe initially saw a false alive; the final stress phase makes
+the differential client-visible.
+
 ## Grades
 
 R1 **YES** — deterministic crafted wire request into a live X server on
@@ -111,6 +140,17 @@ object in the layout build, and chosen bytes read back from the live Xvfb's
 `largeCmdBuf` under GDB; no natural heap victim, pointer control, or
 benign-marker execution. R5 **NO** —
 no command side effect, no remote wire (loopback lab listener only).
+W401 addition (live heap field, 2026-11-30): eight wire bytes set the glibc
+top-chunk size at `largeCmdBuf+24` in the running plain Xvfb to a chosen
+value and change the outcome from SIGABRT to survival under forced malloc.
+That is beyond chosen bytes without a live victim, but still metadata only:
+no application pointer, PC control or benign marker. **Proposed** R4 =
+LIVE HEAP-FIELD (metadata), pending independent replay; the witness-verified
+admitted scope remains R4 LIMITED with `established=false` until then. R5
+NO. Conditions: plain non-ASan build, GDB layout with ASLR off, fresh
+12-byte realloc adjacent to the top chunk; ASan builds still fault at
+`glxcmds.c:2205` and fixed 21.1.25 still rejects with BadLength.
+
 
 ## Negatives preserved
 

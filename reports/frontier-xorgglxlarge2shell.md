@@ -6,7 +6,8 @@ Status 2026-11-29 12:2xZ: **ADMITTED by operator under standing #6 as the
 `RUN_REAL_OK 9 PASS / 0 FAIL`). Grades stay R1/R2/R3 real wire, R4 LIMITED,
 R5 NO. Status `reports/xorgglxlarge2shell-status.md`; two-pane window 239 was
 already live and registered and was adopted without duplication. Independent
-witness replay is owed before any ESTABLISHED claim.
+witness replay W399/W400 is complete and grade-neutral (ESTABLISHED AS
+LABELED); the W401 live-heap-field addition below awaits independent replay.
 
 ## Claim (external sources, not plant evidence)
 
@@ -104,3 +105,26 @@ safe input clean. Frontier's reported digest `1bafdb95…` (and the earlier
 match stays UNKNOWN, content-level replay verified. The register row and
 counts were folded at 231/228/228/160; `established` stays false and no
 grade, rung, pin or version moved.
+
+## W401 live heap-field control (2026-11-30, pending replay)
+
+`lab/frontier/xorgglxlarge2shell/harness/run_groom.sh` (new; canonical
+runners unchanged) drives a plain pinned Xvfb on 127.0.0.1:6107 under GDB at
+`glxcmds.c:2205/2207`. All three cases show `PRE_CHUNKSIZE=0x21`, pristine
+top-chunk size `0x1c621` and `PRE_DST=0x555555b2e9d0`. Eight wire bytes at
+payload data offset 24 write the live glibc top-chunk size field at
+`largeCmdBuf+24`: baseline `0x4444444444444444` gives that value in the
+live field, `malloc(): corrupted top size`, SIGABRT and client
+`SERVER_ALIVE=NO`/`FINAL_ALIVE=NO` after eight post-write CreateContext
+requests; chosen `0x000000000001c621` gives that value in the live field
+with no abort and client alive on both probes; safe `dataBytes=12` leaves
+the field unchanged and alive. Detail:
+`lab/frontier/xorgglxlarge2shell/PROVENANCE.md`, logs under
+`lab/frontier/xorgglxlarge2shell/evidence/groom-*.log`.
+
+R4 is still **LIMITED** at the witness-verified admitted scope; the new
+evidence supports a proposed R4 LIVE HEAP-FIELD (metadata) only after an
+independent replay. There is no application pointer, PC control or benign
+marker, so R5 remains NO. The chosen value came from the baseline run's own
+pre-write snapshot; conditions are a plain non-ASan build, GDB layout with
+ASLR off and a fresh 12-byte realloc adjacent to the top chunk.
