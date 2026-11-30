@@ -119,6 +119,28 @@ control-flow or command side effect; R5 remains NO. A live loopback service
 endpoint and grooming that turns the one-byte write into pointer control are
 not claimed here.
 
+## 2026-11-30 bounded heap-layout extension
+
+The admitted target mind measured where the chosen byte lands under the real
+glibc allocator (plain, no-ASan build of the same pinned generated client).
+`CalculateBase64DecodedLength` (`len*3/4 - padding`) under-allocates by one
+byte whenever the loop consumes a trailing `=` outside a complete block; the
+written value `(value3 & 3) << 6 | value4` can be any byte. For `len = 4k+1`
+with trailing `=`, the request is `3k-1` and the OOB index is `3k-1`.
+glibc usable size is at least the request, so the byte hits either intra-chunk
+slack (`k=1`: 2-byte request in a 32-byte chunk) or the low byte of the next
+chunk's size word. At `k=19` (72×`A` + `AABa` + `=`, 77 chars) the 56-byte
+request has usable size exactly 56: GDB reads the top-chunk size change
+`0xea11 → 0xea5a` across `Base64.cpp:115`. ASan reproduces WRITE-1 0 bytes
+after a 56-byte region at the same sink; the fixed arm returns `decoded=0`
+with no ASan. This is chosen-byte heap-**metadata** corruption from a wire
+JSON blob, a stronger rung-4 result than the 2-byte-region framing, but the
+corrupted word is a size, not a pointer, and the pinned client has no
+allocation/free consumer between the write and exit that turns it into
+control flow. No loopback listener, marker, saved RIP or command side effect;
+R5 remains NO. Reproduction and hashes:
+`lab/frontier/awssdkbase642shell/evidence/LAYOUT-NOTES.md`.
+
 ## Ranking context
 
 Ranked first among the scout's new finds because the sink is one file, the

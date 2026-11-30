@@ -50,3 +50,18 @@ pinned tarballs: `client-fixed` rejects `AAAA=`/`AABa=` with `decoded=0` and
 no ASan, canonical `AAAA` decodes to 3. No pointer, saved RIP, marker, wire
 socket or command effect was observed; R4 stays limited to the
 generated-model/argv-wire-JSON lab scope, R5 NO.
+
+2026-11-30 target-mind extension (bounded heap-layout probe, no new pins):
+the chosen OOB byte is not always intra-chunk slack. From the pinned sink
+arithmetic (`Base64.cpp:123-139` vs `:91-121`), a `4k+1`-char blob with a
+trailing `=` allocates `3k-1` and writes `3k` bytes, so one fully chosen byte
+lands at index `3k-1`. At `k=19` (77-char blob, 72×`A` + `AABa` + `=`) the
+56-byte request has glibc usable size exactly 56; plain-build GDB sees the
+top-chunk size word go `0xea11 → 0xea5a` across the write, while the `k=1`
+case stays in a 32-byte chunk's slack. The ASan client reports WRITE-1 0
+bytes after a 56-byte region at `Base64.cpp:115` for the same blob; the fixed
+client returns `decoded=0` cleanly. The corrupted word is a heap *size*, not
+a pointer, and this client has no consumer that turns it into control flow
+before exit. R4 extended to chosen-byte heap-metadata corruption at a tuned
+allocation size; R5 still NO. Evidence and reproduction:
+`lab/frontier/awssdkbase642shell/evidence/LAYOUT-NOTES.md`.

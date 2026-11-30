@@ -58,6 +58,25 @@ latter only drops unused crypto functions from `HashingUtils.cpp`.
 Allocator shims, debug-build assertion behavior and the fixed-arm link
 shim are disclosed; no pointer, saved RIP, marker or command claim.
 
+## Heap-layout extension (2026-11-30)
+
+A plain (no-ASan) generated-client build from the same pinned sources shows
+where the chosen byte lands under the real glibc allocator. For `len = 4k+1`
+with a trailing `=`, the allocation is `3k-1` and the loop writes `3k` bytes,
+so one chosen byte lands at index `3k-1`. Because glibc always grants at
+least the requested usable size, that byte reaches either intra-chunk slack
+or, when `3k-1 ≡ 8 (mod 16)`, the low byte of the next chunk's size word. At
+`k=1` (`AABa=`) the 2-byte request becomes a 32-byte chunk and the chosen
+`0x5a` stays in slack; at `k=19` (72×`A` + `AABa` + `=`) the 56-byte request
+has usable size exactly 56, and the chosen `0x5a` changes the top chunk size
+from `0xea11` to `0xea5a`. The ASan arm reports WRITE-1 at the same offset
+56; the fixed arm returns `decoded=0` with no ASan. No pointer, control-flow
+word, loopback listener or command side effect is present. Analysis, exact
+commands and evidence hashes: `evidence/LAYOUT-NOTES.md`,
+`evidence/layout-k1-slack.out`, `evidence/layout-k19-size-field.out`,
+`evidence/client-k19-5a.out`, `evidence/client-fixed-k19.out`. The plain
+binary is rebuilt into gitignored `work/`; the 21 SHA-256 pins are unchanged.
+
 ## Duplicates
 
 The frontier wall has `awslc2shell` (AWS-LC) but no AWS SDK for C++ / Base64

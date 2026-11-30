@@ -1,0 +1,11 @@
+Breakpoint 1 at 0x4942: file work/sdk/aws-sdk-cpp-2857dbc70b4b780810e304ba14514fa52d932a23/src/aws-cpp-sdk-core/source/utils/base64/Base64.cpp, line 120.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, Aws::Utils::Base64::Base64::Decode (this=0x55555555f060 <s_base64>, str="AABa=") at work/sdk/aws-sdk-cpp-2857dbc70b4b780810e304ba14514fa52d932a23/src/aws-cpp-sdk-core/source/utils/base64/Base64.cpp:120
+120	    return buffer;
+$1 = (unsigned char *) 0x555555572490 ""
+$2 = 0x21
+$3 = 0x5a
+0x555555572490:	0x00000000005a0000	0x0000000000000000
+0x5555555724a0:	0x0000000000000000	0x000000000000eb61
