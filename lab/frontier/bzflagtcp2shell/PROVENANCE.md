@@ -38,10 +38,9 @@ Earlier NetHandler members unused by these functions are omitted.
 2. `tcpReceive()` calls `receive(4+1024=1028)` with `tcplen=4`, so pinned
    `recv(fd, tcpmsg+4, 1024)` writes `tcpmsg[4..1027]` — four bytes into the
    adjacent `tcplen`. The last four wire bytes are chosen as little-endian
-   `-1040`; after the pinned `tcplen += size` the read offset is negative
-   (observed `-32`; the recv consumed 1008 of the 1024 requested bytes on
-   this host, a fragmentation-dependent value recorded as observed, not
-   assumed).
+   `-1056`; after the pinned `tcplen += size` the read offset is `-32` because
+   the first `recv()` consumed all 1024 requested bytes on this host
+   (`-1056 + 1024 = -32`; the length was measured, not assumed).
 3. A second `tcpReceive()` calls `receive(4)` with that negative `tcplen`;
    pinned `recv(fd, tcpmsg + tcplen, 4 - tcplen)` writes attacker-chosen
    wire bytes before the heap object.
@@ -70,7 +69,8 @@ conditions are content-based.
   Log: `src/configure-vuln.log`. Therefore the evidence uses the verbatim
   function harness over a real loopback TCP socket, not a live `bzfs` process.
 - The first marker choice `-16` produced `tcplen=1008` because the pinned
-  `tcplen += size` happens after the overrun; corrected to `-1040`. Both
+  `tcplen += size` happens after the overrun; corrected to `-1056` (which
+  yields the observed `-32` with the measured full 1024-byte read). Both
   observations are kept; the check accepts whatever negative offset is
   actually observed rather than assuming one.
 - libcoap CVE-2026-29013 and mini-snmpd CVE-2026-59961 were screened first

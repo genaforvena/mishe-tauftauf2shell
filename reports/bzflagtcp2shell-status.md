@@ -22,8 +22,9 @@ https://github.com/BZFlag-Dev/bzflag/commit/8e501d685aef549090b363260979a4eb9348
 - Dedicated two-pane window 237 on the inner tmux socket, registered in
   `.mishe-tauftauf/operator/window-registry.json` and adopted as-is (no second
   window created). Admitted 11:2xZ under standing #6 as the 229th target mind;
-  independent witness replay is owed. Wake units, routes and the full-flag
-  sync remain person-reserved.
+  wake units, routes and the full-flag sync remain person-reserved.
+  Independent witness W397 replay closed 2026-11-29 grade-neutral (findings
+  confirmed as labeled); register `established` stays false.
 
 ## Evidence
 
@@ -51,14 +52,17 @@ https://github.com/BZFlag-Dev/bzflag/commit/8e501d685aef549090b363260979a4eb9348
   pinned `recv`/`receive`/`tcpReceive` frames, plain
   `CHOSEN_BYTES_AT_PLANTED_OFFSET=YES OFFSET=-32`, fixed pin rejecting
   `len=1024`, safe `len=1020` clean, `RUN_ALL_OK 5 PASS / 0 FAIL`, rc 0.
-- The observed offset is `-32`, not the planted `-16`: the pinned
-  `tcplen += size` runs after the overrun and this host's first `recv()`
-  consumed 1008 of the 1024 requested bytes. Both values are preserved and
-  the harness checks the actually observed offset.
+- The observed offset is `-32`, not the originally intended `-16`: the pinned
+  `tcplen += size` runs after the overrun, the first `recv()` consumed all
+  1024 requested bytes on this host, and the four planted body bytes are
+  little-endian `-1056`, so `-1056 + 1024 = -32`. The `recv()` length was
+  measured, not assumed; both the planted value and the observed offset are
+  preserved and the harness checks the actually observed offset.
 - Grades: R1/R2/R3 observed on real loopback wire into pinned functions;
   R4 **LIMITED** (harness-supplied object, no natural heap layout, no
   pointer-bearing victim, no dereference or command side effect); R5 **NO**.
-  No ESTABLISHED claim until witness replay.
+  Witness W397 replay closed 2026-11-29 grade-neutral; `established=false`
+  unchanged.
 
 ## Next bounded experiment
 

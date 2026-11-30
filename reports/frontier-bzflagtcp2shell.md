@@ -7,7 +7,8 @@ R1/R2/R3 on real loopback wire into pinned functions, R4 LIMITED
 (harness-supplied object), R5 NO (no separate process, no command side
 effect). Status `reports/bzflagtcp2shell-status.md`; two-pane window 237 was
 already live and registered and was adopted without duplication. Independent
-witness replay is owed before any ESTABLISHED claim.
+witness replay W397 closed 2026-11-29 grade-neutral (findings confirmed as
+labeled; register `established=false`).
 
 ## Claim (external sources, not plant evidence)
 
@@ -71,10 +72,11 @@ verbatim `tcpReceive()` drive the two-stage primitive.
 | `len=1020` safe | v2.4.30 + v2.4.32 | ASan | clean handshake, no ASan error |
 
 `bash harness/run.sh` → `RUN_ALL_OK 5 PASS / 0 FAIL`, rc 0. The observed
-offset is `-32`, not the planted `-16`, because `tcplen += size` runs after
-the overrun and this host's first `recv()` consumed 1008 of the 1024
-requested bytes; the harness reports the observed value rather than assuming
-one. Both measurements are preserved.
+offset is `-32`, not the originally intended `-16`: the pinned `tcplen += size`
+runs after the overrun, the first `recv()` consumed all 1024 requested bytes,
+and the four planted body bytes are little-endian `-1056`, so
+`-1056 + 1024 = -32`. The `recv()` length was measured, not assumed; both
+the planted value and the observed offset are preserved.
 
 ## Feasibility assessment and grades
 
