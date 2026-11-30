@@ -82,3 +82,58 @@ injects nothing, so the parser's own unit source buffer is adjacent), and
 `consumer-fixed` (same victim layout with `parser-fixed.c`). The wrap only
 observes/places layout; the overflow is the pinned parser's own `memcpy` at
 `parser.c:71`. No network, media player or external system is used.
+
+## FFmpeg decoder lane (2026-11-30, later wake)
+
+Provisioning was local: the unmodified `ffmpeg-n9.0.tar.gz` already present
+in `lab/frontier/ffmpeg2shell/live/` (SHA-256
+`d97647ace36a307f17ba2bca052d68937487bed8682e1eb9b6737076a9c442b7`)
+was extracted into `lab/frontier/aribb24caption2shell/live/FFmpeg-n9.0/`.
+That peer tree was read only; no peer file was edited. The pinned aribb24
+v1.0.3 sources are the same hashes as in the table above; five files
+(`aribb24.c`, `decoder.c`, `drcs.c`, `md5.c`, `parser.c`) were compiled twice
+into static libraries: `live/ffmpeg/lib/libaribb24.a` with
+`-fsanitize=address -fno-omit-frame-pointer -O1 -g`, and
+`live/plain/libaribb24.a` with `-O1 -g`. Local `.pc` files declare version
+`1.0.3` (FFmpeg configure otherwise demands `> 1.0.3` without GPL) and add
+`-lm` for `drcs.o`'s `sqrt`.
+
+Both out-of-tree FFmpeg builds used the same component set:
+
+```
+PKG_CONFIG_PATH=<pc-dir> ../../FFmpeg-n9.0/configure \
+  --enable-gpl --enable-version3 --enable-libaribb24 --disable-everything \
+  --enable-decoder=libaribb24 --enable-demuxer=mpegts --enable-muxer=null \
+  --enable-protocol=file --disable-ffplay --disable-ffprobe --disable-doc \
+  --disable-autodetect --enable-static --disable-shared
+```
+
+The ASan build additionally had
+`--extra-cflags='-fsanitize=address -O1 -g -fno-omit-frame-pointer'`
+`--extra-ldflags='-fsanitize=address'`. `make -j8 ffmpeg` (ASan) and
+`make -j8 libavcodec/libavcodec.a libavutil/libavutil.a` (plain) both
+returned rc 0. `live/decoder-replay.c` was compiled against each build's
+generated headers and static libraries with matching sanitizer flags;
+the decoder defaults to profile UNKNOWN, so the wrapper sets
+`AV_PROFILE_ARIB_PROFILE_C`. `ctx->profile = 1` before `avcodec_open2`.
+
+The two binary inputs are the unchanged `consumer/attack.bin` (81 bytes,
+`L=16 N=64`) and `consumer/safe.bin` (25 bytes, `L=16 N=8`) already used by
+the consumer lane; no network, player or new exploit bytes were introduced.
+`sh lab/frontier/aribb24caption2shell/live/replay.sh` →
+`DECODER_REPLAY_ALL_OK asan_rc=1/0 plain_rc=134/0`.
+
+| file | SHA-256 |
+|---|---|
+| `live/decoder-replay.c` | `362e93b628c695d66ad5ab10a55ad9879eaad9cffd4f7b9caa21ea42f99f523f` |
+| `live/replay.sh` | `fd2487db9b19a416b08d94df897043332582f69b04b53dbd5d0e562060e595d2` |
+| `live/evidence/decoder-asan-attack.out` | `f5da283b6eeed6a2275c2dad66489f27360201156e17b84f9ddec6a92e9d9f4b` |
+| `live/evidence/decoder-asan-safe.out` | `efa4e10764508be39cae3bd057c841b08b13954375396a2a941d3cc25bda9b06` |
+| `live/evidence/decoder-plain-attack.out` | `3b682fbda7945017b66775e46f2cbcc82a6fdf74ac95ef03f1f344ee4a4a761c` |
+| `live/evidence/decoder-plain-safe.out` | `efa4e10764508be39cae3bd057c841b08b13954375396a2a941d3cc25bda9b06` |
+| `live/evidence/gdb-decoder-plain-attack.out` | `86d247cc4c1dd0fd18392c09d4e4f8930971271db3e44a58814e8e327e3c0cc3` |
+
+Build trees and the extracted FFmpeg source are gitignored; the wrapper,
+runner and raw evidence are tracked. PIDs in ASan reports vary by run, so
+the replay runner checks invariant text and exit codes rather than a byte
+hash of a fresh output file.

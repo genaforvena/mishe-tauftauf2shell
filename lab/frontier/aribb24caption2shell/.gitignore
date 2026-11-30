@@ -11,4 +11,12 @@ consumer/consumer-plain
 consumer/consumer-natural
 consumer/consumer-fixed
 core
+
+# FFmpeg decoder lane: source tree and out-of-tree build artifacts are
+# regenerated locally; decoder-replay.c, replay.sh and evidence/ are tracked.
+live/FFmpeg-n9.0/
+live/ffmpeg/
+live/plain/
+live/core
+live/core.*
 core.*

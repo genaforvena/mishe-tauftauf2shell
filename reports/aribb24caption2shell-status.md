@@ -92,20 +92,49 @@ no network, no media player. Sources, inputs and raw output under
   `./genpes attack-ptr.bin 16 64 0x41 32 1122334455667788`; `attack.bin`
   is the same file without the 8 pointer bytes. All bytes are local.
 
+## FFmpeg decoder reachability (2026-11-30, later wake)
+
+A locally built FFmpeg n9.0 decoder stack drives the crafted PES through
+`avcodec_decode_subtitle2()` into the real `libavcodec/libaribb24.c:308`
+`arib_parse_pes()` call, using the same pinned v1.0.3 library built twice:
+once with GCC ASan, once with the default glibc allocator. No network,
+media-player process or external input; `live/decoder-replay.c` reads
+`consumer/{attack,safe}.bin` into an `AVPacket`. Build details in
+`lab/frontier/aribb24caption2shell/PROVENANCE.md`.
+
+- ASan build, attack: `WRITE of size 64` at `parser.c:71`, 0 bytes after the
+  17-byte region, stack `parse_data_unit_statement_body` ← `parse_data_unit`
+  ← `parse_caption_statement_data` ← `parse_data_group` ← `arib_parse_pes` ←
+  `libaribb24_decode` (`libaribb24.c:308`) ← `avcodec_decode_subtitle2`;
+  rc 1. Safe `N=8`: rc 0, `DECODER_REPLAY ret=25 got=1`.
+- Default-glibc build, attack: `double free or corruption (out)`, rc 134;
+  safe `N=8`: rc 0. GDB: the freed chunk's corrupted size is
+  `4918848066104279616` = `0x4443424144434241` = the generator's chosen
+  ASCII `ABCDABCD` at unit offsets 24..31. Abort path here is
+  `av_free` ← `av_freep` ← `ff_codec_close`, not the parser's own `free()`
+  seen in the smaller consumer; both flows use the same pinned store.
+- `sh lab/frontier/aribb24caption2shell/live/replay.sh` →
+  `DECODER_REPLAY_ALL_OK asan_rc=1/0 plain_rc=134/0`; raw output in
+  `live/evidence/`.
+
+Grade unchanged. This is a real media-framework decoder path, not a live
+player, saved-return/function-pointer redirect or command side effect.
+
 ## Grades and limits
 
-R1/R2/R3 YES in real-parser scope; **R4 DEMONSTRATED at the file-fed
-loopback-consumer / glibc-lab scope** — deterministic `free()` abort in the
-unmodified parser flow, plus chosen-byte pointer and chunk-header control
-under the labeled grooming condition above. This replaces the W409 R4
-LIMITED cell: a live allocation header identity and a live pointer slot
-were measured. R5 NO; `established=false`. The consumer's `WRAP_VICTIM`
-is a synthetic groomed consumer, i.e. rung-4 mechanics, not R5. No live
+R1/R2/R3 YES in real-parser scope; **R4 DEMONSTRATED at the loopback
+consumer / glibc-lab scope** — deterministic abort in the unmodified parser
+flow, plus chosen-byte pointer and chunk-header control under the labeled
+grooming condition above. The FFmpeg decoder cell adds the same store behind
+the real libavcodec subtitle decoder under ASan and default glibc. W421
+witness #8047 accepted this grade at commit f5961ac7 (no nit, no repair
+owed). R5 NO; `established=false`. The consumer's `WRAP_VICTIM` is a
+synthetic groomed consumer, i.e. rung-4 mechanics, not R5. No live
 FFmpeg/VLC process, saved return address, control-flow redirect or command
 side effect was measured. `WRAP_ARENA` supplies layout only in the frontier
 harness. No upstream fixed build exists in observed sources, so the fixed
-control is a proposed local hunk; fix status UNKNOWN. Witness replay of
-the new R4 boundary is owed; the W409 grade-neutral replay stays closed.
+control is a proposed local hunk; fix status UNKNOWN. Replay of the new
+decoder cell is owed; the W409 and W421 replays stay closed.
 
 ## Owner / next action
 
@@ -115,6 +144,6 @@ both `dead=0` (top: this status tail; bottom:
 `plant_view --role aribb24caption2shell`). Do not create a second window.
 Admission is discharged; the person owns wake units and full-flag sync; the
 W409 witness replay was discharged grade-neutral at 21:26Z.
-Next: witness replay of the new R4 boundary (this wake's consumer evidence),
-then decide whether a live FFmpeg/VLC consumer with a genuine function-pointer
-target exists. No command side effect was measured; R5 stays NO.
+Next: witness replay of the new FFmpeg decoder cell, then decide whether a
+live player has a genuine function-pointer target adjacent to the caption
+allocation. No command side effect was measured; R5 stays NO.

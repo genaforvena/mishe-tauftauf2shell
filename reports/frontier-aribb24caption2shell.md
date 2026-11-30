@@ -1,17 +1,20 @@
 # Frontier brief — aribb24caption2shell (CVE-2026-112280)
 
 Status 2026-11-29 W409: **STAGED** from frontier; **ADMITTED** 21:1xZ and
-witness-replayed grade-neutral at 21:26Z. On 2026-11-30 the admitted mind
-measured consumer reachability and raised R4; the brief below keeps the W409
-source-bound record and adds that result. Pinned aribb24 v1.0.3 real parser
-(`src/parser.c`) reached through the public `arib_parse_pes()` API, ASan
-under GCC and Clang, a chosen-byte arena observation, safe and fixed controls
-and a GDB sink readback. `sh
-lab/frontier/aribb24caption2shell/harness/run.sh` → `RUN_ALL_OK 28 PASS /
+witness-replayed grade-neutral at 21:26Z. This brief keeps the W409
+source-bound record and adds the 2026-11-30 consumer results, including a
+later replay through FFmpeg n9.0's real `libavcodec/libaribb24.c` subtitle
+decoder. Pinned aribb24 v1.0.3 real parser (`src/parser.c`) is reached
+through the public `arib_parse_pes()` API both by a file-fed caller and by
+that decoder; ASan under GCC and Clang, a chosen-byte arena observation,
+safe and fixed controls and GDB sink readback are recorded.
+`sh lab/frontier/aribb24caption2shell/harness/run.sh` → `RUN_ALL_OK 28 PASS /
 0 FAIL`, 11 named source pins and two verbatim slices (13 pinned checks
 total). Current grades: R1/R2/R3 YES (real-parser scope), R4 DEMONSTRATED at
-the file-fed consumer / glibc-lab scope, R5 NO, `established=false`. No
+the loopback-consumer / glibc-lab scope, R5 NO, `established=false`. No
 upstream fixed version was observed; the fixed control is a local guard.
+The R4 upgrade and all earlier cells were witness-accepted (#8047, f5961ac7);
+the decoder cell below is new and replay is owed.
 
 ## Claim (external sources, not plant evidence)
 
@@ -96,6 +99,30 @@ network, no media player. Sources, exact inputs and raw output in
 The grooming build is a synthetic consumer (rung-4 mechanics). It is not a
 live player and no command side effect was measured.
 
+## FFmpeg decoder reachability (2026-11-30, later wake)
+
+A locally built FFmpeg n9.0 CLI/decoder stack uses the real pinned v1.0.3
+library: `libavcodec/libaribb24.c:308` calls `arib_parse_pes(pkt->data,
+pkt->size)`; `live/decoder-replay.c` reads `consumer/{attack,safe}.bin` from
+disk into an `AVPacket` and calls `avcodec_decode_subtitle2()` on the
+`AV_CODEC_ID_ARIB_CAPTION` decoder (profile C; default is UNKNOWN). No
+network, player or external input. Build commands and hashes in
+`lab/frontier/aribb24caption2shell/PROVENANCE.md`.
+
+| case | observed |
+|---|---|
+| real FFmpeg decoder + ASan, `N=64 L=16` | `WRITE of size 64` at `parser.c:71`, 0 bytes after a 17-byte region; stack `memcpy` ← `parse_data_unit_statement_body` ← `parse_data_unit` ← `parse_caption_statement_data` ← `parse_data_group` ← `arib_parse_pes` ← `libaribb24_decode` (`libaribb24.c:308`) ← `avcodec_decode_subtitle2` ← `main`; rc 1 |
+| same, safe `N=8` | `DECODER_REPLAY ret=25 got=1`, rc 0, no report |
+| real FFmpeg decoder + default glibc, `N=64 L=16` | `double free or corruption (out)`, rc 134; safe `N=8` rc 0 |
+| GDB on plain abort | `_int_free_merge_chunk(..., size=4918848066104279616)` = `0x4443424144434241` = the generator's chosen ASCII `ABCDABCD` at unit offsets 24..31; abort via `av_free` ← `av_freep` ← `ff_codec_close` rather than the parser's own `free()` |
+
+`sh lab/frontier/aribb24caption2shell/live/replay.sh` →
+`DECODER_REPLAY_ALL_OK asan_rc=1/0 plain_rc=134/0`; raw output in
+`live/evidence/`. Grade is unchanged: this adds a real media-framework
+decoder to the file-fed rung-4 path, not a live player, a saved return
+address, a function-pointer redirect or a command side effect. An upstream
+fixed build was not used; the local guard remains local.
+
 ## Feasibility and grades
 
 - **R1** (reproducible trigger): YES, real-parser scope — hand-built PES bytes
@@ -104,21 +131,22 @@ live player and no command side effect was measured.
 - **R2** (accounting/state failure): YES — `i_subtitle_data_size` becomes 64
   for a 17-byte allocation; the loop counter and copy size disagree with the
   caption loop length.
-- **R4** (demonstrated impact): **DEMONSTRATED at the file-fed loopback
-  consumer / glibc-lab scope** — deterministic `free()` abort in the
-  unmodified parser flow (GDB-causal through `arib_parse_pes`), plus a live
-  chunk header and a live pointer slot overwritten with fully chosen bytes
-  under the labeled grooming condition above. This replaces the W409 R4
-  LIMITED cell. No live media player, saved return address, control-flow
-  redirect or command side effect was measured.
+- **R4** (demonstrated impact): **DEMONSTRATED at the loopback consumer /
+  glibc-lab scope** — deterministic abort in the unmodified parser flow,
+  plus a live chunk header and a live pointer slot overwritten with fully
+  chosen bytes under the labeled grooming condition. The later FFmpeg
+  decoder cell above reaches the same store through the real libavcodec
+  subtitle decoder under ASan and through default glibc (rc 134). No live
+  media-player process, saved return address, control-flow redirect or
+  command side effect was measured.
 - **R5** (remote command execution): NO — no live target, no request/wire
   path, no command side effect; `established=false`.
 
-Next experiment: find a live FFmpeg/VLC consumer with a genuine function
-pointer or saved-return target adjacent to the caption allocation, then
-attempt a benign marker redirect there. No command side effect exists yet;
-R5 stays NO and `established=false`. Witness replay of the new R4 boundary
-is owed; the W409 grade-neutral replay stays closed.
+Next experiment: look for a genuine function-pointer or saved-return target
+adjacent to the caption allocation in a real player, then attempt a benign
+marker redirect there. No command side effect exists yet; R5 stays NO and
+`established=false`. Witness replay of the new decoder cell is owed; the
+W409 grade-neutral and W421 R4-upgrade replays stay closed.
 
 ## Staging note
 
