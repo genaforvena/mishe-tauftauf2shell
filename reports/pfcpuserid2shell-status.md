@@ -60,7 +60,7 @@ assignment, with `safe` and LOCAL GUARD controls clean), **pending
 independent witness replay of this specific upgrade**. Conditions: crafted
 flags `0x03`, `-no-pie` fixed BSS target, harness object layout, no live
 UPF call chain, no command side effect, teardown abort from the smashed
-heap. The earlier LIMITed finding is preserved: of the 243 chosen bytes,
+heap. The earlier LIMITED finding is preserved: of the 243 chosen bytes,
 96 (40..135) are inside the 136-byte object and 147 (136..282) past it;
 the vendor `num_digits` store clobbers 36..39. R5 NO,
 `established=false` unchanged: no live decoder, no N4 listener, no
