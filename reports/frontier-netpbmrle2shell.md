@@ -4,10 +4,11 @@ Status 2026-11-29 11:4xZ: **ADMITTED by operator under standing #6 as the
 230th declared target mind** after an independent clean-archive replay of
 `e1a71ad4` (digest `56c484a2…`, `RUN_ALL_OK 6 PASS / 0 FAIL`). Grades stay
 R1/R2/R3 on a crafted SGI file into verbatim pinned functions, R4 LIMITED
-(chosen bytes past a measured heap object), R5 NO. Status
+(chosen bytes past a measured heap object; from 2026-11-30 also a natural
+live field at real `main()` scope), R5 NO. Status
 `reports/netpbmrle2shell-status.md`; two-pane window 238 was already live and
-registered and was adopted without duplication. Independent witness replay is
-owed before any ESTABLISHED claim.
+registered and was adopted without duplication. Independent witness replay
+W398 is CLOSED ESTABLISHED AS LABELED at the staged scope, grade-neutral.
 
 ## Claim (external sources, not plant evidence)
 
@@ -81,21 +82,30 @@ allocation after return; ASan builds use the unpadded allocator.
 ## Feasibility assessment and grades
 
 - **R1** (reproducible trigger): YES — deterministic crafted SGI file into
-  the pinned `readTable()`/`readChannels()`/`rleDecompress()`.
+  the pinned `readTable()`/`readChannels()`/`rleDecompress()`, now also the
+  real pinned `main()` in a stub-linked build.
 - **R2** (observed accounting/state failure): YES — declared length 1024 vs
   pinned capacity 10 shorts; ASan reports the first store at offset 20.
-- **R3** (confirmed corruption): YES — ASan WRITE-2 into the heap.
+- **R3** (confirmed corruption): YES — ASan WRITE-2 into the heap, both in
+  the pinned-slice harness and from `main()` at `sgitopnm-r5316.c:512`.
 - **R4** (demonstrated impact): **LIMITED** — 1014 chosen `0x44` bytes at
-  offsets 0..2026 past a 20-byte heap object in a padded layout build. No
-  natural heap victim, no pointer control, no benign-marker execution.
-- **R5** (remote command execution): NO — no wire input, no live process, no
-  command side effect.
+  offsets 20..2046 past the 20-byte `temp`; in the real-main layout probe the
+  natural victim `image[iindex]` (allocated at `sgitopnm-r5316.c:392`, offset
+  32) is inside the overflow and a later malloc aborts on corrupted top-chunk
+  metadata. No pointer control, no dereference, no benign-marker execution,
+  and no netpbm-linked binary.
+- **R5** (remote command execution): NO — no wire input, no command side
+  effect.
 
-Cheapest next experiment: build a real `sgitopnm` from the pinned SVN
-revision with ASan and feed `evidence/attack.sgi` directly, to upgrade the
-evidence from pinned functions to an actual program entry point. A second,
-stronger lane is the X.Org GLX candidate below if a real process path is
-preferred.
+The 2026-11-30 real-main lane is complete: `bash
+lab/frontier/netpbmrle2shell/realbuild/build_run.sh` compiles the pinned
+sources verbatim against minimal netpbm API stubs and gives
+`REAL_MAIN_RUN_ALL_OK 6 PASS / 0 FAIL` (ASan WRITE-2 from `main()`, natural
+`image[iindex]` victim, fixed r5317 and safe length 10 clean). A full
+netpbm-linked build remains unavailable on this host (no dev headers, no
+`svn`, no apt source); that is the remaining evidence gap, not a grade change.
+A separate X.Org GLX candidate in the backlog below offers a loopback-wire
+primitive if a network-facing process path is preferred.
 
 ## Backlog from this wake's read-only scouting (unclaimed, unprovisioned)
 

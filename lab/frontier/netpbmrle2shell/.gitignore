@@ -5,3 +5,4 @@ harness/h-fixed-layout
 harness/__pycache__/
 src/
 evidence/*.sgi
+realbuild/out/sgitopnm-*

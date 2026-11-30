@@ -1,21 +1,21 @@
 =================================================================
-==4168181==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x503000000054 at pc 0x5fff13863186 bp 0x7ffcaa8fb7f0 sp 0x7ffcaa8fb7e0
+==1881342==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x503000000054 at pc 0x59a5373fe186 bp 0x7ffd81443ae0 sp 0x7ffd81443ad0
 WRITE of size 2 at 0x503000000054 thread T0
-    #0 0x5fff13863185 in readChannels harness/fn-vuln.inc:122
-    #1 0x5fff13863185 in main harness/harness.c:178
-    #2 0x7a9a9ce2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
-    #3 0x7a9a9ce2a28a in __libc_start_main_impl ../csu/libc-start.c:360
-    #4 0x5fff13862424 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/netpbmrle2shell/harness/h-vuln-asan+0x2424) (BuildId: 0888b936dbfca57d44b835b5a63deb8959e92c23)
+    #0 0x59a5373fe185 in readChannels harness/fn-vuln.inc:122
+    #1 0x59a5373fe185 in main harness/harness.c:178
+    #2 0x7953a542a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #3 0x7953a542a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #4 0x59a5373fd424 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/netpbmrle2shell/harness/h-vuln-asan+0x2424) (BuildId: 0888b936dbfca57d44b835b5a63deb8959e92c23)
 
 0x503000000054 is located 0 bytes after 20-byte region [0x503000000040,0x503000000054)
 allocated by thread T0 here:
-    #0 0x7a9a9d2fd340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
-    #1 0x5fff13862674 in harness_array harness/harness.c:115
-    #2 0x5fff13862ec6 in readChannels harness/fn-vuln.inc:93
-    #3 0x5fff13862ec6 in main harness/harness.c:178
-    #4 0x7a9a9ce2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
-    #5 0x7a9a9ce2a28a in __libc_start_main_impl ../csu/libc-start.c:360
-    #6 0x5fff13862424 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/netpbmrle2shell/harness/h-vuln-asan+0x2424) (BuildId: 0888b936dbfca57d44b835b5a63deb8959e92c23)
+    #0 0x7953a58fd340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x59a5373fd674 in harness_array harness/harness.c:115
+    #2 0x59a5373fdec6 in readChannels harness/fn-vuln.inc:93
+    #3 0x59a5373fdec6 in main harness/harness.c:178
+    #4 0x7953a542a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #5 0x7953a542a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #6 0x59a5373fd424 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/netpbmrle2shell/harness/h-vuln-asan+0x2424) (BuildId: 0888b936dbfca57d44b835b5a63deb8959e92c23)
 
 SUMMARY: AddressSanitizer: heap-buffer-overflow harness/fn-vuln.inc:122 in readChannels
 Shadow bytes around the buggy address:
@@ -49,4 +49,4 @@ Shadow byte legend (one shadow byte represents 8 application bytes):
   ASan internal:           fe
   Left alloca redzone:     ca
   Right alloca redzone:    cb
-==4168181==ABORTING
+==1881342==ABORTING

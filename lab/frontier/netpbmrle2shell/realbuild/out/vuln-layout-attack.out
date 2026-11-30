@@ -1,0 +1,5 @@
+LAYOUT_PROBE temp=0x5b83929026f0 logical_capacity=20 usable_capacity=24
+LAYOUT_PROBE CHOSEN_BYTES_PAST_CAPACITY=1014 FIRST_OFFSET=20 LAST_OFFSET=2046
+LAYOUT_PROBE VICTIM temp line=381 ptr=0x5b83929026f0 bytes=20 offset_from_temp=0
+LAYOUT_PROBE VICTIM image[iindex] line=392 ptr=0x5b8392902710 bytes=8 offset_from_temp=32
+malloc(): corrupted top size
