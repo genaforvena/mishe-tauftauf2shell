@@ -160,6 +160,28 @@ inner-socket window with top tail and bottom `plant_view --role
 astframe2shell`. Wake units, routes and full-flag sync are
 person-reserved.
 
+
+## Clean-tree replay (2026-11-30 W421)
+
+From commit `d26eb27a`, `git archive HEAD lab/frontier/astframe2shell`
+was extracted under `/tmp/w421-clean2/`; the two pinned vendor source
+trees were copied from the working tree because they are untracked, and
+their `frame.c` digests are re-checked by the runners. All four runners
+were invoked from the parent `astframe2shell/` directory:
+`sh harness/run.sh` → `RUN_ALL_OK 47 PASS / 0 FAIL`,
+`sh realpath/run.sh` → `RUN_REALPATH_OK 22 PASS / 0 FAIL`,
+`sh header/run.sh` → `RUN_HEADER_OK 26 PASS / 0 FAIL`, and, after a
+fresh MEM_DEBUG + THREAD_SAFE build and driver link,
+`sh header/run-memdebug.sh` → `RUN_MEMDEBUG_OK 17 PASS / 0 FAIL`.
+
+An earlier extract at `fe030599` exposed a runner bug, not an evidence
+failure: `D=$(dirname "$0")` stayed relative, so invoking
+`realpath/run.sh` from the parent made the targeted-ASan include path
+`realpath/realpath/build-plain` and 4 checks failed. Commit `d26eb27a`
+resolves `D` to an absolute path in all three runners; the replay above
+is after that fix. No service was started or contacted; all dumps are
+local.
+
 ## Clean-tree replay (2026-11-29 22:17Z)
 
 From commit `937c98ad`, `git archive HEAD lab/frontier/astframe2shell`
