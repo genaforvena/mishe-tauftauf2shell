@@ -16,4 +16,4 @@ FULLFILE declared=128
 CAPTURED len=769 params0=0x06 params_len=7
 CAPTURED_BYTES params1_4=01020304
 PARSER_RETURNED CAPTURED_LEN=769
-[Inferior 1 (process 168145) exited normally]
+[Inferior 1 (process PID) exited normally]

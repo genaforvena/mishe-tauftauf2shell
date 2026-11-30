@@ -54,7 +54,8 @@ if setarch -R /bin/true 2>/dev/null; then PIN="setarch -R"; else PIN=""; fi
   done
 } > evidence/sweep.out
 
-gdb -q -batch -x frames.gdb ./fullfile-driver > evidence/frames.out 2>&1 || true
+gdb -q -batch -x frames.gdb ./fullfile-driver 2>&1 \
+  | sed -E 's/process [0-9]+/process PID/g' > evidence/frames.out
 
 # Accepted-byte substitution probe: change the 5th accepted ID in a 128-ID
 # reply. The same byte is written past attrs[4], so a change also perturbs
@@ -62,8 +63,8 @@ gdb -q -batch -x frames.gdb ./fullfile-driver > evidence/frames.out 2>&1 || true
 : > evidence/chosen.out
 for v in 1 2 3 4; do
   gdb -q -batch -ex 'break driver.c:136' -ex 'run rsp 128' \
-      -ex "set operands[12]=$v" -ex 'continue' ./plain-depth \
-      > "evidence/chosen-ID-$v.out" 2>&1 || true
+      -ex "set operands[12]=$v" -ex 'continue' ./plain-depth 2>&1 \
+      | sed -E 's/process [0-9]+/process PID/g' > "evidence/chosen-ID-$v.out"
   printf 'ID5=%s ' "$v" >> evidence/chosen.out
   grep -m1 -E 'CAPTURED len=|SIGSEGV|exited normally' \
       "evidence/chosen-ID-$v.out" >> evidence/chosen.out || true
