@@ -11,6 +11,7 @@ runs-try.out
 harness-vuln-asan
 harness-patched-asan
 harness-fixed-asan
+harness-glibc-ptr
 harness-vuln-plain
 harness-vuln-arena-plain
 harness-patched-arena-plain
