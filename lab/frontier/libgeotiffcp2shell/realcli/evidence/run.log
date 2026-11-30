@@ -1,0 +1,12 @@
+PASS pin ../src/pinned/geotifcp-1.7.4.c
+PASS pin mktiff.py
+PASS build-asan
+PASS build-plain
+PASS recorded-versions
+PASS crafted-input
+PASS baseline-clean
+PASS gdb-invariant-observed
+OBSERVE extreme-cli rc=1 (TIFFAppendToStrip file-size limit is expected)
+PASS no-line944-overflow
+PASS recorded-sweep
+REALCLI_ALL_OK 10 PASS / 0 FAIL (line944=0 adjacent=0)

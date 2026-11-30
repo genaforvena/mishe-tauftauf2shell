@@ -103,3 +103,45 @@ Build the real `geotifcp` with libtiff under ASan and drive the
 geometry is inconsistent, then use GDB to see whether chosen tile bytes reach
 a live allocator metadata field or pointer before the process aborts. Keep
 R4 LIMITED and R5 NO until that is observed. No off-loopback probing.
+
+## Real-CLI boundary (2026-11-30 W416b)
+
+Built the whole pinned vendor CLI, not a harness, against system libtiff
+4.5.1 and libgeotiff-dev 1.7.1 headers:
+`gcc -std=gnu99 -g -O0 -fsanitize=address -I/usr/include/geotiff
+-I/usr/include/x86_64-linux-gnu src/pinned/geotifcp-1.7.4.c -o geotifcp-asan
+-lgeotiff -ltiff -lproj`. Replay:
+`sh lab/frontier/libgeotiffcp2shell/realcli/run.sh` →
+`REALCLI_ALL_OK 10 PASS / 0 FAIL (line944=0 adjacent=0)`, rc 0.
+
+- A crafted 16x16 tiled TIFF with inconsistent dimensions reaches
+  `cpStripToTile` from `writeBufferToContigTiles:1197` under GDB; the ASan
+  baseline (`-w 16 -l 16`) completes clean.
+- GDB at `writeBufferToContigTiles:1181` with tile geometry 65,536 x 65,536
+  prints `INVARIANT tilesize=4294967296 tl_x_row=4294967296 row=65536
+  tl=65536`: `TIFFTileSize(out)` equals `tl * TIFFTileRowSize(out)` even at
+  the clamped extreme. The ASan run of that case ends in
+  `TIFFAppendToStrip: Maximum TIFF file size exceeded`, not a write fault.
+- 20 CLI runs (10 crafted geometries x `-s`/`-t`) produced no report at
+  `geotifcp-1.7.4.c:944`. A 220-case randomized tag/option fuzz under the
+  same ASan build produced 62 reports, all at other sinks
+  (`cpContigBufToSeparateBuf:957` READ 42, `writeBufferToSeparateStrips:1154`
+  WRITE 12, `cpSeparateBufToContigBuf:970` READ 8), zero at line 944.
+  Those sinks are distinct from this CVE and are not graded here; the
+  `:1154` case needed a malformed TileOffsets/TileByteCounts input plus
+  `-i`, and chosen source bytes were not demonstrated.
+- Mechanism of the negative: the real callers allocate the destination from
+  `TIFFTileSize()` and derive `nrow <= TIFFTAG_TILELENGTH` and
+  `cols = TIFFTileRowSize()` from the same libtiff directory; the clipped
+  arm writes `width` bytes then skews by `tilew - width`, so each row
+  advances `tilew` and the total stays within `tl * tilew`. The harness
+  overflow needs caller parameters that violate that invariant; the real
+  CLI does not supply them.
+
+NEGATIVE preserved: no full-CLI reproduction of the pinned WRITE was found.
+Grades unchanged: R1/R2/R3 YES at pinned-slice scope, R4 LIMITED
+(harness-only chosen heap bytes), R5 NO, `established=false`. The advisory's
+remote/public wording and the issue's WRITE sample remain UNKNOWN. Evidence:
+`realcli/evidence/gdb-extreme.out`, `realcli/evidence/sweep.txt`,
+`realcli/evidence/run.log`; throwaway fuzz log in the gitignored site at
+`.mishe-tauftauf/artifacts/w416b-cli/fuzz.log`.

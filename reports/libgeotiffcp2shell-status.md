@@ -40,12 +40,14 @@ issue but not reproduced through a full CLI in this lane.
 
 ## Next action
 
-Build real `geotifcp` with libtiff under ASan and drive
-`writeBufferToContigTiles()` with crafted inconsistent output tile geometry;
-inspect whether chosen tile bytes reach live allocator metadata or a pointer.
-Keep R4 LIMITED and R5 NO until such a primitive is measured. Use the
-registered inner-socket window created with this stage; witness W416 closed
-ESTABLISHED AS LABELED at these grades, grade-neutral.
+The real-CLI experiment below is now a measured negative: the pinned sink is
+reached but stays in bounds because libtiff ties `TIFFTileSize()` to
+`tl * TIFFTileRowSize()`. Keeping R4 LIMITED at harness scope and R5 NO is
+the honest result; no further full-CLI grooming is owed on this boundary.
+If new evidence appears (an upstream patch, the issue's WRITE sample, or a
+caller that decouples the allocation from the tile tags), re-open it there.
+Use the registered inner-socket window; witness W416 closed ESTABLISHED AS
+LABELED at these grades, grade-neutral.
 
 ## Clean-tree replay (2026-11-30 00:40Z)
 
@@ -107,3 +109,21 @@ independently fetched and matched `5cf8dd6a…`; call sites
 public-exploit wording and the public PoC's WRITE variant remain UNKNOWN.
 No grade, rung cell, count, pin, version or `established` flag moved.
 Detail: `.mishe-tauftauf/artifacts/witness-w416/detail.md`.
+
+## Real-CLI boundary (2026-11-30 W416b)
+
+`sh lab/frontier/libgeotiffcp2shell/realcli/run.sh` →
+`REALCLI_ALL_OK 10 PASS / 0 FAIL`, rc 0. Whole pinned CLI built with GCC
+ASan against libtiff 4.5.1; local crafted TIFFs only. GDB at
+`writeBufferToContigTiles:1181` with `-w 65536 -l 65536`:
+`INVARIANT tilesize=4294967296 tl_x_row=4294967296 row=65536 tl=65536`.
+20 CLI runs (10 geometries x `-s`/`-t`) gave zero reports at
+`geotifcp-1.7.4.c:944`. A 220-case randomized fuzz found 62 ASan reports at
+other sinks (`:957` READ 42, `:1154` WRITE 12, `:970` READ 8), none at
+`:944`; those are distinct sinks and not graded. Structural reason:
+`TIFFTileSize(out) == tl * TIFFTileRowSize(out)` and `nrow <= tl` in both
+real callers, so the pinned copy stays in bounds; the harness models a
+caller that violates this. NEGATIVE: full-CLI pinned WRITE not reproduced.
+Grades unchanged (R1/R2/R3 ✓ at pinned-slice scope, R4 ◐ LIMITED
+harness-only, R5 —, `established=false`). Evidence under
+`lab/frontier/libgeotiffcp2shell/realcli/evidence/`.

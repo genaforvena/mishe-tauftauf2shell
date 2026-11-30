@@ -1,0 +1,8 @@
+Breakpoint 1 at 0x56ac: file ../src/pinned/geotifcp-1.7.4.c, line 1181.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+DumpModeDecode: Not enough data for scanline 0, expected a request for at most 150 bytes, got a request for 256 bytes.
+
+Breakpoint 1, writeBufferToContigTiles (out=0x5555555a27b0, buf=0x555555592e00 "\222UUU\005", imagelength=16, imagewidth=16, spp=1) at ../src/pinned/geotifcp-1.7.4.c:1181
+1181		for (row = 0; row < imagelength; row += tilelength) {
+INVARIANT tilesize=4294967296 tl_x_row=4294967296 row=65536 tl=65536

@@ -1,0 +1,2 @@
+DumpModeDecode: Not enough data for scanline 0, expected a request for at most 150 bytes, got a request for 1024 bytes.
+mode=w
