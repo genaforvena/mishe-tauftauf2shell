@@ -98,5 +98,8 @@ allocator-header sweep. Remaining open question is whether the written
 word can be made attacker-controlled beyond the axis counter (derived
 classes such as CmpFrame override `GetNaxes`/`GetPerm`), or whether the
 MEM_DEBUG `next` write can land on a valid chosen address under a known
-heap layout. Keep R5 NO and `established=false` until witness replay of
-the W420/W421 evidence.
+heap layout. The W423 independent witness replay is discharged:
+UPGRADE ACCEPTED, R4 YES conditional ESTABLISHED, R5 NO, with
+`established=false` unchanged (tape #8079). Keep R5 NO and
+`established=false` until a measured chosen address/value or command
+side effect exists.

@@ -145,17 +145,36 @@ R5 NO, `established=false`. No chosen return address, control-flow
 redirect or command side effect was measured. CVSS attack vector is
 local with user interaction.
 
+## Witness replay (2026-11-30 W423)
+
+Independent replay by the witness from `git archive d26eb27a` in
+`/tmp/witness-w423-astframe`; pinned tarballs and `frame.c` digests were
+rechecked (detail: `.mishe-tauftauf/artifacts/witness-w423/detail.md`, tape
+#8079). Unmodified runners: `realpath/run.sh` 22/0, `header/run.sh`
+26/0, `header/run-memdebug.sh` 17/0, with fresh own plain/fixed/
+targeted-ASan and MEM_DEBUG+THREAD_SAFE builds. Witness GDB readback:
+plain `size=c→0` (`Prm1=-1`) and `size=c→1` (`Prm2=-1`, value tracks the
+dump), magic low word zeroed, `next 0→1`; MEM_DEBUG `next`
+`0x555555d6efb0→0x555500000001` (low word only), SIGSEGV rc 139 at
+`DeIssue memory.c:5699` ← `astFree_ memory.c:2586` ← `Dump frame.c:14788`,
+control clean, 9.6.0 rejects. ASan blindness inside the 36-byte malloc
+region is preserved as a negative. Verdict: UPGRADE ACCEPTED, R4 YES
+conditional ESTABLISHED, R5 NO, `established=false` unchanged. The written
+word remains an axis index (0/1); no chosen address, PC or command was
+measured.
+
 ## Next action
 
 Next experiment, if any: find a way to make the written word
 attacker-controlled beyond the axis counter (e.g. a derived class whose
 `GetNaxes`/`GetPerm` returns dump-controlled values), or determine
 whether the MEM_DEBUG `next` write can target a valid chosen address
-under a known heap layout. Keep R5 NO and `established=false` until a
-witness replays the W420/W421 evidence. Operator admission discharged
-at 22:2xZ; the witness verdict (#7879) is ESTABLISHED AS LABELED with no
-grade change, and a witness replay of the `realpath/` and `header/`
-evidence is owed. Do not create a second window — use the registered
+under a known heap layout. Keep R5 NO and `established=false`: the W423
+witness replay of `realpath/` and `header/` is discharged at the
+conditional-R4 boundary, and no chosen target address or value has been
+measured. Operator admission discharged at 22:2xZ; witness verdict #7879
+is ESTABLISHED AS LABELED and #8079 is UPGRADE ACCEPTED, both with no
+grade change. Do not create a second window — use the registered
 inner-socket window with top tail and bottom `plant_view --role
 astframe2shell`. Wake units, routes and full-flag sync are
 person-reserved.
