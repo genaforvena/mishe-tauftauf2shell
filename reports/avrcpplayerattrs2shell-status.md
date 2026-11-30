@@ -37,11 +37,13 @@ stack overflow". Affected v5.87; fix commit
 - Chosen bytes: under plain GDB, `attrs[4]=0x01`; second sink writes chosen
   count `0xff` and accepted IDs `01 02 03 04…` at `buf+12..23` and
   `buf+252..259`. Return slot `0x0201040302010403` is pattern-derived, not a
-  chosen address. Plain parser faults (`rc=139`) before reaching sink 2, so
-  the two sinks were exercised separately.
-- Scope limit: pinned-function file-only harness. No real `bluetoothd`, no
-  BR/EDR, no sockets; the advisory's end-to-end claim is not reproduced here.
-  Accepted bytes are constrained to 1..4 by the upstream filter.
+  chosen address. In the original pinned-function harness the plain parser
+  faulted (`rc=139`) before sink 2, so the two sinks were first exercised
+  separately.
+- Scope limit: no real `bluetoothd`, no BR/EDR, no HCI and no network path;
+  accepted bytes are constrained to 1..4 by the upstream filter. The W422
+  loopback experiment uses BlueZ's test AVCTP over an AF_UNIX socketpair, not
+  daemon transport.
 - W420 depth experiment (`lab/frontier/avrcpplayerattrs2shell/depth/DEPTH.md`):
   the whole pinned v5.87 `avrcp.c` compiled with local stubs reaches both
   sinks in one process for count 8..255 under ASLR pinning, with captured
@@ -51,6 +53,17 @@ stack overflow". Affected v5.87; fix commit
   `&count=attrs+26`, `&len=attrs+27` and sink `&length=buf+12`; changing the
   5th accepted ID from 0x01 to 0x02..0x04 faults before sink 2. No `0xff`
   at sink 2, no arbitrary byte/pointer and no daemon/BR-EDR; grades unchanged.
+
+- W422 loopback transport (`lab/frontier/avrcpplayerattrs2shell/loopback/LOOPBACK.md`):
+  the whole pinned `avrcp.c` is driven by upstream `unit/avctp.c` over
+  `socketpair(AF_UNIX, SOCK_SEQPACKET)`. ASan shows `WRITE of size 1` at
+  `:2418` from `control_response` for count >= 8. Without instrumentation and
+  with `setarch -R`, counts 32..255 reach both sinks in one process (18/18),
+  `count=0x06`, and the returned AVCTP packet is 519 bytes instead of 15:
+  well-formed header plus ~500 bytes of adjacent stack residue (pointer-shaped
+  values). GDB maps accepted IDs 5/6 (`01`,`02`) to `length=0x0201` (513) at
+  `buf+12`; AVCTP adds 6 headers. No chosen address, no command effect, no
+  daemon/HCI/BR-EDR; grades unchanged.
 - Grades: R1/R2/R3 YES at harness scope; R4 LIMITED; R5 NO.
   `established=false`; W403 replay closed ESTABLISHED AS LABELED,
   grade-neutral: no grade, cell, count or flag changed.

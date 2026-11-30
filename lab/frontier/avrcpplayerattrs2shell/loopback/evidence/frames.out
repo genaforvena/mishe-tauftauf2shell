@@ -1,0 +1,23 @@
+Breakpoint 1 at 0x7bf1: file ../src/avrcp-v587.c, line 2421.
+Breakpoint 2 at 0x7a98: file ../src/avrcp-v587.c, line 2386.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+LOOPBACK count=128
+WIRE_OUT len=13 bytes=00110e01480000195811000000
+WIRE_IN len=142 bytes=02110e0c480000195811000081800102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304
+
+Breakpoint 1, avrcp_list_player_attributes_rsp (conn=0x555555572450, code=12 '\f', subunit=9 '\t', transaction=0 '\000', operands=0x5555555726e6 "", operand_count=136, user_data=0x7fffffffe070) at ../src/avrcp-v587.c:2421
+2421		avrcp_get_current_player_value(session, attrs, count);
+PARSER_RETURN count=6 len=0 i=128 attrs=0x7fffffffddd4
+PARSER_SLOTS &i=0x7fffffffdde8 &count=0x7fffffffddee &len=0x7fffffffddef
+
+Breakpoint 2, avrcp_get_current_player_value (session=0x7fffffffe070, attrs=0x7fffffffddd4 "\001\002\003\004\001\002WUUU", count=6 '\006') at ../src/avrcp-v587.c:2386
+2386		avctp_send_vendordep_req(session->conn, AVC_CTYPE_STATUS,
+AFTER_MEMCPY count=6 length=513
+SINK_SLOTS &length=0x7fffffffdd86 &buf12=0x7fffffffdd86
+0x7fffffffdd7a:	0x00	0x19	0x58	0x13	0x00	0x00	0x07	0x06
+0x7fffffffdd82:	0x01	0x02	0x03	0x04	0x01	0x02	0x7a	0xdd
+#0  avrcp_get_current_player_value (session=0x7fffffffe070, attrs=0x7fffffffddd4 "\001\002\003\004\001\002WUUU", count=6 '\006') at ../src/avrcp-v587.c:2386
+#1  0x000055555555bc08 in avrcp_list_player_attributes_rsp (conn=0x555555572450, code=12 '\f', subunit=9 '\t', transaction=0 '\000', operands=0x5555555726e6 "", operand_count=136, user_data=0x7fffffffe070) at ../src/avrcp-v587.c:2421
+#2  0x000055555556150a in unit_rsp_bridge (session=0x555555572450, code=12 '\f', subunit=9 '\t', operands=0x5555555726e6 "", operand_count=136, user_data=0x0) at driver.c:44
+#3  0x000055555556304b in control_response (control=0x5555555725c0, avctp=0x5555555726e0, avc=0x5555555726e3, operands=0x5555555726e6 "", operand_count=136) at bluez/unit/avctp.c:773

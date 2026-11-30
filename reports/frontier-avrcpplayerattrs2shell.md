@@ -87,10 +87,10 @@ and `PROVENANCE.md`.
 - **R3 confirmed memory corruption: YES** — two ASan stack-buffer-overflows
   in the pinned upstream functions.
 - **R4 demonstrated security impact: LIMITED** — attacker-chosen count and
-  accepted-ID bytes (0x01..0x04) land past both arrays; the plain build faults
-  and the GDB return slot holds a repetition of accepted bytes, not a chosen
-  address. The filter forbids arbitrary bytes, and the second sink was
-  exercised by direct call because the plain parser faults before reaching it.
+  accepted-ID bytes (0x01..0x04) land past both arrays; both sinks were later
+  measured in one process from the whole pinned file and through a real AVCTP
+  loopback transport. The filter forbids arbitrary bytes, no chosen address or
+  control-flow slot was written, and no benign command side effect exists.
 - **R5 working remote command execution: NO** — no live target process, no
   network/BR/EDR delivery, no benign command side effect. W403 replay closed
   ESTABLISHED AS LABELED, grade-neutral; the all-0x04 counterexample shows
@@ -104,6 +104,16 @@ unexercised. Accepted-byte substitution 0x02..0x04 at the fifth OOB position
 faults before sink 2. Keep R4 LIMITED and R5 NO until an arbitrary chosen
 byte or benign command side effect is observed. Details
 `lab/frontier/avrcpplayerattrs2shell/depth/DEPTH.md`.
+
+W422 loopback follow-up: the whole pinned `avrcp.c` driven by upstream
+`unit/avctp.c` over an AF_UNIX socketpair reaches the first sink under ASan
+(`WRITE of size 1`, `:2418`) and both sinks in one process without ASan for
+counts 32..255 (18/18 pinned runs). Accepted IDs 5 and 6 (`01`, `02`) corrupt
+the sink's `length` to `0x0201` (513), so a 519-byte packet goes back on the
+loopback socket: 19 well-formed bytes followed by ~500 bytes of stack residue,
+including pointer-shaped values. That is an observed wire-level stack
+disclosure, not chosen data. No real `bluetoothd`, HCI or BR/EDR; grades stay
+R4 LIMITED / R5 NO. Details `lab/frontier/avrcpplayerattrs2shell/loopback/LOOPBACK.md`.
 
 ## Staging note
 

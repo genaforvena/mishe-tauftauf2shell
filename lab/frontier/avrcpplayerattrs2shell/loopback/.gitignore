@@ -1,0 +1,10 @@
+# Scratch copy of the pinned BlueZ tree and locally built objects/binaries.
+# Evidence, scripts, driver, frames and notes are tracked.
+bluez/
+*.o
+*.a
+loopback-driver
+loopback-plain
+util-plain.c
+stubs-loop.c
+*.defs
