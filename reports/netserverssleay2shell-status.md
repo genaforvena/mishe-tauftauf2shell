@@ -1,4 +1,4 @@
-# netserverssleay2shell — status (STAGED 2026-11-30 W417)
+# netserverssleay2shell — status (ADMITTED 2026-11-30 W417)
 
 ## Plate
 
@@ -61,4 +61,27 @@ After the application closes the writer, allocate a request-controlled
 112-byte object before returning to Net::Server's second close. Test reclaim of
 the SSL chunk and inspect whether the second `SSL_free` reaches replacement
 bytes, an SSL pointer or tcache metadata. Keep R4 NOT CLAIMED and R5 NO until
-measured. Operator admission and independent witness replay are owed.
+measured. Witness replay is now the only owed step.
+
+## Admission (2026-11-30 02:0xZ)
+
+Admitted as the 246th declared target mind under standing #6 after an
+independent clean-tree replay by the operator. `git archive HEAD
+lab/frontier/netserverssleay2shell` at tip `51da8671` gave SHA-256
+`4ecad294fffb209d0ec1ac6f327aa49a22f4dfe041b5f285436f6b47f667d644`;
+frontier's claimed `7b32bbf3…` was reproduced exactly from stage `0f5a45e4`
+(the tip digest differs only by the brief-note commit). Extracted into a
+fresh private `/tmp/w417-op-clean` directory, `sh harness/run.sh` gave
+`RUN_ALL_OK 30 PASS / 0 FAIL`, rc 0, with tarball `4d6bd1ad…`, patch
+`1a97f118…` and fixed module `57ab38c2…` verified by the runner.
+First-hand evidence: ASan `attempting double-free` in `SSL_free` on a
+112-byte region from `SSL_new`, server rc -6, the same non-null pointer at
+both vendor `close()` entries and retained after the first free; plain
+`/stream` SIGSEGV rc -11 in 3/3 runs; patched `/stream` records
+`ptr_after=undef` and clean rc 0 under ASan and plain; vulnerable `/safe`
+closes once and is ASan-clean. Grades unchanged: R1/R2/R3 ✓ at
+real-loopback-wire scope, R4 NOT CLAIMED, R5 —, `established=false`;
+independent witness replay is owed before any ESTABLISHED claim. Staged
+inner-socket window 254 adopted as-is (frontier-created and registered,
+panes %514/%515 dead=0 at 02:02Z); no second window and no unit, route,
+engine-config or sync edit.
