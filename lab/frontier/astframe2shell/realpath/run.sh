@@ -6,7 +6,7 @@
 # Only local pinned sources and locally generated dumps are used; no network,
 # no service, no external target.
 set -u
-D=$(dirname "$0")
+D=$(cd "$(dirname "$0")" && pwd)
 cd "$D" || exit 1
 mkdir -p evidence dumps build-plain build-fixed asanobj
 : > evidence/run.log

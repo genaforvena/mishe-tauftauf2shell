@@ -6,7 +6,7 @@
 # k=-6 -> next-pointer low word. GDB reads the live header before and
 # after the sink loop at frame.c:14397 -> frame.c:14417.
 set -u
-D=$(dirname "$0")
+D=$(cd "$(dirname "$0")" && pwd)
 cd "$D" || exit 1
 mkdir -p evidence dumps
 : > evidence/run.log

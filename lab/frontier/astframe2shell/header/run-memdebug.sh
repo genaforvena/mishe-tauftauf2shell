@@ -12,7 +12,7 @@
 # index 1 into the low word of the live `next` pointer. DeIssue then
 # dereferences that pointer at memory.c:5699.
 set -u
-D=$(dirname "$0")
+D=$(cd "$(dirname "$0")" && pwd)
 cd "$D" || exit 1
 mkdir -p evidence
 : > evidence/run-memdebug.log
