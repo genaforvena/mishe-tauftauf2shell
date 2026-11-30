@@ -54,7 +54,7 @@ commands in `lab/frontier/libgeotiffcp2shell/PROVENANCE.md`.
 
   `rows` and `cols` come from `TIFFTAG_TILELENGTH` and
   `TIFFTileRowSize()`-derived geometry; the destination buffers are allocated
-  from `TIFFTileSize()` in `readContigTilesIntoBuffer()` (line 1033) and
+  from `TIFFTileSize()` in `readContigTilesIntoBuffer()` (line 1037) and
   `writeBufferToContigTiles()` (line 1171). Neither call site clamps the copy
   count or the skew against the allocation. Inconsistent tags therefore make
   rows × cols + skew exceed the destination, and each loop iteration stores
