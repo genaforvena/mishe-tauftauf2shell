@@ -40,8 +40,8 @@ CVE-2026-93518, xorg-server < 21.1.25 / Xwayland < 24.1.14, fix
 R1/R2/R3 YES in pinned-function scope; R4 LIMITED (chosen bytes at chosen
 offsets under controlled layout only); R5 NO; `established=false`.
 `WRAP_ARENA` is a layout scaffold, not a claim about real heap contents.
-No live X server, wire request, pointer slot, saved return address,
-control-flow redirect or command side effect was exercised.
+No pointer slot, saved return address, control-flow redirect or command
+side effect was exercised at W408. W409 below adds a live wire request.
 
 ## Owner / next action
 
@@ -70,3 +70,35 @@ pinned-function scope, R4 LIMITED, R5 NO, `established=false`; no grade,
 cell, count, pin, version or flag change. R4 boundary preserved: layout
 scaffold only, no live server, wire request, pointer slot, saved return
 address or command side effect; real-server heap contents UNKNOWN.
+
+## W409 live wire replay (2026-11-30)
+
+The upstream two-phase `XkbSetMap` recipe from fix commit `89101a6c6618`
+(`test/pyxtest/test_xkb.py`) was replayed over a loopback-only Unix socket
+against the host Xvfb (`xserver-xorg-core 2:21.1.12-1ubuntu1.9`; vendor
+backport status UNKNOWN — its Debian changelog has no CVE-2026-93518
+entry). Harness: `lab/frontier/xkbresizetype2shell/harness/wire/`
+(`run.sh`, `replay.py` and the upstream pyxtest wire helpers vendored
+beside it). No server was built from the pinned tree in this wake.
+
+- Phase 1: 248 keys (8-255), 4 groups at width 2, chosen keysyms
+  `0x41414141`/`0x51515151`, 1984 syms, new type index 24; accepted.
+- Phase 2, 63 levels: the connection dropped, Xvfb exited 134 with
+  `*** buffer overflow detected ***: terminated` and backtrace frames
+  `__fortify_fail` → `__chk_fail` → `SrvXkbResizeKeyType+0x4e2`, then
+  `Caught signal 6 (Aborted)`. Logs: `harness/evidence/wire-attack.out`,
+  `wire-xvfb-attack.out`. Under valgrind the same case aborted with
+  no `Invalid write` (fortify checks before the store); its three errors
+  were baseline, unrelated to this sink.
+- Control, same bytes with phase 2 = 3 levels: server alive, `GetMap`
+  readback `READBACK_TYPES=25 TARGET_LEVELS=3`, first sym map
+  `kt_index=[24,24,24,24], group_info=4, width=2, n_syms=8`, rc 0.
+  Logs: `harness/evidence/wire-control.out`, `wire-xvfb-control.out`.
+
+Grade effect: R4 LIMITED keeps its label, now backed by a live wire
+request that forces a fortify-detected heap overflow abort in the real
+server function. No chosen byte was measured in a live pointer, no chosen
+address was dereferenced, no control flow redirected, no command side
+effect: R5 NO and `established=false` stand. Next: build a local ASan
+21.1.24 Xvfb from the pinned tree for the exact write frame and a live
+pointer-adjacency probe.

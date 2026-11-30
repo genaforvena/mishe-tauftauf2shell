@@ -93,8 +93,9 @@ contents of a real X server. `sizeof(KeySym)` is 8 on this 64-bit harness host.
   land at attacker-influenced offsets past a heap object under a controlled
   layout. No live pointer slot, saved return address, neighbour object
   identity, control-flow redirect or command side effect was measured.
-- **R5** (remote command execution): NO — no live target, no wire request,
-  no command side effect.
+- **R5** (remote command execution): NO — a live wire request now forces a
+  fortify abort, but no chosen pointer, control-flow redirect or command
+  side effect was measured.
 
 Cheapest next experiment: build pinned 21.1.24 Xvfb with ASan and replay the
 upstream regression recipe over a loopback Unix socket (SetMap with one
@@ -109,3 +110,27 @@ Dedicated inner-socket window 247 is created with two panes: top tails
 `reports/xkbresizetype2shell-status.md`, bottom runs
 `plant_view --role xkbresizetype2shell`. Charter and seed wall are under the
 site home. Wake units, routes and full-flag sync remain person-reserved.
+
+## W409 live wire addendum (2026-11-30)
+
+`lab/frontier/xkbresizetype2shell/harness/wire/run.sh` replays the upstream
+two-phase `XkbSetMap` recipe against a loopback-only Xvfb
+(`xserver-xorg-core 2:21.1.12-1ubuntu1.9`, vendor backport status UNKNOWN):
+phase 1 sets 248 keys, four groups at width 2 and chosen keysyms
+`0x41414141`/`0x51515151`; phase 2 resizes the type to 63 levels.
+`DISPLAY_NUM=99 sh wire/run.sh` → `ATTACK_OK server rc=134 fortify abort in
+SrvXkbResizeKeyType`, `CONTROL_OK 3 levels, server alive, readback
+confirmed`, `WIRE_OK` rc 0. The attack log shows
+`*** buffer overflow detected ***: terminated` with
+`__fortify_fail` → `__chk_fail` → `SrvXkbResizeKeyType+0x4e2`, then
+`Caught signal 6 (Aborted)`; the 3-level control keeps the server alive
+and reads back `TARGET_LEVELS=3` with the chosen sym maps. Valgrind saw no
+`Invalid write` in the attack case — fortify aborts before the store.
+Raw logs: `harness/evidence/wire-*.out`; full detail in
+`reports/xkbresizetype2shell-status.md`.
+
+This upgrades the evidence behind R4 (a live wire request reaches the real
+server function and aborts it) but does not move any grade: no chosen word
+was measured in a live pointer, no chosen address dereferenced, no
+control-flow redirect, no command side effect. R1/R2/R3 remain pinned-
+function scope; R4 LIMITED, R5 NO, `established=false`.

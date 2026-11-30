@@ -1,0 +1,43 @@
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Could not resolve keysym XF86CameraAccessEnable
+> Warning:          Could not resolve keysym XF86CameraAccessDisable
+> Warning:          Could not resolve keysym XF86CameraAccessToggle
+> Warning:          Could not resolve keysym XF86NextElement
+> Warning:          Could not resolve keysym XF86PreviousElement
+> Warning:          Could not resolve keysym XF86AutopilotEngageToggle
+> Warning:          Could not resolve keysym XF86MarkWaypoint
+> Warning:          Could not resolve keysym XF86Sos
+> Warning:          Could not resolve keysym XF86NavChart
+> Warning:          Could not resolve keysym XF86FishingChart
+> Warning:          Could not resolve keysym XF86SingleRangeRadar
+> Warning:          Could not resolve keysym XF86DualRangeRadar
+> Warning:          Could not resolve keysym XF86RadarOverlay
+> Warning:          Could not resolve keysym XF86TraditionalSonar
+> Warning:          Could not resolve keysym XF86ClearvuSonar
+> Warning:          Could not resolve keysym XF86SidevuSonar
+> Warning:          Could not resolve keysym XF86NavInfo
+Errors from xkbcomp are not fatal to the X server
+*** buffer overflow detected ***: terminated
+(EE) 
+(EE) Backtrace:
+(EE) 0: Xvfb (OsLookupColor+0x14c) [0x570f3a584edc]
+(EE) 1: /lib/x86_64-linux-gnu/libc.so.6 (__sigaction+0x50) [0x78f253245330]
+(EE) 2: /lib/x86_64-linux-gnu/libc.so.6 (pthread_kill+0x11c) [0x78f25329ebec]
+(EE) 3: /lib/x86_64-linux-gnu/libc.so.6 (gsignal+0x1e) [0x78f25324527e]
+(EE) 4: /lib/x86_64-linux-gnu/libc.so.6 (abort+0xdf) [0x78f2532288ff]
+(EE) 5: /lib/x86_64-linux-gnu/libc.so.6 (perror+0xd23) [0x78f2532297b6]
+(EE) 6: /lib/x86_64-linux-gnu/libc.so.6 (__fortify_fail+0x19) [0x78f253336e69]
+(EE) 7: /lib/x86_64-linux-gnu/libc.so.6 (__chk_fail+0x14) [0x78f253336824]
+(EE) 8: Xvfb (SrvXkbResizeKeyType+0x4e2) [0x570f3a503982]
+(EE) 9: Xvfb (InitValuatorAxisStruct+0x5119) [0x570f3a4e32f9]
+(EE) 10: Xvfb (InitValuatorAxisStruct+0xa6ae) [0x570f3a4e888e]
+(EE) 11: Xvfb (SendErrorToClient+0x370) [0x570f3a527ff0]
+(EE) 12: Xvfb (InitFonts+0x3ca) [0x570f3a52c40a]
+(EE) 13: /lib/x86_64-linux-gnu/libc.so.6 (__libc_init_first+0x8a) [0x78f25322a1ca]
+(EE) 14: /lib/x86_64-linux-gnu/libc.so.6 (__libc_start_main+0x8b) [0x78f25322a28b]
+(EE) 15: Xvfb (_start+0x25) [0x570f3a434d85]
+(EE) 
+(EE) 
+Fatal server error:
+(EE) Caught signal 6 (Aborted). Server aborting
+(EE) 
