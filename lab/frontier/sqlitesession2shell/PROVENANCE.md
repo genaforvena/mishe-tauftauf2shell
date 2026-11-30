@@ -170,3 +170,69 @@ zips; unmodified `sh run-all.sh` returned rc 0 `PASS=44 FAIL=0` with the same
 runner/harness/build/fix-patch hashes as `HARNESS_SHA256.txt`. This was an
 author-side replay of the exact files intended for commit; `git archive` of
 the parent commit and an independent witness replay remain owed.
+
+## Loopback consumer experiment (2026-11-30)
+
+New file `consumer.c` plus `build-all.sh` additions and `run-consumer.sh`.
+No upstream SQLite source is edited. Hashes in `HARNESS_SHA256.txt`.
+
+### Why the plain crash is not the memset
+
+GDB on `harness-vuln-plain trigger` (and on the consumer) places the plain
+SIGSEGV in `__strlen_avx2` via `sqlite3Strlen30(z=0x100000000)` at
+`sqlite3.c:36482`, called from `sessionAppendIdent` at `sqlite3.c:236371`,
+called from `sessionUpdateFind` at `sqlite3.c:238237` (raw
+`ext/session/sqlite3session.c:4483`). That is `p->azCol[ii]` read past its
+two-element array while `pIter->nCol=64` — a downstream OOB **read**. It is
+not the OOB zero-write at raw `:4401`, which ASan catches first. The plain
+rc=139 is therefore not, by itself, evidence of corruption by the memset.
+
+### Geometry and the tight-allocator condition
+
+`nU32=(nCol+33)/32`: first block nCol=2 requests 4 bytes. The pinned default
+`xRoundup` turns that into an 8-byte `xMalloc` request; ASan shows a 16-byte
+region and the 12-byte memset starts 8 bytes into it (4 bytes physically
+past). Plain glibc returns 24 usable bytes for `malloc(12)`, so the same
+memset stays inside the physical chunk — the default allocator's padding
+contains it. A real application can supply its own allocator via
+`sqlite3_config(SQLITE_CONFIG_MALLOC, ...)`; the consumer does so with an
+identity `xRoundup` (a tight, embedded-style allocator) and interposes the
+seventh 4-byte request — verified by pinned call stack as
+`sessionUpdateFind`'s `aUpdateMask` allocation at amalgamation `sqlite3.c:238148`
+— immediately before a live, consumer-owned `SyncRecord`. The interposed
+address is 8-byte aligned (`victim-8`), so SQLite's alignment assertion holds.
+
+### Wire path and observed readback
+
+A forked peer sends the pinned fixture over TCP 127.0.0.1; the consumer reads
+exactly those bytes and calls `sqlite3changeset_apply()`. After the apply
+faults, a SIGSEGV handler reads the live record back and exits 0; the
+single-block run returns `apply-rc=0` normally. Observed, all with the pinned
+version line `version=3.53.4` / `version=3.54.0` respectively:
+
+| Run | Wire | Result | Readback of live SyncRecord |
+|---|---|---|---|
+| vuln, 242 B trigger | 242 B, peer 0 | `SIGNAL=11` | `magic=00000000 generation=11223344 checksum=55667788 marker=99aabbcc` |
+| vuln, 28 B control | 28 B, peer 0 | `apply-rc=0` | all four fields intact |
+| fixed, 242 B trigger | 242 B, peer 0 | `apply-rc=0` | all four fields intact |
+| fixed, 28 B control | 28 B, peer 0 | `apply-rc=0` | all four fields intact |
+
+The vulnerable trigger zeroes exactly the first four bytes of the adjacent
+live object (`victim-bytes[0..27]` begins `0000000044332211...`); generation,
+checksum and marker are untouched. That is the chosen-offset physical write
+landing in a live object, read back by the consumer that owns it.
+
+### Limits preserved
+
+- The written **value is always zero**; no attacker-chosen byte pattern in the
+  adjacent object was observed. The `|=` loop's bit sets did not change the
+  other victim fields with this fixture.
+- The corruption requires the tight custom allocator and deterministic
+  grooming of `aUpdateMask` next to the record. On default glibc the write
+  stays inside the 24-byte usable chunk; no default-allocator adjacency
+  corruption was observed.
+- The downstream SIGSEGV is the separate `azCol` OOB read; the signal handler
+  is a readback instrument, not a recovered exploit.
+- No pointer control, control-flow hijack, marker execution, wire exploit,
+  command execution or rung 5 observation. No claim beyond the labeled
+  tight-allocator condition.

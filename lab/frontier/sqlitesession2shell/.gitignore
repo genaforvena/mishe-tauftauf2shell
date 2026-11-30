@@ -6,3 +6,5 @@
 /harness-fixed-asan
 /harness-fixed-plain
 *.o
+/consumer-vuln-plain
+/consumer-fixed-plain

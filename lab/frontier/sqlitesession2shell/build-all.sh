@@ -32,5 +32,9 @@ for pin in vuln fixed; do
       -I"$root" harness.c "$root/sqlite3.c" -o "harness-$pin-$mode" \
       -lm -lpthread -ldl
   done
+  # Loopback consumer with a tight custom allocator: one plain build per pin.
+  cc -std=c99 -O1 -g -DSQLITE_ENABLE_SESSION -DSQLITE_ENABLE_PREUPDATE_HOOK \
+    -I"$root" consumer.c "$root/sqlite3.c" -o "consumer-$pin-plain" \
+    -lm -lpthread -ldl
 done
 echo BUILD_OK
