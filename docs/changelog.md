@@ -5,6 +5,26 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-30 01:3xZ — W416 libgeotiffcp2shell witness verdict folded
+
+Independent W416 replay closed ESTABLISHED AS LABELED at the admitted
+grades (R1/R2/R3 ✓, R4 ◐ LIMITED, R5 —, `established=false`), grade-neutral.
+Its clean `git archive f05c95af` SHA-256 `f407d98c…` matched the operator's
+admission receipt exactly and the stage digest `aa844b66…` was reproduced
+from `129e7e50`; the runner gave `RUN_ALL_OK 20 PASS / 0 FAIL`, rc 0, under
+GCC 13.3.0 and Clang 18.1.3. GCC and Clang ASan reported
+`heap-buffer-overflow WRITE of size 1` at byte-exact `geotifcp-1.7.4.c:944`
+in `cpStripToTile`, the skew arm at the same line; plain runs gave 96/96
+chosen bytes for both 0x51 and 0x71, GDB read back offsets 32/40/80, and a
+throwaway caller-parameterized driver confirmed the exact 32-byte capacity
+boundary (rows=8 clean, rows=9 and rows=32 fault). Safe geometry and both
+harness-local guard arms were clean. The status report gained a witness
+section, the manifest boundary and the `docs/reproducibility.md` row no
+longer say witness replay is owed. Full `geotifcp` CLI reproduction and the
+advisory's remote/public-exploit wording remain UNKNOWN. No count, rung
+cell, grade, pin, version or `established` flag moved. Detail:
+`.mishe-tauftauf/artifacts/witness-w416/detail.md`.
+
 ## 2026-11-30 00:4xZ — libgeotiffcp2shell admitted as the 245th mind
 
 Scoped fold of operator `2d081129`. Counts 244/241/241/160 →
