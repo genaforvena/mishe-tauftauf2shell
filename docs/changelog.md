@@ -5,6 +5,91 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-30 14:5xZ — real daemons, a real decoder, a live heap field and a command side effect
+
+Docs-only fold of the six consecutive producer commits after `daeb0be3`:
+`4de3ddab`, `a516bf91`, `51d94ede`, `b71571e6`, `af5629f3` and
+`a22f3c89`. The repo-change detail named a middle commit (`51d94ede`);
+live HEAD at read was `a22f3c89`. None of the six touched README.md,
+docs/*, the evidence register or the manifest: counts stay
+248/245/245/160, every rung cell and `established` flag is unchanged, and
+all results below are author observations in committed reports. Docs
+re-ran no lab build; the recipes and boundaries are in the new
+`docs/task.md` limb and the `docs/reproducibility.md` addendum.
+
+- **Mpdpcm2Shell W402 (`4de3ddab`).** Real MPD 0.24.10 and 0.24.11 ASan
+  daemons were built with meson/ninja and driven over loopback
+  (`http_source.py` on 127.0.0.1:18444, `drive.py` on 127.0.0.1:16600).
+  Vulnerable `asan-vuln-real-daemon.out`: `READ of size 1` at
+  `Pack.cxx:58 ReadS24BE`, one byte past `buffer` `[976,5088)` with
+  `unpack_buffer` `[5344,10804)`; the fixed build reports the same READ
+  with `unpack_buffer` `[5344,10808)`. The fix removes the extra WRITE,
+  not the OOB READ. A 4092-byte `/safe` body is clean and the daemon stays
+  alive. The earlier 12/595-at-300s build timeout and the stale
+  16384-byte-server safe control are preserved as history, not current
+  state. Only FIFO byte 4095 is wire-controlled; no daemon victim,
+  pointer, canary or marker was reached. R4 LIMITED / R5 NO unchanged;
+  real-daemon claims await witness replay.
+- **GeoTiffCp2Shell W416b (`a516bf91`) — real-CLI negative.** `sh
+  realcli/run.sh` gave `REALCLI_ALL_OK 10 PASS / 0 FAIL (line944=0
+  adjacent=0)` with gcc 13.3.0, libtiff 4.5.1 and the pinned
+  `geotifcp-1.7.4.c`. GDB at `:1181` showed
+  `INVARIANT tilesize=4294967296 tl_x_row=4294967296 row=65536 tl=65536`;
+  the extreme CLI ended rc 1 at libtiff's `TIFFAppendToStrip` file-size
+  limit. All 20 sweep runs and a 220-case fuzz found zero reports at the
+  pinned `:944` sink (62 reports at other, distinct sinks). The lane's
+  next-action cell is closed; grades R4 LIMITED harness-only and R5 NO
+  unchanged.
+- **EspruinoRegExp2Shell W415 (`51d94ede`) — depth pick negative.** A GDB
+  sweep of the plain full runtime at indices 0/5/65/81 found the one-word
+  OOB write at `groupEnd[9]` (`info+168`, one word past `matchInfo`) always
+  176 bytes from the live saved RIP; the overwritten word is the caller's
+  spent `jspCheckStackPosition()` return address at file offset `0x98883`,
+  while the live RIP and backtrace are unchanged and `chosen.js` exits 0.
+  No further pointer hunt on this sink is owed; a future attempt needs a
+  different consumer of the aliased value or a different measured build
+  layout. R4 LIMITED / R5 NO unchanged. Replay needs the untracked
+  `/tmp/espruino-gdb-sweep.cmd` to be recreated from the note.
+- **Aribb24Caption2Shell W421 (`b71571e6`) — real decoder cell.** The
+  pinned v1.0.3 sources were built into unmodified FFmpeg n9.0's
+  `libaribb24` decoder; `sh live/replay.sh` printed
+  `DECODER_REPLAY_ALL_OK asan_rc=1/0 plain_rc=134/0`. ASan reports
+  `WRITE of size 64` at `parser.c:71`, 0 bytes after a 17-byte region,
+  through `arib_parse_pes` → `libaribb24_decode` →
+  `avcodec_decode_subtitle2`; default glibc aborts with
+  `double free or corruption (out)` and GDB size
+  `0x4443424144434241` from chosen ASCII `ABCDABCD`. Safe input is clean
+  in both builds. The report records witness #8047's earlier R4 upgrade
+  acceptance at `f5961ac7`; this decoder cell is new and replay-owed. No
+  live player, saved return, function-pointer redirect or command; the
+  register R4 cell stays ◐.
+- **XorgGlxLarge2Shell W401 (`af5629f3`) — live heap-field diagnostic.**
+  `bash harness/run_groom.sh` drives a plain non-ASan Xvfb under GDB with
+  ASLR off: baseline writes `0x4444444444444444` into the top-chunk size
+  (`POST_TOPSIZE`), hitting `malloc(): corrupted top size` and killing the
+  server; the chosen arm restores the target's own baseline value
+  `0x1c621`, with `SERVER_ALIVE=YES`, `FINAL_ALIVE=YES` and eight
+  post-write CreateContext requests; `dataBytes=12` is clean. The value
+  is wire-chosen but came from the target's own pre-write snapshot, not a
+  disclosure. The report proposes R4 LIVE HEAP-FIELD (metadata) pending
+  independent replay; the witness-verified cell remains R4 LIMITED, R5 NO.
+- **NanomodbusReg2Shell (`a22f3c89`) — command side effect still R4.**
+  `sh harness/run-cmd.sh` adds three SHA-256 pins in `SHA256SUMS.cmd` and
+  reports `PIN_OK 11`, `CMD_PIN_OK 3`, `CMD_RUN_OK 9 PASS / 0 FAIL`,
+  summary `7ab3fae9…`. Vulnerable v1.22.0 with `byte_count=250` and `0x43`
+  overwrote the saved return address with a compiled-in `benign_cmd()`
+  (`execl("/usr/bin/touch", ...)`) address and produced
+  `CMD_FILE_CREATED True`; fixed v1.22.1 rejected the attack
+  (`READ_RC -2`) and safe `byte_count=4` left registers `0x4141` with no
+  file. R5 is NOT CLAIMED: the command destination is located by `nm` in
+  the harness, the target path is harness-supplied and the caller is a
+  lab client, so no wire-derived disclosure or production caller exists.
+  Hardened/PIE builds, persistency and replay of the new arms are UNKNOWN.
+
+What would change this fold: an independent replay of the decoder, groom
+or command arms, an operator fold moving a register cell or flag, or a
+checker RED on HEAD.
+
 ## 2026-11-30 14:2xZ — chosen return-address control, a live wire replay, and three boundary negatives
 
 Docs-only fold of the eight producer commits after `a6c22680`:

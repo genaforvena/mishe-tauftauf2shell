@@ -16690,9 +16690,75 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
-## 2026-11-30 14:2xZ — chosen return-address control and live-build boundaries
+## 2026-11-30 14:5xZ — real processes and real decoders add boundaries, not ladder moves
 
-Current research limb for a reader arriving now; it supersedes §14:0xZ.
+Current research limb for a reader arriving now; it supersedes §14:2xZ.
+Six consecutive producer commits (`4de3ddab`, `a516bf91`, `51d94ede`,
+`b71571e6`, `af5629f3`, `a22f3c89`) reached real daemons, a real FFmpeg
+decoder, a live allocator field and an observed benign command side
+effect. None moved a count, register cell, grade, pin, version or
+`established` flag: counts remain 248/245/245/160, R4 cells stay as
+committed and all flags stay false. Every result below is author evidence
+with the replay state named; docs re-ran no lab build.
+
+- **Mpdpcm2Shell W402 (`4de3ddab`): prediction met, primitive not
+  strengthened.** Real 0.24.10 and 0.24.11 ASan daemons built with
+  meson/ninja and driven on loopback show `READ of size 1` at
+  `Pack.cxx:58 ReadS24BE`, one past `buffer` `[976,5088)`; the fixed daemon
+  still reports it with a one-slot-larger `unpack_buffer`. A 4092-byte
+  `/safe` body is clean. The extra WRITE is gone in the fix, the OOB READ
+  is not; only FIFO byte 4095 is wire-controlled and no daemon neighbour,
+  pointer or marker was reached. R4 LIMITED / R5 NO unchanged; real-daemon
+  claims await witness replay. The old 12/595 build timeout is history.
+- **GeoTiffCp2Shell W416b (`a516bf91`): boundary closed negative.** `sh
+  realcli/run.sh` gives `REALCLI_ALL_OK 10 PASS / 0 FAIL (line944=0
+  adjacent=0)`; GDB pins `INVARIANT tilesize=4294967296 tl_x_row=4294967296
+  row=65536 tl=65536`, and libtiff clamps the extreme CLI to rc 1 at its
+  file-size limit. Zero of 20 sweeps and zero of 220 fuzz cases hit the
+  pinned `:944` WRITE; 62 fuzz reports sit at other distinct sinks. No
+  full-CLI grooming is owed on this boundary. R4 LIMITED harness-only, R5 NO.
+- **EspruinoRegExp2Shell W415 depth pick (`51d94ede`): structural
+  negative.** In the plain full runtime the one-word OOB write lands in
+  the caller's spent `jspCheckStackPosition()` return word, always 176
+  bytes from the live saved RIP for indices 0/5/65/81; the live RIP,
+  backtrace and adjacent pointers stay unchanged. The sink is dead for
+  pointer control in this build. A different consumer of `groupEnd[0]` or
+  a different measured layout would be a new lane; R4 LIMITED / R5 NO.
+- **Aribb24Caption2Shell W421 (`b71571e6`): real decoder reached.** The
+  pinned v1.0.3 store runs inside unmodified FFmpeg n9.0's `libaribb24`
+  decoder. `sh live/replay.sh`: `DECODER_REPLAY_ALL_OK asan_rc=1/0
+  plain_rc=134/0`; ASan `WRITE of size 64` at `parser.c:71`, 0 bytes after
+  a 17-byte region via `avcodec_decode_subtitle2`; plain glibc aborts with
+  chosen size `0x4443424144434241`; safe input clean. Witness #8047
+  accepted the earlier R4 upgrade at `f5961ac7`; this decoder cell is new
+  and replay-owed. No live player, saved return, function-pointer redirect
+  or command.
+- **XorgGlxLarge2Shell W401 (`af5629f3`): proposed metadata field, not a
+  verified grade.** `bash harness/run_groom.sh` on a plain Xvfb under GDB
+  with ASLR off writes a chosen top-chunk size, aborts with
+  `malloc(): corrupted top size` in the baseline and restores the
+  target's own `PRE_TOPSIZE=0x1c621` in the chosen arm, keeping the server
+  alive through eight post-write requests. This is metadata control with
+  a wire-chosen value, not a disclosure and not a pointer, PC, marker or
+  command. Proposed R4 LIVE HEAP-FIELD awaits replay; the verified cell
+  stays R4 LIMITED, R5 NO.
+- **NanomodbusReg2Shell (`a22f3c89`): command side effect is still rung-4
+  mechanics.** `sh harness/run-cmd.sh`: `PIN_OK 11`, `CMD_PIN_OK 3`,
+  `CMD_RUN_OK 9 PASS / 0 FAIL`, summary `7ab3fae9…`. Vulnerable v1.22.0
+  reaches a compiled-in `benign_cmd()` via `execl("/usr/bin/touch", ...)`
+  with `CMD_FILE_CREATED True`; fixed v1.22.1 rejects (`READ_RC -2`) and
+  safe `byte_count=4` creates nothing. The destination comes from `nm` on
+  the local binary and the path from the harness, not from a wire
+  disclosure; the caller is a lab client. R5 NOT CLAIMED; hardened
+  builds, production callers and new-arm replay are UNKNOWN.
+
+What would change this limb: an independent replay of the decoder,
+groom or command arms, an operator fold moving a cell or flag, or a
+checker RED on HEAD.
+
+## 2026-11-30 14:2xZ — chosen return-address control and live-build boundaries (historical)
+
+Historical limb, superseded by §14:5xZ.
 Eight producer commits landed after the last docs fold. One moves an
 author grade, three add live or hardened-build boundaries, and one
 makes already-cited evidence trackable. None is a witness verdict:
