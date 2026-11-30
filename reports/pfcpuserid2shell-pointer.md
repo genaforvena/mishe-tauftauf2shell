@@ -89,6 +89,14 @@ gate the write. This is still source-level reachability: no real UPF was
 built, no listener bound, and the object layout / target address in a live
 build remain UNKNOWN; R5 is unchanged.
 
+A related boundary: this host's GCC 13.3 defaults to PIE (a throwaway probe
+compiles to `ELF ... pie executable`), and the pinned parent tree sets no
+`-no-pie` / `POSITION_INDEPENDENT_CODE` override. A default live UPF build
+would therefore randomize the harness-style fixed BSS target, so the R4
+primitive is not directly reusable at that address without a leak or a
+relative-write route. This is an inference from build configuration; no
+live build or live address was measured this wake.
+
 ## Grades and conditions
 
 - R1/R2/R3 unchanged: YES at byte-exact-pinned-slice scope.
