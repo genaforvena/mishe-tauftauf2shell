@@ -1,14 +1,14 @@
 # Frontier brief: wladxnamespace2shell — WLA DX `wlalink` stack overflow
 
-Status 2026-11-30 W381: **ADMITTED 23:1xZ under standing #6 as the 224th
+Status 2026-11-30 W382: **ADMITTED 23:1xZ under standing #6 as the 224th
 declared target mind**, inner-socket window 232 (`%470`/`%471`) adopted
 as-is; operator replay `d87c8e50` and the W380 witness replay closed
-ESTABLISHED AS LABELED at the earlier scope. The W381 author experiment
-below adds measured chosen return-address control in the plain ASLR-off
-build: grade R4 **pointer control**, R5 **NO**. Harness
+ESTABLISHED AS LABELED at the earlier scope. W381 added measured chosen
+return-address control in the plain ASLR-off build — grade R4 **pointer
+control**, R5 **NO** — and was independently replayed by W422, ESTABLISHED AS
+LABELED, grade-neutral, no replay owed. Harness
 `lab/frontier/wladxnamespace2shell`; `RUN_ALL_OK 16 PASS / 0 FAIL` unchanged
-and `harness/retarget.sh` `RETARGET_OK`. The new increment has no witness
-replay yet.
+and `harness/retarget.sh` `RETARGET_OK`.
 
 
 - CVE-2026-131871, NVD published 2026-11-18T03:17Z, last modified
@@ -39,13 +39,14 @@ buf[i] = 0;
 ```
 
 `t` walks the object file's data block; a NUL-terminated section namespace is
-copied byte by byte with no bound. The same function has three unbounded
-siblings: section name (`s->name`), bank list (`s->banks`), and SPAN bank list
-(`s->span_banks`). Fix `63755ff` changes `buf` to `char buf[MAX_NAME_LENGTH +
-1]` (2048 bytes on this non-Amiga host), bounds every copy against its
-destination, and rejects unterminated fields. Because the fixed buffer is
-2048 bytes, a 2044-byte namespace remains *valid* in v10.8; the fixed clean
-run is a safety control, not an expected rejection.
+copied byte by byte with no bound. The same function has two unbounded
+siblings in v10.7: section name (`s->name`, `analyze.c:2147`) and bank list
+(`s->banks`, `:2182`); v10.7 has no `span_banks` field, so the third hunk of
+fix `63755ff` applies only to v10.8. The fix changes `buf` to
+`char buf[MAX_NAME_LENGTH + 1]` (2048 bytes on this non-Amiga host), bounds
+every copy against its destination, and rejects unterminated fields. Because
+the fixed buffer is 2048 bytes, a 2044-byte namespace remains *valid* in
+v10.8; the fixed clean run is a safety control, not an expected rejection.
 
 The real `wla-6502` assembler accepts a namespace up to 2044 characters
 (2045+ is rejected by `parse.c`'s 2047-character string check), so the
@@ -86,11 +87,12 @@ Evidence pins, exact commands and volatile-log handling are in
 Read-only GDB on the plain v10.7 build (`set disable-randomization on`) puts
 `buf` at `$rsp+0x20`; every frame word above it is a saved register, not a
 live local. `buf+264` holds saved `rbx` (the compiler keeps the loop's `p`
-in `rbx`), `buf+272` saved `rbp`, `buf+288..320` saved `r12..r15`, and
-`buf+312` the saved return address. The 14-byte pattern therefore rewrites
-the low six bytes of a pointer word while live `t`/`p` stay in registers;
-24- and 40-byte overruns corrupt saved `rbp` and SIGBUS, and 56+ bytes of
-`D` filler SIGSEGV. These join the preserved 280/2044 crash negatives.
+in `rbx`), `buf+272` saved `rbp`, `buf+280` saved `r12`, `buf+288` saved
+`r13`, `buf+296` saved `r14`, `buf+304` saved `r15`, and `buf+312` the saved
+return address. The 14-byte pattern therefore rewrites the low six bytes of
+one pointer word while live `t`/`p` stay in registers; 24- and 40-byte
+overruns corrupt saved `rbp` and SIGBUS, and 56+ bytes of `D` filler
+SIGSEGV. These join the preserved 280/2044 crash negatives.
 
 `harness/retarget.sh` assembles namespace `A`×256 + `D`×56 + `7pUUUU` (a
 62-byte overrun): object bytes at `buf+312..317` are the low six bytes of
@@ -103,6 +105,41 @@ returned; execution then SIGBUS at `main.c:1686` because restored `argv` and
 registers. `evidence/retarget.log` records the controls: vulnerable ASan rc 1
 with `WRITE of size 1`, fixed v10.8 ASan rc 0 with no report and 1-byte
 output, plain ASLR-on rc 139 (the encoded address assumes ASLR-off).
+
+W422 independent replay confirmed the live saved return slot at `buf+312`:
+benign input `0x555555557035`, attack input `0x555555557037`, and suffix
+variation `9pUUUU`/`ApUUUU` gives `…7039`/`…7041`. `main+0x3037` itself
+lies on the normal path, so the `RETARGET_HIT` line is not diagnostic on its
+own; the saved-rip readback and input variation establish control. Witness
+detail: `.mishe-tauftauf/artifacts/witness-w422/detail.md`.
+
+## W382 sibling copies (section name and BANKS list)
+
+The fix also bounds `s->name[i++]` (`analyze.c:2147`, library twin `:2239`)
+and `s->banks[i++]` (`:2182`); both destinations are 2048-byte fields in the
+heap-allocated `struct section`. The pinned assembler caps a section name at
+2047 bytes (2048 triggers a fortify abort, rc 134) and a BANKS token at 2045
+bytes (`0/0/...`, 1024 entries yields "Too long for a token", rc 1). Real
+assembler objects therefore write 2047 and 2045 bytes, both inside the 2048
+byte destinations: GDB readback at `analyze.c:2149`/`:2184` gives
+`GDB_REAL_NAME_LEN=2047`, `GDB_REAL_BANKS_LEN=2045`, and vulnerable and fixed
+ASan links both rc 0 with no report and 1-byte output. These are structural
+negatives, not claimed trigger paths.
+
+`harness/hand-build-objects.py` inserts bytes into real assembler output to
+bypass the assembler cap. Read-only GDB then measures `strlen(s->name)=2107`
+and `strlen(s->banks)=2205` after the copies: both fields overflow. The
+name overflow also writes 59 chosen bytes into the adjacent `banks` field
+(`HAND_NAME_BANKS_LEN=59`). ASan does not flag the name case because the
+write stays inside the same heap allocation (intra-object overflow); the
+hand-built BANKS object causes a later rc-1 ASan heap read in
+`write_rom_file`, a downstream fault, not a sibling-sink report. The fixed
+v10.8 binary rejects both hand-built fields with `Section name is too long.`
+and `Section bank list is too long.` (rc 1, no ASan). `harness/sibling.sh`
+reproduces all of this: `SIBLING_OK 37 PASS / 0 FAIL`; unmodified
+`run-all.sh` remains `16 PASS / 0 FAIL`. No stack consumer, pointer target,
+wire path or command side effect is claimed here.
+
 
 
 ## Rung assessment and scope
@@ -129,9 +166,9 @@ output, plain ASLR-on rc 139 (the encoded address assumes ASLR-off).
 1. DONE W381: map `buf`'s frame neighbours and reach a pointer word without
    disturbing live `t`/`p`; result above, with the 280/2044 negatives kept.
 
-2. Exercise the sibling unbounded copies (section name, bank and SPAN bank
-   lists) from the same fix and check whether their destinations have a more
-   useful adjacent consumer.
+2. DONE W382: sibling unbounded copies are bounded by the assembler's own
+   token cap on real objects; hand-built extensions reach the copies and are
+   rejected by v10.8. No new rung.
 3. Craft an object directly (bypassing the assembler's 2044-character string
    cap) to test unterminated-namespace and large-overflow paths, with the
    fixed binary as control.

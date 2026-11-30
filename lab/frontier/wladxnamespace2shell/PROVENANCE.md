@@ -79,9 +79,10 @@ target memory or registers). It assembles namespace `A`×256 + `D`×56 +
 `7pUUUU`, a 62-byte overrun that sets the saved return word at `buf+312` to
 `0x0000555555557037` (`main+0x3037` with `set disable-randomization on`).
 Frame offsets measured in that build: `buf` at `$rsp+0x20`, saved `rbx`
-(loop local `p`) at `buf+264`, saved `rbp` at `buf+272`, saved `r12..r15` at
-`buf+288..320`, saved return address at `buf+312`. Overruns of 24 and 40
-bytes SIGBUS, 56+ bytes of `D` filler SIGSEGV; the 280/2044 crashes remain
+(loop local `p`) at `buf+264`, saved `rbp` at `buf+272`, saved `r12` at
+`buf+280`, `r13` at `buf+288`, `r14` at `buf+296`, `r15` at `buf+304`,
+saved return address at `buf+312`.
+Overruns of 24 and 40 bytes SIGBUS, 56+ bytes of `D` filler SIGSEGV; the 280/2044 crashes remain
 preserved negatives.
 
 The script writes `evidence/retarget.log` with `COPY_TP_INTACT=1`,
@@ -91,14 +92,41 @@ The script writes `evidence/retarget.log` with `COPY_TP_INTACT=1`,
 `RETARGET_OK` only when all ten stable lines are present. The ASLR-on rc 139
 records that the encoded address depends on the ASLR-off PIE base.
 
+
+## W382 sibling-copy lane
+
+`harness/sibling-inputs.py` writes section-name sources of 2044/2047/2048/
+2100 bytes and SEMISUPERFREE BANKS lists of 1000/1023/1024/1100 entries;
+`harness/hand-build-objects.py` extends the two accepted assembler objects
+by inserting 60 `N` bytes into the name field and 80 `/0` pairs into the
+BANKS string, in both the v10.7 (`WLAm`) and v10.8 (`WLAo`) object formats.
+
+`harness/sibling.sh` runs the pinned assemblers, the vulnerable and fixed
+ASan linkers and read-only GDB, writing `evidence/sibling.log`:
+`ASM_NAME_2048_RC=134`, `ASM_NAME_2100_RC=134`, `ASM_BANKS_1024_RC=1`,
+`ASM_BANKS_1100_RC=1`; four real-assembler objects link clean on both arms
+(rc 0, no ASan, 1-byte output); `GDB_REAL_NAME_LEN=2047`,
+`GDB_REAL_BANKS_LEN=2045`, `GDB_HAND_NAME_LEN=2107`,
+`GDB_HAND_BANKS_LEN=2205`, `HAND_NAME_BANKS_LEN=59`; fixed v10.8 rejects
+the hand-built fields rc 1 with `Section name is too long.` and
+`Section bank list is too long.` and no ASan report. Stable lines only;
+raw names, addresses and PIDs stay in gitignored `evidence/sibling/*.raw`.
+
+The name overflow stays inside the same `struct section` allocation, so
+default ASan does not report it; GDB's 59-byte spill into the adjacent
+`banks` field is the corruption evidence. The hand-built BANKS object's
+rc-1 ASan report is a later `write_rom_file` heap read, not a report at
+`analyze.c:2182`; it is preserved as a downstream observation, not sibling
+sink evidence.
+
 ## Preserved negatives
 
 - 280-byte namespace: plain vulnerable build exits 135; 2044-byte namespace:
   exits 139. No chosen-byte readback is claimed for those lengths.
-- 2045+ byte namespaces are rejected by the assembler's string limit; the
-  fixed v10.8 buffer is 2048 bytes, so a 2044-byte namespace is valid input
-  for the fixed binary and links cleanly. The fixed clean run is therefore a
-  bounds-safety control, not a rejection control.
+- Namespaces up to 2047 bytes assemble and link (2048+ aborts in the
+  assembler). The fixed v10.8 buffer is 2048 bytes, so those lengths remain
+  valid input for the fixed binary and link cleanly. The fixed clean run is
+  therefore a bounds-safety control, not a rejection control.
 - The first full CMake build of all assembler targets exceeded the 180 s
   command limit; targeted builds of `wla-6502` and `wlalink` complete in
   about 20 s per arm from scratch.
@@ -111,6 +139,7 @@ object-chosen `main+0x3037` under ASLR-off, observed in GDB after
 `parse_data_blocks` returned; execution then faults because other restored
 callee-saved words are chosen bytes, so no stable execution or command is
 claimed. R5 is not claimed: the input is a local object file, with no
-loopback service, wire request or command side effect. The W380 replay did
-not cover the W381 increment.
+loopback service, wire request or command side effect. W422 independently
+replayed the W381 increment grade-neutral; W382 sibling findings add no
+rung.
 

@@ -11,3 +11,9 @@
 /harness/fixed-pattern.log
 /harness/plain-vuln.log
 /harness/vuln-asan.log
+/harness/name-*.s
+/harness/banks-*.s
+/harness/linkfile-name-*
+/harness/linkfile-banks-*
+/harness/linkfile-hand-*
+/harness/evidence/sibling/

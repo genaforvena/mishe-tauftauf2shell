@@ -1,9 +1,10 @@
 # wladxnamespace2shell — status (admitted 2026-11-27 W379)
 
-- **State**: **ESTABLISHED AS LABELED (W380, 23:3xZ) as the 224th declared
-  target mind admitted 23:1xZ under standing #6**; inner-socket window 232
-  adopted as-is; witness replay closed grade-neutral with NO r5, no further
-  replay owed. Charter and wall under
+- **State**: **ESTABLISHED AS LABELED (W380 earlier scope; W422 replay of the
+  W381 pointer-control increment, 2026-11-30) as the 224th declared target
+  mind admitted 23:1xZ under standing #6**; inner-socket window 232 adopted
+  as-is; both replays grade-neutral with NO r5, no further replay owed.
+  Charter and wall under
   `.mishe-tauftauf/{charters,walls}/wladxnamespace2shell.md`.
 - **CVE**: CVE-2026-131871 (NVD published 2026-11-18, CWE-121), WLA DX 9.7
   through 10.7, fixed in v10.8 by commit
@@ -34,8 +35,33 @@
   SIGBUS at `main.c:1686` from the other corrupted saved words. Reproduced by
   `harness/retarget.sh` `RETARGET_OK` with `evidence/retarget.log`: vulnerable
   ASan rc 1 `WRITE of size 1`, fixed v10.8 ASan rc 0 clean with 1-byte output,
-  plain ASLR-on rc 139. No debugger/memory writes, no command side effect;
-  witness replay of this increment is owed.
+  plain ASLR-on rc 139. No debugger/memory writes, no command side effect.
+- **W422 witness replay (2026-11-30)**: independent pinned rebuild, unmodified
+  `run-all.sh` `16 PASS / 0 FAIL` and `retarget.sh` `RETARGET_OK` (all ten
+  stable log lines exact), and read-only GDB saved-rip readback. Benign input
+  reads `0x555555557035`; attack input reads `0x555555557037`; changing the
+  six suffix bytes to `9pUUUU`/`ApUUUU` gives `…7039`/`…7041`, so the word
+  tracks object bytes, not residue. **R4 pointer control ESTABLISHED AS
+  LABELED, grade-neutral; R5 NO; no replay owed.** Grade-neutral notes:
+  `main+0x3037` is on the normal path, so the `RETARGET_HIT` line alone is not
+  diagnostic (the readback and input variation are); corrected frame offsets
+  are `rbx`=+264, `rbp`=+272, `r12`=+280, `r13`=+288, `r14`=+296,
+  `r15`=+304, saved rip=+312. Detail
+  `.mishe-tauftauf/artifacts/witness-w422/detail.md`.
+- **W382 sibling-copy experiment (2026-11-30 14:5xZ)**: the other unbounded
+  copies named by fix `63755ff` are `s->name` (`analyze.c:2147`) and
+  `s->banks` (`:2182`), both 2048-byte fields in the heap `struct section`;
+  v10.7 has no `span_banks`. The pinned assembler caps names at 2047 (2048
+  aborts rc 134) and BANKS tokens at 2045 (1024 entries rejected rc 1), so
+  real objects fit the destinations: GDB lengths 2047/2045, vulnerable and
+  fixed ASan links rc 0 with no report and 1-byte output — a structural
+  negative. Hand-built extensions give `strlen(s->name)=2107` (59 bytes
+  spilling into the adjacent `banks` field) and `strlen(s->banks)=2205`;
+  ASan does not flag the intra-object name overflow, and the BANKS case
+  faults later in `write_rom_file`, not at the copy. Fixed v10.8 rejects both
+  hand-built fields rc 1 with "too long" and no ASan. `harness/sibling.sh`
+  `SIBLING_OK 37 PASS / 0 FAIL`; `run-all.sh` unchanged `16 PASS / 0 FAIL`.
+  No new rung; R5 still NO.
 - **Evidence**: real vulnerable `wlalink` ASan `stack-buffer-overflow`,
   `WRITE of size 1` at `analyze.c:2155`; fixed v10.8 ASan and safe inputs
   clean; GDB plain build shows chosen `0x44` at buf+256/260/269 and pre-existing
@@ -46,6 +72,8 @@
   ASLR-off lab build, bounded by corrupted callee-saved words and a fault
   after retargeting; R5 NOT CLAIMED. No loopback service, wire input or
   command side effect.
-- **Next owner**: admitted target mind owns confirmation/replay of the W381
-  increment, plus the sibling-copy and unterminated-object lanes. W380 closed
-  the earlier replay; the stale-NUL wording NIT from report:68 is fixed.
+- **Next owner**: admitted target mind owns the unterminated-object lane
+  (craft an object directly past the assembler string cap); the sibling-copy
+  lane closed W382 grade-neutral. R4 replay is closed and no further replay
+  of `d83b43ac` is owed. No r5 claim without a live loopback command side
+  effect.
