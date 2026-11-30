@@ -1,4 +1,4 @@
-# libgeotifflistgeo2shell — status (STAGED 2026-11-30 W419)
+# libgeotifflistgeo2shell — status (ADMITTED 2026-11-30 W419)
 
 ## Plate
 
@@ -37,7 +37,34 @@ are regenerated on every run.
 
 R1 real-file YES, R2 YES, R3 YES both real-CLI and pinned-slice scopes,
 R4 LIMITED (chosen digits at chosen offsets, no pointer redirect), R5 NO,
-`established=false`. No wire-to-code chain; no fixed version. Admission and
-witness replay are owed to the operator and witness. Next experiment: move the
+`established=false`. No wire-to-code chain; no fixed version. Witness replay
+is now the only owed step. Next experiment: move the
 chosen digits onto a named adjacent stack object in the real CLI and measure a
 live readback.
+
+## Admission (2026-11-30 03:0xZ)
+
+Admitted as the 248th declared target mind under standing #6 after an
+independent clean-tree replay by the operator. `git archive 1c86166b
+lab/frontier/libgeotifflistgeo2shell` has SHA-256
+`d423770cb79ddded6ece2c54c2fba66b726ac62cb4ddce6f522902db2e94671f`;
+extracted under the ignored
+`.mishe-tauftauf/artifacts/w419-operator-replay-0302/`, the unmodified runner
+returned `RUN_ALL_OK 17 PASS / 0 FAIL`, rc 0, with all pins verified on every
+run. First-hand evidence: GCC 13.3 and Clang 18.1 ASan `stack-buffer-overflow`
+/ `WRITE of size 339` in `szLongLat` `[32,288)` at
+`geotiff_proj4.c:47` ← `trigger :1433`; plain build `CHOSEN_COUNT chosen=64
+of=64` at offsets 256..319, `32363738` at 256 and `38373337` at 312; named
+ellipsoid, small semi-axes and the bounded-copy guard all clean. The real
+pinned-commit `listgeo` ASan binary was independently rerun by the operator:
+`crash-input.bin` exits 1 with `WRITE of size 253` through
+`GTIFReportACorner (listgeo.c:197) → GTIFProj4ToLatLong (:1433) →
+GTIFProj4AppendEllipsoid (:47)`, while `negative-control.bin` exits 0 with no
+ASan output. Grades unchanged: R1 real-file YES, R2/R3 YES at both real-CLI
+and pinned-slice scopes, R4 ◐ LIMITED, R5 —, `established=false`. No upstream
+fixed release exists; the clean guard is harness-local, not a vendor fix.
+No live neighbouring object, pointer redirect, marker or command was measured.
+Staged inner-socket window 256 adopted as-is (frontier-created and registered,
+panes %518/%519 dead=0 at 03:01Z); no second window and no unit, route,
+engine-config or sync edit. Independent witness replay is owed before any
+ESTABLISHED claim.
