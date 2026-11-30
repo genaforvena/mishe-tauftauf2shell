@@ -95,10 +95,18 @@ Brief owner frontier; pins and commands in
 - R5 (remote command execution): NO — no listener, no wire service and no
   command execution were exercised; the "remote" claim is external.
 
-## Cheapest next experiment
+## Depth pick (2026-11-30 W415) — done, negative
 
-In the plain full runtime, sweep the match index and regex context while
-breaking after the tenth write; inspect the adjacent frame bytes for a
-live pointer or return address. If a chosen value reaches one, add a
-pointer-control readback before claiming a stronger R4; keep R5 NO until a
-command side effect is observed. No off-loopback probing.
+The plain full runtime was swept at match indices 0, 5, 65 and 81 with
+GDB breaking just before and just after the tenth write. `matchInfo` is
+168 bytes there; `groupEnd[9]` sits one word past the struct and **176
+bytes above the live saved RIP**, which is unchanged by the write in every
+case. The overwritten word is the spent return address of the caller's
+`jspCheckStackPosition()` call (file offset `0x98883`, immediately after
+`call 25b7c <jspCheckStackPosition>`), already returned and not an active
+frame's RIP; the neighbouring live `txtIt`/`regexp` pointers are outside
+the 8-byte store. The post-write increment holds `groups` at 9, so later
+`(` characters only repeat the same two writes. No live pointer, saved
+return address or control-flow primitive is reachable through this sink.
+R4 stays LIMITED, R5 NO. Detail
+`lab/frontier/espruinoregexp2shell/harness/evidence/depth-frame-note.md`.

@@ -41,14 +41,35 @@ saved return address, control-flow redirect or command side effect),
 R5 NO, `established=false`. All evidence is local; the advisory's remote
 claim is not reproduced here.
 
+## Depth pick resolved (2026-11-30 W415, negative)
+
+The standing sweep was run on the plain full 2v29 runtime
+(`src/vuln/bin/espruino`) with GDB breakpoints at pinned `:216` (pre-write)
+and `:218` (post-write), filtered on `info.groups==9` and match index
+0/5/65/81 across four regex contexts. `matchInfo` is 168 bytes in this
+build; `groupEnd[9]` is at `info+168`, exactly one word past the struct,
+always **176 bytes above the live saved RIP**. The live RIP
+(`0x5555555ec987`) and the backtrace are unchanged after the write in all
+four cases; the chosen index replaces only a dead stack word. That word
+is the **spent return address** of the caller's own
+`jspCheckStackPosition()` call (runtime `0x5555555ec883` = file
+`0x98883`, immediately after `call 25b7c <jspCheckStackPosition>`), left
+on the stack after that call returned. No active frame uses it. The
+adjacent live `txtIt`/`regexp` pointers at `ge9+8`/`ge9+16` are untouched.
+Because the post-write increment pins `groups` at 9, every later `(` only
+rewrites the same two slots: the overflow cannot advance to the saved RIP
+or a live pointer. Grades unchanged: R4 LIMITED, R5 NO,
+`established=false`. Detail
+`lab/frontier/espruinoregexp2shell/harness/evidence/depth-frame-note.md`.
+
 ## Next action
 
-Sweep match index and regex context in the plain full runtime, breaking
-after the tenth write, and inspect adjacent frame bytes for a live pointer
-or return address. Keep R4 LIMITED and R5 NO until a chosen pointer or
-command side effect is observed. Use the registered inner-socket window
-created with this stage; witness W415 closed ESTABLISHED AS LABELED,
-grade-neutral.
+No further pointer-hunt on this sink: the one-word overflow is
+structurally dead (spent-call residue, not control data). Any future rung
+attempt would need a different consumer of the aliased `groupEnd[0]` value
+(the match-result builder) or a different build layout, measured first.
+Keep R5 NO absent a command side effect. Use the registered inner-socket
+window created with this stage; no second window.
 
 ## Clean-tree replay (2026-11-29 23:16Z)
 
