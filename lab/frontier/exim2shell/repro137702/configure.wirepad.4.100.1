@@ -1,0 +1,40 @@
+# exim2shell lab config variant: CVE-2026-137702 with wire-sourced overflow suffix
+# Loopback only. The suffix is $h_X-Pad (a header supplied by the SMTP client),
+# not a literal in the ACL. Same UTF-32LE / check_rfc2047_length=false settings
+# as the positive replay in configure.4.100.1.
+primary_hostname = localhost
+domainlist local_domains = localhost
+hostlist relay_from_hosts = 127.0.0.1
+acl_smtp_rcpt = acl_check_rcpt
+acl_smtp_data = acl_check_data
+daemon_smtp_ports = @PORT_VULN@
+local_interfaces = 127.0.0.1
+headers_charset = UTF-32LE
+check_rfc2047_length = false
+tls_certificate = @ROOT@/certs/cert.pem
+tls_privatekey = @ROOT@/certs/key.pem
+
+begin acl
+acl_check_rcpt:
+  accept
+
+acl_check_data:
+  warn
+    set acl_m0 = $h_Subject:$h_X-Pad
+    log_message = E2S_WIREPAD_REACHED
+  accept
+
+begin routers
+local_delivery:
+  driver = accept
+  transport = append_local
+  no_verify
+
+begin transports
+append_local:
+  driver = appendfile
+  file = @ROOT@/build-4.100.1/mail/$local_part
+
+begin retry
+begin rewrite
+begin authenticators

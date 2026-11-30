@@ -12,6 +12,9 @@ Variants:
               target charset UTF-32LE (config headers_charset); iconv emits
               expanded output then errors, so find_header keeps the raw
               buffer but reports the decoded length
+  wirepad  - expanderr Subject plus a 50000-byte X-Pad header of chosen
+             bytes; used with configure.wirepad.4.100.1 to test whether the
+             overflow suffix can be sourced from the wire
 """
 import base64
 import socket
@@ -67,6 +70,8 @@ def header(variant, n):
     if variant == "badutf":
         enc = base64.b64encode(b"\xff\xfe\x80").decode()
         return ("Subject: =?UTF-8?B?%s?=\r\n" % enc).encode() + b"\r\n"
+    if variant == "wirepad":
+        return header("expanderr", n)
     raise SystemExit("unknown variant " + variant)
 
 
@@ -77,7 +82,10 @@ def main():
     cmd(s, b"MAIL FROM:<a@localhost>")
     cmd(s, b"RCPT TO:<a@localhost>")
     cmd(s, b"DATA")
-    s.sendall(b"A: 1\r\n" + header(VARIANT, N) + b"\r\nbody\r\n.\r\n")
+    wire = b""
+    if VARIANT == "wirepad":
+        wire = b"X-Pad: " + (b"E2S-WIRE-PAD!" * 4000)[:50000] + b"\r\n"
+    s.sendall(b"A: 1\r\n" + header(VARIANT, N) + wire + b"\r\nbody\r\n.\r\n")
     try:
         print("data reply:", s.recv(4096)[:300])
     except Exception as e:
