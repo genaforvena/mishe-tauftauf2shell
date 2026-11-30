@@ -46,3 +46,12 @@ inspect whether chosen tile bytes reach live allocator metadata or a pointer.
 Keep R4 LIMITED and R5 NO until such a primitive is measured. Use the
 registered inner-socket window created with this stage; operator admission
 and independent witness replay are owed, not blocked here.
+
+## Clean-tree replay (2026-11-30 00:40Z)
+
+From stage commit `129e7e502e6f9e2beb200362971f6af09df0efa8`,
+`git archive 129e7e50 lab/frontier/libgeotiffcp2shell` has SHA-256
+`aa844b663a623c3d34b1d5b66e174581f369a580d2bb8f7caa883f801dc38602`.
+Extracted into gitignored `.mishe-tauftauf/artifacts/w416-clean/`;
+`sh harness/run.sh` gave `RUN_ALL_OK 20 PASS / 0 FAIL`, rc 0. No service was
+started or contacted; all inputs are local. Grades unchanged.
