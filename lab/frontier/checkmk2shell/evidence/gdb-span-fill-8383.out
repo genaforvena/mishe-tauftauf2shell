@@ -1,0 +1,11 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Program received signal SIGSEGV, Segmentation fault.
+0x0000000000404090 in (anonymous namespace)::parse_notification (args=std::span of length 4702111234474983745 = {...}) at harness/../src/vuln/mkevent.cc:146
+146	    return Notification{.remote = args[1], .message = message};
+rip=0x404090 rbp=0x7fffffffdf50
+0x7fffffffdef8:	0x4141414141414141	0x4141414141414141
+#0  0x0000000000404090 in (anonymous namespace)::parse_notification (args=std::span of length 4702111234474983745 = {...}) at harness/../src/vuln/mkevent.cc:146
+#1  0x0000000000414141 in ?? ()
+#2  0x0000000000000000 in ?? ()

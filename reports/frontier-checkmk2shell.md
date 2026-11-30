@@ -107,3 +107,31 @@ resolver binds DNS port 53 and the UAF timing lane required a higher-effort
 loopback setup; it is deferred, not relabeled. SOES, GIMP JIF, Assimp, RT-Thread,
 GNU m4, LibreCAD and Synchronet candidates were rejected as admitted duplicates
 or weaker/non-write primitives.
+
+## W369: the real parser faults on the span object before `ret` (2026-11-30)
+
+Read-only disassembly of the pinned no-PIE `-O0` build places `message[]` at
+`rbp-0x20e0`, the `std::span` object at `rbp-0x58` (data pointer at text offset
+8284 after the 44-byte header) and the parser's saved RIP at text offset 8380.
+The span is the only call-through local between the overflow and `ret`.
+
+`lab/frontier/checkmk2shell/harness/span_driver.cc` includes the verbatim
+pinned source and passes ordinary NUL-terminated check-output strings. A
+8290-byte text whose bytes at offsets 8284-8289 are the six nonzero low bytes
+of a canonical stack pointer lets the parser's own terminator supply byte 6
+(zero); the parser returns normally with `MESSAGE_SIZE=8334`. One byte more
+writes byte 6 as `0x41`, giving span data `0x00417fffffffe078` and rc 139.
+A plain 8383-byte fill overwrites the saved-RIP slots but gives span data
+`0x4141414141414141`: read-only GDB sees the fault in `parse_notification` at
+line 146 before `ret`. `./harness/span-experiment.sh` replays all four arms
+(`SPAN_EXPERIMENT_OK 4 PASS / 0 FAIL`); evidence is `evidence/span-*.out`,
+`span-*.rc` and `gdb-span-fill-8383.out`.
+
+Any NUL-free copy long enough to reach saved RIP must write nonzero bytes into
+span-pointer bytes 6 and 7, where a canonical low-half pointer requires zeros.
+The real parser's chosen saved-RIP bytes are therefore unreachable in this
+build: the epilogue faults on the span first. This is a structural negative,
+not a downgrade of the ASan WRITE (R3) or the isolated-sink marker (R4
+LIMITED). It also refines the earlier "return-object locals" explanation.
+PIE, stack-protector and CET builds, the notification spooler, a NUL-bearing
+wire path and a loopback Event Console remain UNKNOWN. Grade unchanged; no r5.

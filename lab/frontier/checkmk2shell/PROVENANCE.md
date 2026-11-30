@@ -95,4 +95,42 @@ return path. The real parser demonstrates chosen saved-RIP bytes but crashes
 earlier in return-object construction. No Checkmk service, notification
 spooler, Event Console, wire request, remote target, shell or command was used.
 R5 is NOT CLAIMED. ASan/GDB logs contain volatile addresses and are token-checked
+
+## W369 span-boundary finding (2026-11-30)
+
+Read-only objdump of `harness/bin/vuln-plain` places `message[]` at
+`rbp-0x20e0` and the `std::span` object at `rbp-0x58`: its data pointer sits at
+message+8328, text offset 8284 after the fixed 44-byte header. Saved RIP is
+message+8424, text offset 8380. The span object is the only interposed
+call-through local before the saved RIP.
+
+`harness/span_driver.cc` includes the pinned vulnerable source verbatim and
+passes ordinary NUL-terminated C strings, as the real `-n` path does. Mode
+`preserve LENGTH` writes only nonzero bytes into the span pointer's low six
+bytes; the parser's own trailing NUL supplies byte 6 (already zero) and byte 7
+is untouched, so the canonical pointer is restored without a debugger write.
+`./harness/span-experiment.sh` rebuilds and replays four arms
+(`SPAN_EXPERIMENT_OK 4 PASS / 0 FAIL`): preserve 8290 rc 0 with
+`MESSAGE_SIZE=8334`; preserve 8291 rc 139; fill 8383 rc 139; read-only GDB
+shows span data `0x4141414141414141` and the fault in `parse_notification` at
+line 146. Evidence: `evidence/span-*.out`, `span-*.rc`,
+`gdb-span-fill-8383.out`, `span-last-run.out`.
+
+Interpretation: any NUL-free check-output copy reaching text offset 8380 must
+write nonzero bytes into span-pointer bytes 6 and 7 (offsets 8290/8291). A
+canonical low-half x86-64 pointer needs zeros there, so the epilogue
+dereferences an unmapped span before `ret`; one byte past the repair boundary
+already faults with span data `0x00417fffffffe078`. This is the causal detail
+behind the earlier "return-object locals" crash, and a structural block in
+this no-PIE `-O0` lab build. It does not contradict the ASan WRITE or the
+isolated-sink marker. PIE/canary/CET, the notification spooler, a NUL-bearing
+wire path and the Event Console remain UNKNOWN. Grade is unchanged: R3 real
+parser, R4 LIMITED to the isolated sink, no r5.
 rather than byte-pinned.
+
+Preserved superseded iterations: `evidence/span-preserve-8289.*` used an
+earlier five-byte restore that left byte 4 zero; `evidence/span-fill-10000-*`,
+`span-fill-8383-0x41.*` and `gdb-span-fill-8383-0x41.out` were renamed or
+re-run during diagnosis. The canonical replay names are `span-preserve-8290.*`,
+`span-preserve-8291.*`, `span-fill-8383.*`, `gdb-span-fill-8383.out` and the
+read-only `gdb-span-preserve-8291.out` (span data `0x00417fffffffe078`).
