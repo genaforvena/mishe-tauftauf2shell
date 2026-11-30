@@ -91,3 +91,20 @@ gate and the exact 401/407 packet that reaches this sink remain untested;
 a loopback UAS/UAC replay is the next experiment, and a no-result there is a
 legitimate negative. Default production hardening (`-fstack-protector`) was
 not exercised in the control-flow arm.
+
+## Addendum — live loopback wire arms (2026-11-30)
+
+The stage-time statements above that the socket path "remain[s] untested"
+describe W334 only. On 2026-11-30 real vulnerable and fixed SIPp binaries ran
+as UAS and UAC on 127.0.0.1. Both a 401 `WWW-Authenticate` and a 407
+`Proxy-Authenticate` challenge with 62 `A` bytes in `algorithm=` reached
+`createAuthHeader()` from the authenticating UAC's second INVITE: ASan reported
+`WRITE of size 62` at `src/auth.cpp:189` with the `call.cpp:4058` caller, and
+the fixed build rejected the algorithm without a fault. Plain vulnerable UACs
+under read-only GDB showed `0x4141414141414141` saved-RIP words and a SIGSEGV
+at that chosen address, with no mapping for it in the process. No wire arm
+used `mmap`, a debugger write, a marker, or produced a command side effect.
+Recipes, exact headers and replay results are in
+`reports/sippauth2shell-status.md` ("Loopback wire path" and
+"Proxy-Authenticate 407 wire path") and under `wire/`. R5 is still NOT
+CLAIMED; independent witness replay of both wire runners is owed.
