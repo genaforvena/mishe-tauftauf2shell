@@ -55,9 +55,11 @@ Artifacts: `lab/frontier/snap7serverwrite2shell/` and this report pair.
   PR #44 explicitly leaves #42 uncovered.
 - The issue's full reproducer was not public; the wire probe was written from
   the pinned source and the published 12-byte PDU.
-- Clean replay from a temporary git index is recorded; a commit-level
-  `git archive HEAD` replay is not possible until the parent commits this
-  stage.
+- Commit-level clean replay passed: stage commit `2690a1aa`,
+  `git archive 2690a1aa lab/frontier/snap7serverwrite2shell` SHA-256
+  `46b7bf3a31cca3c847dde70dda392790e1f891f62e248e489ca13ff3f4d14217`,
+  extracted under `/tmp/w423-clean` and the unmodified runner returned
+  `RUN_ALL_OK 49 PASS / 0 FAIL`, rc 0, at 03:22Z.
 
 Exact commands, hashes, ASan quotes and replay receipts:
 `lab/frontier/snap7serverwrite2shell/PROVENANCE.md`,
