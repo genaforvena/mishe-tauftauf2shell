@@ -30,8 +30,9 @@ with 62 chosen bytes the six low saved-RIP bytes are chosen while the high
 zero bytes survive, and a benign marker mapped at canonical
 `0x0000414141414141` executes in the vulnerable plain O0 build. The marker
 `mmap(MAP_FIXED)`, unprotected build and direct call are explicit lab
-conditions of the stage. On 2026-11-30 the 401 wire path was exercised in
-live processes (below): R4 also has a request-driven saved-RIP diversion.
+conditions of the stage. On 2026-11-30 both the 401 and 407 wire paths were
+exercised in live processes (below): R4 also has a request-driven saved-RIP
+diversion.
 R5 NOT CLAIMED — no command side effect was produced by a live target.
 
 `./run-all.sh`: `TOTAL: 15 PASS / 0 FAIL`, stdout SHA-256
@@ -98,3 +99,38 @@ R4 is now demonstrated both in the harness and from a real 401 request in a
 live SIPp process; the chosen return address is unmapped, so no command ran.
 R5 remains NOT CLAIMED. Next: offer this wire replay to the witness for
 independent verification; no grade or rung change without that replay.
+
+## Proxy-Authenticate 407 wire path (2026-11-30, target-mind W3xx)
+
+`build-vuln/sipp-3.7.7/src/call.cpp:5509-5520` accepts `401 || 407`, prefers
+`Proxy-Authenticate:` over `WWW-Authenticate:`, then takes the same
+`createAuthHeader()` call at `call.cpp:4058`. `wire/uas-407-attack.xml` and
+`wire/uac-auth-407.xml` make that path concrete: a real UAS on 127.0.0.1:15101
+sent a 459-byte 407 with `Proxy-Authenticate: Digest realm="sip-test",
+nonce="11223344556677889900aabbccddeeff", algorithm=` plus 62 `A` bytes
+(`wire/replay407/w407-1-uac-messages.log:15-28`, `-trace_msg`); the real
+authenticating UAC had `<recv response="407" auth="true">` and the
+`[authentication username=sippuser password=sippassword]` second INVITE.
+`wire/run-wire-407.sh` is a separate runner so the outstanding witness replay
+of `wire/run-wire.sh` stays byte-stable. Scenario and runner hashes are in
+`wire/SCENARIO407_SHA256.txt`; binaries are the same pins as the 401 arms.
+
+- Vulnerable ASan UAC (`w407-1-uac-vuln-attack.log`, rc 1): `WRITE of size 62`
+  by `strncpy` at `src/auth.cpp:189`, frame `[32, 64) 'algo'`, stack
+  `createAuthHeader → call.cpp:4058 createSendingMessage → call.cpp:2562 →
+  call.cpp:1633 → call.cpp:1939 → call.cpp:2210 run → sipp.cpp:606
+  traffic_thread → main`.
+- Fixed v3.7.8 UAC (`w407-2-uac-fixed-attack.log`): no ASan; the bounded call
+  returned `createAuthHeader: authentication must use MD5, AKAv1-MD5 or
+  SHA-256`.
+- Vulnerable plain UAC under read-only GDB (`w407-3-uac-gdb.log`): breakpoint
+  at `auth.cpp:190` hit with `auth=...algorithm=`, `'A' <repeats 62 times>`;
+  `x/12gx $rsp` starts with `0x4141414141414141` words, frame #1 is
+  `0x0000414141414141`, and `continue` faults with SIGSEGV at RIP
+  `0x414141414141…`. `info proc mappings` contains no mapping for that
+  address. No `mmap`, debugger write, marker or command side effect was used.
+
+`bash wire/run-wire-407.sh wire/replay407` replay: `TOTAL: 5 PASS / 0 FAIL`.
+Both 401 and 407 therefore reach the sink from a live request and divert to a
+chosen but unmapped return address; R5 remains NOT CLAIMED. Independent
+witness replay of this 407 runner is owed before treating it as established.
