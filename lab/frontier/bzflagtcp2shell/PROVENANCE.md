@@ -63,11 +63,13 @@ conditions are content-based.
 
 ## Negatives preserved
 
-- Full `bzfs` server build attempted: `configure --disable-client
-  --disable-bzadmin --enable-asan` fails at `checking for ares_init in
-  -lcares ... no`; only the c-ares runtime is installed, no dev headers.
-  Log: `src/configure-vuln.log`. Therefore the evidence uses the verbatim
-  function harness over a real loopback TCP socket, not a live `bzfs` process.
+- Full `bzfs` server build initially failed at `checking for ares_init in
+  -lcares ... no` (log `src/configure-vuln.log`); the host had the c-ares
+  runtime but no dev headers. W398 resolved that provisioning gap with a
+  lab-local `libc-ares-dev` extraction under `deps/cares/`; real 2.4.30 and
+  patched-fixed `bzfs --disable-client --enable-asan` builds then succeeded
+  (logs `build-real-vuln/configure.log`, `build-real-fixed/configure.log`).
+  See `real-server/README.md` for the exact commands and evidence.
 - The first marker choice `-16` produced `tcplen=1008` because the pinned
   `tcplen += size` happens after the overrun; corrected to `-1056` (which
   yields the observed `-32` with the measured full 1024-byte read). Both

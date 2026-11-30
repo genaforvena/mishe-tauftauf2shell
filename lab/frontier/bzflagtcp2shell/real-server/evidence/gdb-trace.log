@@ -1,0 +1,105 @@
+HIT post-recv 10
+info args
+this = 0x51d00000b480
+length = 10
+retry = 0x7ffff465a830
+p tcplen
+$37 = 0
+p length
+$38 = 10
+p size
+$39 = 10
+p &this->tcpmsg
+$40 = (char (*)[1024]) 0x51d00000b4e0
+x/16bx (char*)this->tcpmsg-32
+0x51d00000b4c0:	0xd0	0xb4	0x00	0x00	0xd0	0x51	0x00	0x00
+0x51d00000b4c8:	0x00	0x00	0x00	0x00	0x00	0x00	0x00	0x00
+bt 3
+#0  NetHandler::receive (this=this@entry=0x51d00000b480, length=length@entry=10, retry=retry@entry=0x7ffff465a830) at ../../../src/bzflag-2.4.30/src/game/NetHandler.cxx:633
+#1  0x00005555558e94ef in processConnectedPeer (peer=..., sockFD=<optimized out>, read_set=..., write_set=...) at ../../../src/bzflag-2.4.30/src/bzfs/bzfs.cxx:6055
+#2  0x000055555565ef5f in main (argc=<optimized out>, argv=<optimized out>) at ../../../src/bzflag-2.4.30/src/bzfs/bzfs.cxx:7782
+
+HIT post-recv 11
+info args
+this = 0x51d00000b480
+length = 4
+retry = 0x0
+p tcplen
+$41 = 0
+p length
+$42 = 4
+p size
+$43 = 4
+p &this->tcpmsg
+$44 = (char (*)[1024]) 0x51d00000b4e0
+x/16bx (char*)this->tcpmsg-32
+0x51d00000b4c0:	0xd0	0xb4	0x00	0x00	0xd0	0x51	0x00	0x00
+0x51d00000b4c8:	0x00	0x00	0x00	0x00	0x00	0x00	0x00	0x00
+bt 3
+#0  NetHandler::receive (this=this@entry=0x51d00000b480, length=length@entry=4, retry=retry@entry=0x0) at ../../../src/bzflag-2.4.30/src/game/NetHandler.cxx:633
+#1  0x00005555559d43dc in NetHandler::tcpReceive (this=0x51d00000b480) at ../../../src/bzflag-2.4.30/src/game/NetHandler.cxx:568
+#2  0x00005555557d5509 in GameKeeper::Player::handleTcpPacket (this=this@entry=0x51900005e680, set=set@entry=0x7ffff4901ad0) at ../../../src/bzflag-2.4.30/src/bzfs/GameKeeper.cxx:374
+
+HIT post-recv 12
+info args
+this = 0x51d00000b480
+length = 1028
+retry = 0x0
+p tcplen
+$45 = -1056
+p length
+$46 = 1028
+p size
+$47 = 1024
+p &this->tcpmsg
+$48 = (char (*)[1024]) 0x51d00000b4e0
+x/16bx (char*)this->tcpmsg-32
+0x51d00000b4c0:	0xd0	0xb4	0x00	0x00	0xd0	0x51	0x00	0x00
+0x51d00000b4c8:	0x00	0x00	0x00	0x00	0x00	0x00	0x00	0x00
+bt 3
+#0  NetHandler::receive (this=this@entry=0x51d00000b480, length=1028, retry=retry@entry=0x0) at ../../../src/bzflag-2.4.30/src/game/NetHandler.cxx:633
+#1  0x00005555559d448c in NetHandler::tcpReceive (this=0x51d00000b480) at ../../../src/bzflag-2.4.30/src/game/NetHandler.cxx:588
+#2  0x00005555557d5509 in GameKeeper::Player::handleTcpPacket (this=this@entry=0x51900005e680, set=set@entry=0x7ffff4901ad0) at ../../../src/bzflag-2.4.30/src/bzfs/GameKeeper.cxx:374
+
+HIT post-recv 13
+info args
+this = 0x51d00000b480
+length = 4
+retry = 0x0
+p tcplen
+$49 = -32
+p length
+$50 = 4
+p size
+$51 = 20
+p &this->tcpmsg
+$52 = (char (*)[1024]) 0x51d00000b4e0
+x/16bx (char*)this->tcpmsg-32
+0x51d00000b4c0:	0x54	0x41	0x55	0x46	0x54	0x41	0x55	0x46
+0x51d00000b4c8:	0x54	0x41	0x55	0x46	0x54	0x41	0x55	0x46
+bt 3
+#0  NetHandler::receive (this=this@entry=0x51d00000b480, length=length@entry=4, retry=retry@entry=0x0) at ../../../src/bzflag-2.4.30/src/game/NetHandler.cxx:633
+#1  0x00005555559d43dc in NetHandler::tcpReceive (this=0x51d00000b480) at ../../../src/bzflag-2.4.30/src/game/NetHandler.cxx:568
+#2  0x00005555557d5509 in GameKeeper::Player::handleTcpPacket (this=this@entry=0x51900005e680, set=set@entry=0x7ffff4901ad0) at ../../../src/bzflag-2.4.30/src/bzfs/GameKeeper.cxx:374
+
+HIT post-recv 14
+info args
+this = 0x51d00000b480
+length = 4
+retry = 0x0
+p tcplen
+$53 = -12
+p length
+$54 = 4
+p size
+$55 = 16
+p &this->tcpmsg
+$56 = (char (*)[1024]) 0x51d00000b4e0
+x/16bx (char*)this->tcpmsg-32
+0x51d00000b4c0:	0x54	0x41	0x55	0x46	0x54	0x41	0x55	0x46
+0x51d00000b4c8:	0x54	0x41	0x55	0x46	0x54	0x41	0x55	0x46
+bt 3
+#0  NetHandler::receive (this=this@entry=0x51d00000b480, length=length@entry=4, retry=retry@entry=0x0) at ../../../src/bzflag-2.4.30/src/game/NetHandler.cxx:633
+#1  0x00005555559d43dc in NetHandler::tcpReceive (this=0x51d00000b480) at ../../../src/bzflag-2.4.30/src/game/NetHandler.cxx:568
+#2  0x00005555557d5509 in GameKeeper::Player::handleTcpPacket (this=this@entry=0x51900005e680, set=set@entry=0x7ffff4901ad0) at ../../../src/bzflag-2.4.30/src/bzfs/GameKeeper.cxx:374
+

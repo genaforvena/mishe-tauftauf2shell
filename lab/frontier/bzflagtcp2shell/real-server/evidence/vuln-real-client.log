@@ -1,0 +1,6 @@
+handshake_sent BZFLAG CRLF CRLF
+handshake_recv=b'BZFS0221\x00'
+stage1_sent bytes=1028 planted=-1056
+stage2_sent bytes=20 marker=TAUFTAUFTAUFTAUFTAUF
+stage3_sent bytes=16 header=len0,code1
+recv_after=b''

@@ -58,19 +58,54 @@ https://github.com/BZFlag-Dev/bzflag/commit/8e501d685aef549090b363260979a4eb9348
   little-endian `-1056`, so `-1056 + 1024 = -32`. The `recv()` length was
   measured, not assumed; both the planted value and the observed offset are
   preserved and the harness checks the actually observed offset.
-- Grades: R1/R2/R3 observed on real loopback wire into pinned functions;
-  R4 **LIMITED** (harness-supplied object, no natural heap layout, no
-  pointer-bearing victim, no dereference or command side effect); R5 **NO**.
-  Witness W397 replay closed 2026-11-29 grade-neutral; `established=false`
-  unchanged.
+- Grades after W398 real-server replay: R1/R2/R3 observed on a real loopback
+  TCP stream into a live 2.4.30 `bzfs` process and into the pinned functions;
+  R4 **DEMONSTRATED** in the live server (see below); R5 **NO**. Witness W397
+  replay closed 2026-11-29 grade-neutral at the staged scope; `established`
+  stays false until operator/witness fold of this grade move.
+
+## W398 (2026-11-30) — natural wire-to-pointer write in a live `bzfs`
+
+The earlier `ares_init in -lcares ... no` configure negative was a missing dev
+header, not an upstream incompatibility. `libc-ares-dev` was downloaded as a
+public distro package and extracted under the gitignored
+`lab/frontier/bzflagtcp2shell/deps/cares/` prefix; `configure
+--disable-client --disable-bzadmin --enable-asan` and `make -j4` then built
+`build-real-vuln/src/bzfs/bzfs` (2.4.30, ASan) with rc 0.
+
+`lab/frontier/bzflagtcp2shell/real-server/attack_client.py` sends the
+`BZFLAG\r\n\r\n` connect header, the CVE message header in **network** byte
+order (`len=1024`), the body whose last four bytes are little-endian `-1056`,
+20 chosen `TAUF` bytes, and a 16-byte stage that completes a header with code
+1 to reach `NetHandler::getTargetIP()`. Instructions, exact commands and
+evidence paths are in `real-server/README.md`.
+
+- GDB trace (`real-server/evidence/gdb-trace.log`): stage 1 from
+  `NetHandler::tcpReceive NetHandler.cxx:588` via
+  `GameKeeper.cxx:374` — `length=1028 tcplen_before=-1056 size=1024`;
+  stage 2 — `length=4 tcplen_before=-32 size=20`, with the 20 chosen bytes
+  dumped at `tcpmsg-32`; stage 3 — `tcplen_before=-12 size=16`.
+- In the production object `std::string dotNotation` (`include/NetHandler.h:227`)
+  immediately precedes `tcpmsg[1024]` (`:231`). The stage-2 write therefore
+  replaced its data pointer, size and the first four capacity bytes.
+- Clean ASan run (`real-server/evidence/vuln-real-asan.log`): live server
+  `SEGV` in `__sanitizer::internal_strlen` via `logDebugMessage bzfio.cxx:84`
+  ← `handleCommand bzfs.cxx:4679` ← `handleTcp bzfs.cxx:5615`.
+  `gdb-session.log` names the dereferenced address
+  `0x4655415446554154`, the little-endian reading of the chosen
+  `TAUFTAUFTAUFTAUFTAUF` bytes.
+- Safe control `len=1020` (`vuln-real-safe.log`, `vuln-real-safe-client.log`):
+  no ASan error; listener stays up.
+
+This is a natural heap field and a pointer-bearing victim in the live server,
+not the harness-supplied adjacency. R4 moved from LIMITED to DEMONSTRATED.
+R5 stays NO: no lab-chosen command side effect is executed.
 
 ## Next bounded experiment
 
-Make c-ares dev headers available in the lab, build a real
-`bzfs --disable-client --enable-asan`, connect a plain loopback TCP client and
-send the same two-stage stream; then inspect the natural object layout to see
-what field, if any, precedes `tcpmsg` in the production build. Keep R4 LIMITED
-until a natural wire-to-slot reuse reaches a live field or pointer, and R5 NO
-until a separate target process executes a lab-chosen benign command from
-client-controlled input. The full-server configure currently fails at
-`ares_init in -lcares`; that negative is preserved. Loopback only.
+Finish the upstream-fixed control by running the same stream against a real
+fixed `bzfs` build (`build-real-fixed`, patch `pins/fix-8e501d6.patch` applied
+to the pinned vulnerable tree; both hunks verified identical to 2.4.32). If
+it rejects `len=1024` and stays alive, the live-server control set is complete.
+R5 needs a separate target process executing a lab-chosen benign command from
+client-controlled input; no path to that is measured. Loopback only.

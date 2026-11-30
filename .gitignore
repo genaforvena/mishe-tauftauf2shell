@@ -572,3 +572,8 @@ lab/frontier/libgeotifflistgeo2shell/harness/driver-clang-asan
 lab/frontier/libgeotifflistgeo2shell/harness/driver-guard-asan
 lab/frontier/libgeotifflistgeo2shell/harness/driver-clang-guard
 lab/frontier/libgeotifflistgeo2shell/harness/slices/
+
+# bzflagtcp2shell W398: real-server build output and raw run logs stay local;
+# the client, setup notes and curated evidence under real-server/ stay tracked.
+lab/frontier/bzflagtcp2shell/build-real-*/
+lab/frontier/bzflagtcp2shell/real-server-vuln*.log

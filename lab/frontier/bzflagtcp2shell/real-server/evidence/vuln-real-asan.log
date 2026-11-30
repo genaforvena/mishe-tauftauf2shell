@@ -1,0 +1,28 @@
+Note: no acceleration limit has been set.  Players using "mouse
+enhancements" may cause problems on this server due to very high
+acceleration rates which are not handled well by dead reckoning
+algorithms.  To eliminate this warning, set the -a switch in your
+configuration.  '-a 50 38' is recommended for standard-speed servers.
+Higher speed servers will need higher values for -a in order to not
+affect gameplay.  '-a 0 0' may be used to shut this message up without
+affecting any players, including those using "mouse enhancements".
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==322215==ERROR: AddressSanitizer: SEGV on unknown address (pc 0x71514a319d06 bp 0x7ffcaec48d80 sp 0x7ffcaec484a8 T0)
+==322215==The signal is caused by a READ memory access.
+==322215==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.
+    #0 0x71514a319d06 in __sanitizer::internal_strlen(char const*) ../../../../src/libsanitizer/sanitizer_common/sanitizer_libc.cpp:176
+    #1 0x71514a2a1dc5 in printf_common ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_format.inc:561
+    #2 0x71514a2ce966 in __vsnprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1657
+    #3 0x650149680dc9 in vsnprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:68
+    #4 0x650149680dc9 in logDebugMessage(int, char const*, ...) ../../../src/bzflag-2.4.30/src/common/bzfio.cxx:84
+    #5 0x6501494db975 in handleCommand ../../../src/bzflag-2.4.30/src/bzfs/bzfs.cxx:4679
+    #6 0x6501494e6171 in handleTcp ../../../src/bzflag-2.4.30/src/bzfs/bzfs.cxx:5615
+    #7 0x65014926a308 in main ../../../src/bzflag-2.4.30/src/bzfs/bzfs.cxx:7733
+    #8 0x715149a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #9 0x715149a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #10 0x650149279394 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/bzflagtcp2shell/build-real-vuln/src/bzfs/bzfs+0x119394) (BuildId: eacbb2b32f8da95c551861f3319318f90540316d)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV ../../../../src/libsanitizer/sanitizer_common/sanitizer_libc.cpp:176 in __sanitizer::internal_strlen(char const*)
+==322215==ABORTING

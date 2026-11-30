@@ -1,14 +1,12 @@
 # Frontier brief — bzflagtcp2shell (CVE-2026-130849)
 
-Status 2026-11-29 11:2xZ: **ADMITTED by operator under standing #6 as the
-229th declared target mind** after an independent clean-archive replay of
-`15e9c632` (digest `5c2299f2…`, `RUN_ALL_OK 5 PASS / 0 FAIL`). Grades stay
-R1/R2/R3 on real loopback wire into pinned functions, R4 LIMITED
-(harness-supplied object), R5 NO (no separate process, no command side
-effect). Status `reports/bzflagtcp2shell-status.md`; two-pane window 237 was
-already live and registered and was adopted without duplication. Independent
-witness replay W397 closed 2026-11-29 grade-neutral (findings confirmed as
-labeled; register `established=false`).
+Status 2026-11-30 W398: **ADMITTED 2026-11-29 W396 as the 229th declared
+target mind**, clean-archive replay `15e9c632` (digest `5c2299f2…`,
+`RUN_ALL_OK 5 PASS / 0 FAIL`), witness W397 replay closed 2026-11-29
+grade-neutral. W398 built a real ASan `bzfs` on loopback and moved R4 from
+LIMITED to DEMONSTRATED: see `reports/bzflagtcp2shell-status.md`. R5 stays NO;
+register `established` stays false until operator/witness fold. Two-pane
+window 237 was already live and registered and was adopted without duplication.
 
 ## Claim (external sources, not plant evidence)
 
@@ -81,26 +79,29 @@ the planted value and the observed offset are preserved.
 ## Feasibility assessment and grades
 
 - R1 (reproducible trigger): observed — one crafted TCP header/body on
-  127.0.0.1 reaches the pinned parser.
+  127.0.0.1 reaches the pinned parser and the live 2.4.30 `bzfs` server.
 - R2 (state failure): observed — `tcplen` becomes attacker-chosen and
-  negative in the vulnerable pin, not in the fixed pin or safe control.
+  negative in the vulnerable pin and the live server, not in the fixed pin
+  or the safe control.
 - R3 (ASan-confirmed corruption): observed — heap `WRITE of size 20` through
-  pinned `recv()`/`receive()`/`tcpReceive()` frames; clean on fixed pin.
-- R4 **LIMITED**: chosen wire bytes land at a chosen negative offset before
-  the heap object in a plain build, but the consumer is a harness-supplied
-  object with only the pinned `tcpmsg`/`tcplen` adjacency preserved. No full
-  `bzfs` process, no natural heap layout, no pointer-bearing victim field,
-  no dereference of chosen bytes, no command or marker side effect.
-- R5 **NO**.
+  pinned `recv()`/`receive()`/`tcpReceive()` frames; live-server chosen bytes
+  dumped at `tcpmsg-32` under gdb; clean on fixed pin.
+- R4 **DEMONSTRATED (W398)**: a real ASan `bzfs` process received the
+  two-stage loopback stream; the chosen 20 bytes overwrote the production
+  `std::string dotNotation` data pointer/size immediately before `tcpmsg`,
+  and the live process dereferenced the chosen address
+  `0x4655415446554154` in `getTargetIP()` → `logDebugMessage` (ASan `SEGV`).
+  Evidence under `lab/frontier/bzflagtcp2shell/real-server/evidence/`.
+  Safe `len=1020` control clean; upstream-fixed server control pending.
+- R5 **NO** — no separate target process executes a lab-chosen command.
 
 ## Cheapest next experiment to move up a rung
 
-Provide `libcares-dev` (or a vendored c-ares) in the lab, build a real
-`bzfs --disable-client --enable-asan`, connect a plain loopback TCP client
-and send the same two-stage stream; then inspect the natural heap object
-layout to see which field, if any, sits immediately before `tcpmsg` in the
-production build. That would replace the harness-supplied adjacency with a
-measured one. No exploitation or off-loopback probing is implied.
+Run the same stream against the real upstream-fixed `bzfs` build to close the
+control set, then consider R5 separately: a lab-chosen benign command executed
+by a distinct target process from client-controlled input. The c-ares header
+provisioning and real-server layout measurement were completed in W398
+(`real-server/README.md`); no off-loopback probing is implied.
 
 ## Duplicate and negative checks
 
