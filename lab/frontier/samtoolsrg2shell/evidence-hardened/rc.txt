@@ -1,0 +1,10 @@
+vuln 1023 rc=1
+vuln 1024 rc=1
+vuln 1200 rc=1
+vuln 2048 rc=1
+vuln 4096 rc=1
+fixed 1023 rc=1
+fixed 1024 rc=1
+fixed 1200 rc=1
+fixed 2048 rc=1
+fixed 4096 rc=1

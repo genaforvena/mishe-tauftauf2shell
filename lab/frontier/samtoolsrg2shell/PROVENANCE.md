@@ -62,3 +62,17 @@ needed because option parsing reaches the sink before the missing-input
 check. This is not a network-delivered primitive. No benign marker, shell
 command, live service, or command side effect was observed; rung 5 is not
 claimed.
+
+## Hardened replay (2026-11-30)
+
+`build-hardened.sh` / `run-hardened.sh` rebuild the same pinned vulnerable and
+fixed archives with `-O2 -g -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fPIE`
+and PIE + RELRO/NOW links (htslib library uses `-fPIC` with RELRO/NOW; the
+samtools executable uses `-pie`). No new source was fetched and no pin was
+changed. Outputs live in `runs-hard/`, `evidence-hardened/` and the two
+`harness/gdb-hardened-*.gdb` scripts; toolchain and ELF flags are captured in
+`evidence-hardened/hardening.txt`. The first build attempt failed at the
+htslib shared-library link because `-pie` was passed there; that failure is
+preserved here and the script now separates library and executable LDFLAGS.
+This replay changes no grade: R4 remains DEMONSTRATED only in the original
+lab build, and no rung-5 side effect was observed.

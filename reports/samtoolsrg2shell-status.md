@@ -41,3 +41,45 @@ command execution or side effect was observed.
 Next (target mind): measure default/hardened and optimized builds, then trace
 real workflows that supply `-G` files. Wake units, routes and sync are
 person-reserved.
+
+## Hardened/optimized build experiment (2026-11-30, depth queue #7)
+
+Bounded experiment: rebuilt both pinned commits from the same immutable
+archives with distro-default hardening (`-O2 -g -D_FORTIFY_SOURCE=2
+-fstack-protector-strong -fPIE`, PIE executable, `-Wl,-z,relro,-z,now`) via
+`lab/frontier/samtoolsrg2shell/build-hardened.sh`, then replayed the 1023/
+1024/1200/2048/4096-byte `-G` tokens against both variants with
+`run-hardened.sh`. No network, no other plant, original four lab binaries and
+all pins untouched. A first htslib link failed because `-pie` was passed to a
+shared-library link; fixed by separating library and executable LDFLAGS.
+
+Verified ELF (`evidence-hardened/hardening.txt`): GCC 13.3.0, `Type: DYN
+(PIE)`, `BIND_NOW`, `FLAGS_1: NOW PIE`, imports `__stack_chk_fail` and plain
+`__isoc99_fscanf` (no `_chk` variant, so FORTIFY does not guard this sink).
+All ten arms returned rc=1 with the ordinary `[mpileup] no input file/data
+given` message (`evidence-hardened/rc.txt`, `classification.txt`); no canary
+abort, no FORTIFY abort, no SIGSEGV, including vulnerable 4096. Fixed and
+1023-byte controls clean. Grade unchanged: the lab-build R4 remains; on the
+default-hardened build the write and saved-RIP corruption persist but produce
+no observable impact.
+
+GDB at `bam_plcmd.c:1299` (`evidence-hardened/gdb-hard-{1200,2048}.out`): chosen
+`0x42` bytes still at `buf+1024`, and `info frame` reports `saved rip =
+0x4242424242424242` with callee-saved slots also `0x42` at both 1200 and 2048.
+Two structural differences kill impact on this path: (1) `-O2` places the
+`kh_put_str2int` hash-argument local at `$rsp+0x68` (0x...da98), *below* `buf`
+(0x...dc40), so it stays `0x7ffff7ffdab0` and `mplp.rghash` stays an intact
+heap pointer — no chosen hash pointer and no early fault; (2) with zero BAM
+inputs `mpileup()` calls `exit(EXIT_FAILURE)` at `bam_plcmd.c:559` before
+`bam_mpileup()` reaches its epilogue, so neither the canary nor the corrupted
+saved return address is ever consumed. A real workflow that supplies a BAM
+input and returns normally was not exercised here: reachability is UNKNOWN
+from this wake.
+
+Reachability trace (read-only, this wake): every in-repo `-G` invocation uses
+locally generated `inputs/rg-N.bin` (`run-all.sh:37-41,48,85`,
+`run-hardened.sh:21-23,29-30`); the pinned sink is `case 'G'` at
+`pins/bam_plcmd.c.vuln:1290-1302` with `fopen(optarg,"r")` at :1294 and
+unbounded `fscanf(fp_rg,"%s",buf)` at :1298; `optarg` comes from
+`getopt_long(...,"EG:...")` at :1235. No listener or network-supplied `-G`
+file was observed. R5 remains NOT CLAIMED.
