@@ -1,0 +1,5 @@
+CONSUMER_INPUT path=attack.bin bytes=81 L=16
+CAPTION_HIT req=17 idx=3
+double free or corruption (out)
+Aborted (core dumped)
+NATURAL_RC=134

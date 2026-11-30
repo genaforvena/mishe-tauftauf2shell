@@ -1,0 +1,2 @@
+GEN ptr_off=32 ptr_bytes=1122334455667788
+GEN out=attack-ptr.bin L=16 N=64 PAT=0x41 total=81

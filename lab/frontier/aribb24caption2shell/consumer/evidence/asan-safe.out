@@ -1,0 +1,2 @@
+CONSUMER_INPUT path=safe.bin bytes=25 L=16
+PARSED RC=0 SUBSIZE=8 DATA0=41

@@ -1,0 +1,14 @@
+# Compiled harness/consumer binaries, rebuilt by the runners.
+harness/driver-plain
+harness/driver-asan
+harness/driver-fixed
+harness/driver-clang-asan
+harness/marker
+harness/marker-fixed
+consumer/genpes
+consumer/consumer-asan
+consumer/consumer-plain
+consumer/consumer-natural
+consumer/consumer-fixed
+core
+core.*

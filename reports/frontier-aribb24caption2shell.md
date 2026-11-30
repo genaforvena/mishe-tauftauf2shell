@@ -1,14 +1,17 @@
 # Frontier brief — aribb24caption2shell (CVE-2026-112280)
 
-Status 2026-11-29 W409: **STAGED** from frontier. Pinned aribb24 v1.0.3 real
-parser (`src/parser.c`) reached through the public `arib_parse_pes()` API,
-ASan under GCC and Clang, a chosen-byte arena observation, safe and fixed
-controls and a GDB sink readback. `sh
+Status 2026-11-29 W409: **STAGED** from frontier; **ADMITTED** 21:1xZ and
+witness-replayed grade-neutral at 21:26Z. On 2026-11-30 the admitted mind
+measured consumer reachability and raised R4; the brief below keeps the W409
+source-bound record and adds that result. Pinned aribb24 v1.0.3 real parser
+(`src/parser.c`) reached through the public `arib_parse_pes()` API, ASan
+under GCC and Clang, a chosen-byte arena observation, safe and fixed controls
+and a GDB sink readback. `sh
 lab/frontier/aribb24caption2shell/harness/run.sh` → `RUN_ALL_OK 28 PASS /
 0 FAIL`, 11 named source pins and two verbatim slices (13 pinned checks
-total). Grades R1/R2/R3 YES (real-parser
-scope), R4 LIMITED, R5 NO. No upstream fixed version was observed; admission
-and independent witness replay are closed as of W409 (replay grade-neutral).
+total). Current grades: R1/R2/R3 YES (real-parser scope), R4 DEMONSTRATED at
+the file-fed consumer / glibc-lab scope, R5 NO, `established=false`. No
+upstream fixed version was observed; the fixed control is a local guard.
 
 ## Claim (external sources, not plant evidence)
 
@@ -74,6 +77,25 @@ Pinned `src/parser.c` SHA-256 `ff67fa62…06aa1` (v1.0.3 tarball
 bytes are the pinned ones. No claim is made about default heap contents of a
 real FFmpeg/VLC process.
 
+## Consumer reachability (2026-11-30)
+
+`sh lab/frontier/aribb24caption2shell/consumer/run.sh` →
+`CONSUMER_RUN_ALL_OK 18 PASS / 0 FAIL`. A tiny caller of the public
+`arib_parse_pes()` reads a locally generated caption PES from a file; no
+network, no media player. Sources, exact inputs and raw output in
+`lab/frontier/aribb24caption2shell/consumer/`.
+
+| case | observed |
+|---|---|
+| file-fed ASan, `N=64 L=16` | `WRITE of size 64` at `parser.c:71`, 0 bytes after 17-byte region, stack through `arib_parse_pes`; safe `N=8` clean |
+| real glibc, **no grooming**, `N=64 L=16` | allocations `16,7016,32,17,65` put the parser's own unit source buffer after the caption chunk; overwritten size field makes the parser's own `free()` abort: `double free or corruption (out)`, rc 134; safe `N=8` clean (rc 0) |
+| GDB of that abort | `_int_free_merge_chunk(..., size=4918848066104279616)` ← `__GI___libc_free` ← `parse_data_unit_statement_body` at `parser.c:75` ← `arib_parse_pes` |
+| real glibc with **labeled grooming**, `N=64 L=16` | victim pointer slot 32 bytes after caption receives the 8 chosen PES bytes `11 22 33 44 55 66 77 88` → `0x8877665544332211`; next chunk header at offset 24 → `0x4443424144434241`; both `changed=YES`. Same layout, safe `N=8`: both unchanged |
+| local guard, same crafted file | `SUBSIZE=0`, header and pointer unchanged, no ASan report |
+
+The grooming build is a synthetic consumer (rung-4 mechanics). It is not a
+live player and no command side effect was measured.
+
 ## Feasibility and grades
 
 - **R1** (reproducible trigger): YES, real-parser scope — hand-built PES bytes
@@ -82,20 +104,21 @@ real FFmpeg/VLC process.
 - **R2** (accounting/state failure): YES — `i_subtitle_data_size` becomes 64
   for a 17-byte allocation; the loop counter and copy size disagree with the
   caption loop length.
-- **R3** (confirmed corruption): YES — ASan true `WRITE` under GCC and Clang
-  at the verbatim pinned sink, no RMW-read caveat.
-- **R4** (demonstrated impact): **LIMITED** — attacker-chosen PES payload
-  bytes land contiguously past a heap object under a controlled layout. No
-  live media player, pointer slot, allocator header identity, saved return
-  address, control-flow redirect or command side effect was measured.
+- **R4** (demonstrated impact): **DEMONSTRATED at the file-fed loopback
+  consumer / glibc-lab scope** — deterministic `free()` abort in the
+  unmodified parser flow (GDB-causal through `arib_parse_pes`), plus a live
+  chunk header and a live pointer slot overwritten with fully chosen bytes
+  under the labeled grooming condition above. This replaces the W409 R4
+  LIMITED cell. No live media player, saved return address, control-flow
+  redirect or command side effect was measured.
 - **R5** (remote command execution): NO — no live target, no request/wire
-  path, no command side effect.
+  path, no command side effect; `established=false`.
 
-Cheapest next experiment: build the pinned v1.0.3 library into a loopback-only
-FFmpeg harness (or a tiny consumer that calls `arib_parse_pes()` with a
-realistic caption PES) under ASan, sweep the 47 overflowed bytes for a live
-allocation header or pointer field, and test whether the local guard blocks
-the same file. If no live field is reachable, the lane stays at R4 LIMITED.
+Next experiment: find a live FFmpeg/VLC consumer with a genuine function
+pointer or saved-return target adjacent to the caption allocation, then
+attempt a benign marker redirect there. No command side effect exists yet;
+R5 stays NO and `established=false`. Witness replay of the new R4 boundary
+is owed; the W409 grade-neutral replay stays closed.
 
 ## Staging note
 

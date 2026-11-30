@@ -1,0 +1,18 @@
+CONSUMER_INPUT path=safe.bin bytes=25 L=16
+CAPTION_HIT req=17 idx=3
+PARSED RC=0 SUBSIZE=8 DATA0=41
+ALLOCS n=5 reqs=16,7016,32,17,9,
+CAPTION=0x57c3c62184d0 req=17
+LAYOUT caption=0x57c3c62184d0 victim=0x57c3c62184f0 delta=32 victim_req=64 caption_req=17
+HDR before=0x51 after=0x51 changed=NO
+PTR before=0x57c3a2f22274 after=0x57c3a2f22274 changed=NO
+PTR_BYTES after=7422f2a2c3570000
+SPAN first=17 len=47
+BYTE off=17 val=00
+BYTE off=18 val=00
+BYTE off=19 val=00
+BYTE off=20 val=00
+BYTE off=21 val=00
+BYTE off=22 val=00
+BYTE off=23 val=00
+BYTE off=24 val=51

@@ -59,3 +59,26 @@ the driver and reaches the sink through the public `arib_instance_new()` →
 `arib_get_parser()` → `arib_parse_pes()` API. `WRAP_ARENA` gives the marker
 build a 4096-byte post-object region only so chosen bytes past the logical
 allocation remain readable; it does not change sink arithmetic or input.
+
+## Consumer lane (2026-11-30)
+
+`sh lab/frontier/aribb24caption2shell/consumer/run.sh` builds `genpes` plus
+four consumers of the public `arib_parse_pes()` and writes raw output to
+`consumer/evidence/`. Observed 2026-11-30 13:25Z: `CONSUMER_RUN_ALL_OK 18
+PASS / 0 FAIL`. No source pin changed: `consumer.c` includes the same pinned
+`parser.c` / `parser-fixed.c` byte-for-byte. New code is `consumer/genpes.c`
+(local PES generator) and `consumer/consumer.c` (file-fed caller).
+
+Inputs are generated locally by `genpes`: `attack.bin` (`L=16 N=64 pat=0x41`,
+unit offsets 32..39), `safe.bin` (`L=16 N=8`). The exact binary inputs are
+kept in `consumer/`; no external bytes are used.
+
+Build variants: `consumer-asan` (GCC ASan, default allocator),
+`consumer-plain` (real glibc, `--wrap=calloc`, `WRAP_VICTIM` injects a
+pointer-bearing victim object 32 bytes after the caption allocation — a
+labeled grooming condition, not aribb24's own object graph),
+`consumer-natural` (real glibc, `WRAP_RECORD` records allocations but
+injects nothing, so the parser's own unit source buffer is adjacent), and
+`consumer-fixed` (same victim layout with `parser-fixed.c`). The wrap only
+observes/places layout; the overflow is the pinned parser's own `memcpy` at
+`parser.c:71`. No network, media player or external system is used.

@@ -1,0 +1,1 @@
+GEN out=attack.bin L=16 N=64 PAT=0x41 total=81

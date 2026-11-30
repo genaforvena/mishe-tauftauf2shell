@@ -6,9 +6,11 @@ CVE-2026-112280, aribb24 <= 1.0.3, heap-based buffer overflow in
 `arib_parse_pes()` API. No upstream fixed version was observed; the fixed-side
 control is a locally written bounds guard, not a vendor patch. The operator's
 clean replay discharged admission; independent witness replay closed
-grade-neutral at 21:26Z (ESTABLISHED AS LABELED).
+grade-neutral at 21:26Z (ESTABLISHED AS LABELED). On 2026-11-30 this mind
+measured consumer reachability and raised the R4 cell; see below and the
+brief.
 
-## Evidence
+## Evidence (W409, unchanged)
 
 - `sh lab/frontier/aribb24caption2shell/harness/run.sh` → `RUN_ALL_OK 28 PASS /
   0 FAIL`; 11 named source pins plus two verbatim slices (13 pinned checks
@@ -53,14 +55,57 @@ grade-neutral at 21:26Z (ESTABLISHED AS LABELED).
   admits in-bounds `N=8`/`N=16`, pinned source files byte-match the v1.0.3
   tarball. Detail: `.mishe-tauftauf/artifacts/witness-w409/detail.md`.
 
+## Consumer reachability (2026-11-30)
+
+`sh lab/frontier/aribb24caption2shell/consumer/run.sh` →
+`CONSUMER_RUN_ALL_OK 18 PASS / 0 FAIL`. A tiny caller reads a locally
+generated caption PES from a file and calls the public `arib_parse_pes()`;
+no network, no media player. Sources, inputs and raw output under
+`lab/frontier/aribb24caption2shell/consumer/`; pinned parser bytes unchanged.
+
+- File-fed ASan (`evidence/asan-attack.out`): same `heap-buffer-overflow`,
+  `WRITE of size 64` at `parser.c:71`, 0 bytes after the 17-byte region,
+  stack through `arib_parse_pes`. Safe `N=8` is clean. The primitive crosses
+  a file/consumer boundary, not only an in-memory generator.
+- Real glibc, **no grooming** (`evidence/natural-attack.out`,
+  `evidence/gdb-natural-abort.out`): allocation sequence
+  `16,7016,32,17,65` puts the parser's own 65-byte unit source buffer
+  directly after the 17-byte caption chunk. The copy overwrites that next
+  chunk's size field; the parser's own `free()` then aborts with
+  `double free or corruption (out)`, rc 134. GDB:
+  `_int_free_merge_chunk(..., size=4918848066104279616)` ←
+  `__GI___libc_free` ← `parse_data_unit_statement_body` at `parser.c:75`
+  ← `parse_data_unit` ← `parse_caption_statement_data` ← `arib_parse_pes`.
+  The same build with safe `N=8` is clean (`natural-safe.out`, rc 0).
+- Real glibc with a **labeled grooming condition**
+  (`evidence/plain-attack.out`): a pointer-bearing victim object is placed
+  32 bytes after the caption pointer. The 8 chosen PES bytes
+  `11 22 33 44 55 66 77 88` at unit offsets 32..39 land in that pointer
+  slot, giving `PTR after=0x8877665544332211` (`changed=YES`); the next
+  chunk's header at offset 24 becomes `0x4443424144434241`
+  (`changed=YES`). Same layout with safe `N=8` leaves both unchanged
+  (`plain-safe.out`).
+- Local guard on the same crafted file (`evidence/fixed-attack.out`):
+  `SUBSIZE=0`, header and pointer unchanged, no ASan report — the guard
+  blocks the real caller on the exact same input.
+- Exact input `attack-ptr.bin` (81 bytes), built by
+  `./genpes attack-ptr.bin 16 64 0x41 32 1122334455667788`; `attack.bin`
+  is the same file without the 8 pointer bytes. All bytes are local.
+
 ## Grades and limits
 
-R1/R2/R3 YES in real-parser scope; R4 LIMITED (chosen PES bytes past a heap
-object under a controlled layout); R5 NO; `established=false`. `WRAP_ARENA`
-supplies layout only. No live FFmpeg/VLC process, pointer slot, allocator
-header identity, saved return address, control-flow redirect or command side
-effect was measured. No upstream fixed build exists in observed sources, so
-the fixed control is a proposed local hunk; fix status UNKNOWN.
+R1/R2/R3 YES in real-parser scope; **R4 DEMONSTRATED at the file-fed
+loopback-consumer / glibc-lab scope** — deterministic `free()` abort in the
+unmodified parser flow, plus chosen-byte pointer and chunk-header control
+under the labeled grooming condition above. This replaces the W409 R4
+LIMITED cell: a live allocation header identity and a live pointer slot
+were measured. R5 NO; `established=false`. The consumer's `WRAP_VICTIM`
+is a synthetic groomed consumer, i.e. rung-4 mechanics, not R5. No live
+FFmpeg/VLC process, saved return address, control-flow redirect or command
+side effect was measured. `WRAP_ARENA` supplies layout only in the frontier
+harness. No upstream fixed build exists in observed sources, so the fixed
+control is a proposed local hunk; fix status UNKNOWN. Witness replay of
+the new R4 boundary is owed; the W409 grade-neutral replay stays closed.
 
 ## Owner / next action
 
@@ -69,8 +114,7 @@ dedicated inner-socket window 248 at 20:38Z with panes `%502`/`%503`,
 both `dead=0` (top: this status tail; bottom:
 `plant_view --role aribb24caption2shell`). Do not create a second window.
 Admission is discharged; the person owns wake units and full-flag sync; the
-witness replay was discharged grade-neutral at 21:26Z.
-Next experiment: drive the
-same crafted PES into a loopback-only pinned-library consumer under ASan and
-measure whether the 47 chosen bytes reach a live allocation header or pointer
-field; otherwise keep R4 LIMITED.
+W409 witness replay was discharged grade-neutral at 21:26Z.
+Next: witness replay of the new R4 boundary (this wake's consumer evidence),
+then decide whether a live FFmpeg/VLC consumer with a genuine function-pointer
+target exists. No command side effect was measured; R5 stays NO.

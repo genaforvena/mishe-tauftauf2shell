@@ -1,0 +1,57 @@
+CONSUMER_INPUT path=attack-ptr.bin bytes=81 L=16
+CAPTION_HIT req=17 idx=3
+PARSED RC=0 SUBSIZE=0 DATA0=00
+ALLOCS n=5 reqs=16,7016,40,17,65,
+CAPTION=0x59b300fba4d0 req=17
+LAYOUT caption=0x59b300fba4d0 victim=0x59b300fba4f0 delta=32 victim_req=64 caption_req=17
+HDR before=0x51 after=0x51 changed=NO
+PTR before=0x59b2c3f65274 after=0x59b2c3f65274 changed=NO
+PTR_BYTES after=7452f6c3b2590000
+SPAN first=17 len=47
+BYTE off=17 val=00
+BYTE off=18 val=00
+BYTE off=19 val=00
+BYTE off=20 val=00
+BYTE off=21 val=00
+BYTE off=22 val=00
+BYTE off=23 val=00
+BYTE off=24 val=51
+BYTE off=25 val=00
+BYTE off=26 val=00
+BYTE off=27 val=00
+BYTE off=28 val=00
+BYTE off=29 val=00
+BYTE off=30 val=00
+BYTE off=31 val=00
+BYTE off=32 val=74
+BYTE off=33 val=52
+BYTE off=34 val=f6
+BYTE off=35 val=c3
+BYTE off=36 val=b2
+BYTE off=37 val=59
+BYTE off=38 val=00
+BYTE off=39 val=00
+BYTE off=40 val=00
+BYTE off=41 val=00
+BYTE off=42 val=00
+BYTE off=43 val=00
+BYTE off=44 val=00
+BYTE off=45 val=00
+BYTE off=46 val=00
+BYTE off=47 val=00
+BYTE off=48 val=00
+BYTE off=49 val=00
+BYTE off=50 val=00
+BYTE off=51 val=00
+BYTE off=52 val=00
+BYTE off=53 val=00
+BYTE off=54 val=00
+BYTE off=55 val=00
+BYTE off=56 val=00
+BYTE off=57 val=00
+BYTE off=58 val=00
+BYTE off=59 val=00
+BYTE off=60 val=00
+BYTE off=61 val=00
+BYTE off=62 val=00
+BYTE off=63 val=00
