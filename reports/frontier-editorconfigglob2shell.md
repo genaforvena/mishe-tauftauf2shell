@@ -100,6 +100,12 @@ direct and real-caller arms offline. GCC 13.3 on this host injects
 `_FORTIFY_SOURCE=3` at `-O1+`; `-U_FORTIFY_SOURCE` isolates the raw optimized
 layout. No pinned input or script was changed.
 
+A clean `git archive HEAD lab/frontier/editorconfigglob2shell` replay into
+`/tmp/ec-opt-clean` (a different absolute path length) rebuilt all five
+variants offline and returned `OPT_OK 24 PASS / 0 FAIL` with the
+byte-identical summary SHA-256, so the control-word checks do not depend on
+the checkout path length.
+
 - Raw `-O2`, no fortify/protector (`vuln-o2-raw`): an 8200-byte pattern still
   returns `-1` (rc 0), but 8272 chosen `0x43` bytes give `saved rip =
   0x4343434343434343` in GDB at `ec_glob.c:101` and SIGSEGV on return.

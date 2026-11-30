@@ -40,6 +40,8 @@ observed command side effect in a live target process.
 
 `sh measure-opt.sh` in the lab: `OPT_OK 24 PASS / 0 FAIL`, summary SHA-256
 `c9e8b35b1f19408dbf788cd0991adcaba2b7a9eb32469d16e2c9aa45e2f06919`.
+A clean `git archive HEAD` replay into `/tmp/ec-opt-clean` returned the same
+24 PASS / 0 FAIL and byte-identical summary despite a different path length.
 Raw `-O2` (fortify/protector disabled) puts saved RIP at `l_pattern+8264`:
 GDB sees `0x4343434343434343` from a 8272-byte direct pattern and
 `0x4141414141414141` from the crafted tree's `.editorconfig` section through
