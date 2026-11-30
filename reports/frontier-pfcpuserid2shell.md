@@ -12,6 +12,13 @@ release or patch**: the fixed control is a one-line, harness-authored guard,
 labeled as such. Brief owner frontier; pins and commands in
 `lab/frontier/pfcpuserid2shell/PROVENANCE.md`.
 
+2026-11-30 W420 update: the pointer-slot experiment below was executed and
+R4 was upgraded from LIMITED to author-observed lab write-what-where
+(chosen address + chosen bytes via the vendor's own `imei.assign()`; `safe`
+and LOCAL GUARD controls clean; socket-backed `std::istream` reproduces).
+R5 NO and `established=false` are unchanged. Full evidence and the owed
+witness replay of this upgrade: `reports/pfcpuserid2shell-pointer.md`.
+
 ## Claim (external sources, not plant evidence)
 
 - OSV/CVE-2026-138051, VulDB CNA, published 2026-11-28: OpenAirInterface

@@ -1,0 +1,12 @@
+PASS pin-user-id-vuln
+PASS pin-user-id-fixed
+PASS pin-driver
+SLICE_SHA 60c00cc77668824fccdd524b75fc6564ada2a579aba110aaa369bc9e3fb6fc1b
+SLICE_FIXED_SHA dd8af50d82ee56881aa378e8cbdb2f9dab11968b475e6feead710a5b91726fe3
+layout RC 0
+ww RC 0
+ww-b RC 0
+safe RC 0
+ww-raw RC 134
+fixed-ww RC 0
+loop RC 0

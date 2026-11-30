@@ -33,27 +33,50 @@ commands: `lab/frontier/pfcpuserid2shell/PROVENANCE.md`.
   longer sweep aborted with `malloc(): corrupted top size`. No deterministic
   plain-build crash is claimed; ASan is the corruption proof.
 
+## Pointer-slot write-what-where (W420, 2026-11-30)
+
+The named falsifiable next step was executed. See the dedicated report
+`reports/pfcpuserid2shell-pointer.md`; replay with
+`sh lab/frontier/pfcpuserid2shell/pointer/run-pointer.sh` (pins pass, GCC
+13.3, `-no-pie`). Layout: `imei` at object offset 48, its internal data
+pointer at 48 and capacity word at 64, all inside the 255-byte write window
+(28..282). With flags `imsif|imeif` (`0x03`), chosen bytes set that pointer
+to a harness-local BSS address and capacity to `0x1000`; the vendor's own
+`imei.assign(e, 8)` then writes the wire marker there. `ww` → target A
+`41 42 43 44 45 46 47 48` (`WW_CHOSEN 8/8`); `ww-b` → different target B
+with `30 31 32 33 34 35 36 37` (`8/8`); `safe` (length 8) and `fixed-ww`
+(LOCAL GUARD) → both targets zero (`0/8`); `loop` — same wire bytes through
+an `AF_UNIX` socket-backed `std::istream` — reproduces `8/8`. `ww-raw`
+records the incidental `munmap_chunk(): invalid pointer` teardown abort
+(RC 134) from the 147-byte write past the object. No listener or command
+side effect. This is an author-observed grade change pending witness replay.
+
 ## Grades and limits
 
-R1/R2/R3 YES (verbatim-pinned-slice scope), R4 LIMITED (of the 243 chosen
-bytes at object-relative offsets 40..282, 96 (40..135) are inside the 136-byte
-object, including two `std::string` members, and 147 (136..282) are past the
-allocation; the vendor's `num_digits` store clobbers four more at 36..39; no
-live pointer value, saved return address, control-flow redirect or command
-side effect), R5 NO, `established=false`. The advisory's live effect is a
-remote DoS; this harness has no listener and no command execution.
+R1/R2/R3 YES (verbatim-pinned-slice scope). R4 upgraded 2026-11-30 W420
+from LIMITED to YES (author-observed lab-harness write-what-where: chosen
+address plus chosen bytes via the vendor's own post-read `std::string`
+assignment, with `safe` and LOCAL GUARD controls clean), **pending
+independent witness replay of this specific upgrade**. Conditions: crafted
+flags `0x03`, `-no-pie` fixed BSS target, harness object layout, no live
+UPF call chain, no command side effect, teardown abort from the smashed
+heap. The earlier LIMITed finding is preserved: of the 243 chosen bytes,
+96 (40..135) are inside the 136-byte object and 147 (136..282) past it;
+the vendor `num_digits` store clobbers 36..39. R5 NO,
+`established=false` unchanged: no live decoder, no N4 listener, no
+ASLR-resistant address, no command execution. The advisory's live effect
+remains a remote DoS. The witness's grade-neutral prose NIT remains folded
+below.
 
 ## Next action
 
-Drive the same IE payload through a pinned loopback decoder call instead of
-`std::istringstream`; sweep chosen bytes over the `std::string` internal
-pointer slots to see whether a live control target is reachable. Keep R4
-LIMITED and R5 NO until a chosen pointer or command side effect is observed.
-Do not create a second window: use the registered inner-socket window with
-top status tail and bottom `plant_view --role pfcpuserid2shell`. Operator
-admission completed 22:5xZ after my own clean replay (below); independent
-witness W414 closed ESTABLISHED AS LABELED at these grades (below). Wake
-units, routes and full-flag sync are person-reserved.
+Independent witness replay of the W420 pointer upgrade (R4 LIMITED → YES)
+is the owed next step. Beyond that, the real UPF decoder call chain and an
+ASLR-resistant target address remain UNKNOWN; no command side effect is
+claimed. Do not create a second window: use the registered inner-socket
+window with top status tail and bottom `plant_view --role pfcpuserid2shell`.
+Operator admission and witness W414 replay are complete at the earlier
+grades (below). Wake units, routes and full-flag sync are person-reserved.
 
 ## Clean-tree replay (2026-11-29 22:49Z)
 

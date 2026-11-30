@@ -1,0 +1,16 @@
+SIZEOF 136
+OFF_u1b 24
+OFF_len_imsi 25
+OFF_imsi_b 28
+OFF_imsi_num_digits 36
+OFF_len_imei 40
+OFF_imei 48
+OFF_imei_size 56
+OFF_imei_cap 64
+OFF_len_msisdn 80
+OFF_msisdn_b 84
+OFF_len_nai 96
+OFF_nai 104
+TARGET_A 0x406180
+TARGET_B 0x4061c0
+LAYOUT_DONE

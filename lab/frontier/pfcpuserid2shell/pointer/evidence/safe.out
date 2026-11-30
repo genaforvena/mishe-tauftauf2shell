@@ -1,0 +1,6 @@
+WW mode=safe off_imsi=28 off_imei_ptr=48 off_imei_cap=64 target=0x406180 marker=ABCDEFGH
+WW post len_imsi=8 imei.size=8 imei.capacity=15
+WW target_a: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+WW target_b: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+WW_CHOSEN count=0/8 mode=safe
+WW_DONE mode=safe

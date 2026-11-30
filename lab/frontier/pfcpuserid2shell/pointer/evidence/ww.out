@@ -1,0 +1,6 @@
+WW mode=ww off_imsi=28 off_imei_ptr=48 off_imei_cap=64 target=0x406180 marker=ABCDEFGH
+WW post len_imsi=255 imei.size=8 imei.capacity=4096
+WW target_a: 41 42 43 44 45 46 47 48 00 00 00 00 00 00 00 00
+WW target_b: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+WW_CHOSEN count=8/8 mode=ww
+WW_DONE mode=ww
