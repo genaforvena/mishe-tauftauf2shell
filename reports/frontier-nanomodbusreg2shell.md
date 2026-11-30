@@ -100,6 +100,13 @@ unchanged.
   `7ab3fae9bd41096da3d9a67867d6fb22d19db0cde965a3f54a1653c60e2e0deb`.
   No leftover unique files. `sh harness/run-all.sh` in the same window
   still reported 17/0 and summary `c8489055…`.
+- Clean replay of commit `a22f3c89`: private `git archive --format=tar`
+  plain-tar SHA-256
+  `382a5ceab909ab215d3c7c762f7b98b89c7d1aba6b9d81ce0b9bba27a59797e3`;
+  from the extracted tree `sha256sum -c SHA256SUMS` was 11/11 and
+  `sha256sum -c SHA256SUMS.cmd` 3/3, `run-all.sh` 17/0 with summary
+  `c8489055…`, and `run-cmd.sh` 9/0 with summary `7ab3fae9…` and
+  `CMD_FILE_CREATED True` only in the vulnerable arm.
 
 Grade: R1/R2/R3 ✓; **R4 DEMONSTRATED at the real-wire/loopback lab scope**,
 including chosen bytes at a saved return address, execution at a chosen code

@@ -148,4 +148,10 @@ upstream files are verbatim tag bytes; `src/fix.patch` is the verbatim
   by the harness, not obtained from wire bytes through a real disclosure;
   no witness replay has ruled on the new arms. The upstream example's
   800-byte saved-RIP gap remains preserved.
+- Clean replay from commit `a22f3c89`: private `git archive --format=tar`
+  plain-tar SHA-256
+  `382a5ceab909ab215d3c7c762f7b98b89c7d1aba6b9d81ce0b9bba27a59797e3`;
+  extracted tree passed 11/11 original pins, 3/3 new pins, original 17/0
+  (`c8489055…`) and command 9/0 (`7ab3fae9…`) with `CMD_FILE_CREATED True`
+  only in the vulnerable arm.
 
