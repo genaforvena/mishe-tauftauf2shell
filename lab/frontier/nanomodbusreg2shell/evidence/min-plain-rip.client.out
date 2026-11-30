@@ -2,25 +2,25 @@ Breakpoint 1 at 0x4025fa: file src/nanomodbus-v1.22.0.c, line 581.
 [Thread debugging using libthread_db enabled]
 Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
 
-Breakpoint 1, recv_read_registers_res (nmbs=0x7fffffffded0, quantity=2, registers=0x7fffffffdea8) at src/nanomodbus-v1.22.0.c:581
+Breakpoint 1, recv_read_registers_res (nmbs=0x7fffffffdeb0, quantity=2, registers=0x7fffffffde88) at src/nanomodbus-v1.22.0.c:581
 581	    nmbs_error err = recv_res_header(nmbs);
-#3  0x00000000004075fd in read_two (nmbs=0x7fffffffded0) at harness/client-wire.c:19
+#3  0x00000000004075fd in read_two (nmbs=0x7fffffffdeb0) at harness/client-wire.c:19
 19	    nmbs_error err = nmbs_read_holding_registers(nmbs, 26, 2, regs);
-Stack level 3, frame at 0x7fffffffdec0:
+Stack level 3, frame at 0x7fffffffdea0:
  rip = 0x4075fd in read_two (harness/client-wire.c:19); saved rip = 0x407778
- called by frame at 0x7fffffffe0e0, caller of frame at 0x7fffffffde90
+ called by frame at 0x7fffffffe0c0, caller of frame at 0x7fffffffde70
  source language c.
- Arglist at 0x7fffffffdeb0, args: nmbs=0x7fffffffded0
- Locals at 0x7fffffffdeb0, Previous frame's sp is 0x7fffffffdec0
+ Arglist at 0x7fffffffde90, args: nmbs=0x7fffffffdeb0
+ Locals at 0x7fffffffde90, Previous frame's sp is 0x7fffffffdea0
  Saved registers:
-  rbp at 0x7fffffffdeb0, rip at 0x7fffffffdeb8
-$1 = 0x7fffffffdea8
+  rbp at 0x7fffffffde90, rip at 0x7fffffffde98
+$1 = 0x7fffffffde88
 
 Program received signal SIGSEGV, Segmentation fault.
-0x0000000000407629 in read_two (nmbs=0x7fffffffded0) at harness/client-wire.c:21
+0x0000000000407629 in read_two (nmbs=0x7fffffffdeb0) at harness/client-wire.c:21
 21	}
 rip            0x407629            0x407629 <read_two+101>
-#0  0x0000000000407629 in read_two (nmbs=0x7fffffffded0) at harness/client-wire.c:21
+#0  0x0000000000407629 in read_two (nmbs=0x7fffffffdeb0) at harness/client-wire.c:21
 #1  0x4343434343434343 in ?? ()
 #2  0x4343434343434343 in ?? ()
 #3  0x4343434343434343 in ?? ()

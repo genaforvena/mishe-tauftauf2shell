@@ -99,3 +99,53 @@ upstream files are verbatim tag bytes; `src/fix.patch` is the verbatim
   loopback-fed client process.
 - `sh harness/run-all.sh`: 11/11 pins, 17 checks OK, 0 fail, summary SHA-256
   `c8489055177859c647d4718101f1feaf61dc20a7d2e6e2dfa04dcc6b33ea909d`.
+
+## W383 command-sink extension (new files, pinned separately)
+
+- `harness/client-cmd.c` is a variant of `client-wire.c`: same pinned
+  library, unmodified platform transport, same small `read_two()` frame and
+  same wire-controlled saved-RIP slot. Its chosen destination `benign_cmd()`
+  reads the lab-chosen target path from `NMBS_CMD_PATH` and calls
+  `execl("/usr/bin/touch", "touch", path, NULL)`, replacing the client
+  process with a benign command that creates a unique file under `/tmp`.
+  The destination address is compiled in and located with `nm -n` at replay
+  time; it is NOT derived from wire bytes or a disclosure. No debugger or
+  harness memory write participates.
+- `harness/cmd-replay.py` reuses the pinned `server.py` unchanged, picks a
+  free loopback port and a fresh unique `/tmp/nm2shell-cmd-*` path, removes
+  the file after checking it, and writes stable tokens to
+  `evidence/<name>.cmd.out` (`CMD_FILE_CREATED`, `CMD_RC`). No path, port or
+  PID enters the summary hash. An early version omitted `env=env` on the
+  client subprocess, so `benign_cmd()` exited 3 with no file; the fixed
+  runner is the pinned version below.
+- `harness/run-cmd.sh` rebuilds vulnerable v1.22.0 and fixed v1.22.1
+  command-sink binaries with the same `-g -O0`,
+  `-fno-stack-protector -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 -no-pie`
+  flags, runs three arms and prints `CMD_RUN_OK n PASS / m FAIL` plus a
+  SHA-256 over its stable CHECK lines. It also re-checks the original 11
+  pins; the original `run-all.sh` and its 17/0 summary are untouched.
+- New pins in `SHA256SUMS.cmd`: `client-cmd.c` 30f4ee44…,
+  `cmd-replay.py` 2fd158ef…, `run-cmd.sh` 13bf625f….
+
+## W383 observed result (2026-11-30 14:49Z)
+
+- Vulnerable v1.22.0, `byte_count=250`, chosen wire bytes at the saved RIP:
+  `evidence/cmd-vuln-attack.cmd.out` reads `CMD_FILE_CREATED True`,
+  `CMD_RC 0`; the client's own stdout is empty because `execl` replaced it
+  with `touch`. `evidence/cmd-vuln-attack.server.out` confirms
+  `SERVER_ATTACK_SENT fc=3 byte_count=250`. This is an observed benign
+  command side effect in a live 127.0.0.1-fed client process.
+- Fixed v1.22.1 with the same payload (its own `benign_cmd` address):
+  `READ_RC -2 REG0 0000 REG1 0000`, `CMD_FILE_CREATED False`, no ASan.
+- Safe input (`byte_count=4`) against the vulnerable binary:
+  `REG0 4141 REG1 4141`, `CMD_FILE_CREATED False`, no ASan.
+- Repeat: `sh harness/run-cmd.sh` twice gave `PIN_OK 11`, `CMD_PIN_OK 3`,
+  `CMD_RUN_OK 9 PASS / 0 FAIL`, `CMD_SUMMARY_SHA256` `7ab3fae9…` both
+  times; no leftover `nm2shell-cmd-*` files in `/tmp`. In the same run
+  `sh harness/run-all.sh` still gave 17/0 and summary `c8489055…`.
+- Grade remains R4 DEMONSTRATED, R5 NOT CLAIMED: the command destination
+  address and the command target are lab-chosen and compiled-in / supplied
+  by the harness, not obtained from wire bytes through a real disclosure;
+  no witness replay has ruled on the new arms. The upstream example's
+  800-byte saved-RIP gap remains preserved.
+

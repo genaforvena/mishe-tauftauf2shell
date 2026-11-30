@@ -1,16 +1,16 @@
 =================================================================
-==3890021==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ea4c7d00094 at pc 0x5a2f661db59b bp 0x7ffe5cfba780 sp 0x7ffe5cfba770
-WRITE of size 2 at 0x7ea4c7d00094 thread T0
-    #0 0x5a2f661db59a in recv_read_registers_res src/nanomodbus-v1.22.0.c:603
-    #1 0x5a2f661e0f72 in read_registers src/nanomodbus-v1.22.0.c:2018
-    #2 0x5a2f661e0fb4 in nmbs_read_holding_registers src/nanomodbus-v1.22.0.c:2023
-    #3 0x5a2f661e53e9 in main src/client-tcp.c:83
-    #4 0x7ea4c982a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
-    #5 0x7ea4c982a28a in __libc_start_main_impl ../csu/libc-start.c:360
-    #6 0x5a2f661d8644 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/nanomodbusreg2shell/build/example-asan+0x3644) (BuildId: 4d1f9172d76ab4a6d4812d7f7d4a4e2d0410506e)
+==1360349==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x73a75d100094 at pc 0x60a80df1659b bp 0x7ffdbd6b8380 sp 0x7ffdbd6b8370
+WRITE of size 2 at 0x73a75d100094 thread T0
+    #0 0x60a80df1659a in recv_read_registers_res src/nanomodbus-v1.22.0.c:603
+    #1 0x60a80df1bf72 in read_registers src/nanomodbus-v1.22.0.c:2018
+    #2 0x60a80df1bfb4 in nmbs_read_holding_registers src/nanomodbus-v1.22.0.c:2023
+    #3 0x60a80df203e9 in main src/client-tcp.c:83
+    #4 0x73a75ec2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #5 0x73a75ec2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #6 0x60a80df13644 in _start (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/nanomodbusreg2shell/build/example-asan+0x3644) (BuildId: 4d1f9172d76ab4a6d4812d7f7d4a4e2d0410506e)
 
-Address 0x7ea4c7d00094 is located in stack of thread T0 at offset 148 in frame
-    #0 0x5a2f661e4a04 in main src/client-tcp.c:15
+Address 0x73a75d100094 is located in stack of thread T0 at offset 148 in frame
+    #0 0x60a80df1fa04 in main src/client-tcp.c:15
 
   This frame has 13 object(s):
     [32, 33) 'objects_count' (line 136)
@@ -30,17 +30,17 @@ HINT: this may be a false positive if your program uses some custom stack unwind
       (longjmp and C++ exceptions *are* supported)
 SUMMARY: AddressSanitizer: stack-buffer-overflow src/nanomodbus-v1.22.0.c:603 in recv_read_registers_res
 Shadow bytes around the buggy address:
-  0x7ea4c7cffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  0x7ea4c7cffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  0x7ea4c7cfff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  0x7ea4c7cfff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  0x7ea4c7d00000: f1 f1 f1 f1 01 f2 00 00 00 00 00 00 f2 f2 f2 f2
-=>0x7ea4c7d00080: 04 f2[04]f2 00 f2 f2 f2 00 00 00 00 00 00 00 00
-  0x7ea4c7d00100: f2 f2 f2 f2 00 00 00 00 00 00 00 00 00 00 00 00
-  0x7ea4c7d00180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  0x7ea4c7d00200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  0x7ea4c7d00280: 00 00 00 00 00 00 00 00 00 00 00 00 f2 f2 f2 f2
-  0x7ea4c7d00300: f2 f2 f2 f2 00 f2 f2 f2 00 00 00 00 00 00 00 00
+  0x73a75d0ffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x73a75d0ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x73a75d0fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x73a75d0fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x73a75d100000: f1 f1 f1 f1 01 f2 00 00 00 00 00 00 f2 f2 f2 f2
+=>0x73a75d100080: 04 f2[04]f2 00 f2 f2 f2 00 00 00 00 00 00 00 00
+  0x73a75d100100: f2 f2 f2 f2 00 00 00 00 00 00 00 00 00 00 00 00
+  0x73a75d100180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x73a75d100200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x73a75d100280: 00 00 00 00 00 00 00 00 00 00 00 00 f2 f2 f2 f2
+  0x73a75d100300: f2 f2 f2 f2 00 f2 f2 f2 00 00 00 00 00 00 00 00
 Shadow byte legend (one shadow byte represents 8 application bytes):
   Addressable:           00
   Partially addressable: 01 02 03 04 05 06 07 
@@ -60,4 +60,4 @@ Shadow byte legend (one shadow byte represents 8 application bytes):
   ASan internal:           fe
   Left alloca redzone:     ca
   Right alloca redzone:    cb
-==3890021==ABORTING
+==1360349==ABORTING

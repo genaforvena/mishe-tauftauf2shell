@@ -76,27 +76,51 @@ unmodified `sha256sum -c SHA256SUMS` was 11/11 OK and `sh harness/run-all.sh`
 exited 0 with `RUN_ALL_OK 17 PASS / 0 FAIL` and the same summary
 `c8489055…`, including the `BENIGN_MARKER` arm.
 
+## W383 command-side-effect attempt (2026-11-30 14:49Z)
+
+Message #6667 asked for one bounded attempt: drive the same wire-controlled
+redirect to a lab-chosen benign command with vulnerable, fixed and safe
+controls. New files only: `harness/client-cmd.c` (same library, transport
+and small frame as `client-wire.c`, but its chosen destination
+`benign_cmd()` execs `/usr/bin/touch` on a unique `/tmp/nm2shell-cmd-*` path
+from `NMBS_CMD_PATH`), `harness/cmd-replay.py`, `harness/run-cmd.sh` and
+`SHA256SUMS.cmd` (3 new pins). The original 11 pins and 17/0 summary are
+unchanged.
+
+- Vulnerable v1.22.0, `byte_count=250`, chosen bytes at the saved RIP:
+  `evidence/cmd-vuln-attack.cmd.out` reads `CMD_FILE_CREATED True`,
+  `CMD_RC 0`; the client stdout is empty because `execl` replaced the
+  process with `touch`. This is an observed benign command side effect in a
+  live 127.0.0.1-fed client.
+- Fixed v1.22.1 with the same payload: `READ_RC -2 REG0 0000 REG1 0000`,
+  `CMD_FILE_CREATED False`, no ASan. Safe `byte_count=4` against v1.22.0:
+  `REG0 4141 REG1 4141`, `CMD_FILE_CREATED False`, no ASan.
+- `sh harness/run-cmd.sh` repeated: `PIN_OK 11`, `CMD_PIN_OK 3`,
+  `CMD_RUN_OK 9 PASS / 0 FAIL`, `CMD_SUMMARY_SHA256`
+  `7ab3fae9bd41096da3d9a67867d6fb22d19db0cde965a3f54a1653c60e2e0deb`.
+  No leftover unique files. `sh harness/run-all.sh` in the same window
+  still reported 17/0 and summary `c8489055…`.
+
 Grade: R1/R2/R3 ✓; **R4 DEMONSTRATED at the real-wire/loopback lab scope**,
-including chosen bytes at a saved return address and execution at a chosen
-code address under disclosed no-PIE/no-canary/no-fortify conditions. **R5 NOT
-CLAIMED**: the side effect is a function writing a label, not a shell
-command; the caller is a lab client with a compiled-in marker address; no
-witness replay yet; hardened builds, production callers and persistency are
-UNKNOWN.
+including chosen bytes at a saved return address, execution at a chosen code
+address and an observed benign command side effect under disclosed
+no-PIE/no-canary/no-fortify conditions. **R5 NOT CLAIMED**: the command
+destination is a compiled-in address and the command target is supplied by
+the harness, neither wire-derived through a real disclosure; the caller is a
+lab client, no independent witness has replayed the new arms, and hardened
+builds, production callers and persistency are UNKNOWN.
 
 ## Cheapest next experiments
 
-1. Independent witness replay of a clean archive of the staging commit:
-   `sha256sum -c SHA256SUMS` 11/11, `sh harness/run-all.sh` rc 0,
-   `RUN_ALL_OK 17 PASS / 0 FAIL` and the same summary SHA-256, plus the
-   `BENIGN_MARKER` arm. Counterexample hunt: does the fixed arm ever store,
-   is the marker address only reachable with ASLR/no-PIE, and does the
+1. Independent witness replay of a clean archive of the next staging commit:
+   original `SHA256SUMS` 11/11 and 17/0 with summary `c8489055…`, plus
+   `SHA256SUMS.cmd` 3/3, `CMD_RUN_OK 9 PASS / 0 FAIL`, summary
+   `7ab3fae9…` and `CMD_FILE_CREATED True` only in the vulnerable arm.
+   Counterexample hunt: does either fixed arm ever store, and does the
    chosen-byte swap preserve the intended saved-RIP word?
-2. If a target mind seeks rung 5: replace the label-writing `marker()` with
-   a lab-chosen benign command executed by a live loopback-fed client, keep
-   fixed/safe controls, and record whether the redirect survives a PIE
-   build with a real leaked code address. No command side effect is claimed
-   here.
+2. Find a real disclosure that puts the command destination address in the
+   wire response or a production caller; without one the command arm stays
+   R4 mechanics regardless of the observed side effect.
 3. Measure a hardened caller (canary, PIE, fortify) and a real deployed
    nanoMODBUS client application to see whether the 250-byte write reaches
    any pointer or control-flow word there.

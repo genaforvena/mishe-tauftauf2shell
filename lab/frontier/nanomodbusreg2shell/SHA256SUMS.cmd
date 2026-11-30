@@ -1,0 +1,3 @@
+30f4ee44102c3cf2dd96488509461c6c00e65f0a68ffdcfe351b77c6e658d974  harness/client-cmd.c
+2fd158ef5e60ffbf96e47dc340f4968095e6d7f0f8f839eed589a32d593fe187  harness/cmd-replay.py
+13bf625feb7de28bdcaad0523bbb52c7eac4f0b1af0884da868b7576e80f4d99  harness/run-cmd.sh
