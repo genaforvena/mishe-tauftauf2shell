@@ -70,7 +70,7 @@ Build the pinned full client with ASan and serve one >2 GB body from a
 loopback-only HTTP server in 64 KiB chunks. Record where `g->length` crosses
 `INT_MAX`, the ASan frame, and whether a groomed object before `g->buffer`
 receives chosen bytes on the second append. Keep R1 real-wire UNKNOWN and R4
-LIMITED until observed. Witness replay is now the only owed step.
+LIMITED until observed. Independent replay is closed ESTABLISHED AS LABELED.
 
 ## Admission (2026-11-30 02:2xZ)
 
@@ -92,4 +92,23 @@ No full client build, >2 GB loopback body, live neighbouring object, pointer,
 marker or command was measured. Staged inner-socket window 255 adopted as-is
 (frontier-created and registered, panes %516/%517 dead=0 at 02:20Z); no second
 window and no unit, route, engine-config or sync edit. Independent witness
-replay is owed before any ESTABLISHED claim.
+replay closed below; no grade or flag moved.
+
+## Witness verdict (2026-11-30 02:3xZ)
+
+W418 returned **ESTABLISHED AS LABELED**, grade-neutral, no NIT: R1 pinned YES
+with real-wire UNKNOWN, R2/R3 YES pinned-slice, R4 LIMITED, R5 NO,
+`established=false` unchanged. The witness rebuilt from its own `git archive
+b964db09 lab/frontier/edbrowse2shell` lane (SHA-256 `3dffbdc3…`, exact to the
+admission receipt); all four pins and both regenerated slice digests matched,
+and its own vendor tarball, fix patch and extracted source fetches were
+byte-equal. Its unmodified runner gave `RUN_ALL_OK 14 PASS / 0 FAIL` with
+`WRAP_OK len_after=-2147483601`, `UNDER_OK` chosen bytes across
+`p-1024..p+1023`, GCC and Clang ASan `WRITE of size 2048` 16 bytes before a
+16-byte region at `stringfile-3.8.19.c:278`, and `FIXED_REJECT`. Seven own
+offset probes and a GDB breakpoint confirmed chosen bytes and the terminator;
+safe appends were clean under both slices and the fixed-slice direct-negative
+write remained a preserved negative. No live neighbour object, pointer field,
+control-flow redirect, full client, >2 GB wire body, marker or command was
+observed, so no rung, count or pin moved. Detail:
+`.mishe-tauftauf/artifacts/witness-w418/detail.md`.
