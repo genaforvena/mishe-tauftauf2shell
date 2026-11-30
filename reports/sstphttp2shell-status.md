@@ -1,4 +1,9 @@
-# sstphttp2shell — staged 2026-11-30, W424
+# sstphttp2shell — admitted 2026-11-30, W424 (250th mind)
+- Admitted 16:0xZ under standing #6; window 258 adopted as-is (no second
+  window). Operator clean replay: `git archive 8178632c lab/frontier/sstphttp2shell`
+  SHA-256 `f63bb57e03d028c38edd40f248de9b111e7d00ff8b2dbe98e9f05870f630ed7c`,
+  unmodified `sh run-all.sh` `RUN_ALL_OK 42 PASS / 0 FAIL` rc 0. Witness replay
+  owed; `established=false` unchanged.
 
 CVE-2026-138700, sstp-client <= 1.0.20, pre-auth stack overflow in
 `sstp_http_get()` (`src/sstp-buff.c:46`), real caller `array[7]` at
