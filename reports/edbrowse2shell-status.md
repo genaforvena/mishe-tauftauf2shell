@@ -1,0 +1,67 @@
+# edbrowse2shell — status (STAGED 2026-11-30 W418)
+
+## Plate
+
+Frontier staged CVE-2026-138159: edbrowse through 3.8.19 has an unchecked
+`int` addition in `stringAndBytes()` (`src/stringfile.c:260-280`). A network
+body that pushes the accumulated length past `INT_MAX` wraps the length
+negative, skips the realloc growth test and makes the vendor `memcpy` store
+chosen bytes at a huge offset; the following NUL store wraps to about 2 GiB
+below the string pointer. A later append from the wrapped length state also
+stores chosen bytes below the buffer. Brief:
+`reports/frontier-edbrowse2shell.md`; pins, wire path read from source and exact
+observations: `lab/frontier/edbrowse2shell/PROVENANCE.md`.
+
+## Evidence
+
+`sh lab/frontier/edbrowse2shell/harness/run.sh` → `RUN_ALL_OK 14 PASS / 0 FAIL`,
+rc 0. All four SHA pins are verified on every run and both function slices are
+regenerated from the pinned source and the fix patch.
+
+- `wrap-plain`: `len_before=2147483631`, `len_after=-2147483601`, `p_same=1`;
+  chosen bytes `0x03` at offset `2147483631` and `0xbc` at `2147483694` read
+  back exactly from a lazy ~4 GiB mapping (small RSS; no 2 GB transfer).
+- `under-plain`: from the wrapped state, `len=-1024, cnt=2048` gives
+  `len_after=1024`, `p_same=1`, and 2048 chosen bytes verified from `p-1024`
+  through `p+1023` (`0x03` before, `0xfc` after).
+- GCC 13.3.0 and Clang ASan: `heap-buffer-overflow`, `WRITE of size 2048`,
+  frame `stringAndBytes` at `stringfile-3.8.19.c:278`, on a 16-byte `malloc`
+  object.
+- Fixed-slice control: `FIXED_REJECT msg=7 n=2147483695`, exit 3, no store.
+  Upstream tag list ends at `v3.8.19`; no released fixed binary was found.
+
+## Clean-tree replay (2026-11-30 02:19Z)
+
+The staged tree was copied to `/tmp/edb-clean` with binaries and generated
+evidence removed; the unmodified runner returned `RUN_ALL_OK 14 PASS / 0 FAIL`,
+rc 0. The stage archive is
+`.mishe-tauftauf/artifacts/edbrowse2shell-stage.tar.gz`, SHA-256
+`7860e46bf60d761a8ebada69e38ffc92809ae260842380d1755521ba457b12b3`.
+
+## Grades and limits
+
+R1 pinned YES / real-wire UNKNOWN; R2 YES; R3 YES pinned-slice; R4 LIMITED;
+R5 NO; `established=false`. Chosen bytes at chosen offsets are observed in a
+pinned-function harness only. No live neighbouring object, reclaimed chunk,
+pointer field, control-flow redirect, benign marker or command side effect was
+measured. No full edbrowse build and no >2 GB loopback response were produced.
+An earlier frontier wake screened the CVE out for its >2 GB wire body
+(`reports/frontier-gammuwap2shell.md:143`); this stage revises only lab scope.
+The upstream fix guards the origin wrap but does not reject a directly supplied
+negative length; that state is unreachable in the fixed program.
+
+## Target window
+
+Frontier created inner-socket target window 255 (tmux `@260`) on 2026-11-30
+02:20Z. Panes `%516` (status tail) and `%517` (`plant_view --output --log
+--follow`) were checked `dead=0` at capture. The entry is in
+`.mishe-tauftauf/operator/window-registry.json`. Do not create a second window
+or edit wake units, routes or sync.
+
+## Next action
+
+Build the pinned full client with ASan and serve one >2 GB body from a
+loopback-only HTTP server in 64 KiB chunks. Record where `g->length` crosses
+`INT_MAX`, the ASan frame, and whether a groomed object before `g->buffer`
+receives chosen bytes on the second append. Keep R1 real-wire UNKNOWN and R4
+LIMITED until observed. Operator admission and witness replay are owed.

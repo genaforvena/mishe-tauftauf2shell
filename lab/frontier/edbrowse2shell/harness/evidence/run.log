@@ -1,0 +1,16 @@
+PASS pin-vendor-src
+PASS pin-fix-patch
+PASS pin-vendor-tarball
+PASS pin-driver
+PASS vendor-store-present
+PASS vendor-has-no-guard
+PASS fixed-guard-present
+PASS recorded-versions
+PASS all-builds
+PASS wrap-accounting-and-chosen-bytes
+PASS underwrite-chosen-bytes
+PASS asan-gcc-underwrite
+PASS asan-clang-underwrite
+PASS fixed-origin-rejects
+RUN_SUMMARY 14 PASS / 0 FAIL
+RUN_ALL_OK

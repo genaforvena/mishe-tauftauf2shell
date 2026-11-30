@@ -1,0 +1,4 @@
+driver.c:21:13: warning: unused function 'i_printfExit' [-Wunused-function]
+   21 | static void i_printfExit(int msg, size_t n)
+      |             ^~~~~~~~~~~~
+1 warning generated.

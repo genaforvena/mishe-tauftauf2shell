@@ -1,0 +1,3 @@
+driver.c:21:13: warning: ‘i_printfExit’ defined but not used [-Wunused-function]
+   21 | static void i_printfExit(int msg, size_t n)
+      |             ^~~~~~~~~~~~
