@@ -10,10 +10,13 @@ variants and `bash run-all.sh` returned rc 0 with `TOTAL: 13 PASS / 0 FAIL`;
 summary log SHA-256
 `b9c20a263f3e10151be2c56b98d3f197940edfdcae52a2966e40d62a1798ce7f`
 (byte-identical to the stage replay). This author-side replay is not
-independent acceptance: W331 independent replay (tape #6310–#6312) is ESTABLISHED AS LABELED at this clean-archive/harness scope. Source
-claims are distinguished from locally observed bytes below; grade R4 LIMITED,
-no R5. Wake trigger units and route remain person-reserved (doctor and
-`omp-only` RED are derivative); no unit, route or sync change by operator.
+independent acceptance: W331 independent replay (tape #6310–#6312) is ESTABLISHED AS LABELED at the clean-archive/harness scope. A later live-server
+wire stage (2026-11-30) reached the same sink from a real pre-auth loopback
+request; evidence is in `lab/frontier/coturnoauthnonce2shell/WIRE-EVIDENCE.md`.
+Source claims are distinguished from locally observed bytes below; current
+grade R4 WIRE-REACHABLE, no R5. Wake trigger units and route remain
+person-reserved (doctor and `omp-only` RED are derivative); no unit, route or
+sync change by operator.
 
 ## Verified ground truth
 
@@ -79,18 +82,25 @@ fix commit. `inputs/nonce-990.bin` is 1023 bytes: big-endian `0x03de`, 990
 
 ## Rung-4 feasibility and grade
 
-**R1 ✓ / R2 ✓ / R3 ✓ ASan WRITE-990 / R4 LIMITED / R5 NOT CLAIMED.**
+**R1 ✓ / R2 ✓ / R3 ✓ ASan WRITE-990 / R4 WIRE-REACHABLE / R5 NOT CLAIMED.**
 
-R4 is limited to chosen bytes in adjacent stack fields of an in-process
-harness, not a demonstrated wire-driven control-flow hijack. The advisory
-documents a network path (pre-auth STUN/TURN with `--oauth`, known kid, valid
-NONCE, 20-byte arbitrary MESSAGE-INTEGRITY) and a Python PoC, but that path
-was **not** replayed locally here; no live coturn process, loopback request,
-saved-RIP value, branch target, marker or command was observed. Compiler
-canaries and ASLR are unmeasured. The upgrade to a wire-reachable R4 is the
-cheapest high-value next experiment: build the pinned vulnerable server with
-ASan, start it on 127.0.0.1 with a test OAuth kid, replay a 401 NONCE challenge
-then a crafted ALLOCATE, and compare fixed and safe-input controls.
+The harness stage remains R4 LIMITED: chosen bytes in adjacent stack fields of
+an in-process harness, not a control-flow hijack. On 2026-11-30 the documented
+network path was replayed locally: a full ASan `turnserver` built from the
+pinned vulnerable commit ran on 127.0.0.1 with `--oauth` and a test kid;
+`coturn-wire/wire-poc.py` obtained a 401 NONCE and sent a crafted ALLOCATE
+carrying `nonce_len=0x03de` and 990 attacker-chosen bytes. The live process
+reported ASan `WRITE of size 990` at `client/ns_turn_msg.c:2363` via
+`decode_oauth_token:2485`, `get_user_key` (`apps/relay/userdb.c:487`) and
+`auth_server_receive_message` (`apps/relay/netengine.c:475`). The fixed build
+guarded `990 > 256` and replied 401; safe nonce-16/nonce-256 inputs were clean
+on both builds (6/6 expected cases in `coturn-wire/run-wire.sh`). Build
+commands, exact wire bytes, logs and limits are in
+`lab/frontier/coturnoauthnonce2shell/WIRE-EVIDENCE.md`.
+
+Still absent: a saved-RIP value, branch target, marker or command side effect;
+compiler canaries and ASLR are unmeasured. The wire stage is an author
+observation and needs independent witness replay before ESTABLISHED.
 
 Tractability is high: small one-file patch, exact pins, upstream direct sink
 harness, four fast builds, deterministic 1023-byte input, and a documented

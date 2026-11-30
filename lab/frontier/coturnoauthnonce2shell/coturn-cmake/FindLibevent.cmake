@@ -1,0 +1,18 @@
+# Minimal find module for the system libevent 2.1.x, for local lab builds only.
+find_path(LIBEVENT_INCLUDE_DIR NAMES event2/event.h)
+find_library(LIBEVENT_CORE_LIBRARY NAMES event_core event)
+find_library(LIBEVENT_EXTRA_LIBRARY NAMES event_extra)
+find_library(LIBEVENT_PTHREADS_LIBRARY NAMES event_pthreads)
+find_library(LIBEVENT_OPENSSL_LIBRARY NAMES event_openssl)
+
+if(LIBEVENT_INCLUDE_DIR AND LIBEVENT_CORE_LIBRARY)
+  set(Libevent_FOUND TRUE)
+  set(Libevent_INCLUDE_DIRS ${LIBEVENT_INCLUDE_DIR})
+  set(Libevent_LIBRARIES ${LIBEVENT_CORE_LIBRARY} ${LIBEVENT_EXTRA_LIBRARY}
+      ${LIBEVENT_PTHREADS_LIBRARY} ${LIBEVENT_OPENSSL_LIBRARY})
+else()
+  set(Libevent_FOUND FALSE)
+endif()
+
+mark_as_advanced(LIBEVENT_INCLUDE_DIR LIBEVENT_CORE_LIBRARY LIBEVENT_EXTRA_LIBRARY
+                 LIBEVENT_PTHREADS_LIBRARY LIBEVENT_OPENSSL_LIBRARY)

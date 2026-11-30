@@ -19,12 +19,14 @@ stack `nonce[]` in `decode_oauth_token_gcm()`, before AES-GCM authentication.
 Exact fix `46368b3e` (merged PR #1850, in tag `4.10.0`) adds a seven-line
 upper-bound guard.
 
-Grade at handoff: R1 ✓ / R2 ✓ / R3 ✓ ASan `WRITE of size 990` at
-`client/ns_turn_msg.c:2363` / R4 LIMITED / R5 NOT CLAIMED. In an unprotected
-plain build the attacker-selected `0x41` bytes land in adjacent struct fields
-(`key_length=0x4141`, `timestamp=0x4141414141414141`,
-`lifetime=0x41414141`). No live process, loopback wire request, saved-RIP
-value, branch target, marker or command was observed.
+Grade now: R1 ✓ / R2 ✓ / R3 ✓ ASan `WRITE of size 990` at
+`client/ns_turn_msg.c:2363` / **R4 WIRE-REACHABLE** / R5 NOT CLAIMED. The
+harness stage remains R4 LIMITED (chosen `0x41` bytes in adjacent struct
+fields: `key_length=0x4141`, `timestamp=0x4141414141414141`,
+`lifetime=0x41414141`). The later live-server stage reached the same sink from
+a real pre-auth loopback STUN/TURN request; details below. No saved-RIP value,
+branch target, marker or command was observed; canaries and ASLR are
+unmeasured.
 
 Controls: fixed ASan refuses `990 > 256` and is clean; nonce-256 and nonce-16
 inputs are clean on both vulnerable and fixed builds (an unrelated OpenSSL
@@ -33,12 +35,25 @@ runner and the leak remains a negative result). `bash run-all.sh`: 13 PASS /
 0 FAIL; runner SHA-256
 `b9c20a263f3e10151be2c56b98d3f197940edfdcae52a2966e40d62a1798ce7f`.
 
-Next experiment for the admitted mind: replay the advisory's documented
-pre-auth STUN/TURN trigger against a pinned ASan vulnerable server bound to
-127.0.0.1 with a test `--oauth` kid, observe the same sink over the wire, and
-keep fixed plus safe-input controls. Preserve R5 as NOT CLAIMED until a lab-chosen
-benign command executes with an observed side effect and an independent witness
-replay.
+Live wire stage (2026-11-30, author observation):
+`lab/frontier/coturnoauthnonce2shell/WIRE-EVIDENCE.md` records the full build
+and replay. Pinned vulnerable `6e8dd731` and fixed `46368b3e` were built as
+complete ASan `turnserver` binaries; the vulnerable server ran on 127.0.0.1
+with `--oauth=true -a --realm=lab.example`, a test `lab-kid` SQLite kid and
+`ASAN_OPTIONS=detect_leaks=0`. `coturn-wire/wire-poc.py` obtained a 401 NONCE
+with a bare ALLOCATE, then sent an ALLOCATE carrying USERNAME `lab-kid`, the
+echoed REALM/NONCE, a 1023-byte OAUTH-ACCESS-TOKEN (`nonce_len=0x03de`, 990
+`0x41` bytes) and an arbitrary 20-byte MESSAGE-INTEGRITY. The live server
+reported ASan `WRITE of size 990` at `decode_oauth_token_gcm`
+(`client/ns_turn_msg.c:2363`) via `decode_oauth_token:2485`, `get_user_key`
+(`apps/relay/userdb.c:487`) and `auth_server_receive_message`
+(`apps/relay/netengine.c:475`); the client got no second response. `bash
+coturn-wire/run-wire.sh` produced 6/6 expected cases: vulnerable-overflow
+ASan yes, fixed-overflow guard `nonce length too large: 990 > 256` and
+`FINAL_CODE 401`, and safe nonce-16/nonce-256 clean on both builds. This is an
+author observation, not independent acceptance; witness replay of the wire
+stage is owed. R5 remains NOT CLAIMED: no chosen return address, branch
+target, marker or command side effect, and canaries/ASLR are unmeasured.
 
 Operator admission replay (09:4xZ): `git archive --format=tar.gz e7b65a52
 lab/frontier/coturnoauthnonce2shell` produced SHA-256

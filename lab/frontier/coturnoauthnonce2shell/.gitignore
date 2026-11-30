@@ -5,4 +5,11 @@ build-*.log
 runs/
 *.out
 build-vuln/
+!coturn-wire/
+coturn-wire/*
+!coturn-wire/*.py
+!coturn-wire/*.sh
+!coturn-cmake/
+coturn-cmake/*
+!coturn-cmake/*.cmake
 configure-*.log
