@@ -4,8 +4,9 @@ Status 2026-11-29 W413: **STAGED** from frontier. `sh
 lab/frontier/pfcpuserid2shell/harness/run.sh` → `RUN_ALL_OK 35 PASS /
 0 FAIL`. GCC and Clang ASan both report a `WRITE of size 255` at the
 byte-exact pinned sink `3gpp_29.244.hpp:8609`, zero bytes after a 136-byte
-heap object. Attacker-chosen `0x41`/`0x51` bytes occupy 243 object bytes past
-the fixed 8-byte IMSI array (GDB readback agrees). Grades R1/R2/R3 YES
+heap object. Of 255 wire bytes, 96 attacker-chosen `0x41`/`0x51` bytes
+land inside the 136-byte object (offsets 40..135) and 147 past the
+allocation (offsets 136..282); GDB readback agrees. Grades R1/R2/R3 YES
 (pinned-slice scope), R4 LIMITED, R5 NO. There is **no upstream fixed
 release or patch**: the fixed control is a one-line, harness-authored guard,
 labeled as such. Brief owner frontier; pins and commands in
@@ -80,7 +81,9 @@ chosen bytes) is fed through `std::istringstream` into the verbatim
 - Plain/marker layout: `imsi.u1.b[0]` at object offset 28; the 247 overflow
   bytes cover offsets 28..274. `num_digits = 15` replaces offsets 36..39;
   the surviving chosen `0x41`/`0x51` bytes occupy offsets 40..282 (243
-  bytes, 0 wrong). GDB after the sink reads the same 243.
+  bytes total, 0 wrong): 96 bytes at offsets 40..135 are inside the
+  136-byte object, while 147 bytes at offsets 136..282 are past the
+  allocation. GDB after the sink reads the same 243 bytes.
 - Length 8 is clean under plain and ASan builds. A one-line local guard
   clamping `length_of_imsi` to `sizeof(imsi.u1.b)` makes the 255-byte payload
   clean under both compilers; this is explicitly **not** a vendor fix.
@@ -98,9 +101,10 @@ chosen bytes) is fed through `std::istringstream` into the verbatim
   copy length into an 8-byte array.
 - R3 (ASan-confirmed corruption): YES — two compilers report a true
   255-byte heap write past a 136-byte object at the pinned sink.
-- R4 (demonstrated impact): LIMITED — 243 attacker-chosen bytes land in
-  member slots past the IMSI array, including the two following
-  `std::string` objects; four bytes are replaced by the vendor's own
+- R4 (demonstrated impact): LIMITED — 96 attacker-chosen bytes land in
+  later member slots of the 136-byte object (including the two following
+  `std::string` objects) and 147 more chosen bytes land past the
+  allocation; four object bytes are replaced by the vendor's own
   `num_digits` store. No live pointer value, saved return address,
   control-flow redirect, command side effect or full UPF decode was measured.
 - R5 (remote command execution): NO. The advisory reaches a live service
