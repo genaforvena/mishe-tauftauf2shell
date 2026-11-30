@@ -69,8 +69,10 @@ The attack dump changes exactly one line — an inserted `Prm1 = 9`
   on the patched dump only: `heap-buffer-overflow`, `WRITE of size 4`,
   top frame `Dump ../../src/ast-9.5.0/src/frame.c:14397`, call chain
   `Dump → astDump_ → Write → astWrite_ → main`, address
-  `0x504000000488` 20 bytes after the 36-byte allocation from
-  `frame.c:14395`. The 36 bytes are a 24-byte `astMalloc_` header plus
+  `0x504000000448` in the pinned `evidence/asan-bad.out`, 20 bytes after
+  the 36-byte allocation from `frame.c:14395` (the low heap bits vary
+  slightly between replays; the 20-byte past-end distance is stable).
+  The 36 bytes are a 24-byte `astMalloc_` header plus
   the 12-byte `invperm` user region; both end at the same address. The
   genuine dump stays clean under the same binary.
 - Released 9.6.0 built the same way round-trips the genuine dump cleanly
