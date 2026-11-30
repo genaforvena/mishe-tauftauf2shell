@@ -1,0 +1,41 @@
+Geotiff_Information:
+   Version: 1
+   Key_Revision: 1.0
+   Tagged_Information:
+      ModelTiepointTag (2,3):
+         0                 0                 0                
+         827294.141443773  523985.644431661  0                
+      ModelPixelScaleTag (1,3):
+         0.500636999995913 0.500637000001734 0                
+      End_Of_Tags.
+   Keyed_Information:
+      GTModelTypeGeoKey (Short,1): ModelTypeProjected
+      GTRasterTypeGeoKey (Short,1): RasterPixelIsArea
+      GTCitationGeoKey (Ascii,33): "NTF (Paris) / Lambert Sud France"
+      GeogCitationGeoKey (Ascii,12): "NTF (Paris)"
+      GeogAngularUnitsGeoKey (Short,1): Angular_Grad
+      ProjectedCSTypeGeoKey (Short,1): Code-27563 (NTF (Paris) / Lambert Sud France)
+      ProjLinearUnitsGeoKey (Short,1): Linear_Meter
+      End_Of_Keys.
+   End_Of_Geotiff.
+
+PCS = 27563 (NTF (Paris) / Lambert Sud France)
+Projection = 18093 (Lambert Sud France)
+Projection Method: CT_LambertConfConic_1SP
+   ProjNatOriginLatGeoKey: 44.100000 ( 44d 6' 0.00"N)
+   ProjNatOriginLongGeoKey: 0.000000 (  0d 0' 0.00"E)
+   ProjScaleAtNatOriginGeoKey: 0.999877
+   ProjFalseEastingGeoKey: 600000.000000 m
+   ProjFalseNorthingGeoKey: 200000.000000 m
+GCS: 4807/NTF (Paris)
+Datum: 6807/Nouvelle Triangulation Francaise (Paris)
+Ellipsoid: 7011/Clarke 1880 (IGN) (6378249.20,6356515.00)
+Prime Meridian: 8903/Paris (2.337229/  2d20'14.03"E)
+Projection Linear Units: 9001/metre (1.000000m)
+
+Corner Coordinates:
+Upper Left    (  827294.141,  523985.644)  (  2d59' 3.48"E, 46d58'37.71"N)
+Lower Left    (  827294.141,  523980.638)  (  2d59' 3.47"E, 46d58'37.54"N)
+Upper Right   (  827299.148,  523985.644)  (  2d59' 3.71"E, 46d58'37.70"N)
+Lower Right   (  827299.148,  523980.638)  (  2d59' 3.71"E, 46d58'37.54"N)
+Center        (  827296.645,  523983.141)  (  2d59' 3.59"E, 46d58'37.62"N)

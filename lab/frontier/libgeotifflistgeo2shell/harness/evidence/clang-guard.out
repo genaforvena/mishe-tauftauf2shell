@@ -1,0 +1,2 @@
+CASE_BEGIN mode=attack
+CASE_DONE mode=attack rc=0

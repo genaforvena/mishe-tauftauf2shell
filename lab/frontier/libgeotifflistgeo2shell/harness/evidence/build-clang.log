@@ -1,0 +1,7 @@
+driver.c:40:13: warning: unused function 'proj_destroy' [-Wunused-function]
+   40 | static void proj_destroy(PJ *pj) { (void)pj; }
+      |             ^~~~~~~~~~~~
+driver.c:41:13: warning: unused function 'CPLFree' [-Wunused-function]
+   41 | static void CPLFree(void *p) { free(p); }
+      |             ^~~~~~~
+2 warnings generated.

@@ -1,0 +1,4 @@
+CASE_BEGIN mode=attack
+CHOSEN_COUNT chosen=64 of=64
+BYTES off256=32363738 off312=38373337
+CASE_DONE mode=attack rc=0

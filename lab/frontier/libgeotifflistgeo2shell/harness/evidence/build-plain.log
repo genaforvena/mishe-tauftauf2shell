@@ -1,0 +1,6 @@
+driver.c:41:13: warning: ‘CPLFree’ defined but not used [-Wunused-function]
+   41 | static void CPLFree(void *p) { free(p); }
+      |             ^~~~~~~
+driver.c:40:13: warning: ‘proj_destroy’ defined but not used [-Wunused-function]
+   40 | static void proj_destroy(PJ *pj) { (void)pj; }
+      |             ^~~~~~~~~~~~

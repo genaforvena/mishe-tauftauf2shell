@@ -560,3 +560,15 @@ lab/frontier/libgeotiffcp2shell/harness/driver-asan
 lab/frontier/libgeotiffcp2shell/harness/driver-clang-asan
 lab/frontier/libgeotiffcp2shell/harness/driver-guard-asan
 lab/frontier/libgeotiffcp2shell/harness/driver-clang-guard
+
+# libgeotifflistgeo2shell W419: pinned source file, slice harness, PoC inputs,
+# real-CLI evidence and report stay tracked; upstream clone and build output
+# stay local (rebuilt from the pinned commit by the recorded cmake command).
+lab/frontier/libgeotifflistgeo2shell/realcli/src-libgeotiff/
+lab/frontier/libgeotifflistgeo2shell/realcli/build-asan/
+lab/frontier/libgeotifflistgeo2shell/harness/driver-plain
+lab/frontier/libgeotifflistgeo2shell/harness/driver-asan
+lab/frontier/libgeotifflistgeo2shell/harness/driver-clang-asan
+lab/frontier/libgeotifflistgeo2shell/harness/driver-guard-asan
+lab/frontier/libgeotifflistgeo2shell/harness/driver-clang-guard
+lab/frontier/libgeotifflistgeo2shell/harness/slices/

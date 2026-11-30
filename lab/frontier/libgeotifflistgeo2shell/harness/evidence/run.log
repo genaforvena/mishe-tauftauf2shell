@@ -1,0 +1,19 @@
+PASS pin-driver
+PASS pin-pinned-source
+PASS pin-crash-input
+PASS pin-negative-control
+PASS vendor-sprintf-slice
+PASS vendor-256-byte-buffer
+PASS vendor-unbounded
+PASS recorded-versions
+PASS all-builds
+PASS asan-gcc-write
+PASS asan-clang-write
+PASS plain-chosen-64
+PASS named-ellipsoid-no-write
+PASS gcc-safe
+PASS clang-safe
+PASS gcc-local-guard
+PASS clang-local-guard
+RUN_SUMMARY P=17 F=0
+RUN_ALL_OK
