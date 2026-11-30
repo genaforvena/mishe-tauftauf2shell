@@ -72,6 +72,25 @@ stable-address memory dump (GDB `set disable-randomization on`) showing the
 14 chosen `0x44` bytes past `buf` followed by an intact pointer-looking word;
 only the indexed byte values are pinned.
 
+## W381 chosen-return-address increment
+
+`harness/retarget.sh` uses read-only GDB (no harness or debugger writes to
+target memory or registers). It assembles namespace `A`×256 + `D`×56 +
+`7pUUUU`, a 62-byte overrun that sets the saved return word at `buf+312` to
+`0x0000555555557037` (`main+0x3037` with `set disable-randomization on`).
+Frame offsets measured in that build: `buf` at `$rsp+0x20`, saved `rbx`
+(loop local `p`) at `buf+264`, saved `rbp` at `buf+272`, saved `r12..r15` at
+`buf+288..320`, saved return address at `buf+312`. Overruns of 24 and 40
+bytes SIGBUS, 56+ bytes of `D` filler SIGSEGV; the 280/2044 crashes remain
+preserved negatives.
+
+The script writes `evidence/retarget.log` with `COPY_TP_INTACT=1`,
+`RETARGET_WORD=0x555555557037`, `RETARGET_HIT=0x555555557037`,
+`signal SIGBUS`, `VULN_ASAN_RC=1`, `VULN_WRITE=1`, `FIXED_ASAN_RC=0`,
+`FIXED_REPORT=0`, `FIXED_OUT_BYTES=1` and `ASLR_ON_RC=139`, and prints
+`RETARGET_OK` only when all ten stable lines are present. The ASLR-on rc 139
+records that the encoded address depends on the ASLR-off PIE base.
+
 ## Preserved negatives
 
 - 280-byte namespace: plain vulnerable build exits 135; 2044-byte namespace:
@@ -86,8 +105,12 @@ only the indexed byte values are pinned.
 
 ## Claims boundary
 
-R3 is confirmed on the real pinned `wlalink` binary. R4 is limited to chosen
-bytes observed in adjacent stack memory of the plain lab build; no pointer,
-return address or control-flow consumer was measured. R5 is not claimed: the
-input is a local object file, with no loopback service, wire request or
-command side effect.
+R3 is confirmed on the real pinned `wlalink` binary. R4 now includes a
+chosen control-flow target: a 62-byte overrun redirects `rip` to the
+object-chosen `main+0x3037` under ASLR-off, observed in GDB after
+`parse_data_blocks` returned; execution then faults because other restored
+callee-saved words are chosen bytes, so no stable execution or command is
+claimed. R5 is not claimed: the input is a local object file, with no
+loopback service, wire request or command side effect. The W380 replay did
+not cover the W381 increment.
+

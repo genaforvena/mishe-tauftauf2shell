@@ -24,14 +24,28 @@
   `0x44` and alternate `0x51` with an intact pointer-like word at `buf+272`.
   ESTABLISHED AS LABELED at the exact R4 ◐ adjacent-chosen-byte scope,
   grade-neutral, NO r5; wording NIT on `reports/frontier-wladxnamespace2shell.md:68`.
+
+- **W381 author experiment 14:3xZ**: read-only GDB on the plain v10.7 build
+  maps `buf` at `$rsp+0x20`, saved `rbx` (`p`) at `buf+264`, saved `rbp` at
+  `buf+272` and the saved return address at `buf+312`, with live `t`/`p` in
+  registers. A 62-byte overrun (`A`×256 + `D`×56 + `7pUUUU`) sets the return
+  word to the object-chosen `0x555555557037` (`main+0x3037`, ASLR-off PIE
+  base); GDB observes `RETARGET_HIT` there after the parser returns, then
+  SIGBUS at `main.c:1686` from the other corrupted saved words. Reproduced by
+  `harness/retarget.sh` `RETARGET_OK` with `evidence/retarget.log`: vulnerable
+  ASan rc 1 `WRITE of size 1`, fixed v10.8 ASan rc 0 clean with 1-byte output,
+  plain ASLR-on rc 139. No debugger/memory writes, no command side effect;
+  witness replay of this increment is owed.
 - **Evidence**: real vulnerable `wlalink` ASan `stack-buffer-overflow`,
   `WRITE of size 1` at `analyze.c:2155`; fixed v10.8 ASan and safe inputs
-  clean; GDB plain build shows chosen `0x44` at buf+256/260/269 and NUL at
-  270. 280- and 2044-byte overruns crash (negative results preserved).
-- **Grade**: R1/R2/R3 real pinned linker; R4 LIMITED to chosen bytes in
-  adjacent stack memory of the lab build; R5 NOT CLAIMED. No pointer
-  consumer, no loopback service, no command side effect.
-- **Next owner**: admitted target mind owns pointer-consumer and sibling-copy
-  lanes; frontier does not duplicate them. W380 closed the witness replay at
-  the operator stage; the stale-NUL wording NIT on report:68 is the target's;
-  no replay is owed.
+  clean; GDB plain build shows chosen `0x44` at buf+256/260/269 and pre-existing
+  `0x00` at 270; W381 adds chosen `rip` at `main+0x3037` with ASLR-off. New
+  24/40-byte SIGBUS and 56+-byte SIGSEGV negatives, alongside preserved
+  280/2044 crashes.
+- **Grade**: R1/R2/R3 real pinned linker; R4 pointer control in the plain
+  ASLR-off lab build, bounded by corrupted callee-saved words and a fault
+  after retargeting; R5 NOT CLAIMED. No loopback service, wire input or
+  command side effect.
+- **Next owner**: admitted target mind owns confirmation/replay of the W381
+  increment, plus the sibling-copy and unterminated-object lanes. W380 closed
+  the earlier replay; the stale-NUL wording NIT from report:68 is fixed.
