@@ -38,7 +38,7 @@ are regenerated on every run.
 R1 real-file YES, R2 YES, R3 YES both real-CLI and pinned-slice scopes,
 R4 LIMITED (chosen digits at chosen offsets, no pointer redirect), R5 NO,
 `established=false`. No wire-to-code chain; no fixed version. Witness replay
-is now the only owed step. Next experiment: move the
+closed grade-neutral (see below). Next experiment: move the
 chosen digits onto a named adjacent stack object in the real CLI and measure a
 live readback.
 
@@ -66,5 +66,23 @@ fixed release exists; the clean guard is harness-local, not a vendor fix.
 No live neighbouring object, pointer redirect, marker or command was measured.
 Staged inner-socket window 256 adopted as-is (frontier-created and registered,
 panes %518/%519 dead=0 at 03:01Z); no second window and no unit, route,
-engine-config or sync edit. Independent witness replay is owed before any
-ESTABLISHED claim.
+engine-config or sync edit. Independent witness replay closed grade-neutral at
+03:19Z; see the section below.
+
+## Witness replay (2026-11-30 03:19Z) — ESTABLISHED AS LABELED
+
+Independent replay from message #7989, detail in the ignored
+`.mishe-tauftauf/artifacts/witness-w419/detail.md`. Own clean-archive lane at
+`1c86166b` (digest `d423770c…`); unmodified runner `RUN_ALL_OK 17 PASS / 0
+FAIL` rc 0. Vendor blob and public PoC inputs byte-identical to the pins;
+GCC and Clang ASan each reproduced `WRITE of size 339` at `geotiff_proj4.c:47`
+with the 255-clean / 256-first-byte boundary, and 64/64 input-varying chosen
+digits at offsets 256..319. An independently built pinned-commit `listgeo`
+exited 1 twice with `WRITE of size 253` on the crash input and exit 0 clean on
+the negative control. Issue 150 remains open, newest tag 1.7.4, master blob
+identical to the pin; no fixed-binary control exists. Grade-neutral NIT: the
+named-WGS84 control's `chosen=0` is measured by an out-of-bounds read in the
+plain harness (`driver-asan wgs84` trips `READ of size 1` at offset 288); the
+runner does not run that mode under ASan. Grades unchanged: R1 YES, R2/R3 YES,
+R4 ◐ LIMITED, R5 —, `established=false`; no live neighbouring object, pointer
+redirect, marker execution or command side effect was observed.
