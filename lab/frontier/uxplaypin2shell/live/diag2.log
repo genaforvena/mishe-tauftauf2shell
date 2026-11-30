@@ -1,0 +1,8 @@
+UxPlay 1.73.6: An Open-Source AirPlay mirroring and audio-streaming server.
+audio_disabled
+using network ports UDP 55444 55445 55446 TCP 55444 55445 55446
+using system MAC address 34:5a:60:7c:10:21
+*** WARNING: Error initialising IPv6 socket 2
+*** WARNING: Continuing without IPv6 support
+Initialized server socket(s)
+*** ERROR: raop_set failed to set dnssd
