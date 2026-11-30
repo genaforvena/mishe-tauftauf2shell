@@ -92,6 +92,27 @@ pre-filled arena and the store is observable at any chosen offset. The sink
 and index arithmetic are unchanged; this is a layout experiment, not a claim
 about default heap contents.
 
+## Heap-neighbour depth experiment (2026-11-30)
+
+`sh lab/frontier/xipassiveungrab2shell/harness/run-neighbour.sh` →
+`NEIGHBOUR_OK 11 PASS / 0 FAIL`. Grooming is synthetic: the 32-byte mask
+allocation reuses a freed chunk A, with the victim already placed past it;
+the sink is still the verbatim 21.1.24 `fn-vuln.inc`. No live X server.
+
+| case | observed |
+|---|---|
+| modifier `0x140` (mask+40, bit 0) | adjacent B's glibc `size` word `0x31 → 0x30`; A's own size stays `0x31` |
+| modifier `0x144` (mask+40, bit 4) | adjacent B's `size` word `0x31 → 0x21` |
+| modifier `0x184` (mask+48, bit 4) | B's safe-linked tcache fd bit cleared; decoded next pointer moved `0x…300 → 0x…310`; follow-on `malloc(32)` returned `0x…310` (inside the live C chunk) |
+| modifier `0x10006` (mask+8192, bit 6) | V's fd bit cleared at A+8192; follow-on `malloc` returned the decoded pointer, in one run `V-16` (V's chunk header) |
+| sweep bits 0..31 | fd change in 6/32 near and 4/32 far cases on one run; every changed case was followed by the modified pointer |
+| fixed gate on `0x140`, `0x144`, `0x184`, `0x10006` | all rejected `GATE=BADVALUE ... SINK=NO` |
+
+The safe-linked fd is `(pos >> 12) ^ next`, so a one-bit clear of the stored
+word flips one bit of the decoded pointer; which bits are set depends on
+ASLR, so a fixed modifier may be a no-op in a fresh process. No chosen byte,
+arbitrary pointer, saved return address or control-flow redirect was measured.
+
 ## Feasibility and grades
 
 - **R1** (reproducible trigger): YES, pinned-function scope — deterministic
@@ -102,17 +123,21 @@ about default heap contents.
   verbatim sink under GCC and Clang, with the RMW-read caveat above.
 - **R4** (demonstrated impact): **LIMITED** — a single-bit clear at an
   attacker-chosen heap offset (32, 8192, 16384 bytes past the object) is
-  observed in the marker build and under GDB. The written value is constrained
-  by the pre-existing bits; no arbitrary byte, pointer slot, saved return
-  address or control-flow redirect was measured.
+  observed in the marker build and under GDB. The 2026-11-30 depth experiment
+  additionally reaches an adjacent chunk's glibc `size` word deterministically
+  and a safe-linked tcache fd under a groomed layout, with the follow-on
+  allocation taking the modified pointer. The value is still one bit, not a
+  chosen byte or arbitrary pointer; no saved return address or control-flow
+  redirect was measured.
 - **R5** (remote command execution): NO — no live target, no wire request, no
   command side effect.
 
-Cheapest next experiment: drive the exact `XIPassiveUngrabDevice` wire request
-against a loopback Xvfb built from the pinned 21.1.24 tree with ASan and the
-upstream pyxtest modifier `0x10000`, then sweep neighbouring allocations to see
-whether a chosen bit-clear can reach a pointer or length field. If it cannot,
-the sibling 93521 RandR prepend path is the next chosen-bytes candidate.
+Next experiment: determine whether the synthetic tcache layout is reachable
+from the real server's `DeletePassiveGrabFromList()` call path by driving the
+exact `XIPassiveUngrabDevice` wire request against a loopback Xvfb built from
+the pinned 21.1.24 tree with ASan, with an existing matching passive grab.
+If no pointer or length field is reachable there, move to the sibling 93521
+RandR prepend path for chosen bytes.
 
 ## Staging note
 

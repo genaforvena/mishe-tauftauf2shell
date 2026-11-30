@@ -66,3 +66,37 @@ wrapped-malloc marker layout; the scalar fixed gate deliberately admits
 `XIAnyModifier`, so `0x80000000` crashes both fixed harness binaries at a
 256 MB offset — a harness artifact, not a bypass (the real caller branches on
 `XIAnyModifier` at `grabs.c:608/624-627`).
+
+## Bounded heap-neighbour experiment (2026-11-30, operator DM #7792)
+
+`sh lab/frontier/xipassiveungrab2shell/harness/run-neighbour.sh` →
+`NEIGHBOUR_OK 11 PASS / 0 FAIL`. Synthetic glibc grooming only: chunk A is
+freed so the verbatim sink reuses it as the 32-byte mask; a victim chunk B is
+placed adjacent before the sink runs. No live X server or wire request.
+
+- Deterministic metadata reach: `A+32` is B's `prev_size` word and `A+40` is
+  B's `size` word (glibc 0x30 chunk for a 32-byte request). Modifier `0x140`
+  (offset 40, bit 0) changes `B.size` `0x31 → 0x30` (PREV_INUSE cleared);
+  `0x144` (bit 4) changes it `0x31 → 0x21`; `A.size` stays `0x31`.
+- tcache `fd` reach: modifier `0x180|bit` clears one bit of B's safe-linked fd
+  at `A+48` when that bit is set; the decoded next pointer changes by one bit
+  and the next `malloc(32)` returns that decoded pointer. Example:
+  `DEC_BEFORE=0x584e9d5e0300 DEC_AFTER=0x584e9d5e0310`, followed by
+  `p2=0x584e9d5e0310` (inside C's live user data). At offset 8192 with
+  `0x10000|bit`, V's fd changed and the follow-on `malloc` returned the
+  decoded pointer; in one measured run that pointer was `V-16`, overlapping
+  V's chunk header.
+- Which bit is set in a safe-linked fd varies under ASLR: a fresh sweep found
+  6/32 near and 4/32 far modifiers that changed a fd on that run; all changed
+  cases were followed exactly (`NEAR_CHANGED=6 NEAR_FOLLOWED=6 FAR_CHANGED=4
+  FAR_FOLLOWED=4`). A fixed modifier can be a no-op in another process.
+- Fixed 21.1.25 gate rejects `0x140`, `0x144`, `0x184` and `0x10006`
+  (`GATE=BADVALUE ... SINK=NO`); vulnerable `xipassivegrab.c:392-395` has no
+  modifier check, so all are wire-reachable given a matching existing grab.
+
+Grades unchanged: the primitive remains one bit at a chosen offset, not a
+chosen byte or an arbitrary pointer; the fd effect needs synthetic grooming
+and is bit-dependent under ASLR. **R4 LIMITED, R5 NO, `established=false`.**
+This supersedes the earlier open question about metadata reach; the remaining
+frontier is a live loopback X server and, failing that, the sibling 93521
+chosen-bytes path.

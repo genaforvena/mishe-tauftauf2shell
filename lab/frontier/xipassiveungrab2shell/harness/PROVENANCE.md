@@ -66,11 +66,20 @@ fixed gate rejects that value before the allocation.
   arena pre-filled with `0xA5`; this makes the single-bit clear observable at
   any chosen offset. The sink and index arithmetic are unchanged. This is a
   layout/marker experiment, not a claim about the default heap's contents.
-- No live X server, wire request, pointer slot, saved return address, control
-  flow or command side effect was exercised. All runs are local processes.
+- The 2026-11-30 `neighbour.c` build grooms real glibc chunks before the sink
+  (a freed chunk A reused as the mask, victim B adjacent or at A+8192) and
+  includes the same verbatim `fn-vuln.inc`. It reaches B's chunk-size word and
+  a safe-linked tcache fd under that synthetic layout. No live X server, wire
+  request, arbitrary pointer, saved return address, control flow or command
+  side effect was exercised. All runs are local processes.
 
 ## Replay
 
 `sh harness/run.sh` → `RUN_ALL_OK <pass> PASS / <fail> FAIL`. Individual raw
 outputs live in `harness/evidence/`. Content-based checks exclude PIDs,
 addresses and paths from digests.
+
+`sh harness/run-neighbour.sh` → `NEIGHBOUR_OK <pass> PASS / <fail> FAIL`;
+per-bit outputs in `harness/evidence/neighbour-*.out`. This sweep runs the
+same sink with modifiers `0x140|bit`, `0x180|bit` and `0x10000|bit` over the
+pre-groomed heap; which bits are set in a safe-linked fd varies with ASLR.
