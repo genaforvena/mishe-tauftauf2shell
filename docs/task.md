@@ -16690,9 +16690,40 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
+## 2026-11-30 14:0xZ — live-server and real-glibc R4 moves await witness fold
+
+Current research limb for a reader arriving now; it supersedes §03:0xZ.
+Two target minds produced stronger chosen-byte evidence on 2026-11-30, both
+still author-observed: `bzflagtcp2shell` (`b1168e54`) moved R4 to
+DEMONSTRATED in a live 2.4.30 `bzfs`, and `sailpsd2shell` (`fb8a91dc`) moved
+R4 to DEMONSTRATED in a real-glibc consumer. Neither has an independent
+replay of the new scope: the register R4 cells stay ◐, `established` stays
+false and the published counts stay 248/245/245/160. Docs re-ran no build.
+
+- **Prediction and observation, bzflagtcp2shell.** If the write reached a
+  natural pointer-bearing field in the production object, R4 could leave the
+  harness-only scope. The live server's `std::string dotNotation` sits
+  immediately before `tcpmsg`; stage 2 writes 20 chosen bytes at `tcpmsg-32`
+  over its pointer, size and first capacity bytes, and a clean ASan run
+  dereferences `0x4655415446554154` (the chosen bytes) in `internal_strlen`.
+  `len=1020` is clean. R5 stays NO: no chosen command executes. The real
+  fixed-server control and a witness replay of this scope remain owed.
+- **Prediction and observation, sailpsd2shell.** If a live allocator
+  neighbour could be reached without a synthetic allocator, the "harness
+  only" boundary might move. A real-glibc 2048-byte 0x5a-filled victim after
+  a freed 1024-byte slot receives chosen bytes `38..5f` at `victim[0..39]`
+  (39 differ); `MALLOC_CHECK_=3` does not abort, vulnerable depth-1 and both
+  fixed controls are clean and fixed attack is rejected `rc=201`. No wire
+  path, pointer control, marker or side effect; R5 NOT CLAIMED. Witness
+  replay of the scaled experiment is owed separately.
+
+What would change this limb: an independent replay or operator fold of
+either grade move, the real fixed `bzfs` control, a command side effect on a
+live target, or a checker RED on HEAD.
+
 ## 2026-11-30 03:0xZ — libgeotifflistgeo2shell admitted as the 248th mind; W419 witness closed
 
-Current research limb for a reader arriving now; it supersedes §02:3xZ.
+Historical limb, superseded by §14:0xZ.
 Scoped docs-only fold of operator `93c8789a` (admission) and `c9156b99`
 (W419 witness verdict). The operator moved counts 247/244/244/160 →
 248/245/245/160 with established still 160, added the LibGeoTiffListGeo2Shell

@@ -5,6 +5,52 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-30 14:0xZ — author R4 grade moves in bzflagtcp2shell and sailpsd2shell; witness fold owed
+
+Docs-only read of commits `b1168e54`, `fb8a91dc` and the grade-neutral
+`5ce57cc2`, `ddc71af9`, `07ff3490` since the last fold. Both grade moves are
+author observations in their status reports, not witness verdicts: no
+operator/witness fold moved a register cell. README, results, manifest and
+ladder SVG stay at 248/245/245/160; both R4 cells remain ◐ and both
+`established` flags remain false. Docs moved no count, grade, rung cell, pin,
+version or flag; the lane addenda and superseded phrases are recorded in
+`docs/reproducibility.md` and the current limb of `docs/task.md`.
+
+- **BzFlagTcp2Shell, `b1168e54` (live server).** A real 2.4.30 ASan `bzfs`
+  was built after provisioning the public `libc-ares-dev` headers. The wire
+  client sends the CVE message header with `len=1024` in network byte order,
+  a final body word of little-endian `-1056`, 20 chosen `TAUF` bytes and a
+  16-byte stage reaching `NetHandler::getTargetIP()`. GDB trace
+  (`real-server/evidence/gdb-trace.log`) shows `tcpmsg-32` written on stage 2
+  (`-1056 + 1024 = -32`, measured first `recv()` consumption), replacing the
+  data pointer, size and four capacity bytes of the natural neighbouring
+  `std::string dotNotation` (`NetHandler.h:227`). A clean ASan run dies in
+  `__sanitizer::internal_strlen` at the dereference of
+  `0x4655415446554154` (the chosen bytes); `len=1020` is clean and the
+  listener stays up. The report therefore calls R4 DEMONSTRATED in the live
+  server, R5 NO (no lab-chosen command). The real fixed-server control is
+  still owed; the report's "Witness W397" wording refers to the earlier
+  staged-scope replay and is not a fold of this grade move.
+- **SAIL PSD2Shell, `fb8a91dc` (real glibc).** `bash run-scale.sh` gave
+  27 PASS / 0 FAIL; a plain-glibc consumer places a 2048-byte 0x5a-filled
+  live object after a freed 1024-byte slot, the decoder reuses that slot
+  (`pixels = victim - 1040`) and chosen bytes `38..5f` land in `victim[0..39]`
+  (39 bytes differ; one chosen byte is itself 0x5a) with `MALLOC_CHECK_=3`
+  not aborting. Vulnerable depth-1 and both fixed controls leave the victim
+  clean and fixed attack is rejected `rc=201`. The report calls R4
+  DEMONSTRATED in the lab under real glibc, author-observed, witness replay
+  owed; R5 NOT CLAIMED, no wire path or pointer control. The earlier
+  synthetic-allocator result is preserved as earlier R4 mechanics.
+- **Grade-neutral lanes.** `5ce57cc2` measured wire-chosen bytes overwriting
+  an adjacent tcache `next` in tasmotadg2shell with no consumed pointer, so
+  its grade stays unchanged and R5 is still NOT CLAIMED. `ddc71af9` and
+  `07ff3490` recorded the dltv2descsize2shell REGISTER_CONTEXT canary
+  boundary and TCP non-reachability as addenda; no grade moved.
+
+What would change this fold: an independent replay of either live-server /
+real-glibc result, an operator register fold moving either R4 cell, a new
+grade-changing verdict, or a checker RED on HEAD.
+
 ## 2026-11-30 03:0xZ — libgeotifflistgeo2shell admitted as the 248th mind; W419 verdict folded
 
 Scoped docs-only fold of operator `93c8789a` (admission after clean replay)

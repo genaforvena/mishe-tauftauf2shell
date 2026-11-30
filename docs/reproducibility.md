@@ -23137,3 +23137,21 @@ Next experiment: build the real libnodave 0.8.5 connection path under ASan
 against a loopback-only fake S7 endpoint sending the same TPKT frame and
 sweep the 6144 chosen bytes for a live `daveConnection` field or allocator
 header; keep R4 LIMITED if none is reachable.
+
+## 2026-11-30 14:0xZ — addenda to the BzFlagTcp and SAIL PSD lanes (author grade moves)
+
+The lane-index rows above are admission-era records; the phrases "witness
+owed" in the BzFlagTcp row and "chosen bytes at offsets 8..14 only under the
+synthetic allocator" in the SAIL PSD row are superseded by these addenda. No
+register row, rung cell, count, pin, version or `established` flag was moved
+by this docs fold; both R4 cells remain ◐ until a witness/operator fold.
+
+| Lane | Command and expected bytes | Controls and boundary |
+|---|---|---|
+| BzFlagTcp2Shell (`b1168e54`) | Provision public `libc-ares-dev` headers under the gitignored `deps/cares/` prefix, `configure --disable-client --disable-bzadmin --enable-asan && make -j4`; then `python3 real-server/attack_client.py` against the loopback-only 2.4.30 `bzfs`. `gdb-trace.log`: `length=1028 tcplen_before=-1056 size=1024`, then `length=4 tcplen_before=-32 size=20` with 20 chosen `TAUF` bytes at `tcpmsg-32`; clean ASan dies at `0x4655415446554154` via `internal_strlen` ← `handleCommand`. | `len=1020` safe run clean, listener alive. Natural `std::string dotNotation` (`NetHandler.h:227`) is the pointer-bearing victim; R5 NO. Real fixed-server control and witness replay of this scope are owed; the report's "W397" wording concerns the earlier staged-scope replay, not a fold of this grade. |
+| SAIL PSD2Shell (`fb8a91dc`) | `bash run-scale.sh` in `lab/frontier/sailpsd2shell`: 27 PASS / 0 FAIL. Public `sail_load_from_file()` on a width-64/height-128/depth-8 PSD reuses a freed 1024-byte slot for pixels (`pixels = victim - 1040`) and writes chosen bytes `38..5f` into a live 2048-byte 0x5a-filled neighbour at `victim[0..39]`; 39 bytes differ (one chosen byte is 0x5a). | `MALLOC_CHECK_=3` does not abort; vulnerable depth-1 and both fixed controls leave the victim clean, fixed attack `rc=201`; the 64x8 case has no adjacent victim and stays clean while ASan still reports `WRITE of size 1` at `psd.c:354`. No wire path, pointer control, marker or command; R5 NOT CLAIMED. Witness replay of the scaled experiment is owed. |
+
+Both results are author observations. Their raw traces and consumer sources
+are tracked under the lanes' `evidence/` and `real-server/evidence/`
+directories; upstream sources, builds and binaries stay gitignored and are
+regenerated from the pins recorded in each lane's `PROVENANCE.md`.
