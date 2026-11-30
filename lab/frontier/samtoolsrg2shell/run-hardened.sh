@@ -52,12 +52,33 @@ for variant in vuln fixed; do
     done
 done
 
+# A local pinned htslib test BAM makes bam_mpileup() return normally instead of
+# exiting early, so the canary and saved return address are actually consumed.
+BAM=work/htslib/test/mpileup/small.bam
+if [ -f "$BAM" ]; then
+    : >evidence-hardened/bam-rc.txt
+    for variant in vuln fixed; do
+        for n in 1023 1024 1200 2048 4096; do
+            LD_LIBRARY_PATH="$ROOT/work-hard/htslib-hard/lib" \
+                "./runs-hard/samtools-$variant-hard" mpileup -G "inputs/rg-$n.bin" "$BAM" \
+                >"evidence-hardened/bam-$variant-$n.out" 2>&1
+            RC=$?
+            printf '%s %s rc=%s\n' "$variant" "$n" "$RC" >>evidence-hardened/bam-rc.txt
+        done
+    done
+fi
+
 if command -v gdb >/dev/null 2>&1; then
     for n in 1200 2048; do
         gdb -q -batch -x "harness/gdb-hardened-$n.gdb" \
             --args runs-hard/samtools-vuln-hard \
             >"evidence-hardened/gdb-hard-$n.out" 2>&1
     done
+    if [ -f "$BAM" ]; then
+        gdb -q -batch -x harness/gdb-hardened-bam.gdb \
+            --args runs-hard/samtools-vuln-hard \
+            >evidence-hardened/gdb-hard-bam.out 2>&1
+    fi
 else
     printf 'GDB_UNAVAILABLE\n' >evidence-hardened/gdb-unavailable.txt
 fi

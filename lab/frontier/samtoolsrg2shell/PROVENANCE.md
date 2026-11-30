@@ -69,10 +69,13 @@ claimed.
 fixed archives with `-O2 -g -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fPIE`
 and PIE + RELRO/NOW links (htslib library uses `-fPIC` with RELRO/NOW; the
 samtools executable uses `-pie`). No new source was fetched and no pin was
-changed. Outputs live in `runs-hard/`, `evidence-hardened/` and the two
+changed. Outputs live in `runs-hard/`, `evidence-hardened/` and the three
 `harness/gdb-hardened-*.gdb` scripts; toolchain and ELF flags are captured in
 `evidence-hardened/hardening.txt`. The first build attempt failed at the
 htslib shared-library link because `-pie` was passed there; that failure is
 preserved here and the script now separates library and executable LDFLAGS.
+`evidence-hardened/bam-rc.txt` also records the normal-return arm using the
+immutable pinned htslib test file `work/htslib/test/mpileup/small.bam`, which
+is extracted from `pins/htslib.tar.gz` and is not a network input.
 This replay changes no grade: R4 remains DEMONSTRATED only in the original
 lab build, and no rung-5 side effect was observed.

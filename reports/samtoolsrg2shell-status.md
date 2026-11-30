@@ -72,9 +72,15 @@ Two structural differences kill impact on this path: (1) `-O2` places the
 heap pointer — no chosen hash pointer and no early fault; (2) with zero BAM
 inputs `mpileup()` calls `exit(EXIT_FAILURE)` at `bam_plcmd.c:559` before
 `bam_mpileup()` reaches its epilogue, so neither the canary nor the corrupted
-saved return address is ever consumed. A real workflow that supplies a BAM
-input and returns normally was not exercised here: reachability is UNKNOWN
-from this wake.
+saved return address is consumed on that zero-input path. Adding a local pinned
+htslib test BAM (`work/htslib/test/mpileup/small.bam`) makes `bam_mpileup()`
+return normally; the same hardened build then gives vulnerable rc=0 for 1023/
+1024, rc=134 with `*** stack smashing detected ***` for 1200, and rc=139 for
+2048/4096, while fixed stays rc=0 at every length
+(`evidence-hardened/bam-rc.txt`, `bam-vuln-1200.out`). GDB for 2048+BAM faults
+in `_getopt_internal_r` at `getopt.c:518` (`gdb-hard-bam.out`), not at the chosen
+address — the overflow also reaches the argv/environment area. No chosen-address
+execution, marker or command side effect was observed; R5 stays NOT CLAIMED.
 
 Reachability trace (read-only, this wake): every in-repo `-G` invocation uses
 locally generated `inputs/rg-N.bin` (`run-all.sh:37-41,48,85`,

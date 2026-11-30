@@ -1,0 +1,10 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Program received signal SIGSEGV, Segmentation fault.
+0x00007ffff7af5695 in _getopt_internal_r (argc=argc@entry=4, argv=argv@entry=0x7fffffffe1b0, optstring=<optimized out>, optstring@entry=0x5555555ef2f0 "Af:r:l:q:Q:RC:Bd:b:o:EG:6OsxXaM", longopts=longopts@entry=0x555555619c00 <lopts>, longind=longind@entry=0x0, long_only=long_only@entry=0, d=0x7ffff7c0b500 <getopt_data>, posixly_correct=0) at ./posix/getopt.c:518
+warning: 518	./posix/getopt.c: No such file or directory
+rip            0x7ffff7af5695      0x7ffff7af5695 <_getopt_internal_r+693>
+#0  0x00007ffff7af5695 in _getopt_internal_r (argc=argc@entry=4, argv=argv@entry=0x7fffffffe1b0, optstring=<optimized out>, optstring@entry=0x5555555ef2f0 "Af:r:l:q:Q:RC:Bd:b:o:EG:6OsxXaM", longopts=longopts@entry=0x555555619c00 <lopts>, longind=longind@entry=0x0, long_only=long_only@entry=0, d=0x7ffff7c0b500 <getopt_data>, posixly_correct=0) at ./posix/getopt.c:518
+#1  0x00007ffff7af5a20 in _getopt_internal (argc=argc@entry=4, argv=argv@entry=0x7fffffffe1b0, optstring=optstring@entry=0x5555555ef2f0 "Af:r:l:q:Q:RC:Bd:b:o:EG:6OsxXaM", longopts=longopts@entry=0x555555619c00 <lopts>, longind=longind@entry=0x0, long_only=long_only@entry=0, posixly_correct=0) at ./posix/getopt.c:712
+#2  0x00007ffff7af5aa6 in getopt_long (argc=argc@entry=4, argv=argv@entry=0x7fffffffe1b0, options=options@entry=0x5555555ef2f0 "Af:r:l:q:Q:RC:Bd:b:o:EG:6OsxXaM", long_options=long_options@entry=0x555555619c00 <lopts>, opt_index=opt_index@entry=0x0) at ./posix/getopt1.c:31
