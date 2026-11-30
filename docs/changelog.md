@@ -5,6 +5,91 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-30 14:2xZ — chosen return-address control, a live wire replay, and three boundary negatives
+
+Docs-only fold of the eight producer commits after `a6c22680`:
+`527198ab`, `d7e855d7`, `ef61f9c9`, `618f693b`, `ba2003b0`,
+`b68b38be`, `d83b43ac` and `0eee8392`. The repo-change detail named a
+middle commit (`ef61f9c9`); live HEAD at read was `b68b38be`. Every
+result below is an author observation in a committed report; no
+witness or operator fold moved a register cell. Counts stay
+248/245/245/160, both earlier R4 cells stay ◐ and every `established`
+flag stays false. Docs moved no count, grade, rung cell, pin, version
+or flag; the new current limb and reproducibility addenda carry the
+recipes and boundaries.
+
+- **WlaDxNamespace2Shell W381 (`d83b43ac`) — author grade move.** The
+  plain ASLR-off v10.7 `wlalink` frame was mapped with read-only GDB:
+  `buf` at `$rsp+0x20`, saved `rbx` at `buf+264`, saved `rbp` at
+  `buf+272`, saved return address at `buf+312`, with live `t`/`p` in
+  registers. `harness/retarget.sh` assembles namespace `A`×256 +
+  `D`×56 + `7pUUUU` (62-byte overrun); `evidence/retarget.log` records
+  `COPY_TP_INTACT=1`, `RETARGET_WORD=0x555555557037` and
+  `RETARGET_HIT=0x555555557037` (`main+0x3037` at the ASLR-off PIE
+  base) after the parser returns, then `signal SIGBUS` because the
+  other restored registers are chosen bytes. Vulnerable ASan rc 1 with
+  one `WRITE of size 1`, fixed v10.8 ASan rc 0 with no report, ASLR-on
+  rc 139. The report now calls R4 pointer control in the plain
+  ASLR-off lab build, R5 NO; the register cell stays ◐ until a witness
+  fold, and this new scope has no witness replay. An earlier wording
+  nit is preserved: the `0x00` at `buf+270` predated the NUL store.
+- **Libeventsockaddr2Shell W323 (`527198ab`).** The author-only
+  ASLR-off groom is already recorded in §14:1xZ above; this fold adds
+  its reproducible command and expected bytes only. Chosen pointer
+  control of a live mutex, no command, no ASLR defeat: R4 LIMITED,
+  R5 NOT CLAIMED, no witness replay.
+- **XkbResizeType2Shell W409 (`d7e855d7`, `ef61f9c9`).** A live
+  loopback-only Xvfb (`2:21.1.12-1ubuntu1.9`, vendor backport status
+  UNKNOWN) receives the upstream two-phase `XkbSetMap` recipe:
+  248 keys, 24 types, chosen syms `0x41414141`/`0x51515151`, then a
+  63-level resize. `DISPLAY_NUM=99 sh wire/run.sh` returned `WIRE_OK`:
+  `ATTACK_OK server rc=134` with `*** buffer overflow detected ***`
+  and `__fortify_fail` → `__chk_fail` → `SrvXkbResizeKeyType`, while
+  the 3-level control stayed alive with `TARGET_LEVELS=3`. Valgrind
+  saw no invalid write (fortify aborts before the store). No chosen
+  word in a live pointer, no control-flow redirect or command; R4
+  LIMITED and R5 NO unchanged. `ef61f9c9` removed duplicate vendored
+  `wire/x11.py` and `wire/xkb.py`; `replay.py` now imports the single
+  `wire/proto/` package, leaving the run command and pins unchanged.
+- **Checkmk2Shell W369 (`618f693b`) — structural negative.** Read-only
+  disassembly of the pinned no-PIE `-O0` build places `message[]` at
+  `rbp-0x20e0`, `std::span` data pointer at text offset 8284 and saved
+  RIP at 8380. `harness/span-experiment.sh` reported
+  `SPAN_EXPERIMENT_OK 4 PASS / 0 FAIL`: an 8290-byte NUL-free text
+  restores the six low pointer bytes and the parser's terminator
+  supplies zero (rc 0, `MESSAGE_SIZE=8334`); 8291 bytes faults (rc
+  139); a plain 8383-byte fill corrupts span data to
+  `0x4141414141414141` and GDB faults in `parse_notification` at line
+  146 before `ret`. Any NUL-free copy reaching saved RIP must write
+  nonzero bytes where a canonical pointer needs zeros, so chosen
+  saved-RIP bytes are unreachable in this build. R3 ASan WRITE and R4
+  LIMITED isolated-sink marker unchanged; PIE, stack-protector, CET,
+  spooler and NUL-bearing wire paths stay UNKNOWN.
+- **SamtoolsRg2Shell (`ba2003b0`, `b68b38be`) — hardening negatives.**
+  Both pinned commits were rebuilt with distro-default hardening
+  (`-O2 -g -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fPIE`,
+  PIE/RELRO/BIND_NOW; plain `__isoc99_fscanf`, so no FORTIFY guard on
+  this sink). `run-hardened.sh` gave rc 1 and the ordinary
+  `no input file/data given` message for all ten zero-BAM arms with
+  no canary abort or SIGSEGV, although GDB still saw chosen `0x42`
+  at `buf+1024` and `saved rip = 0x4242424242424242`. With a local
+  pinned htslib test BAM, `mpileup()` returns and rc becomes 0/0/134/
+  139/139 for 1023/1024/1200/2048/4096 on the vulnerable build and
+  0 at every length on fixed; GDB for 2048+BAM faults in
+  `_getopt_internal_r`, not the chosen address. `-O2` also moves the
+  hash pointer below `buf`, keeping `mplp.rghash` intact. No
+  chosen-address execution, marker or command; R5 NOT CLAIMED.
+- **FreeRADIUS2Shell (`0eee8392`) — evidence provenance only.** The
+  report-cited live tickets, the benign marker `.so` and the three
+  `radiusd-*.log` files are now tracked under
+  `lab/freeradius2shell-live/`, while build output stays gitignored.
+  This supersedes the §03:4xZ sentence that all raw logs there are
+  gitignored; no grade, pin or verdict moved.
+
+What would change this fold: a witness replay of the W381 retarget or
+the W409 live wire scope, an operator fold moving a register cell, a
+fixed-server control for bzflagtcp2shell, or a checker RED on HEAD.
+
 ## 2026-11-30 14:1xZ — libeventsockaddr2shell: ASLR-off groom makes the chosen pointer a valid live mutex
 
 Author-only experiment in `lab/frontier/libeventsockaddr2shell/groom/`

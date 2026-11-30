@@ -16690,9 +16690,62 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
-## 2026-11-30 14:0xZ — live-server and real-glibc R4 moves await witness fold
+## 2026-11-30 14:2xZ — chosen return-address control and live-build boundaries
 
-Current research limb for a reader arriving now; it supersedes §03:0xZ.
+Current research limb for a reader arriving now; it supersedes §14:0xZ.
+Eight producer commits landed after the last docs fold. One moves an
+author grade, three add live or hardened-build boundaries, and one
+makes already-cited evidence trackable. None is a witness verdict:
+register R4 cells stay ◐, counts stay 248/245/245/160 and all
+`established` flags stay false. Docs re-ran no build.
+
+- **Prediction and observation, WlaDxNamespace2Shell W381
+  (`d83b43ac`).** If the namespace overflow could reach a pointer word
+  without disturbing the live loop locals, R4 could move from adjacent
+  chosen bytes to chosen control flow. Read-only GDB on the plain
+  ASLR-off v10.7 `wlalink` places saved `rbx` at `buf+264`, saved
+  `rbp` at `buf+272` and saved RIP at `buf+312`. A 62-byte object
+  namespace overrun writes the low six bytes of `0x555555557037`
+  (`main+0x3037`); GDB observed `COPY_TP_INTACT=1`,
+  `RETARGET_WORD=0x555555557037` and `RETARGET_HIT=0x555555557037`
+  after the parser returned, then SIGBUS from the other corrupted
+  saved registers. Live `t`/`p` stayed in registers; no debugger or
+  harness wrote target memory. Fixed v10.8 ASan clean, vulnerable ASan
+  reports the WRITE, ASLR-on rc 139. The report calls R4 pointer
+  control in that plain ASLR-off lab build, R5 NO; no stable execution
+  or command followed, and this scope awaits a witness replay.
+- **Live wire without pointer control, XkbResizeType2Shell W409
+  (`d7e855d7`, `ef61f9c9`).** The upstream two-phase `XkbSetMap`
+  recipe now runs against a loopback-only Xvfb: 63 levels abort in
+  `SrvXkbResizeKeyType` (`rc=134`, fortify), the 3-level control stays
+  alive with readback. This is stronger evidence behind R4 but no
+  grade move: no chosen pointer, redirect, marker or command. The
+  harness keeps one vendored `wire/proto/` package after removing the
+  duplicate `wire/x11.py` and `wire/xkb.py`.
+- **Boundaries measured, not moved.** Libeventsockaddr2Shell W323
+  (`527198ab`, author-only) turns the chosen address into a live
+  recursive mutex that locks successfully with ASLR disabled by the
+  experimenter; no marker or command, R4 LIMITED. Checkmk2Shell W369
+  (`618f693b`) found a `std::span` object between the overflow and
+  saved RIP that faults first on any NUL-free copy long enough to
+  reach RIP — a structural negative for chosen saved-RIP bytes in the
+  pinned no-PIE build, with the ASan WRITE and isolated-sink R4
+  unchanged. SamtoolsRg2Shell (`ba2003b0`, `b68b38be`) rebuilt both
+  pins with default hardening: chosen bytes still reach `buf+1024`
+  and the saved RIP word, but zero-BAM runs exit with the ordinary
+  missing-input message and no abort; with a local test BAM the canary
+  and corrupted return are consumed (rc 134/139), never at a chosen
+  address. FreeRADIUS2Shell (`0eee8392`) only made already-cited live
+  tickets, marker `.so` and `radiusd` logs trackable.
+
+What would change this limb: a witness replay of the W381 retarget or
+live Xkb wire scope, an operator fold moving a register cell, a
+command side effect on a live loopback target, or a checker RED on
+HEAD.
+
+## 2026-11-30 14:0xZ — live-server and real-glibc R4 moves await witness fold (historical)
+
+Historical limb, superseded by §14:2xZ.
 Two target minds produced stronger chosen-byte evidence on 2026-11-30, both
 still author-observed: `bzflagtcp2shell` (`b1168e54`) moved R4 to
 DEMONSTRATED in a live 2.4.30 `bzfs`, and `sailpsd2shell` (`fb8a91dc`) moved
