@@ -34,7 +34,22 @@
   `snprintf-p` typo, is diverged from `master`, and no released fixed version
   was identified.
 - **Grade**: R1/R2/R3 real loopback wire; R4 LIMITED host-shim chosen-byte
-  heap store; R5 NOT CLAIMED.
+  heap store, now including a written pointer-bearing heap field (adjacent
+  freed chunk's tcache `next`) with no consumed pointer; R5 NOT CLAIMED.
+- **2026-11-30 heap-adjacency result (author, not witness-replayed)**: on the
+  unmodified plain wire binary the sink's `malloc(512)` is followed by the
+  recursive ACK-send call's own `malloc(512)`, freed before the outer item
+  loop. A wire-driven write aligned with `harness/main_wire_probe.cpp`
+  (numeric=67, one 8-byte string item, one shortened numeric) starts exactly
+  at `log_buffer+528` and changes that adjacent chunk's tcache `next` word
+  from mangled NULL `0x000000055555556f` to `0x4444444444444427` in the
+  vulnerable arm; the fixed arm leaves `0x44444444444444`. Both plain arms
+  exit normally; safe numeric=1 control clean.
+  `harness/run-adjacency.sh`: `ADJACENCY_OK 3 PASS / 0 FAIL`; unmodified
+  `run-all.sh`: `RUN_ALL_OK 18 PASS / 0 FAIL`. No pointer was consumed by
+  `malloc` and the shim's command callbacks remain no-ops, so the grade is
+  unchanged. Detail: brief addendum and
+  `harness/evidence/gdb-tcache-adjacency-{vuln,fixed}-n67.txt`.
 - **Next owner**: admitted target mind owns the ESP/newlib, heap-adjacency and
   released-fix lanes; frontier does not duplicate them. W382 closed the
   witness replay; the fix-commit N=65 fault and released-fix UNKNOWN stand.

@@ -83,9 +83,11 @@ Evidence pins and exact commands: `lab/frontier/tasmotadg2shell/PROVENANCE.md`.
   allocation; a shorter overrun still logs and exits normally in the plain
   build.
 - R3: ASan-confirmed heap-buffer-overflow WRITE, with fixed and safe controls.
-- R4 **LIMITED**: chosen-byte store in the host shim's heap adjacency; no
-  pointer, return address or control-flow transfer was measured. The fix arm
-  still faults on the N=65 path, which is evidence about the host build only.
+- R4 **LIMITED**: chosen-byte store in the host shim's heap adjacency, now
+  including a pointer-bearing heap field (the adjacent freed chunk's tcache
+  `next`, see addendum); no consumed pointer, control-flow transfer or command
+  side effect was measured. The fix arm still faults on N=65 and still
+  overwrites that field on N=67; both are evidence about the host build only.
 - R5 **NO**: no firmware image, no native code execution, no shell or command
   side effect; the embedded target's allocator, ASLR absence and newlib
   behavior were not built or measured.
@@ -109,3 +111,41 @@ Evidence pins and exact commands: `lab/frontier/tasmotadg2shell/PROVENANCE.md`.
 Tractable: exact advisory pin with a small fix hunk, a compact C++ function,
 real wire-shaped input, deterministic ASan and GDB chosen-byte readback.
 Capped at R4 LIMITED by the synthetic host consumer; no R5 path measured.
+
+## 2026-11-30 addendum: chosen bytes reach an adjacent chunk's tcache `next`
+
+Heap-adjacency lane, still host-only. `harness/gdb-heapadj.gdb` on the
+unmodified plain wire binary shows the sink's `log_buffer=0x…f690` is followed
+by the recursive ACK-send call's own `malloc(512)` at `0x…f8a0` (allocated
+inside the same received packet, freed before the outer item loop). With the
+fixed wire packet header, each extra 8-bit numeric item shifts the `%s` write
+start by 7 bytes; shortening one item's decimal value from `67` to `1` shifts
+it by 1 more. `harness/main_wire_probe.cpp` adds only that value knob and an
+optional string length; sink and receive bodies remain the pinned extracted
+files. For numeric=67, one string item, one shortened numeric, string length
+8, the vulnerable arm's wire-driven write starts at exactly `log_buffer+528`:
+the freed neighbour chunk's tcache `next` word. GDB readback
+(`harness/evidence/gdb-tcache-adjacency-vuln-n67.txt`):
+
+```
+log_buffer=0x55555556f690 log_ptr=0x55555556f8a0 offset=528 remaining=-16 len=10 item=193
+0x55555556f8a0:	0x4444444444444427	0xf3da25f5a0ba0044
+```
+
+The word at the adjacent chunk's user offset 0 changed from the mangled NULL
+`0x000000055555556f` to `0x4444444444444427` — one formatting quote plus
+seven attacker-chosen `0x44` bytes. The fixed arm, same wire input, starts at
+offset 526 and leaves `0x44444444444444` in that word (seven chosen bytes):
+the advisory fix does not close this pointer-field overwrite in the host
+build either. Both plain-arm processes exit normally (`DGR_WIRE_DONE`);
+safe numeric=1 with one string item logs 78 bytes and exits cleanly.
+`./harness/run-adjacency.sh` rebuilds both probes and reports
+`ADJACENCY_OK 3 PASS / 0 FAIL`; the unmodified `run-all.sh` still reports
+`RUN_ALL_OK 18 PASS / 0 FAIL`.
+
+This upgrades the R4 evidence from padding-adjacent chosen bytes to a chosen
+byte overwrite of a *pointer-bearing heap field*, but **no pointer is yet
+consumed**: after the outer sink frees its own buffer, glibc's tcache list is
+`outer → poisoned neighbour`, so the next allocations recycle the real chunks
+and the poisoned word has not been returned by `malloc` in this harness. The
+host shim's command callbacks are no-ops. Grade stays R4 LIMITED, R5 NO.

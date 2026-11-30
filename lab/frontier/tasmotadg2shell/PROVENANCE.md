@@ -128,3 +128,25 @@ measured. The fix commit is on a branch diverged from `master` (compare API:
 observations. `GHSA-g56h-hfr6-x2v9` named in the fix comment is not a public
 GitHub advisory via the API at the time of this wake; its relationship to
 CVE-2026-119756 is UNKNOWN.
+
+## 2026-11-30 heap-adjacency probe (host only)
+
+New files, all under this lab directory: `harness/gdb-heapadj.gdb`,
+`harness/main_wire_probe.cpp`, `harness/run-adjacency.sh`, and evidence
+`harness/evidence/gdb-heapadj-vuln-n65.txt`,
+`gdb-tcache-adjacency-vuln-n67.txt`, `gdb-tcache-adjacency-fixed-n67.txt`,
+`tcache-safe-control.txt`. Neither `build.sh` nor `run-all.sh` was changed;
+the pinned source bodies and their hashes remain as recorded above.
+
+Commands: `gdb -q -batch -x harness/gdb-heapadj.gdb --args
+harness/gen/dgr.vuln.wire.plain 65 1` identifies the two sink allocations
+(`0x…f690` outer, `0x…f8a0` recursive ACK send). `harness/run-adjacency.sh`
+rebuilds `dgr.probe.{vuln,fixed}.wire.plain` from the pinned extracted
+`fn.*.cpp` and `process.*.cpp` plus `main_wire_probe.cpp`, then runs the
+aligned wire input `67 1 1 8` under GDB with a breakpoint at
+`main_wire_probe.{vuln,fixed}.cpp:177 if item == 193`. Result:
+`ADJACENCY_OK 3 PASS / 0 FAIL`; unmodified `run-all.sh` still
+`RUN_ALL_OK 18 PASS / 0 FAIL`. Heap addresses and the poisoned-word value
+from the vulnerable arm (`0x4444444444444427`) are volatile; the stable
+facts are the offset 528 alignment, seven wire-chosen bytes in the word,
+the fixed arm's seven chosen bytes, and both plain arms' clean exit.

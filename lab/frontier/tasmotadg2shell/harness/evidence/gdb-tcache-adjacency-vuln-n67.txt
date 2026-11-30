@@ -1,0 +1,19 @@
+=== vuln probe 67/1/short=1/slen=8 ===
+Breakpoint 1 at 0x1dff: file harness/gen/main_wire_probe.vuln.cpp, line 177.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+DGR_WIRE_SENT numeric=67 strings=1 short=1 slen=8 wire_len=163
+DGR_WIRE_RECEIVED len=163
+
+Breakpoint 1, SendReceiveDeviceGroupMessage (device_group=0x55555556e2b0, device_group_member=0x55555556f670, message=0x7fffffffdeb0 "TASMOTA_DGRg", message_length=163, received=true) at harness/gen/main_wire_probe.vuln.cpp:177
+177	    log_ptr += log_length;
+log_buffer=0x55555556f690 log_ptr=0x55555556f8a0 offset=528 remaining=-16 len=10 item=193
+0x55555556f890:	0x0035202c2a003600	0x00333931202c2a00
+0x55555556f8a0:	0x4444444444444427	0x363a63f9c9e70044
+0x55555556f8a0:	0x27	0x44	0x44	0x44	0x44	0x44	0x44	0x44
+0x55555556f8a8:	0x44	0x00	0xe7	0xc9	0xf9	0x63	0x3a	0x36
+0x55555556f8b0:	0x65	0x73	0x73	0x61	0x67	0x65	0x20	0x74
+adjacent_chunk_user=0x55555556f8a0 next_word=0x4444444444444427
+DGR_WIRE_DONE log_calls=2 log_len=511
+[Inferior 1 (process 583291) exited normally]
+The program is not being run.
