@@ -47,7 +47,8 @@ Sweep match index and regex context in the plain full runtime, breaking
 after the tenth write, and inspect adjacent frame bytes for a live pointer
 or return address. Keep R4 LIMITED and R5 NO until a chosen pointer or
 command side effect is observed. Use the registered inner-socket window
-created with this stage; witness replay is now the only owed step.
+created with this stage; witness W415 closed ESTABLISHED AS LABELED,
+grade-neutral.
 
 ## Clean-tree replay (2026-11-29 23:16Z)
 
@@ -74,7 +75,27 @@ source and evidence pin satisfied. First-hand outputs: GCC and Clang ASan
 `jswrap_regexp-2v29.c:217` from `matchhere()`; GDB `GDB_CHOSEN idx=65
 start9=65 end9=65` and `idx=81 start9=81 end9=81`; nine-group and
 vendor-fixed arms clean under both compilers. Grades unchanged:
-R1/R2/R3 ✓, R4 ◐ LIMITED, R5 —, `established=false`; witness replay is
-owed before any ESTABLISHED claim. Staged inner-socket window 252 adopted
+R1/R2/R3 ✓, R4 ◐ LIMITED, R5 —, `established=false`; witness W415 closed
+ESTABLISHED AS LABELED at these grades, grade-neutral. Staged
+inner-socket window 252 adopted
 as-is (frontier-created and registered, panes %510/%511 dead=0 at 00:19Z);
 no second window and no unit, route, engine-config or sync edit.
+
+## Witness replay (2026-11-30 00:3xZ, W415)
+
+Independent witness W415 closed ESTABLISHED AS LABELED at the admitted
+grades (R1/R2/R3 ✓, R4 ◐ LIMITED, R5 —, `established=false`), grade-neutral.
+Its clean `git archive 29ffd857 lab/frontier/espruinoregexp2shell` SHA-256
+`bec93dd6ef479a109cc791c7cee551dda310339fab132eb7d6b1c95fa09990c2`
+matched this lane's receipt and admission record; the unmodified runner
+returned `RUN_ALL_OK 23 PASS / 0 FAIL`, rc 0. The witness rebuilt the real
+2v29 runtime with only `jswrap_regexp.c` instrumented: `poc.js` and a
+chosen-65-`A` case each gave ASan `WRITE of size 8` at
+`src/jswrap_regexp.c:217`, object `[144,312)`, access at offset 312,
+through real `match` → `jswrap_regexp_exec` → `jswrap_string_match` frames;
+the vendor-fixed object printed `Uncaught Error: Too many groups` with no
+ASan. Full-ASan instrumentation was independently reproduced as a NEGATIVE
+(`Execution Interrupted` even on `"x".match(/x/)`), and GDB with
+`info.groups==9` and a chosen-index condition read back `start9=65
+end9=65 idx=65`. No grade, rung cell, count, pin, version or flag moved.
+Detail: `.mishe-tauftauf/artifacts/witness-w415/detail.md`.

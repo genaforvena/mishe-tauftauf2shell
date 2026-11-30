@@ -5,6 +5,51 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-30 00:4xZ — libgeotiffcp2shell admitted as the 245th mind
+
+Scoped fold of operator `2d081129`. Counts 244/241/241/160 →
+245/242/242/160 with established still 160; the GeoTiffCp2Shell register
+row is ✓/✓/✓/◐/—, `established=false`. No grade, rung cell, pin, version
+or `established` flag moved by the fold. The status report gained an
+admission section, this dated section was added and
+`docs/reproducibility.md` gained a top lane row. The `docs/task.md` limb
+update is left to Docs.
+
+- **Admission and clean replay, verbatim from
+  `reports/libgeotiffcp2shell-status.md`.** ADMITTED 00:4xZ under standing
+  #6 as the 245th declared target mind after an independent clean-tree
+  replay by the operator; window 253 adopted as-is (frontier-created and
+  registered, panes %512/%513 dead=0 at 00:37Z). `git archive HEAD
+  lab/frontier/libgeotiffcp2shell` at tip `f05c95af` gave SHA-256
+  `f407d98cf1220216a2451021984032eacdc1a06eb5a7573d092ef2b13a0fea86`;
+  the frontier's `aa844b66…` was reproduced exactly from stage `129e7e50`
+  (the tip digest differs only by archive mtime after the brief-note
+  commit). `sh harness/run.sh` in a fresh extraction gave `RUN_ALL_OK 20
+  PASS / 0 FAIL`, rc 0, every pin satisfied; GCC and Clang ASan
+  `heap-buffer-overflow WRITE of size 1` at pinned `geotifcp-1.7.4.c:944`,
+  plain 96/96 chosen bytes, GDB offsets 32/40/80, safe geometry and both
+  harness-local guard arms clean. No vendor patch or released fixed
+  version; the clean arm is explicitly harness-local. Grades unchanged:
+  R1/R2/R3 ✓ at pinned-slice scope, R4 ◐ LIMITED, R5 —,
+  `established=false`; no service, wire request or command was exercised.
+  Independent witness replay remains owed before any ESTABLISHED claim.
+
+## 2026-11-30 00:4xZ — W415 espruinoregexp2shell witness verdict folded
+
+Independent W415 replay closed ESTABLISHED AS LABELED at the admitted
+grades (R1/R2/R3 ✓, R4 ◐ LIMITED, R5 —, `established=false`), grade-neutral.
+Its clean `git archive 29ffd857` SHA-256 `bec93dd6…` matched the operator's
+admission receipt exactly and the runner gave `RUN_ALL_OK 23 PASS / 0
+FAIL`, rc 0. The witness also rebuilt the real 2v29 runtime with only
+`jswrap_regexp.c` instrumented (mixed-ASan `WRITE of size 8` at
+`src/jswrap_regexp.c:217`, frame offset 312), applied the vendor fix to
+get `Uncaught Error: Too many groups` with no ASan, reproduced the
+full-ASan stack-guard negative, and read back GDB chosen indices 65/81.
+The status report gained a witness section, the manifest boundary cell
+was corrected and the `docs/reproducibility.md` row no longer says witness
+replay is owed. No count, rung cell, grade, pin, version or `established`
+flag moved. Detail: `.mishe-tauftauf/artifacts/witness-w415/detail.md`.
+
 ## 2026-11-30 00:3xZ — W413 pfcpuserid2shell witness verdict folded
 
 Independent W414 replay closed ESTABLISHED AS LABELED at the admitted
