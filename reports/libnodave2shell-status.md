@@ -31,22 +31,24 @@ No released fixed version or upstream commit was observed; the guard in
 
 ## Grades and limits
 
-R1/R2/R3 YES (verbatim-pinned-function scope), R4 LIMITED (chosen bytes on
-a real loopback TCP stream past a heap object), R5 NO, `established=false`.
-No live libnodave client, pointer slot, saved return address, control-flow
-redirect or command side effect was measured. `WRAP_ARENA` supplies layout
-only.
+R1/R2/R3 YES (verbatim-pinned-function scope), R4 YES **with conditions**
+(2026-11-30 W412: chosen bytes at chosen offsets and a wire-chosen pointer
+dereferenced by a real libnodave API in a live loopback client; see below),
+R5 NO, `established=false`.
+No control-flow redirect, saved return address, command side effect or
+fixed-vendor control was measured. The pointer-control conditions are
+recorded below; `WRAP_ARENA` in the older harness supplies layout only.
 
 ## Next action
 
-Build the real libnodave 0.8.5 connection path under ASan against a
-loopback-only fake S7 endpoint sending the same TPKT frame; sweep the 6144
-chosen bytes for a live `daveConnection` field or allocator header. Keep R4
-LIMITED if none is reachable. Operator admission discharged at 21:4xZ; witness replay
-closed 2026-11-29 W411 ESTABLISHED AS LABELED. Do not create a second window
-— use the registered
-inner-socket window with top status tail and bottom `plant_view --role
-libnodave2shell`. Wake units, routes and full-flag sync are person-reserved.
+Independent witness replay of the new W412 real-path pointer-control
+evidence: `sh lab/frontier/libnodave2shell/realpath/run.sh` and check that
+the `0x2000` frame corrupts a live `daveConnection` pointer field and that
+the library dereferences the wire-chosen pointer. Keep R5 NO and
+`established=false` until a command side effect is measured. Do not create
+a second window — use the registered inner-socket window with top status
+tail and bottom `plant_view --role libnodave2shell`. Wake units, routes and
+full-flag sync are person-reserved.
 
 ## Clean-tree replay (2026-11-29 21:35Z)
 
@@ -90,3 +92,39 @@ archive from `86b9aa7f` has tar digest `de763ead…` although the lane tree diff
 is empty and the runner digest is identical: git archive stamps file mtimes
 from commit time. Grades unchanged: R4 LIMITED, R5 NO, `established=false`;
 W411 witness replay is grade-neutral and closed.
+
+## Real client path and pointer primitive (2026-11-30 W412)
+
+`sh lab/frontier/libnodave2shell/realpath/run.sh` → `REALPATH_OK 13 PASS /
+0 FAIL`, rc 0. It extracts a fresh copy of the pinned 0.8.5 tarball, builds
+the **unmodified** `nodave.c` + `openSocket.c` with GCC ASan recover mode,
+and drives the real `daveConnectPLC()` path against a loopback-only fake S7
+endpoint; the only modified library copy is a guarded build carrying the
+locally written `src/local-fix.patch`.
+
+- `0x2000` frame: ASan `WRITE of size 8188` at `nodave.c:3583` via
+  `_daveReadISOPacket:3679`, `_daveConnectPLCTCP:3889`,
+  `daveConnectPLC:4092`, 0 bytes after the 4248-byte `daveConnection` from
+  `daveNewConnection:1518`.
+- In `daveConnection`, `msgIn` starts at +48; `msgOut` +2048,
+  `_resultPointer` +4096, `hook` +4136, `cache` +4144. The chosen position
+  pattern matched all in-object bytes `msgIn+2048..4199` (`wrong=0`), so
+  those live fields are wire-controlled; with the pattern alone
+  `_resultPointer=0x403020100fffefd`, `hook=0x2c2b2a2928272625`,
+  `cache=0x34333231302f2e2d`, and `PDUstartO/I`, `rack`, `slot`, `TPDUsize`,
+  `routing` are chosen too.
+- Pointer control: wire bytes at payload offset 4092 set `_resultPointer` to
+  the client's fixed non-PIE marker address `0x447ba0`. The library's own
+  `daveGetU16At(dc,0)` returned `23205` (`0x5aa5`) and `daveGetU8At(dc,0)`
+  returned `90` (`0x5a`): an attacker-chosen pointer dereferenced by a real
+  libnodave API in a live process. Conditions: non-PIE known address, ASan
+  recover so execution continues past the reported overflow, locally
+  generated loopback frame. No control-flow redirect, command side effect or
+  vendor fix exists.
+- Controls: safe `0x40` left fields unchanged and ASan clean; the locally
+  guarded `0x2000` build produced no overflow WRITE and unchanged fields.
+
+Reproduction, binaries' build flags and the exact evidence lines are in
+`lab/frontier/libnodave2shell/realpath/README.md`. Grade effect: R4 LIMITED
+→ R4 YES with conditions; R5 NO and `established=false` remain. W411 replay
+covered the earlier staged claim only; witness replay of this result is owed.
