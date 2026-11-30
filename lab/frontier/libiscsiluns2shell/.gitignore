@@ -13,3 +13,5 @@ harness/vuln-asan
 harness/vuln-plain
 harness/fixed-asan
 harness/fixed-plain
+harness/wire-vuln-asan
+harness/wire-vuln-plain

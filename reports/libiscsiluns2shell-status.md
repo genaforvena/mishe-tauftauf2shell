@@ -46,3 +46,35 @@ the target mind: drive the reply through a real loopback client/target pair
 and inspect the plain-build heap layout. Two bytes of overwrite may not reach
 a useful object; a no-result is a legitimate negative. No rung-5 claim
 without a measured command side effect.
+
+## Loopback-wire depth experiment (2026-11-30, target mind)
+
+The crafted reply now goes over a real loopback iSCSI connection, not a
+direct call: `harness/loopback_target.py` accepts one connection on
+127.0.0.1, completes login and answers `iscsi_reportluns_sync()` with a
+configurable short Data-In PDU; `harness/wire_client.c` calls
+`iscsi_connect_sync()` + `iscsi_login_sync()` + `iscsi_reportluns_sync()`
+and then `scsi_datain_unmarshall()`. `bash run-wire.sh` returned
+`TOTAL: 11 PASS / 0 FAIL`; its four builds, six cases, target/client logs
+and summary are under `lab/frontier/libiscsiluns2shell/runs/wire-matrix/`.
+
+The vulnerable ASan client reports `WRITE of size 4` at
+`lib/scsi-lowlevel.c:590` via `scsi_datain_unmarshall:3851`, `0 bytes after
+10-byte region` allocated at `scsi_malloc:113` from `:584` — the same sink
+now reached by a wire request. Vulnerable plain prints
+`wire_task=datain_size=4`, `wire_first_word=00000000`,
+`num=4294967295 (-1)`, `heap list=… mem=… usable=24 header_next=(nil)` and
+`heap bytes after list num: 00 00`. Fixed ASan/plain return
+`unmarshall=(nil)` on the same four-byte wire reply; well-formed 8- and
+16-byte replies stay clean on the vulnerable build.
+
+The plain-build heap measurement is a structural negative for further R4
+escalation on this path: `scsi_malloc()` requests `8 + 2 = 10` bytes, glibc
+hands back a 24-byte-usable chunk, and the four-byte `list->num` write lands
+at offsets 8..11 of that chunk. The two bytes past the requested size are
+inside the same chunk's slack; the tracked `scsi_allocated_memory` header
+precedes `buf`, `header_next` is nil, and no adjacent object or pointer was
+observed changed. The written value remains the fixed `-1`; no chosen
+bytes, pointer, control-flow state, saved RIP, marker or command side
+effect was measured. Grade unchanged: R1/R2/R3 ✓, R4 LIMITED, R5 NOT
+CLAIMED. All lab listeners were closed after the run.
