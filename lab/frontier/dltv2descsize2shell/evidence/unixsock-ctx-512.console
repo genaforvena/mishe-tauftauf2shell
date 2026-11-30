@@ -1,0 +1,13 @@
+UNIXSOCK_PAYLOAD msgtype=4 bytes=544 desc_len=512
+UNIXSOCK ready=True pre_rc=None
+UNIXSOCK app_socket_exists=True
+UNIXSOCK wire_sent=544
+UNIXSOCK daemon_rc=-6
+[866683.292627]~DLT~1949482~INFO     ~DLT protocol version: 2 (DLTv2)
+[866683.292923]~DLT~1949482~INFO     ~dlt_daemon_socket_open: Listening on ip 127.0.0.1 and port: 18444
+==1949482==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x790b43f11711 at pc 0x790b45efb303 bp 0x7ffde1f92990 sp 0x7ffde1f92138
+WRITE of size 512 at 0x790b43f11711 thread T0
+    #2 0x639532afa731 in dlt_daemon_process_user_message_register_context /home/mesh-home/mishe-tauftauf2shell/lab/frontier/dltv2descsize2shell/src/dlt-daemon-0da032b103706962067bd75120734cca2bb729d1/src/daemon/dlt-daemon.c:4309
+    #3 0x639532af6fc5 in dlt_daemon_process_user_messages /home/mesh-home/mishe-tauftauf2shell/lab/frontier/dltv2descsize2shell/src/dlt-daemon-0da032b103706962067bd75120734cca2bb729d1/src/daemon/dlt-daemon.c:3771
+    #0 0x639532af95a9 in dlt_daemon_process_user_message_register_context /home/mesh-home/mishe-tauftauf2shell/lab/frontier/dltv2descsize2shell/src/dlt-daemon-0da032b103706962067bd75120734cca2bb729d1/src/daemon/dlt-daemon.c:4202
+SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy

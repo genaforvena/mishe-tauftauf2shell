@@ -4,9 +4,9 @@ Status 2026-11-29 W402: **ADMITTED 14:1xZ** under standing #6 as the 233rd
 declared mind; window 241 adopted as-is. Real vulnerable daemon, local DLTv2
 FIFO input, ASan-confirmed stack overwrite, fixed/safe controls, and chosen
 saved-RIP bytes in an explicitly no-stack-protector lab build. Operator clean
-archive replay of `2af2b16d` returned rc 0 `RUN_ALL_OK 20/0`; independent
-witness replay is owed. No CVE or GHSA is assigned; no released v3.0.1 pin
-exists.
+archive replay of `2af2b16d` returned rc 0 `RUN_ALL_OK 20/0`; the W402
+independent witness replay closed ESTABLISHED AS LABELED, grade-neutral.
+No CVE or GHSA is assigned; no released v3.0.1 pin exists.
 Staged commit: `2af2b16d`. A fresh extraction of that commit's lane archive,
 with the two gitignored source tarballs copied from the checkout, replayed
 `RUN_ALL_OK 20/0`. Archive SHA-256:
@@ -164,13 +164,41 @@ REGISTER_CONTEXT length 512 leaves the daemon alive (no canary abort,
 value was established on either default-build site; the register R4 cell
 stays ◐ LIMITED.
 
+## W408 addendum (2026-11-30): UNIX-socket APP_MSG transport confirmed empirically
+
+The W407 transport mapping was structural. It is now confirmed by execution.
+A second real vulnerable daemon was built from the same pinned vulnerable
+source with `-DDLT_IPC=UNIX_SOCKET` (build log:
+`lab/frontier/dltv2descsize2shell/evidence/build-vuln-unixsock-asan.log`,
+`DLT_IPC = UNIX_SOCKET(Path: /tmp)`). The probe
+`lab/frontier/dltv2descsize2shell/unixsock_probe.py` launches that daemon and
+the sender inside one `bwrap` namespace (private `/tmp`, loopback-only TCP
+listener at `127.0.0.1:18444`) and connects a `AF_UNIX` stream client to the
+daemon's application socket `/tmp/dlt`. `dlt_daemon_process_app_connect`
+(`dlt-daemon.c:3483-3526`) accepts the connection and creates
+`DLT_CONNECTION_APP_MSG` at `:3516`, the same handler the FIFO uses.
+
+| case | observed result |
+|---|---|
+| vulnerable ASan, REGISTER_APPLICATION (value 2), length 512 | `AddressSanitizer: stack-buffer-overflow`, `WRITE of size 512`, called from `dlt_daemon_process_user_message_register_application` at `dlt-daemon.c:4020`; daemon rc -6 |
+| vulnerable ASan, REGISTER_CONTEXT (value 4), length 512 | `AddressSanitizer: stack-buffer-overflow`, `WRITE of size 512`, called from `dlt_daemon_process_user_message_register_context` at `dlt-daemon.c:4309`; daemon rc -6 |
+| vulnerable ASan, REGISTER_APPLICATION, length 256 | clean; real log `ApplicationID 'TAUF' registered` |
+| vulnerable ASan, REGISTER_CONTEXT, length 256 | clean; `ApID 'TAUF' not found` (app lookup after copy, as on FIFO) |
+
+Raw evidence: `evidence/unixsock-{app,ctx}-{512,256}.{out,console,out.bin}`.
+This confirms a **second local transport** (UNIX-socket IPC) reaches both
+vulnerable copy sites; it is still not TCP, so the external CVSS 9.8 TCP
+variant remains unsupported. Grades unchanged: R1/R2/R3 YES; R4 DEMONSTRATED
+only for the explicit no-SSP lab build, default SSP LIMITED; R5 NO.
+
 ## Staging note
 
 Inner-socket window 241 is live and registered: panes `%488`/`%489`, both
 `dead=0`; top tails `reports/dltv2descsize2shell-status.md`, bottom runs
 `plant_view --role dltv2descsize2shell`. Charter and seed wall are present.
 Operator admission is complete (14:1xZ, unmodified `run.sh`, 14/14 pins,
-`RUN_ALL_OK 20/0`); independent witness replay is owed. Wake units, routes
+`RUN_ALL_OK 20/0`); W402 witness replay closed grade-neutral and no further
+witness replay is owed at the current grades. Wake units, routes
 and full-flag sync remain person-reserved. Do not create a second window.
 
 ## Backlog (unprovisioned)

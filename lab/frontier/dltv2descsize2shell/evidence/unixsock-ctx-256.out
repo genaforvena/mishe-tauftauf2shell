@@ -1,0 +1,27 @@
+[866692.849552]~DLT~1951837~NOTICE   ~Starting DLT Daemon; DLT Package Version: 3.0.1 STABLE, Package Revision: , build on Nov 30 2026 15:23:11
+-SYSTEMD -SYSTEMD_WATCHDOG -TEST -SHM
+
+[866692.849576]~DLT~1951837~INFO     ~DLT protocol version: 2 (DLTv2)
+[866692.849684]~DLT~1951837~WARNING  ~dlt_daemon_unix_socket_open: unlink() failed: No such file or directory
+[866692.849804]~DLT~1951837~INFO     ~Activate connection type: 4
+[866692.849829]~DLT~1951837~INFO     ~dlt_daemon_socket_open: Socket created
+[866692.849849]~DLT~1951837~INFO     ~dlt_daemon_socket_open: Listening on ip 127.0.0.1 and port: 18444
+[866692.849864]~DLT~1951837~INFO     ~dlt_daemon_socket_open: Socket send queue size: 16384
+[866692.849895]~DLT~1951837~INFO     ~Activate connection type: 1
+[866692.849975]~DLT~1951837~INFO     ~Activate connection type: 9
+[866692.850011]~DLT~1951837~INFO     ~Cannot open configuration file: /tmp/dlt-runtime.cfg
+[866692.850022]~DLT~1951837~INFO     ~Ringbuffer configuration: 500000/10000000/500000
+[866692.850092]~DLT~1951837~DEBUG    ~dlt_buffer_init_dynamic: Buffer: Size 499988, Start address 78976228180C
+[866692.850376]~DLT~1951837~NOTICE   ~Failed to open ECU Software version file.
+[866692.850426]~DLT~1951837~WARNING  ~Unable to set send timeout Socket operation on non-socket.
+[866692.850433]~DLT~1951837~INFO     ~Activate connection type: 6
+[866692.850436]~DLT~1951837~INFO     ~Switched to buffer state for socket connections.
+[866692.850504]~DLT~1951837~WARNING  ~dlt_daemon_applications_load: cannot open file /tmp/dlt-runtime-application.cfg: No such file or directory
+[866692.896562]~DLT~1951837~INFO     ~Activate connection type: 5
+[866692.896660]~DLT~1951837~WARNING  ~ApID 'TAUF' not found for new ContextID 'CTX1' in dlt_daemon_process_user_message_register_context
+[866692.896697]~DLT~1951837~INFO     ~Deactivate connection type: 5
+[866692.896721]~DLT~1951837~INFO     ~Switched to buffer state for socket connections.
+[866692.896794]~DLT~1951837~DEBUG    ~Client connection #7 closed. Total Clients : 0
+[866693.850443]~DLT~1951837~DEBUG    ~Timer timingpacket
+[866694.850426]~DLT~1951837~DEBUG    ~Timer timingpacket
+[866695.850426]~DLT~1951837~DEBUG    ~Timer timingpacket
