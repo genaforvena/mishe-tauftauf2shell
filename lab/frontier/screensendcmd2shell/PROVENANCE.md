@@ -135,10 +135,10 @@ evidence restored to `RUN_ALL_OK 13 PASS / 0 FAIL`.
   named-neighbor bytes zero. The 255-byte `NAME_MAX` cap limits this path to
   4155 bytes, about 307 bytes short of the named global: a measured negative,
   not a failed attempt at the `STY` path.
-- Clean replay from commit `5433277e`: `git archive --format=tar HEAD
+- Clean replay from commit `54f8fd57`: `git archive --format=tar HEAD
   lab/frontier/screensendcmd2shell` SHA-256
-  `e8b2ab4a2a87b1ec045cd2bf0517e636f9072d72efe1ff9e395ed1b6a5ef9c4d`,
-  extracted under the gitignored `lab/frontier/.screensendcmd2shell-clean/w380`.
+  `3691756ddf84c63ba9b1fc14a3eff9b6147a75d3c71fc9ba567e278348a7e5ad`,
+  extracted under the gitignored `lab/frontier/.screensendcmd2shell-clean/w380-final`.
   Own `harness/build.sh` gave `BUILD_OK`; unmodified `harness/run-all.sh` gave
   `RUN_ALL_OK 13 PASS / 0 FAIL`; unmodified `harness/findsocket.sh` gave
   `RUN_FIND_OK 13 PASS / 0 FAIL`. No source tree or pin was changed.

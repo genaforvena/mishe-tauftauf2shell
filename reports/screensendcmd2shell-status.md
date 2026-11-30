@@ -23,8 +23,8 @@
   input is clean. Recover-ASan/GDB reads chosen `0x44` at sampled offsets
   4096–4150 but the named neighbor stays zero. Pinned `RUN_FIND_OK 13 PASS /
   0 FAIL` twice; original `run-all.sh` still 13/0. No listener, wire or shell.
-  Clean archive replay from commit `5433277e` (plain-tar SHA-256
-  `e8b2ab4a2a87b1ec045cd2bf0517e636f9072d72efe1ff9e395ed1b6a5ef9c4d`)
+  Clean archive replay from commit `54f8fd57` (plain-tar SHA-256
+  `3691756ddf84c63ba9b1fc14a3eff9b6147a75d3c71fc9ba567e278348a7e5ad`)
   rebuilt the lab independently: `BUILD_OK`, `RUN_ALL_OK 13 PASS / 0 FAIL`,
   `RUN_FIND_OK 13 PASS / 0 FAIL`.
 - **Evidence**: real 5.0.1 `screen -X` ASan `global-buffer-overflow`,
