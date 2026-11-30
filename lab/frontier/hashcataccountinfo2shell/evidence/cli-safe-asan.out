@@ -1,0 +1,40 @@
+hashcat (v7.1.2) starting
+
+Initializing bridges. Please be patient...Initialized bridgesInitializing backend runtimes. Please be patient...Initialized backend runtimesInitializing backend devices. Please be patient...Initialized backend devicesOpenCL API (OpenCL 3.0 PoCL 5.0+debian  Linux, None+Asserts, RELOC, SPIR, LLVM 16.0.6, SLEEF, DISTRO, POCL_DEBUG) - Platform #1 [The pocl project]
+==================================================================================================================================================
+* Device #01: cpu-haswell-AMD Ryzen 7 5700X 8-Core Processor, 14985/29971 MB (4096 MB allocatable), 16MCU
+
+Minimum password length supported by kernel: 0
+Maximum password length supported by kernel: 256
+Minimum salt length supported by kernel: 0
+Maximum salt length supported by kernel: 256
+
+Counting lines in work/safe.hash. Please be patient...Counted lines in work/safe.hashParsed Hashes: 1/1 (100.00%)Parsed Hashes: 1/1 (100.00%)Sorting hashes. Please be patient...Sorted hashesRemoving duplicate hashes. Please be patient...Removed duplicate hashesSorting salts. Please be patient...Sorted saltsComparing hashes with potfile entries. Please be patient...Compared hashes with potfile entriesGenerating bitmap tables...Generated bitmap tablesHashes: 1 digests; 1 unique digests, 1 unique salts
+Bitmaps: 16 bits, 65536 entries, 0x0000ffff mask, 262144 bytes, 5/13 rotates
+Rules: 1
+
+Optimizers applied:
+* Zero-Byte
+* Not-Iterated
+* Single-Hash
+* Single-Salt
+
+ATTENTION! Pure (unoptimized) backend kernels selected.
+Pure kernels can crack longer passwords, but drastically reduce performance.
+If you want to switch to optimized kernels, append -O to your commandline.
+See the above message to find out about the exact limits.
+
+Watchdog: Temperature abort trigger set to 90c
+
+Initializing bridge salts. Please be patient...Initialized bridge saltsInitializing device kernels and memory. Please be patient...Initializing backend runtime for device #1. Please be patient...* Device #1: build_options '-D KERNEL_STATIC -g -D INCLUDE_PATH=/home/mesh-home/mishe-tauftauf2shell/lab/frontier/hashcataccountinfo2shell/src/hashcat-7.1.2/OpenCL -D XM2S(x)=#x -D M2S(x)=XM2S(x) -D MAX_THREADS_PER_BLOCK=1 -cl-std=CL3.0 -D LOCAL_MEM_TYPE=2 -D VENDOR_ID=64 -D CUDA_ARCH=0 -D HAS_ADD=0 -D HAS_ADDC=0 -D HAS_SUB=0 -D HAS_SUBC=0 -D HAS_VADD=0 -D HAS_VADDC=0 -D HAS_VADD_CO=0 -D HAS_VADDC_CO=0 -D HAS_VSUB=0 -D HAS_VSUBB=0 -D HAS_VSUB_CO=0 -D HAS_VSUBB_CO=0 -D HAS_VPERM=0 -D HAS_VADD3=0 -D HAS_VBFE=0 -D HAS_BFE=0 -D HAS_LOP3=0 -D HAS_MOV64=0 -D HAS_PRMT=0 -D HAS_SHFW=0 -D VECT_SIZE=8 -D DEVICE_TYPE=2 -D DGST_R0=0 -D DGST_R1=1 -D DGST_R2=2 -D DGST_R3=3 -D DGST_ELEM=4 -D KERN_TYPE=13100 -D ATTACK_EXEC=11 -D ATTACK_KERN=0 -D ATTACK_MODE=0 '
+* Device #1: Kernel shared.589afba8.kernel not found in cache. Please be patient...
+1 error generated.
+clCompileProgram(): CL_COMPILE_PROGRAM_FAILURE
+
+* Device #1: Kernel /home/mesh-home/mishe-tauftauf2shell/lab/frontier/hashcataccountinfo2shell/src/hashcat-7.1.2/OpenCL/shared.cl build failed.
+
+error: <built-in>:1:10: '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/hashcataccountinfo2shell/deps/pocl/usr/lib/x86_64-linux-gnu/../../share/pocl/include/pocl_types.h' file not found
+Device cpu-haswell-AMD Ryzen 7 5700X 8-Core Processor failed to build the program
+
+Started: Mon Nov 30 13:47:33 2026
+Stopped: Mon Nov 30 13:47:33 2026

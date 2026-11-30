@@ -79,18 +79,65 @@ instrumentation at the advisory's field boundary; the pinned functions are
 unchanged. Without poisoning, the same plain build still shows chosen bytes
 at offsets 2100..2999, which is the observable state failure.
 
+## Real CLI reproduction (2026-11-30, depth experiment)
+
+The earlier no-backend negative was resolved by provisioning a CPU OpenCL
+runtime **under the lab**, not system-wide: `apt-get download` of
+`pocl-opencl-icd`, `libpocl2t64`, `ocl-icd-libopencl1` plus `libllvm16t64` and
+`libclang-cpp16t64` (noble universe), each unpacked with `dpkg-deb -x` into
+`deps/pocl/`; the `.deb` files and extracted binaries stay ignored. The
+previously built ASan v7.1.2 CLI at `src/hashcat-7.1.2/hashcat` loads PoCL via
+`LD_LIBRARY_PATH=deps/pocl/usr/lib/x86_64-linux-gnu`,
+`OCL_ICD_VENDORS=deps/pocl/etc/OpenCL/vendors`, `POCL_DEVICES=cpu` and a lab
+`POCL_CACHE_DIR`. `hashcat -I` then reports `OpenCL Platform ID #1`, vendor
+`The pocl project`, device `cpu-haswell-AMD Ryzen 7 5700X 8-Core Processor`.
+
+`sh harness/cli_pocl.sh` → `CLI_POCL_OK 4/0`; raw outputs in `evidence/`
+(`cli-backend-info`, `cli-long-asan`, `cli-safe-asan`, `cli-attack-asan`,
+`cli-inputs.txt`). It generates `work/long.hash` with a 30000-byte
+`ABCD`-pattern body (account_info_len 30003, SHA-256
+`ca9410d64a215bbf0b356a03cfe0443c489331170c578b402ccbcc5e1229b901`) and runs
+the unmodified pinned ASan CLI against `-m 13100` with a one-word dictionary.
+`evidence/cli-long-asan.out`:
+
+```
+ERROR: AddressSanitizer: heap-buffer-overflow
+WRITE of size 30003 ...
+#2 module_hash_decode src/modules/module_13100.c:244
+#3 hashes_init_stage1 src/hashes.c:1695
+0x... is located 0 bytes after 22552-byte region
+allocated by ... hccalloc src/memory.c:12 ... hashes_init_stage1 src/hashes.c:1075
+```
+
+This is ASan's real heap-boundary detector in a real hashcat process, with
+**no field poisoning and no harness driver**. The 103-byte and 3000-byte
+controls parse (`Parsed Hashes: 1/1`) with no ASan report: the 3000-byte write
+stays inside the 22552-byte esalt allocation and remains an intra-object
+overflow, so the original field-poisoning caveat applies only to that variant.
+Both controls later stop at OpenCL kernel compile because the lab PoCL
+runtime lacks `share/pocl/include/pocl_types.h`; parsing is complete before
+that point and the long input aborts inside parsing, so the kernel-build
+failure does not affect the result.
+
+Source-bound sibling check (no builds): v7.1.2 `module_18200.c` computes an
+unbounded `account_info_len` at `:148` and memcpys at `:224`/`:233` into
+`u32 account_info[512]` — same shape as 13100. v8.0.0 `module_18200.c:163`,
+`module_35300.c:178` and `module_35400.c:185` all bound the length before the
+sink; 35300/35400 do not exist in v7.1.2. No sibling parser was built or run.
+
 ## Limits and negatives (preserved)
 
-- A real v7.1.2 CLI was built from the pinned tarball with `make DEBUG=2 -j2`
-  (log `src/build-v712-asan.log`, binary `src/hashcat-7.1.2/hashcat`, ignored).
-  Running it with the crafted hash file stops at backend init: "No OpenCL,
-  HIP or CUDA compatible platform found", rc 255. `hashcat -m 13100 --show`
-  returns rc 0 without invoking the hash parser, so it is not a control.
-  No CPU OpenCL runtime was installed. The plant evidence is therefore at
-  verbatim-pinned-function scope, not real-CLI scope.
+- Before PoCL provisioning, the same real v7.1.2 ASan CLI (`make DEBUG=2 -j2`,
+  log `src/build-v712-asan.log`, ignored binary) stopped at backend init:
+  "No OpenCL, HIP or CUDA compatible platform found", rc 255. `hashcat -m
+  13100 --show` returns rc 0 without invoking the hash parser, so it is not a
+  control. That negative is preserved; the 2026-11-30 lab-local PoCL runtime
+  above resolves backend reachability, so plant evidence now includes real
+  CLI scope.
 - The body cannot contain `*` (delimiter) or NUL (line terminator); other
   bytes, including `$`, pass the fixed-length token. The chosen bytes are
   attacker-selected but constrained by those two exclusions.
 - No pointer slot, function pointer or saved return address was measured, no
   control flow was redirected and no benign command side effect exists. R4
-  is LIMITED and R5 NO. Sibling modules (18200/35300/35400) were not built.
+  is LIMITED and R5 NO. The sibling shape check above is source-only: no
+  sibling parser was built or run.

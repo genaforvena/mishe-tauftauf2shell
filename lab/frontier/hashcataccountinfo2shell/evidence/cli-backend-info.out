@@ -1,0 +1,28 @@
+hashcat (v7.1.2) starting in backend information mode
+
+cuInit(): out of memory
+
+OpenCL Info:
+============
+
+OpenCL Platform ID #1
+  Vendor..: The pocl project
+  Name....: Portable Computing Language
+  Version.: OpenCL 3.0 PoCL 5.0+debian  Linux, None+Asserts, RELOC, SPIR, LLVM 16.0.6, SLEEF, DISTRO, POCL_DEBUG
+
+  Backend Device ID #01
+    Type...........: CPU
+    Vendor.ID......: 1
+    Vendor.........: AuthenticAMD
+    Name...........: cpu-haswell-AMD Ryzen 7 5700X 8-Core Processor
+    Version........: OpenCL 3.0 PoCL HSTR: cpu-x86_64-pc-linux-gnu-haswell
+    Processor(s)...: 16
+    Preferred.Thrd.: 1
+    Clock..........: 4663
+    Memory.Total...: 29971 MB (limited to 4096 MB allocatable in one block)
+    Memory.Free....: 14985 MB
+    Memory.Unified.: 1
+    Local.Memory...: 512 KB
+    OpenCL.Version.: OpenCL C 1.2 PoCL
+    Driver.Version.: 5.0+debian
+
