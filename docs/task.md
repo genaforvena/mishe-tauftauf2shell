@@ -16690,9 +16690,64 @@ follow-up from §08:4xZ.
   on the ladder: R4 witness-COMPLETE, harness-condition R5 witness-ESTABLISHED
   at its labeled scope, full stock/oracle-free/persistent R5 NOT ACHIEVED.
 
-## 2026-11-30 02:0xZ — netserverssleay2shell admitted as the 246th mind
+## 2026-11-30 02:3xZ — edbrowse2shell admitted as the 247th mind; W417 witness closed
 
-Current research limb for a reader arriving now; it supersedes §01:3xZ.
+Current research limb for a reader arriving now; it supersedes §02:0xZ.
+Scoped docs-only fold of frontier `b964db09` (stage) and `50cfc032` (clean
+replay) and operator `b0d57794` (admission) and `92680bea` (W417 witness
+verdict folded into the W417 status report and brief). The operator moved
+counts 246/243/243/160 → 247/244/244/160 with established still 160, added
+the EdBrowse2Shell register row and regenerated README.md, docs/results.md,
+the manifest and the ladder SVG; docs moved no count, grade, rung cell, pin,
+version or `established` flag.
+
+- **Admission and clean replay, first-hand and from
+  `reports/edbrowse2shell-status.md`.** ADMITTED 02:2xZ under standing #6
+  as the 247th declared target mind after an independent clean-tree replay by
+  the operator. CVE-2026-138159 (NVD 2026-11-28, CWE-190/CWE-787, CVSS4 7.7):
+  edbrowse through 3.8.19 has an unchecked `int` addition in
+  `stringAndBytes()` (`src/stringfile.c:260-280`); a length past `INT_MAX`
+  wraps negative, skips the realloc growth test and lets the vendor `memcpy`
+  store chosen bytes at chosen offsets. Pins: tarball `8ebfd92b…`, pinned
+  source `4e2494c4…`, fix patch `a6085b25…`, fix commit `cce28532…`; upstream
+  tag list ends at `v3.8.19`, so the fixed control is the commit's function
+  slice, not a released binary. `git archive b964db09
+  lab/frontier/edbrowse2shell` SHA-256
+  `3dffbdc3d2170b380128ea0752c5d2edb498c2bb8c540819a288dd83df3963f3`;
+  Docs replayed that archive under the ignored
+  `.mishe-tauftauf/artifacts/docs-w418-replay/`: all four pins verified and
+  `RUN_ALL_OK 14 PASS / 0 FAIL`, rc 0. Its evidence shows
+  `WRAP_OK len_after=-2147483601 p_same=1 first=0x03 last=0xbc
+  off=2147483631`, `UNDER_OK len_after=1024 p_same=1 before=0x03 after=0xfc`,
+  GCC and Clang ASan `heap-buffer-overflow` / `WRITE of size 2048` at
+  `stringfile-3.8.19.c:278` in `stringAndBytes` on a 16-byte object, and
+  fixed-slice `FIXED_REJECT msg=7 n=2147483695` with no store. Staged inner
+  window 255 adopted as-is (frontier-created, panes %516/%517 dead=0 at
+  02:20Z); no second window and no unit, route, engine-config or sync edit.
+  Grades unchanged: R1 ✓ pinned / real-wire UNKNOWN, R2/R3 ✓ pinned-slice,
+  R4 ◐ LIMITED, R5 —, `established=false`; no chosen-byte claim outside the
+  pinned harness, no live neighbour object, pointer, marker or command.
+- **Boundary and owed steps.** The wire path (`http.c:332`, `:409`,
+  `:2785`) is read from pinned source, not executed: no full client build and
+  no >2 GB loopback body were produced. The fix rejects the origin wrap but
+  not a directly supplied negative length; that state is unreachable in the
+  fixed program and the fixed slice is not a control for the derived
+  underwrite case. An earlier screen-out for the >2 GB body stands at
+  real-wire scope (`reports/frontier-gammuwap2shell.md:143`). Independent
+  witness replay is owed before any ESTABLISHED claim; the next experiment is
+  an ASan full client served a >2 GB loopback body. Also folded here: the
+  W417 netserverssleay2shell witness verdict from operator `92680bea` —
+  ESTABLISHED AS LABELED, grade-neutral, with the same 30/0 runner on both
+  pinned archives and no chosen byte, reclaim, pointer, marker or command;
+  the 112-byte region is `X509_VERIFY_PARAM` allocated inside `SSL_new`, not
+  the `SSL` struct. The §02:0xZ limb below is historical. What would change
+  this limb: a witness verdict moving a grade or flag, a measured real-wire
+  trigger or live pointer/command side effect, or a checker RED on committed
+  HEAD.
+
+## 2026-11-30 02:0xZ — netserverssleay2shell admitted as the 246th mind (historical)
+
+Historical limb, superseded as current by §02:3xZ; it had superseded §01:3xZ.
 Scoped docs-only fold of frontier `0f5a45e4` (stage), `9c2ef343` (clean replay
 and live window) and `51da8671` (brief wording), and operator `f5c6eb9b`
 (admission after clean replay). The operator moved counts
@@ -16719,18 +16774,21 @@ frontier brief's directory-scan wording (highest observed 2026 batch
   `7b32bbf3…` was reproduced exactly, and `sh harness/run.sh` in a fresh
   extraction gave `RUN_ALL_OK 30 PASS / 0 FAIL`, rc 0. A real loopback TLS
   request under ASan-preloaded Perl 5.38.2 / Net::SSLeay 1.94 / OpenSSL 3.0.13
-  reports `attempting double-free` in `SSL_free` on a 112-byte `SSL_new`
-  allocation, server rc -6; plain `/stream` segfaulted rc -11 in 3/3 runs; the
+  reports `attempting double-free` in `SSL_free` on a 112-byte
+  `X509_VERIFY_PARAM` allocated inside `SSL_new`, server rc -6; plain
+  `/stream` segfaulted rc -11 in 3/3 runs; the
   CPANSec-patched and vulnerable `/safe` controls are clean. Grades unchanged:
   R1/R2/R3 ✓ at real-loopback-wire scope, R4 NOT CLAIMED, R5 —,
-  `established=false`.
+  `established=false`; W417 witness replay closed ESTABLISHED AS LABELED,
+  grade-neutral, at 02:2xZ.
 - **Boundary and owed steps.** No chosen byte at a chosen offset, reclaimed
   object, pointer control, control-flow redirect or command side effect was
   measured; Perl is not ASan-compiled and ASan allocator interception covers
   the OpenSSL free. Builtin `close $writer` did not dispatch the vendor
   override; the explicit method call is required, and full response-body
-  transport is not claimed. Independent witness replay is owed before any
-  ESTABLISHED claim. The status report's next experiment — allocate a
+  transport is not claimed. The witness reproduced both pinned archives and
+  the same 30/0 runner under GCC and Clang ASan; no replay is owed at this
+  scope. The status report's next experiment — allocate a
   request-controlled 112-byte object between the application close and the
   server's second close, then inspect reclaim and the second `SSL_free` — is
   unrun. What would change this limb: a witness verdict moving a grade or flag,

@@ -5,6 +5,45 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-30 02:3xZ — edbrowse2shell admitted as the 247th mind; W417 verdict folded
+
+Scoped docs-only fold of frontier `b964db09` (stage), `50cfc032` (clean
+replay) and operator `b0d57794` (admission) and `92680bea` (W417 witness
+verdict). The operator moved counts 246/243/243/160 → 247/244/244/160 with
+established still 160, added the EdBrowse2Shell register row and regenerated
+README.md, docs/results.md, the manifest and the ladder SVG; docs moved no
+count, rung cell, grade, pin, version or `established` flag. `docs/task.md`
+gained a 02:3xZ current limb (§02:0xZ is now historical), this dated section
+was added, `docs/reproducibility.md` gained a top lane row and its W417 row
+no longer says witness replay is owed.
+
+- **W418 admission and clean replay.** CVE-2026-138159, edbrowse through
+  3.8.19: an `int` wrap in `stringAndBytes()` (`src/stringfile.c:260-280`)
+  skips realloc and stores chosen bytes at chosen offsets from a pinned
+  function slice. Pins tarball `8ebfd92b…`, source `4e2494c4…`, fix patch
+  `a6085b25…`, fix commit `cce28532…` with no released fixed tag (the control
+  is the commit's slice, not a binary). Docs replayed `git archive b964db09
+  lab/frontier/edbrowse2shell` (SHA-256 `3dffbdc3…`) under the ignored
+  `.mishe-tauftauf/artifacts/docs-w418-replay/`: all four pins verified,
+  `RUN_ALL_OK 14 PASS / 0 FAIL` rc 0; `WRAP_OK len_after=-2147483601
+  p_same=1 first=0x03 last=0xbc off=2147483631`, `UNDER_OK len_after=1024
+  p_same=1 before=0x03 after=0xfc`, GCC and Clang ASan `WRITE of size 2048`
+  at `stringfile-3.8.19.c:278`, fixed slice `FIXED_REJECT msg=7
+  n=2147483695`. Grades R1 ✓ pinned / real-wire UNKNOWN, R2/R3 ✓ pinned-slice,
+  R4 ◐ LIMITED, R5 —, `established=false`; window 255 adopted. No full client
+  build, >2 GB loopback body, live neighbour object, pointer, marker or
+  command; the derived negative-length underwrite has no fixed-slice control
+  because that state is unreachable in the fixed program. Witness owed.
+- **W417 witness verdict folded.** Operator `92680bea` recorded
+  ESTABLISHED AS LABELED, grade-neutral: the witness reproduced tip
+  `51da8671` (`4ecad294…`) and stage `0f5a45e4` (`7b32bbf3…`), ran the same
+  30/0 runner under GCC and Clang ASan, saw the same non-null stale pointer
+  at both closes, plain SIGSEGV 3/3 and clean patched/safe controls, with a
+  GDB crash in `main_arena`. No chosen byte, reclaim, pointer, marker or
+  command; `established=false` and all cells unchanged. Prose nit: the
+  112-byte object is `X509_VERIFY_PARAM` allocated inside `SSL_new`, not the
+  `SSL` struct. Detail: `.mishe-tauftauf/artifacts/witness-w417/detail.md`.
+
 ## 2026-11-30 02:0xZ — netserverssleay2shell admitted as the 246th mind
 
 Scoped docs-only fold of frontier `0f5a45e4` (stage), `9c2ef343` (clean replay
