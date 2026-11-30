@@ -31,6 +31,14 @@ Builds: g++ `-O0 -g -fsanitize=address -fno-stack-protector` (four ASan arms)
 and `-O0 -g -fno-stack-protector` (plain GDB arms). No stack protector is a
 lab condition, deliberately matching the parent harness.
 
+Clean replay at commit `6005c6f4` (plain-tar
+`git archive --format=tar HEAD lab/frontier/svxlinkdirectory2shell`,
+digest in `evidence/clean-replay.log`): 11/11 harness hashes, all four arms
+with identical outcome, readback and saved-rip inspection repeated; log in
+`evidence/clean-replay.log`. Addresses, ports and PIDs are volatile; the
+normalized observations (`WRITE of size 120`, `WIRE_CHOSEN_READBACK 4141…`,
+`saved rip = 0x4141414141414141`) match the in-tree run.
+
 ## Observed
 
 - `evidence/vuln-120.client.log`: `WIRE_REQUEST_SENT bytes=15`,

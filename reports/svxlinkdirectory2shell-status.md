@@ -60,6 +60,10 @@ an unprotected harness build); R5 NOT CLAIMED. Independent witness replay
 of this wire arm is UNKNOWN; the accepted stage/repair verdicts are not
 acceptance of it.
 
+Clean-archive replay at `6005c6f4`: 11/11 wire harness hashes, four arms
+with identical outcomes, readback and saved-rip inspection repeated; log
+`lab/frontier/svxlinkdirectory2shell/wire/evidence/clean-replay.log`.
+
 Finding: GHSA-5g48-xjmf-7p4q (Critical 9.8, CWE-121; **No known CVE** in the
 GHSA, OSV mirrors `UBUNTU-CVE-2026-73154` — discrepancy UNKNOWN). Fix
 `8eb1008f822a97a42184097ee57e51a302181c75`, parent

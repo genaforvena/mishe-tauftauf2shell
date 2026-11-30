@@ -1,0 +1,35 @@
+HEAD=6005c6f4bc9e27adc20bd227666e47cb78d1f232
+plain_tar_sha256=a70a2b19dbdc8e9d233feebb7ae16c78486eefddb64a1d78eb44d4192b4e9c19
+gen_wire.py: OK
+wire-server.py: OK
+run-wire.sh: OK
+run-wire-readback.sh: OK
+run-wire-frame.sh: OK
+readback-wire.gdb: OK
+frame-wire.gdb: OK
+.gitignore: OK
+README.md: OK
+wire-vuln.cpp: OK
+wire-fixed.cpp: OK
+GENERATED wire-vuln.cpp: sink line 184, verbatim bytes 717
+GENERATED wire-fixed.cpp: sink line 184, verbatim bytes 831
+vuln-120 rc=134 port=46341
+vuln-44 rc=0 port=44277
+fixed-120 rc=0 port=46385
+fixed-44 rc=0 port=36517
+RUN_WIRE_DONE
+READBACK rc=0 port=43807
+FRAME rc=0 port=42639
+===
+WIRE_SETDATA_CALLED len=120
+WIRE_PROCESSED bytes=152 setdata_calls=1 setdata_len=120
+WIRE_SETDATA_CALLED len=44
+WIRE_PROCESSED bytes=76 setdata_calls=1 setdata_len=44
+WIRE_SETDATA_CALLED len=120
+WRITE of size 120 at 0x7715588006dd thread T0
+WIRE_SETDATA_CALLED len=44
+WIRE_PROCESSED bytes=76 setdata_calls=1 setdata_len=44
+WIRE_SETDATA_CALLED len=120
+WIRE_CHOSEN_READBACK 41414141414141414141414141414141
+WIRE_SETDATA_CALLED len=120
+ rip = 0x55555555677a in EchoLink::StationData::setData (/tmp/tmp.gaV0MzjMt4/lab/frontier/svxlinkdirectory2shell/wire/EchoLinkStationData.cpp:218); saved rip = 0x4141414141414141
