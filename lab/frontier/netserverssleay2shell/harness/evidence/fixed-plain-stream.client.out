@@ -1,0 +1,7 @@
+HTTP/1.0 200 OK
+Date: Mon Nov 30 01:49:50 2026 GMT
+Connection: close
+Server: Net::Server::HTTP/2.018
+Content-type: text/plain
+X-frontier-stream: yes
+

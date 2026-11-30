@@ -1,0 +1,3 @@
+4d6bd1adb0de600d6b44b9a8629b943fe86700b055186791ea397b7cf3a456b3  Net-Server-2.018.tar.gz
+1a97f118131d9a1c98a8950d3f01aa9699ed7f54da39155ccfe0847bbeb0eb64  CVE-2026-124302-r1.patch
+57ab38c21d68ccde1549ade8b9dd5beb65b7ecfee6dfb378d9c50da25aa890f2  Net-Server-2.018-fixed/lib/Net/Server/Proto/SSLEAY.pm

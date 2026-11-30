@@ -33,6 +33,11 @@ lab/frontier/*/run/
 lab/frontier/*/htdocs/
 lab/frontier/*/cgi-bin/
 
+# NetServerSSLeay2shell: pinned tarball and patch stay tracked; extracted
+# vendor trees and generated certificates/runtime state stay local.
+lab/frontier/netserverssleay2shell/src/Net-Server-2.018/
+lab/frontier/netserverssleay2shell/src/Net-Server-2.018-fixed/
+
 # ThorVG2Shell bulk: extracted release trees, reproducible from pinned tarballs
 lab/frontier/thorvg2shell/src/vuln/
 lab/frontier/thorvg2shell/src/fixed/

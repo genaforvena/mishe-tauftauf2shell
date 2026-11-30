@@ -1,0 +1,33 @@
+CVE-2026-124302 Net::Server 2.018 real loopback TLS PSGI replay
+pins: release tar.gz 4d6bd1ad…, CPANSec patch 1a97f118…, fixed SSLEAY.pm 57ab38c2…
+PASS vuln-asan-stream loopback response: client_rc=0
+PASS vuln-asan-stream ASan abort: server_rc=-6
+PASS vuln-asan-stream double-free report
+PASS vuln-asan-stream SSL_free frame
+PASS vuln-asan-stream same stale pointer twice: ['90434832089344', '90434832089344']
+PASS vuln-asan-stream pointer retained after first free: ['90434832089344']
+PASS fixed-asan-stream loopback response: client_rc=0
+PASS fixed-asan-stream clean shutdown: server_rc=0
+PASS fixed-asan-stream no ASan report
+PASS fixed-asan-stream patched pointer cleared: enters=['90434832097536', 'undef'] returns=['undef', 'undef']
+PASS vuln-asan-safe loopback response: client_rc=0
+PASS vuln-asan-safe clean shutdown: server_rc=0
+PASS vuln-asan-safe no ASan report
+PASS vuln-asan-safe single close only: ['90434832097536']
+PASS vuln-plain-stream-1 loopback response: client_rc=0
+PASS vuln-plain-stream-1 plain crash: server_rc=-11
+PASS vuln-plain-stream-1 same stale pointer twice: ['111200747572128', '111200747572128']
+PASS vuln-plain-stream-1 pointer retained after first free: ['111200747572128']
+PASS vuln-plain-stream-2 loopback response: client_rc=0
+PASS vuln-plain-stream-2 plain crash: server_rc=-11
+PASS vuln-plain-stream-2 same stale pointer twice: ['100337413317360', '100337413317360']
+PASS vuln-plain-stream-2 pointer retained after first free: ['100337413317360']
+PASS vuln-plain-stream-3 loopback response: client_rc=0
+PASS vuln-plain-stream-3 plain crash: server_rc=-11
+PASS vuln-plain-stream-3 same stale pointer twice: ['99424152455360', '99424152455360']
+PASS vuln-plain-stream-3 pointer retained after first free: ['99424152455360']
+PASS fixed-plain-stream loopback response: client_rc=0
+PASS fixed-plain-stream clean shutdown: server_rc=0
+PASS fixed-plain-stream no ASan report
+PASS fixed-plain-stream patched pointer cleared: enters=['95122186211232', 'undef'] returns=['undef', 'undef']
+RUN_ALL_OK 30 PASS / 0 FAIL

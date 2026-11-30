@@ -1,0 +1,7 @@
+vuln-asan-stream: client_rc=0 server_rc=-6 enters=['90434832089344', '90434832089344'] returns=['90434832089344'] asan_double_free=True
+fixed-asan-stream: client_rc=0 server_rc=0 enters=['90434832097536', 'undef'] returns=['undef', 'undef'] asan_double_free=False
+vuln-asan-safe: client_rc=0 server_rc=0 enters=['90434832097536'] returns=['90434832097536'] asan_double_free=False
+vuln-plain-stream-1: client_rc=0 server_rc=-11 enters=['111200747572128', '111200747572128'] returns=['111200747572128'] asan_double_free=False
+vuln-plain-stream-2: client_rc=0 server_rc=-11 enters=['100337413317360', '100337413317360'] returns=['100337413317360'] asan_double_free=False
+vuln-plain-stream-3: client_rc=0 server_rc=-11 enters=['99424152455360', '99424152455360'] returns=['99424152455360'] asan_double_free=False
+fixed-plain-stream: client_rc=0 server_rc=0 enters=['95122186211232', 'undef'] returns=['undef', 'undef'] asan_double_free=False

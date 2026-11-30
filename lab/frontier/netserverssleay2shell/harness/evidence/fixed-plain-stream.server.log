@@ -1,0 +1,12 @@
+2026/11/30-01:49:50 FrontierPSGI (type Net::Server::PSGI -> MultiType -> Net::Server::Single) starting! pid(3784156)
+Binding to SSLEAY port 47295 on host 127.0.0.1 with IPv4
+Group Not Defined.  Defaulting to EGID '1000 4 24 27 29 30 44 46 101 112 988 996 1000'
+User Not Defined.  Defaulting to EUID '1000'
+2026/11/30-01:49:50 CONNECT SSLEAY Peer: "[127.0.0.1]:47750" Local: "[127.0.0.1]:47295"
+WRITER_REF=Net::Server::Proto::SSLEAY SSLEAY_PM=/home/mesh-home/mishe-tauftauf2shell/lab/frontier/netserverssleay2shell/harness/.run/vendor/Net-Server-2.018-fixed/lib/Net/Server/Proto/SSLEAY.pm
+VENDOR_CLOSE_ENTER ptr=95122186211232 is_client=1
+VENDOR_CLOSE_RETURN ptr_after=undef
+WRITER_APP_CLOSE_RC=1
+VENDOR_CLOSE_ENTER ptr=undef is_client=1
+VENDOR_CLOSE_RETURN ptr_after=undef
+2026/11/30-01:49:51 Server closing!
