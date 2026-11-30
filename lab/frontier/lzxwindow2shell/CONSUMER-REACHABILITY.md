@@ -67,12 +67,30 @@ and calls `SetParams2` but also does not clear `_pos`; however the immediately
 following `Set_KeepHistory(false)` makes the next `Code_WithExceedReadWrite`
 take the same `:1448` reset. No stale-pos write here either.
 
+## CHM consumer: `CPP/7zip/Archive/Chm/ChmHandler.cpp`
+
+Full in-tree caller enumeration (grep of the pinned `CPP` tree for
+`Set_DictBits_and_Alloc`, `Set_ExternalWindow_DictBits`, `Set_KeepHistory`)
+finds only three LZX consumers: CAB, WIM and CHM. CHM:
+
+- One decoder for the whole `Extract()` call: `CMyUniquePtr<NLzx::CDecoder>
+  lzxDecoder;` at `:537`.
+- `Set_DictBits_and_Alloc(lzxInfo.GetNumDictBits())` at `:630`, once per
+  extracted item/section, before that section's block loop at `:690`.
+- `Set_KeepHistory(b > 0)` at `:706`: the first block of every folder has
+  `b == 0` and therefore applies `Set_KeepHistory(false)` before
+  `Code_WithExceedReadWrite` at `:722`.
+
+So CHM has the same ordering as CAB: the window setter may see a stale `_pos`
+and `_keepHistory == true` from the previous section, but no decode happens
+between it and the `:706` reset. No in-tree consumer reaches the wrap.
+
 ## Disposition
 
 The ASan `WRITE of size 4096` at raw `LzxDecoder.cpp:1396` is REAL in the
 verbatim pinned decoder but is reachable only through a caller that keeps
-history across a window-size change. Neither LZX consumer shipped in the
-pinned tree does that. The published "continuation folder sets the 15-bit
+history across a window-size change. None of the three in-tree LZX consumers
+(CAB, WIM, CHM) does that. The published "continuation folder sets the 15-bit
 window" delivery therefore has no demonstrated path to `7zz x` in this build:
 R4 and R5 remain NOT CLAIMED. The depth pick #6012 should be revised: either
 identify a different real consumer of `NLzx::CDecoder` that changes window
