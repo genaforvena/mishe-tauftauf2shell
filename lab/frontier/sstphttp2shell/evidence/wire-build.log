@@ -1,0 +1,1 @@
+WIRE_BUILD_OK vuln=work/wire-vuln/src/sstpc fixed=work/wire-fixed/src/sstpc cert=work/wire-cert.pem

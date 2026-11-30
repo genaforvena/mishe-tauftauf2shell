@@ -1,0 +1,8 @@
+mode=plain function=vuln-1.0.20 resp_bytes=1234 headers=9 value_len=128 array_slots=7 slot_bytes=160 first_oob_offset=1120
+status=0 code=200 count=9
+chosen_offsets name7=1120 value7=1152 name8=1280 value8=1312
+array7_name=48303700abababab
+array7_value=4748494a4b4c4d4e4f505152535455565758595a4142434445464748494a4b4c4d4e4f5051525354
+array8_name=48303800abababab
+array8_value=58595a4142434445464748494a4b4c4d4e4f505152535455565758595a4142434445464748494a4b
+chosen_match name7=1 value7=1 canary8_intact=0

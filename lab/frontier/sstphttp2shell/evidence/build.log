@@ -1,0 +1,2 @@
+GEN_OK vuln_lines=21:71 fixed_lines=21:73 vuln_sha256=0aae1aa5d50127b1375c207cf38eac2b9ac3ab4933581f48650390a9dbdb1a31 fixed_sha256=06d46d98c211d605c66f2f566daba57b675fd5560fbdc41c3f2e4bfb718e7dfb
+BUILD_OK cc=gcc clang=present

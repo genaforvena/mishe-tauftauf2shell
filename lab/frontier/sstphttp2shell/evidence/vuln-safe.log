@@ -1,0 +1,2 @@
+mode=safe function=vuln-1.0.20 resp_bytes=34 headers=1 value_len=8 array_slots=7 slot_bytes=160 first_oob_offset=1120
+status=0 code=200 count=1

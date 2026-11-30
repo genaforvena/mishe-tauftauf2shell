@@ -1,0 +1,8 @@
+mode=fixedplain function=fixed-289866a4 resp_bytes=1234 headers=9 value_len=128 array_slots=7 slot_bytes=160 first_oob_offset=1120
+status=0 code=200 count=7
+chosen_offsets name7=1120 value7=1152 name8=1280 value8=1312
+array7_name=abababababababab
+array7_value=abababababababababababababababababababababababababababababababababababababababab
+array8_name=abababababababab
+array8_value=abababababababababababababababababababababababababababababababababababababababab
+chosen_match name7=0 value7=0 canary8_intact=1

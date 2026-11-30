@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<!DOCTYPE bugzilla SYSTEM "https://bugzilla.redhat.com/page.cgi?id=bugzilla.dtd">
+
+<bugzilla version="5.0.4.rh117"
+          urlbase="https://bugzilla.redhat.com/"
+          
+          maintainer="bugzilla-owner@redhat.com"
+>
+
+    <bug>
+          <bug_id>2586052</bug_id>
+          <alias>CVE-2026-138700</alias>
+          <creation_ts>2026-11-30 10:30:04 +0000</creation_ts>
+          <short_desc>CVE-2026-138700 sstp-client: sstp-client: stack-based buffer overflow in sstp_http_get via HTTP response headers</short_desc>
+          <delta_ts>2026-11-30 10:47:31 +0000</delta_ts>
+          <reporter_accessible>1</reporter_accessible>
+          <cclist_accessible>1</cclist_accessible>
+          <classification_id>3</classification_id>
+          <classification>Other</classification>
+          <product>Security Response</product>
+          <component>vulnerability</component>
+          <version>unspecified</version>
+          <rep_platform>All</rep_platform>
+          <op_sys>Linux</op_sys>
+          <bug_status>NEW</bug_status>
+          <resolution></resolution>
+          
+          
+          <bug_file_loc></bug_file_loc>
+          <status_whiteboard></status_whiteboard>
+          <keywords>Security</keywords>
+          <priority>high</priority>
+          <bug_severity>high</bug_severity>
+          <target_milestone>---</target_milestone>
+          <dependson>2586058</dependson>
+          
+          <everconfirmed>1</everconfirmed>
+          <reporter name="OSIDB Bzimport">bzimport</reporter>
+          <assigned_to name="Product Security">prodsec-ir-bot</assigned_to>
+          
+          
+          
+          
+          <cf_fixed_in></cf_fixed_in>
+          <cf_doc_type>---</cf_doc_type>
+          <cf_release_notes>A flaw was found in sstp-client. A stack-based buffer overflow in sstp_http_get() can be triggered when parsing HTTP headers from an SSTP server response before authentication. A remote peer can cause the client to crash. On builds without stack protector, this may allow code execution.</cf_release_notes>
+          <cf_story_points>---</cf_story_points>
+          
+          <cf_environment></cf_environment>
+          
+          <cf_type>---</cf_type>
+          <cf_regression_status>---</cf_regression_status>
+          <cf_mount_type>---</cf_mount_type>
+          <cf_documentation_action>---</cf_documentation_action>
+          <cf_crm></cf_crm>
+          <cf_verified_branch></cf_verified_branch>
+          <cf_category>---</cf_category>
+          <cf_ovirt_team>---</cf_ovirt_team>
+          
+          <cf_cloudforms_team>---</cf_cloudforms_team>
+          <cf_target_upstream_version></cf_target_upstream_version>
+          
+          
+          
+          
+          
+          
+          <target_release>---</target_release>
+          
+          <votes>0</votes>
+
+      
+
+      
+
+      
+
+          <comment_sort_order>oldest_to_newest</comment_sort_order>  
+          <long_desc isprivate="0" >
+    <commentid>19349829</commentid>
+    <comment_count>0</comment_count>
+    <who name="OSIDB Bzimport">bzimport</who>
+    <bug_when>2026-11-30 10:30:04 +0000</bug_when>
+    <thetext>A stack-based buffer overflow was found in sstp-client in sstp_http_get() (src/sstp-buff.c), reachable while parsing the first HTTP response from an SSTP server (including via sstp_recv_hello_complete() in src/sstp-http.c) before PPP authentication. An off-by-one loop bound (index++ &gt; *count instead of a pre-check with &gt;=) can write past fixed caller arrays (http_header_st array[7] / array[15]), and sscanf field widths (%32 / %128) exceed the destination fields (name[32] / value[128]) by one byte. A malicious or man-in-the-middle SSTP peer can overwrite stack memory with attacker-controlled header data. On hardened builds with stack protector (as shipped in Fedora), this typically results in denial of service via abort; without stack protector, control of the saved return address may be possible. Fixed upstream in commit 289866a427b462f37af4c6c4842721c98c49a5f5 (bounds check and %31/%127 widths). No upstream release tag contains the fix yet; latest tag is 1.0.20.</thetext>
+  </long_desc>
+      
+      
+
+    </bug>
+
+</bugzilla>
