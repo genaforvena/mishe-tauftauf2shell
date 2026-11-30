@@ -27,7 +27,8 @@ R4 NOT CLAIMED, R5 NO, `established=false`. Pins and commands are in
 
 A bounded rescan used the GitHub contents API for all 201 cvelistV5
 `cves/2026/138xxx/` records and fetched only promising new memory-safety records
-and patches. `139xxx` and later directories returned 404.
+and patches. The 2026 directory listing's highest numeric batch is `138xxx`;
+direct `139xxx` through `142xxx` requests returned 404.
 
 1. **Net::Server CVE-2026-124302 — selected.** Pure-Perl vendor server, public
    patch, no build dependency, and a real loopback TLS trigger already reaches
