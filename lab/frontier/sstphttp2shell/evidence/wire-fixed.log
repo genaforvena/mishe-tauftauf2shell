@@ -1,13 +1,13 @@
 WIRE_RUN label=wire-fixed variant=fixed headers=9 value_len=128 rc=255
 ctory: /home/mesh-home/mishe-tauftauf2shell/lab/frontier/sstphttp2shell/work/inst-fixed/var/run/sstpc, No such file or directory (2)
-Nov 30 15:41:43 sstpc[2379469]: (sstp-client.c:886) Could not access or create runtime directory
-Nov 30 15:41:43 sstpc[2379469]: (sstp-client.c:684) Resolved localhost to 127.0.0.1
-Nov 30 15:41:43 sstpc[2379469]: (sstp-client.c:271) Connected to localhost
-Nov 30 15:41:43 sstpc[2379469]: (sstp-state.c:501) Sending Connect-Request Message
-Nov 30 15:41:43 sstpc[2379469]: (sstp-state.c:519) SEND SSTP CRTL PKT(14) 
-Nov 30 15:41:43 sstpc[2379469]: (sstp-state.c:519)   TYPE(1): CONNECT REQUEST, ATTR(1):
-Nov 30 15:41:43 sstpc[2379469]: (sstp-state.c:519)     ENCAP PROTO(1): 6
-Nov 30 15:41:43 sstpc[2379469]: (sstp-state.c:519)   0x10 0x01 0x00 0x0E 0x00 0x01 0x00 0x01 0x00 0x01 0x00 0x06 0x00 0x01 
-Nov 30 15:41:45 sstpc[2379469]: (sstp-stream.c:523) Unrecoverable SSL error
-Nov 30 15:41:45 sstpc[2379469]: (sstp-option.c:32) Connection was aborted, Reason was not known
+Nov 30 15:52:11 sstpc[2533514]: (sstp-client.c:886) Could not access or create runtime directory
+Nov 30 15:52:11 sstpc[2533514]: (sstp-client.c:684) Resolved localhost to 127.0.0.1
+Nov 30 15:52:11 sstpc[2533514]: (sstp-client.c:271) Connected to localhost
+Nov 30 15:52:11 sstpc[2533514]: (sstp-state.c:501) Sending Connect-Request Message
+Nov 30 15:52:11 sstpc[2533514]: (sstp-state.c:519) SEND SSTP CRTL PKT(14) 
+Nov 30 15:52:11 sstpc[2533514]: (sstp-state.c:519)   TYPE(1): CONNECT REQUEST, ATTR(1):
+Nov 30 15:52:11 sstpc[2533514]: (sstp-state.c:519)     ENCAP PROTO(1): 6
+Nov 30 15:52:11 sstpc[2533514]: (sstp-state.c:519)   0x10 0x01 0x00 0x0E 0x00 0x01 0x00 0x01 0x00 0x01 0x00 0x06 0x00 0x01 
+Nov 30 15:52:13 sstpc[2533514]: (sstp-stream.c:523) Unrecoverable SSL error
+Nov 30 15:52:13 sstpc[2533514]: (sstp-option.c:32) Connection was aborted, Reason was not known
 **Error: Connection was aborted, Reason was not known, (-1)

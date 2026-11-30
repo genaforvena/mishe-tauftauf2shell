@@ -41,7 +41,6 @@ make[2]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/s
   CC       sstpc-sstp-task.o
   CC       sstpc-sstp-event.o
   CC       sstpc-sstp-state.o
-  CC       sstpc-sstp-chap.o
 sstp-event.c: In function ‘sstp_event_create’:
 sstp-event.c:281:64: warning: ‘snprintf’ output truncated before the last format character [-Wformat-truncation=]
   281 |     snprintf(addr.sun_path, sizeof(addr.sun_path), "%s/sstpc-%s", SSTP_RUNTIME_DIR,
@@ -51,6 +50,7 @@ sstp-event.c:281:5: note: ‘snprintf’ output 109 or more bytes into a destina
       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   282 |         (opts->ipparam) ? opts->ipparam : SSTP_SOCK_NAME);
       |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  CC       sstpc-sstp-chap.o
   CC       sstpc-sstp-route.o
   CC       sstpc-sstp-fcs.o
   CCLD     sstpc

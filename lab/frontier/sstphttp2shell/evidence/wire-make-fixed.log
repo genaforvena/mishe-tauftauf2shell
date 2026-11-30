@@ -28,8 +28,8 @@ make[2]: Nothing to be done for 'all'.
 make[2]: Leaving directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/sstphttp2shell/work/wire-fixed/include'
 Making all in src
 make[2]: Entering directory '/home/mesh-home/mishe-tauftauf2shell/lab/frontier/sstphttp2shell/work/wire-fixed/src'
-  CC       sstpc-sstp-client.o
   CC       sstpc-sstp-option.o
+  CC       sstpc-sstp-client.o
   CC       sstpc-sstp-stream.o
   CC       sstpc-sstp-packet.o
   CC       sstpc-sstp-dump.o
