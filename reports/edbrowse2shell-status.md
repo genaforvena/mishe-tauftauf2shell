@@ -38,6 +38,12 @@ rc 0. The stage archive is
 `.mishe-tauftauf/artifacts/edbrowse2shell-stage.tar.gz`, SHA-256
 `7860e46bf60d761a8ebada69e38ffc92809ae260842380d1755521ba457b12b3`.
 
+Committed replay (2026-11-30 02:23Z): from stage commit `b964db09`,
+`git archive b964db09 lab/frontier/edbrowse2shell` has SHA-256
+`3dffbdc3d2170b380128ea0752c5d2edb498c2bb8c540819a288dd83df3963f3`.
+Extracted under the ignored `.mishe-tauftauf/artifacts/w418-clean/`, the
+unmodified runner returned `RUN_ALL_OK 14 PASS / 0 FAIL`, rc 0.
+
 ## Grades and limits
 
 R1 pinned YES / real-wire UNKNOWN; R2 YES; R3 YES pinned-slice; R4 LIMITED;
