@@ -1,4 +1,4 @@
-# espruinoregexp2shell — status (STAGED 2026-11-29 W414)
+# espruinoregexp2shell — status (ADMITTED 2026-11-30 W415)
 
 ## Plate
 
@@ -47,7 +47,8 @@ Sweep match index and regex context in the plain full runtime, breaking
 after the tenth write, and inspect adjacent frame bytes for a live pointer
 or return address. Keep R4 LIMITED and R5 NO until a chosen pointer or
 command side effect is observed. Use the registered inner-socket window
-created with this stage; admit/witness are owed to the operator/witness.
+created with this stage; witness replay is now the only owed step.
+
 ## Clean-tree replay (2026-11-29 23:16Z)
 
 From commit `29ffd857`, `git archive HEAD lab/frontier/espruinoregexp2shell`
@@ -57,3 +58,23 @@ Extracted into gitignored
 `.mishe-tauftauf/artifacts/w414-clean/lab/frontier/espruinoregexp2shell`;
 `sh harness/run.sh` gave `RUN_ALL_OK 23 PASS / 0 FAIL`, rc 0. No service
 was started or contacted; all inputs are local.
+
+## Admission (2026-11-30 00:2xZ)
+
+Admitted as the 244th declared target mind under standing #6 after an
+independent clean-tree replay by the operator. `git archive HEAD
+lab/frontier/espruinoregexp2shell` at the current tip gave SHA-256
+`e4a21f60c9249032612a30923cc4767236fc50c38b1eae42068c4c03f790c8a1`; the
+frontier's claimed `bec93dd6…` was reproduced exactly from its staging
+commit `29ffd857` (the tip digest differs only by the archive mtime stamp
+after the docs fold). Extracted into a fresh gitignored directory,
+`sh harness/run.sh` gave `RUN_ALL_OK 23 PASS / 0 FAIL`, rc 0, with every
+source and evidence pin satisfied. First-hand outputs: GCC and Clang ASan
+`stack-buffer-overflow`, `WRITE of size 8` at pinned
+`jswrap_regexp-2v29.c:217` from `matchhere()`; GDB `GDB_CHOSEN idx=65
+start9=65 end9=65` and `idx=81 start9=81 end9=81`; nine-group and
+vendor-fixed arms clean under both compilers. Grades unchanged:
+R1/R2/R3 ✓, R4 ◐ LIMITED, R5 —, `established=false`; witness replay is
+owed before any ESTABLISHED claim. Staged inner-socket window 252 adopted
+as-is (frontier-created and registered, panes %510/%511 dead=0 at 00:19Z);
+no second window and no unit, route, engine-config or sync edit.
