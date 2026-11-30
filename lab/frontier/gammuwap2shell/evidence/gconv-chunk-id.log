@@ -1,0 +1,84 @@
+Breakpoint 1 at 0xf840
+No source file named /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c.
+Breakpoint 2 (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c:2815 if settings->Number >= 5) pending.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+Temporary breakpoint 3 at 0x7ffff7d25b7a
+ALLOC ptr=0x55555567e370 size=16384
+ALLOC ptr=0x555555682380 size=16384
+Temporary breakpoint 4 at 0x7ffff7b62d15: file ../nss/getXXbyYY.c, line 126.
+ALLOC ptr=0x555555682630 size=1024
+Temporary breakpoint 5 at 0x7ffff7b52612: file ./nss/nss_database.c, line 54.
+ALLOC ptr=0x555555682a40 size=216
+Temporary breakpoint 6 at 0x7ffff7a85295: file ./libio/filedoalloc.c, line 101.
+ALLOC ptr=0x555555682ba0 size=4096
+Temporary breakpoint 7 at 0x7ffff7a85295: file ./libio/filedoalloc.c, line 101.
+ALLOC ptr=0x555555682ba0 size=4096
+ALLOC ptr=0x555555682ba0 size=4096
+Temporary breakpoint 8 at 0x7ffff7a85295: file ./libio/filedoalloc.c, line 101.
+ALLOC ptr=0x555555682ba0 size=4096
+ALLOC ptr=0x555555682ba0 size=4096
+ALLOC ptr=0x555555682ba0 size=4096
+Temporary breakpoint 9 at 0x7ffff7a38544: file ./locale/loadlocale.c, line 157.
+ALLOC ptr=0x555555685080 size=1328
+Temporary breakpoint 10 at 0x7ffff7a38544: file ./locale/loadlocale.c, line 157.
+ALLOC ptr=0x5555556855c0 size=1328
+ALLOC ptr=0x5555556855c0 size=208
+ALLOC ptr=0x5555556856a0 size=1328
+ALLOC ptr=0x5555556856a0 size=208
+ALLOC ptr=0x555555685850 size=1328
+ALLOC ptr=0x555555685850 size=208
+ALLOC ptr=0x5555556858c0 size=1328
+ALLOC ptr=0x5555556858c0 size=208
+ALLOC ptr=0x555555685920 size=1328
+ALLOC ptr=0x555555685920 size=208
+ALLOC ptr=0x5555556859a0 size=1328
+ALLOC ptr=0x5555556859a0 size=208
+ALLOC ptr=0x555555685a50 size=1328
+ALLOC ptr=0x555555685a50 size=208
+ALLOC ptr=0x555555685ac0 size=1328
+ALLOC ptr=0x555555685ac0 size=208
+ALLOC ptr=0x555555685b10 size=1328
+ALLOC ptr=0x555555685b10 size=208
+Temporary breakpoint 11 at 0x7ffff7a85295: file ./libio/filedoalloc.c, line 101.
+ALLOC ptr=0x555555685ee0 size=4096
+ALLOC ptr=0x555555685ee0 size=4096
+ALLOC ptr=0x555555685ee0 size=4096
+ALLOC ptr=0x555555685ee0 size=4096
+Temporary breakpoint 12 at 0x7ffff7a40483: file ./intl/localealias.c, line 399.
+ALLOC ptr=0x555555686ef0 size=1600
+Temporary breakpoint 13 at 0x7ffff7a40373: file ./intl/localealias.c, line 330.
+ALLOC ptr=0x555555687540 size=1024
+ALLOC ptr=0x555555687540 size=1024
+Temporary breakpoint 14 at 0x7ffff7a85295: file ./libio/filedoalloc.c, line 101.
+ALLOC ptr=0x555555687d50 size=4096
+ALLOC ptr=0x555555687d50 size=4096
+ALLOC ptr=0x555555687d50 size=4096
+ALLOC ptr=0x555555687d50 size=4096
+ALLOC ptr=0x555555687d50 size=4096
+Temporary breakpoint 15 at 0x7ffff7a85295: file ./libio/filedoalloc.c, line 101.
+ALLOC ptr=0x555555687d50 size=4096
+ALLOC ptr=0x555555687d50 size=4096
+ALLOC ptr=0x555555687d50 size=4096
+ALLOC ptr=0x555555687d50 size=4096
+ALLOC ptr=0x555555687d50 size=4096
+ALLOC ptr=0x555555687d50 size=4096
+Temporary breakpoint 16 at 0x7ffff7ea855c: file /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c, line 3505.
+ALLOC ptr=0x555555687d50 size=3140
+Temporary breakpoint 17 at 0x7ffff7a36435: file ./iconv/gconv_cache.c, line 361.
+ALLOC ptr=0x5555556889a0 size=208
+Temporary breakpoint 18 at 0x7ffff7a36513: file ./iconv/gconv_cache.c, line 361.
+ALLOC ptr=0x555555688a80 size=208
+=== VICTIM CHUNK CALLER ===
+#0  0x00007ffff7a36513 in __gconv_lookup_cache (toset=toset@entry=0x7ffffffeefe0 "UTF-8//", fromset=fromset@entry=0x7ffff7bcbe70 "INTERNAL", handle=handle@entry=0x7ffffffef010, nsteps=nsteps@entry=0x7ffffffef008, flags=flags@entry=0) at ./iconv/gconv_cache.c:361
+#1  0x00007ffff7a2c4f1 in __gconv_find_transform (toset=toset@entry=0x7ffffffeefe0 "UTF-8//", fromset=fromset@entry=0x7ffff7bcbe70 "INTERNAL", handle=handle@entry=0x7ffffffef010, nsteps=nsteps@entry=0x7ffffffef008, flags=flags@entry=0) at ./iconv/gconv_db.c:717
+#2  0x00007ffff7acbe93 in __wcsmbs_getfct (nstepsp=0x55555568b158, from=0x7ffff7bcbe70 "INTERNAL", to=0x7ffffffeefe0 "UTF-8//") at ./wcsmbs/wcsmbsload.c:91
+#3  __wcsmbs_load_conv (new_category=<optimized out>) at ./wcsmbs/wcsmbsload.c:190
+#4  0x00007ffff7ac9c45 in get_gconv_fcts (data=<optimized out>) at ./wcsmbsload.h:71
+#5  __GI___mbrtowc (pwc=<optimized out>, s=<optimized out>, n=<optimized out>, ps=ps@entry=0x7ffff7c06408 <state>) at ./wcsmbs/mbrtowc.c:69
+#6  0x00007ffff7a490bc in mbtowc (pwc=pwc@entry=0x7ffffffef13c L"", s=s@entry=0x7fffffff18f0 "TAUF00TAUF00\"", n=n@entry=6) at ./stdlib/mbtowc.c:63
+#7  0x00007ffff7e76875 in EncodeWithUnicodeAlphabetChecked (src=src@entry=0x7fffffff18f0 "TAUF00TAUF00\"", len=len@entry=12, dest=dest@entry=0x7ffffffef178 L"", valid=valid@entry=0x7ffffffef17c) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/misc/coding/coding.c:206
+
+Breakpoint 2, ReadWAPSettingsEntry (file_info=0x555555686a40, section=0x555555686b30 "WAPSettings001", settings=0x555555687d50, UseUnicode=UseUnicode@entry=0) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c:2815
+2815				sprintf(buffer,"HomePage%02i",num);
+SETTINGS=0x555555687d50 NUM=5 USER=0x555555688a80

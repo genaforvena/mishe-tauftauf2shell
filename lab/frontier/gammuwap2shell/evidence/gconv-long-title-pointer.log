@@ -1,0 +1,34 @@
+Breakpoint 1 at 0xf840
+No source file named /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c.
+Breakpoint 2 (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c:2815 if settings->Number >= 5) pending.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+Temporary breakpoint 3 at 0x7ffff7a38544: file ./locale/loadlocale.c, line 157.
+M208 ptr=0x5555556855c0
+M208 ptr=0x5555556856a0
+M208 ptr=0x555555685850
+M208 ptr=0x5555556858c0
+M208 ptr=0x555555685920
+M208 ptr=0x5555556859a0
+M208 ptr=0x555555685a50
+M208 ptr=0x555555685ac0
+M208 ptr=0x555555685b10
+Temporary breakpoint 4 at 0x7ffff7ea855c: file /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c, line 3505.
+Temporary breakpoint 5 at 0x7ffff7a36435: file ./iconv/gconv_cache.c, line 361.
+M208 ptr=0x5555556889a0
+Temporary breakpoint 6 at 0x7ffff7a36513: file ./iconv/gconv_cache.c, line 361.
+M208 ptr=0x555555688a80
+
+Breakpoint 2, ReadWAPSettingsEntry (file_info=0x555555686a40, section=0x555555686b30 "WAPSettings001", settings=0x555555687d50, UseUnicode=UseUnicode@entry=0) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c:2815
+2815				sprintf(buffer,"HomePage%02i",num);
+CHUNK_USER=0x555555688a80 PTR40=0x5200510050004f00 HDR=0xe1
+0x555555688a80:	0x00	0x00	0x00	0x00	0x00	0x00	0x00	0x00
+0x555555688a88:	0x01	0x00	0x00	0x00	0x00	0x41	0x00	0x42
+0x555555688a90:	0x00	0x43	0x00	0x44	0x00	0x45	0x00	0x46
+0x555555688a98:	0x00	0x47	0x00	0x48	0x00	0x49	0x00	0x4a
+0x555555688aa0:	0x00	0x4b	0x00	0x4c	0x00	0x4d	0x00	0x4e
+0x555555688aa8:	0x00	0x4f	0x00	0x50	0x00	0x51	0x00	0x52
+#0  ReadWAPSettingsEntry (file_info=0x555555686a40, section=0x555555686b30 "WAPSettings001", settings=0x555555687d50, UseUnicode=UseUnicode@entry=0) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c:2815
+#1  0x00007ffff7ea85b2 in LoadBackup (FileName=FileName@entry=0x7fffffffe645 "/home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/evidence/wap-20-long-title.backup", backup=backup@entry=0x7fffffff6930) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c:3516
+#2  0x00007ffff7e98ff3 in GSM_ReadBackupFile (FileName=0x7fffffffe645 "/home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/evidence/wap-20-long-title.backup", backup=backup@entry=0x7fffffff6930, Format=GSM_Backup_Gammu) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/gsmback.c:212
+#3  0x00005555555856c3 in ConvertBackup (argc=<optimized out>, argv=0x7fffffffe1b8) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/gammu/backup.c:28

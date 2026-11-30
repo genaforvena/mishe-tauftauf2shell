@@ -1,0 +1,21 @@
+No source file named /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c.
+Breakpoint 1 (/home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c:2815 if settings->Number >= 5) pending.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, ReadWAPSettingsEntry (file_info=0x555555686a40, section=0x555555686b30 "WAPSettings001", settings=0x555555687d50, UseUnicode=UseUnicode@entry=0) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c:2815
+2815				sprintf(buffer,"HomePage%02i",num);
+Watchpoint 2: *(unsigned long*)((char*)settings+3416)
+
+Program received signal SIGBUS, Bus error.
+INI_GetValue (cfg=<optimized out>, section=0x555555686b30 "WAPSettings001", key=0x7ffffffef1d0 "User06Unicode", Unicode=Unicode@entry=0) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/misc/cfg.c:441
+441		                                if (strcasecmp(key,ent->EntryName) == 0) {
+rip            0x7ffff7e765cf      0x7ffff7e765cf <INI_GetValue+187>
+#0  INI_GetValue (cfg=<optimized out>, section=0x555555686b30 "WAPSettings001", key=0x7ffffffef1d0 "User06Unicode", Unicode=Unicode@entry=0) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/misc/cfg.c:441
+#1  0x00007ffff7e9bfce in ReadCFGText (cfg=cfg@entry=0x555555686a40, section=section@entry=0x555555686b30 "WAPSettings001", key=key@entry=0x7ffffffef1d0 "User06Unicode", Unicode=Unicode@entry=0) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c:98
+#2  0x00007ffff7e9f279 in ReadBackupTextLen (file_info=file_info@entry=0x555555686a40, section=section@entry=0x555555686b30 "WAPSettings001", myname=myname@entry=0x7fffffff4050 "User06", myvalue=0x555555688f02 "mePage01", maxlen=maxlen@entry=102, UseUnicode=UseUnicode@entry=0) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c:261
+#3  0x00007ffff7ea08a9 in ReadWAPSettingsEntry (file_info=0x555555686a40, section=0x555555686b30 "WAPSettings001", settings=0x555555687d50, UseUnicode=UseUnicode@entry=0) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c:2848
+#4  0x00007ffff7ea85b2 in LoadBackup (FileName=FileName@entry=0x7fffffffe644 "/home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/evidence/wap-20-long-title.backup", backup=backup@entry=0x7fffffff6930) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/backtext.c:3516
+#5  0x00007ffff7e98ff3 in GSM_ReadBackupFile (FileName=0x7fffffffe644 "/home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/evidence/wap-20-long-title.backup", backup=backup@entry=0x7fffffff6930, Format=GSM_Backup_Gammu) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/libgammu/service/backup/gsmback.c:212
+#6  0x00005555555856c3 in ConvertBackup (argc=<optimized out>, argv=0x7fffffffe1b8) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/gammu/backup.c:28
+#7  0x0000555555584a38 in ProcessParameters (start=start@entry=0, argc=argc@entry=4, argv=argv@entry=0x7fffffffe1b8) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/gammuwap2shell/build/gammu-883554058310be3a28d7234e7f08c04488b93cef/gammu/gammu.c:1033

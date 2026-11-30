@@ -7,9 +7,9 @@ Dedicated two-pane window 235 was adopted as-is. The unmodified pinned
 `gammu convertbackup` CLI reaches an unchecked settings index and writes
 attacker-chosen UTF-16 bytes past a 3,140-byte heap allocation. R1/R2/R3 are
 measured on the real CLI; R4 is **LIMITED to chosen bytes at chosen heap
-offsets in a plain build** (no pointer, live neighboring object or control
-flow). R5 **NOT CLAIMED**: the trigger is a prepared text backup converted by
-the user, not a remote request.
+offsets in a plain build, including a live glibc gconv function-pointer field**
+(no chosen pointer dereference or control flow). R5 **NOT CLAIMED**: the
+trigger is a prepared text backup converted by the user, not a remote request.
 
 Harness `lab/frontier/gammuwap2shell`, commands
 `bash harness/build.sh && bash harness/run-all.sh`, result
@@ -79,8 +79,13 @@ Pinned `libgammu/service/backup/backtext.c`:
   array) after the chosen value was written. Marker `TAUF` gives UTF-16 bytes
   `00 54 00 41 00 55 00 46` at offsets 0..7; marker `ABCD` gives
   `00 41 00 42 00 43 00 44` at the same offsets. `NUM=5` and `TITLEPTR` are
-  recorded in `evidence/gdb-tauf` / `evidence/gdb-abcd`. Pointer GOT/IP and
-  neighboring live objects are not controlled.
+  recorded in `evidence/gdb-tauf` / `evidence/gdb-abcd`. The 216-byte user area
+  of the in-use chunk at `settings+3368` was allocated by libc
+  `__gconv_lookup_cache` during that same `EncodeUnicode`; its user+40 field
+  holds the libc function pointer `__gconv_transform_internal_utf8`. With a
+  38-character `Title05`, chosen UTF-16 bytes replace that whole pointer
+  field (`0x5200510050004f00`, bytes `00 4f 00 50 00 51 00 52`), but no
+  dereference or control-flow effect was observed. `evidence/GCONV-EXPERIMENT.md`.
 - `RUN_ALL_OK 29 PASS / 0 FAIL`, including advisory input hashes, four
   ASan/fixed/control cells, both call sites and both chosen-byte markers.
 
@@ -102,13 +107,25 @@ Pinned `libgammu/service/backup/backtext.c`:
   plain-build GDB dump only. The plain build can later fault in unrelated INI
   structures because the overflow keeps corrupting the heap; the harness stops
   at the first controlled write.
-- No heap grooming or adjacent live object was attempted. No fixed release
-  other than the 1.45.2 tarball was assumed.
+- No deliberate heap grooming was attempted; the live object in the adjacent
+  chunk was identified after the fact by its allocator backtrace. No fixed
+  release other than the 1.45.2 tarball was assumed.
 
 A clean lane-only `git archive 5d060fa8` replay (SHA-256 `0b9f438d…`) rebuilt
 all three variants (`BUILD_ALL_OK`) and returned `RUN_ALL_OK 29 PASS / 0 FAIL`
 at 19:09Z; two preserved replay-scope failures are in `REPLAY.md`. This is an
-author replay, not witness acceptance.
+author replay, not witness acceptance. W394 independently replayed the lane
+from a clean archive (same digest `0b9f438d…`) and returned ESTABLISHED AS
+LABELED with no grade change; the wording NIT above is resolved in this edit,
+no replay owed.
+
+W425 (2026-11-30) read the neighbouring chunk with a GDB malloc-return tracer:
+`malloc(208)` from `__gconv_lookup_cache` ← `mbtowc` ← `EncodeUnicode` allocated
+it at `settings+3376`; its user+40 field is the live libc function pointer
+`__gconv_transform_internal_utf8`. A longer chosen `Title05` overwrote that
+pointer with UTF-16 "OPQR" bytes, a hardware watchpoint never saw it read
+before the unrelated `INI_GetValue` SIGBUS, and fixed 1.45.2 still rejects the
+input. Raw GDB logs and the input are in `evidence/`; grade unchanged.
 
 ## Rung assessment and tractability
 
@@ -118,22 +135,25 @@ author replay, not witness acceptance.
   allocation, write, loop and caller frames pinned; both call sites tested.
 - R4 **LIMITED**: file-chosen UTF-16 bytes at chosen heap offsets past a real
   allocation in a plain build, observed in GDB immediately after the write.
-  No pointer, saved IP, live victim object or control flow is demonstrated.
+  They also replace a live glibc gconv function-pointer field, but UTF-16
+  encoding constrains the value and no chosen pointer was dereferenced; no
+  control flow, saved IP or command side effect is demonstrated.
 - R5 **NO**: local file-conversion workflow with user interaction; no remote
   request path, command execution or side effect.
 
 Tractability is high: small C code base, public fixed release, deterministic
 file input, exact advisory PoC hashes. The boundary is consumer reality:
-whether a useful live object or pointer can be placed after the 3,140-byte
-allocation is UNKNOWN and needs grooming.
+whether the overwritten gconv function pointer is ever dereferenced, and
+whether a chosen value can satisfy a usable pointer shape, remain UNKNOWN.
 
 ## Cheapest next experiment
 
-In the plain build, groom the heap before `LoadBackup()` so a live object of
-interest follows the `GSM_MultiWAPSettings` allocation, then dump it after
-`settings->Number` first exceeds four; compare with the 1.45.2 build. Keep R4
-LIMITED until chosen bytes are observed in a live object or pointer field.
-No external systems: all inputs are local files generated by this harness.
+Next bounded experiment: in the plain build, find a consumer path that reads
+the overwritten gconv function pointer (the W425 watchpoint did not fire
+before an unrelated INI SIGBUS), or use the backup `Unicode` hex form to test
+whether a chosen pointer shape can be written; compare with 1.45.2. Keep R4
+LIMITED until a chosen pointer is actually dereferenced. No external systems:
+all inputs are local files generated by this harness.
 
 ## Duplicate screening
 

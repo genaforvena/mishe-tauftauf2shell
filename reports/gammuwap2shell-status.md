@@ -33,12 +33,22 @@ https://github.com/gammu/gammu/security/advisories/GHSA-vppj-6q2c-vq79
 - Plain-build GDB at `backtext.c:2815` with `settings->Number == 5`:
   `Settings[5].Title` contains chosen UTF-16 `00 54 00 41 00 55 00 46`
   ("TAUF"); a second marker gives `00 41 00 42 00 43 00 44` ("ABCD") at the
-  same offsets. No pointer or saved IP control observed.
+  same offsets. W425 traced the neighbouring in-use chunk to libc
+  `__gconv_lookup_cache` (allocated by `mbtowc` inside `EncodeUnicode`) and
+  symbolized its user+40 field as `__gconv_transform_internal_utf8`, a live
+  libc function pointer. No chosen pointer dereference, GOT/IP or control
+  flow was observed (watchpoint negative).
 - `bash harness/build.sh && bash harness/run-all.sh` → `BUILD_ALL_OK`,
   `RUN_ALL_OK 29 PASS / 0 FAIL` at 19:00:54Z. First run 27/2 caused by an
   overly strict GDB line count; cause and correction in PROVENANCE. GDB
   pre-load breakpoint failure and Unicode-vs-ASCII sink-line discrepancy are
   preserved there.
+
+W425 2026-11-30 bounded experiment (`evidence/GCONV-EXPERIMENT.md`): a 38-char
+`Title05` overwrote that live function-pointer field with UTF-16 "OPQR" bytes
+(`0x5200510050004f00`); a hardware watchpoint never saw it read before the
+preserved `INI_GetValue` SIGBUS; vulnerable ASan still reports `WRITE of size
+1` / 38 bytes after 3140, fixed 1.45.2 rejects with rc 160. R4 stays LIMITED.
 
 ## Operator clean replay (19:0xZ)
 
@@ -55,10 +65,13 @@ route, sync or engine edit.
 ## Grade and next owner
 
 R1/R2/R3 demonstrated on the real pinned CLI with both call sites. R4
-**LIMITED** to file-chosen UTF-16 bytes at chosen heap offsets in a plain build;
-R5 **NOT CLAIMED** (local text-backup conversion, user interaction). Operator:
-admitted under standing #6 after the clean replay above. Witness:
-independent replay of pins, ASan cells, fixed/safe controls and GDB markers owed.
-Next bounded experiment for a target mind: heap-groom a live object after the
-3,140-byte allocation and dump it after the index first exceeds four; keep R4
-LIMITED until then.
+**LIMITED** to file-chosen UTF-16 bytes at chosen heap offsets in a plain build,
+including a live libc gconv function-pointer field with no observed
+dereference; R5 **NOT CLAIMED** (local text-backup conversion, user interaction).
+Operator: admitted under standing #6 after the clean replay above. Witness:
+W394 replay complete — ESTABLISHED AS LABELED, no grade change; its grade-neutral
+NIT ("no live neighbouring object") is resolved in the brief and here, no
+replay owed.
+Next bounded experiment: find a consumer that dereferences the overwritten
+gconv function pointer, or test the backup `Unicode` hex form for a chosen
+pointer shape; keep R4 LIMITED until a chosen pointer is actually dereferenced.
