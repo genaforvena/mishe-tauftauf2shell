@@ -5,8 +5,9 @@ and fix commit `0358817ec74aeca654f83e7709c7720b14c5db59`; self-contained
 verbatim-slice replay `RUN_ALL_OK 26/0` with 4/4 pins, full parser replay
 `REAL_RUN_ALL_OK 23/0`. Real ASan parser observes stack WRITE-33/WRITE-200;
 recoverable ASan plus GDB observe the second heap sink and a chosen byte past
-`auth_info.key[32]`. Grades: R1/R2/R3 YES, R4 LIMITED, R5 NO. Operator
-admission and independent witness replay are owed.
+`auth_info.key[32]`. Grades as staged in W405: R1/R2/R3 YES, R4 LIMITED,
+R5 NO; W406 addendum below revises R4 to DEMONSTRATED. Operator admission
+and independent replay of the new claim are owed.
 Clean `git archive 4297c240` of the lane and both reports has SHA-256
 `a992b5e15e1f6cdc7b3af3940c1481907aa35fb47eacf92b878baaee5a4fd816`;
 the extracted unmodified `harness/run.sh` returned `RUN_ALL_OK 26/0`.
@@ -98,6 +99,26 @@ real `pkcs15-init` CLI reaches profile loading, then replay the same profile
 under ASan. In parallel, map the exact stack frame at 33..64 bytes and test
 whether a non-crashing length reaches a saved register or return slot; keep
 R4 LIMITED until pointer/control-flow influence is measured.
+
+## W406 addendum (2026-11-30)
+
+At the `-O2 -fno-stack-protector` real-parser build (autoconf default
+optimization), GCC keeps `key_len` in `r13` across both memcpy calls and puts
+its stack slot below `keybuf`, so the literal overflow no longer corrupts the
+second length. A 94-byte literal writes its bytes 89..94 (`KLMNOP`) to
+`keybuf+88..93`; the two high address bytes remain `0x0000`, giving a
+canonical target. GDB at `profile.c:999` reads
+`SAVED_RIP_AT_SINK=0x504f4e4d4c4b`, and after `ret` the fault PC is
+`0x504f4e4d4c4b` — chosen profile bytes are loaded into RIP, 5/5 repeats.
+Replays: `sh harness/build-o2.sh` then `sh harness/run-o2-redirect.sh` →
+`O2_BUILD_OK`, `O2_REDIRECT_OK 1/0`. At `-O1` the second sink still faults
+before the epilogue (`run-w406.sh` → `W406_OK 5/0`), so the barrier is
+compiler-dependent. The chosen address is unmapped: no marker executes, no
+wire path or command side effect exists, and the real CLI is still blocked at
+`No smart card readers found.` Grades now: R1/R2/R3 YES, R4 DEMONSTRATED
+(pointer control under stated lab conditions), R5 NO, `established=false`
+until independent replay. Details in `harness/PROVENANCE.md` and
+`reports/openscprofile2shell-status.md`.
 
 ## Staging note
 
