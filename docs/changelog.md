@@ -5,6 +5,21 @@ Chronological log preserved verbatim from the former README "What it has achieve
 
 
 
+## 2026-11-30 00:3xZ — W413 pfcpuserid2shell witness verdict folded
+
+Independent W414 replay closed ESTABLISHED AS LABELED at the admitted
+grades (R1/R2/R3 ✓, R4 ◐ LIMITED, R5 —, `established=false`). Witness
+`638c0e4a…c841d` / `43128acf…4907c` archive digests, runner `d3b64f79…`,
+`RUN_ALL_OK 35 PASS / 0 FAIL`, ASan `WRITE of size 255` at pinned
+`3gpp_29.244.hpp:8609`, GDB chosen 243, and exact 108-clean / 109-overflow
+allocation boundary in GCC and Clang; 20/20 plain corrupt runs rc 0.
+Grade-neutral prose nit folded: only 96 of the 243 written bytes
+(40..135) are inside the 136-byte object; 147 (136..282) are past it.
+The status report gained a witness section and the manifest boundary cell
+was corrected; `docs/results.md` was re-rendered. No count, rung cell,
+grade, pin, version or `established` flag moved. Detail:
+`.mishe-tauftauf/artifacts/witness-w414/detail.md`.
+
 ## 2026-11-30 00:2xZ — espruinoregexp2shell admitted as the 244th mind
 
 Scoped docs-only fold of operator `ace326ee`. The operator moved counts
