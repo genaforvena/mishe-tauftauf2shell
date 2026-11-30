@@ -66,6 +66,29 @@ The `ww-raw` abort is a NEGATIVE/incidental observation: the deliberate
 metadata, so ordinary teardown aborts. The positive runs skip teardown with
 `_exit(0)` after printing evidence; this is labeled, not hidden.
 
+## Real-UPF wire-to-sink call chain (source-level, pinned, W421)
+
+Read-only provisioning at the two pinned affected commits (no live process,
+no external probe, no N4 listener started). Full files and SHA-256 receipts
+are in gitignored `.mishe-tauftauf/artifacts/pfcp-w421/`; pinned source files:
+
+| pinned file | SHA-256 | link in chain |
+| --- | --- | --- |
+| `oai-cn5g-upf@5a0a6d43…:src/pfcp/pfcp.cpp` | `982c40869fcbe7144c80e8da12cab2199371c19dc13df96c28e6e192017ea310` | `:21` binds `udp_s_8805(ip_address, port_num)`; `:36` `udp_s_8805.start_receive(this, …)` (default port 8805 at `pfcp.hpp:24`) |
+| `oai-cn5g-upf@5a0a6d43…:src/udp/udp.cpp` | `b1dae795a5dd076d2613f59c2630a2ff832065e1b690fa4d99b336549a378b62` | `:140-141` `app_->handle_receive(iovecs[i].iov_base, msgs[i].msg_len, …)` hands the raw UDP payload upward |
+| `oai-cn5g-upf@5a0a6d43…:src/upf_app/app/upf_n4.cpp` | `5cbd8e18ca65673d93bb13ec44cec3d30352da316e7d3c1548d20b197fe2b8c7` | `:684-699` `upf_n4::handle_receive`; `:689-690` `std::istringstream iss(binary)` + `pubsetbuf(recv_buffer, bytes_transferred)`; `:694` `msg.load_from(iss)` |
+| `oai-cn5g-common-src@f45181e7…:pfcp/3gpp_29.244.cpp` | `416533d357b98da8bfaf6cebe918833c484f75428b4d5a1d5e6d3103fa68dede` | `:28` `pfcp_ie::new_pfcp_ie_from_stream`; `:820-824` `case PFCP_IE_USER_ID` → `new pfcp_user_id_ie(tlv)` → `ie->load_from(is)` |
+| `src/pinned/3gpp_29.244.hpp` (already vendored, `11ef5874…`) | see `PROVENANCE.md` | `:480` `pfcp_msg::load_from`; `:490` factory call in IE loop; `:8609` the unchecked `imsi.u1.b` read |
+
+So the W413 falsifiable next step ("drive the same IE payload through a
+pinned loopback decoder call") is closed at source level: the real N4 decoder
+uses the same `std::istringstream` shape as the harness `loop` mode, and IE
+type 141 reaches the sink. The `ies_length != check_msg_length` check at
+`3gpp_29.244.hpp:499-505` runs *after* the IE's `load_from`, so it does not
+gate the write. This is still source-level reachability: no real UPF was
+built, no listener bound, and the object layout / target address in a live
+build remain UNKNOWN; R5 is unchanged.
+
 ## Grades and conditions
 
 - R1/R2/R3 unchanged: YES at byte-exact-pinned-slice scope.
@@ -73,8 +96,9 @@ metadata, so ordinary teardown aborts. The positive runs skip teardown with
   bytes written by the vendor's own post-read `std::string` assignment;
   negative (`safe`) and local-guard controls do not write. Conditions:
   crafted flags `0x03`; `-no-pie` build with a fixed harness BSS target;
-  harness object layout (the real UPF call chain and object layout are
-  UNKNOWN); no command execution; teardown crashes on the smashed heap.
+  harness object layout (the real UPF *source* chain is pinned above, but a
+  live build's object layout and target address are UNKNOWN); no command
+  execution; teardown crashes on the smashed heap.
   Pending independent witness replay before this grade is ESTABLISHED.
 - R5: NO — no live UPF process, no N4 listener, no command side effect, no
   ASLR-resistant address (a live PIE target would need an address leak).
