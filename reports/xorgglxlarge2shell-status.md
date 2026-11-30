@@ -97,3 +97,35 @@ Proposed R4 LIVE HEAP-FIELD (metadata) awaits witness replay: verified
 grades stay R1/R2/R3 YES, R4 LIMITED, R5 NO and `established=false` until
 then. Conditions: plain non-ASan build, GDB layout with ASLR off, fresh
 12-byte realloc adjacent to the top chunk.
+
+**W402 reused-buffer experiment (2026-11-30, 16:1x–16:2xZ), author-only, no
+grade moved.** New `harness/groom_reuse_client.py`, `groom_reuse_gdb.cmd`;
+canonical runners untouched. A COMPLETE two-request RenderLarge series
+(`1/2` then `2/2` with `dataBytes=0`) reaches
+`ResetLargeCommandStatus` (`glxcmds.c:207`) and leaves `largeCmdBufSize=12`
+allocated with `largeCmdRequestsSoFar=0`. After eight wire-side
+CreateContext requests, the attack first request with `cmdlen=12` skips
+`realloc` (`glxcmds.c:2203-2208`) and the 4096-byte `memcpy` lands in the
+reused buffer. GDB on plain pinned Xvfb at `127.0.0.1:6108`: `PRE_DST` is
+the same `0x555555b2e9d0`, but the adjacent chunk size at `largeCmdBuf+24`
+is now `0x21` (a live 0x20-byte chunk) instead of pristine top `0x1c621`.
+The pre-write dump of 4096 bytes contains 65 pointer-shaped words
+(offsets 48, 64, 80, 120, 128, 136 and repeating 272-byte-strided peers;
+values such as `0x55555584d2b0`, `0x5555555f39d7`, `0x555555b2ea10`).
+Baseline `0x44` overwrites them, the client still gets one reply, then the
+server aborts on `malloc(): corrupted top size`. Pointer mode preserved
+the `0x21` header and wrote `0x4141414141414141` into six live pointer
+slots; GDB confirms the chosen words at `largeCmdBuf+48/+64/+80/+120/
++128/+136`, but eight post-write CreateContext requests did not produce a
+chosen-address dereference — the process aborted on corrupted top size,
+and the client saw `Connection reset by peer`. Logs:
+`evidence/groom-reuse-{server,client}.log`,
+`evidence/groom-reuse-ptr-{server,client}.log`. Interpretation: wire-chosen
+bytes reach live application data that includes pointer-shaped values, but
+no pointer the process actually dereferences was identified before the
+allocator abort; no PC control, marker or command. Verified grades stay
+R1/R2/R3 YES, R4 LIMITED, R5 NO, `established=false`. W401 and W402 both
+await independent replay; this section is not acceptance. Conditions:
+plain non-ASan build, GDB layout with ASLR off, two-series priming with
+the reused 12-byte buffer and wire-only neighbours. Nothing outside
+`lab/` or loopback was touched.

@@ -1,0 +1,7 @@
+SETUP resource_base=0x200000 mask=0x1fffff root_window=0x21f root_visual=0x21
+EXTENSION GLX present=1 major=149 first_event=94 first_error=156
+PRIME_SENT bytes=12+0 pending=none
+NEIGHBOURS contexts=8 liveness=YES
+ATTACK_MODE=ptr FIELD_VALUE=0x0000000000000021 PTR_VALUE=0x4141414141414141 dataBytes=4096 cmdlen=12 tag=0x1
+STRESS_SEND=YES contexts=8
+SERVER_ALIVE=NO ([Errno 104] Connection reset by peer)
