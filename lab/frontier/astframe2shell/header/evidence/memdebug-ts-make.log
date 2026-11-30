@@ -1,0 +1,251 @@
+[  1%] Building C object CMakeFiles/messgen.dir/star_compat/messgen.c.o
+[  1%] Building C object CMakeFiles/ast_pal.dir/palwrap.c.o
+[  2%] Linking C executable messgen
+[  2%] Built target messgen
+[  3%] Building C object CMakeFiles/ast_pal-static.dir/palwrap.c.o
+[  3%] Linking C shared library libast_pal.so
+[  3%] Built target ast_pal
+[  3%] Building C object CMakeFiles/ast_cminpack.dir/cminpack/lmder1.c.o
+[  4%] Building C object CMakeFiles/ast_cminpack.dir/cminpack/lmder.c.o
+[  4%] Building C object CMakeFiles/ast_cminpack.dir/cminpack/dpmpar.c.o
+[  4%] Linking C static library libast_pal.a
+[  4%] Building C object CMakeFiles/ast_cminpack.dir/cminpack/enorm.c.o
+[  5%] Building C object CMakeFiles/ast_cminpack.dir/cminpack/qrfac.c.o
+[  5%] Built target ast_pal-static
+[  6%] Building C object CMakeFiles/ast_cminpack-static.dir/cminpack/lmder1.c.o
+[  6%] Building C object CMakeFiles/ast_cminpack.dir/cminpack/lmpar.c.o
+[  6%] Building C object CMakeFiles/ast_cminpack-static.dir/cminpack/lmder.c.o
+[  7%] Building C object CMakeFiles/ast_cminpack.dir/cminpack/qrsolv.c.o
+[  8%] Building C object CMakeFiles/ast_cminpack-static.dir/cminpack/dpmpar.c.o
+[  8%] Linking C shared library libast_cminpack.so
+[  8%] Building C object CMakeFiles/ast_cminpack-static.dir/cminpack/enorm.c.o
+[  9%] Building C object CMakeFiles/ast_cminpack-static.dir/cminpack/qrfac.c.o
+[  9%] Built target ast_cminpack
+[  9%] Building C object CMakeFiles/ast_cminpack-static.dir/cminpack/lmpar.c.o
+[ 10%] Generating ast_err.h from ast_err.msg
+TITLE		AST_ERR
+[ 10%] Generating ast.h
+[ 10%] Building C object CMakeFiles/ast_cminpack-static.dir/cminpack/qrsolv.c.o
+[ 11%] Linking C static library libast_cminpack.a
+[ 11%] Built target ast_cminpack-static
+[ 11%] Built target ast_codegen
+[ 11%] Building C object CMakeFiles/ast.dir/src/yamlchan.c.o
+[ 12%] Building C object CMakeFiles/ast-static.dir/src/yamlchan.c.o
+[ 12%] Building C object CMakeFiles/ast-static.dir/src/axis.c.o
+[ 12%] Building C object CMakeFiles/ast.dir/src/axis.c.o
+[ 12%] Building C object CMakeFiles/ast-static.dir/src/box.c.o
+[ 13%] Building C object CMakeFiles/ast.dir/src/box.c.o
+[ 13%] Building C object CMakeFiles/ast.dir/src/channel.c.o
+[ 14%] Building C object CMakeFiles/ast-static.dir/src/channel.c.o
+[ 15%] Building C object CMakeFiles/ast.dir/src/chebymap.c.o
+[ 15%] Building C object CMakeFiles/ast-static.dir/src/chebymap.c.o
+[ 15%] Building C object CMakeFiles/ast.dir/src/circle.c.o
+[ 16%] Building C object CMakeFiles/ast-static.dir/src/circle.c.o
+[ 17%] Building C object CMakeFiles/ast.dir/src/cmpframe.c.o
+[ 17%] Building C object CMakeFiles/ast-static.dir/src/cmpframe.c.o
+[ 17%] Building C object CMakeFiles/ast.dir/src/cmpmap.c.o
+[ 18%] Building C object CMakeFiles/ast-static.dir/src/cmpmap.c.o
+[ 18%] Building C object CMakeFiles/ast-static.dir/src/cmpregion.c.o
+[ 19%] Building C object CMakeFiles/ast.dir/src/cmpregion.c.o
+[ 19%] Building C object CMakeFiles/ast.dir/src/dsbspecframe.c.o
+[ 20%] Building C object CMakeFiles/ast-static.dir/src/dsbspecframe.c.o
+[ 20%] Building C object CMakeFiles/ast-static.dir/src/dssmap.c.o
+[ 20%] Building C object CMakeFiles/ast.dir/src/dssmap.c.o
+[ 20%] Building C object CMakeFiles/ast-static.dir/src/ellipse.c.o
+[ 21%] Building C object CMakeFiles/ast.dir/src/ellipse.c.o
+[ 21%] Building C object CMakeFiles/ast.dir/src/error.c.o
+[ 22%] Building C object CMakeFiles/ast-static.dir/src/error.c.o
+[ 23%] Building C object CMakeFiles/ast.dir/src/fitschan.c.o
+[ 23%] Building C object CMakeFiles/ast-static.dir/src/fitschan.c.o
+[ 23%] Building C object CMakeFiles/ast.dir/src/fitstable.c.o
+[ 24%] Building C object CMakeFiles/ast-static.dir/src/fitstable.c.o
+[ 25%] Building C object CMakeFiles/ast.dir/src/fluxframe.c.o
+[ 25%] Building C object CMakeFiles/ast-static.dir/src/fluxframe.c.o
+[ 25%] Building C object CMakeFiles/ast.dir/src/frame.c.o
+[ 26%] Building C object CMakeFiles/ast-static.dir/src/frame.c.o
+[ 27%] Building C object CMakeFiles/ast.dir/src/frameset.c.o
+[ 27%] Building C object CMakeFiles/ast-static.dir/src/frameset.c.o
+[ 27%] Building C object CMakeFiles/ast.dir/src/globals.c.o
+[ 28%] Building C object CMakeFiles/ast.dir/src/grismmap.c.o
+[ 29%] Building C object CMakeFiles/ast-static.dir/src/globals.c.o
+[ 29%] Building C object CMakeFiles/ast-static.dir/src/grismmap.c.o
+[ 29%] Building C object CMakeFiles/ast.dir/src/interval.c.o
+[ 30%] Building C object CMakeFiles/ast-static.dir/src/interval.c.o
+[ 30%] Building C object CMakeFiles/ast.dir/src/intramap.c.o
+[ 30%] Building C object CMakeFiles/ast-static.dir/src/intramap.c.o
+[ 31%] Building C object CMakeFiles/ast.dir/src/keymap.c.o
+[ 31%] Building C object CMakeFiles/ast-static.dir/src/keymap.c.o
+[ 31%] Building C object CMakeFiles/ast.dir/src/loader.c.o
+[ 32%] Building C object CMakeFiles/ast.dir/src/lutmap.c.o
+[ 33%] Building C object CMakeFiles/ast-static.dir/src/loader.c.o
+[ 33%] Building C object CMakeFiles/ast-static.dir/src/lutmap.c.o
+[ 33%] Building C object CMakeFiles/ast.dir/src/mapping.c.o
+[ 34%] Building C object CMakeFiles/ast-static.dir/src/mapping.c.o
+[ 35%] Building C object CMakeFiles/ast.dir/src/mathmap.c.o
+[ 35%] Building C object CMakeFiles/ast-static.dir/src/mathmap.c.o
+[ 35%] Building C object CMakeFiles/ast.dir/src/matrixmap.c.o
+[ 36%] Building C object CMakeFiles/ast-static.dir/src/matrixmap.c.o
+[ 37%] Building C object CMakeFiles/ast.dir/src/memory.c.o
+[ 37%] Building C object CMakeFiles/ast.dir/src/moc.c.o
+[ 37%] Building C object CMakeFiles/ast-static.dir/src/memory.c.o
+[ 38%] Building C object CMakeFiles/ast-static.dir/src/moc.c.o
+[ 38%] Building C object CMakeFiles/ast.dir/src/mocchan.c.o
+[ 39%] Building C object CMakeFiles/ast.dir/src/normmap.c.o
+[ 39%] Building C object CMakeFiles/ast-static.dir/src/mocchan.c.o
+[ 39%] Building C object CMakeFiles/ast.dir/src/nullregion.c.o
+[ 40%] Building C object CMakeFiles/ast-static.dir/src/normmap.c.o
+[ 41%] Building C object CMakeFiles/ast.dir/src/object.c.o
+[ 41%] Building C object CMakeFiles/ast-static.dir/src/nullregion.c.o
+[ 41%] Building C object CMakeFiles/ast-static.dir/src/object.c.o
+[ 41%] Building C object CMakeFiles/ast.dir/src/pcdmap.c.o
+[ 42%] Building C object CMakeFiles/ast.dir/src/permmap.c.o
+[ 43%] Building C object CMakeFiles/ast-static.dir/src/pcdmap.c.o
+[ 43%] Building C object CMakeFiles/ast.dir/src/plot.c.o
+[ 43%] Building C object CMakeFiles/ast-static.dir/src/permmap.c.o
+[ 44%] Building C object CMakeFiles/ast-static.dir/src/plot.c.o
+[ 45%] Building C object CMakeFiles/ast.dir/src/plot3d.c.o
+[ 45%] Building C object CMakeFiles/ast-static.dir/src/plot3d.c.o
+[ 45%] Building C object CMakeFiles/ast.dir/src/pointlist.c.o
+[ 46%] Building C object CMakeFiles/ast-static.dir/src/pointlist.c.o
+[ 47%] Building C object CMakeFiles/ast.dir/src/pointset.c.o
+[ 47%] Building C object CMakeFiles/ast-static.dir/src/pointset.c.o
+[ 47%] Building C object CMakeFiles/ast.dir/src/polygon.c.o
+[ 48%] Building C object CMakeFiles/ast-static.dir/src/polygon.c.o
+[ 48%] Building C object CMakeFiles/ast-static.dir/src/polymap.c.o
+[ 48%] Building C object CMakeFiles/ast.dir/src/polymap.c.o
+[ 48%] Building C object CMakeFiles/ast-static.dir/src/prism.c.o
+[ 49%] Building C object CMakeFiles/ast.dir/src/prism.c.o
+[ 50%] Building C object CMakeFiles/ast-static.dir/src/ratemap.c.o
+[ 50%] Building C object CMakeFiles/ast.dir/src/ratemap.c.o
+[ 50%] Building C object CMakeFiles/ast-static.dir/src/region.c.o
+[ 51%] Building C object CMakeFiles/ast.dir/src/region.c.o
+[ 52%] Building C object CMakeFiles/ast-static.dir/src/selectormap.c.o
+[ 52%] Building C object CMakeFiles/ast.dir/src/selectormap.c.o
+[ 52%] Building C object CMakeFiles/ast-static.dir/src/shiftmap.c.o
+[ 53%] Building C object CMakeFiles/ast.dir/src/shiftmap.c.o
+[ 54%] Building C object CMakeFiles/ast-static.dir/src/skyaxis.c.o
+[ 54%] Building C object CMakeFiles/ast.dir/src/skyaxis.c.o
+[ 54%] Building C object CMakeFiles/ast-static.dir/src/skyframe.c.o
+[ 55%] Building C object CMakeFiles/ast.dir/src/skyframe.c.o
+[ 56%] Building C object CMakeFiles/ast-static.dir/src/slamap.c.o
+[ 56%] Building C object CMakeFiles/ast.dir/src/slamap.c.o
+[ 56%] Building C object CMakeFiles/ast-static.dir/src/specfluxframe.c.o
+[ 56%] Building C object CMakeFiles/ast.dir/src/specfluxframe.c.o
+[ 57%] Building C object CMakeFiles/ast-static.dir/src/specframe.c.o
+[ 58%] Building C object CMakeFiles/ast.dir/src/specframe.c.o
+[ 58%] Building C object CMakeFiles/ast-static.dir/src/specmap.c.o
+[ 58%] Building C object CMakeFiles/ast.dir/src/specmap.c.o
+[ 58%] Building C object CMakeFiles/ast-static.dir/src/sphmap.c.o
+[ 59%] Building C object CMakeFiles/ast.dir/src/sphmap.c.o
+[ 60%] Building C object CMakeFiles/ast-static.dir/src/splinemap.c.o
+[ 60%] Building C object CMakeFiles/ast.dir/src/splinemap.c.o
+[ 60%] Building C object CMakeFiles/ast-static.dir/src/stc.c.o
+[ 61%] Building C object CMakeFiles/ast.dir/src/stc.c.o
+[ 62%] Building C object CMakeFiles/ast-static.dir/src/stccatalogentrylocation.c.o
+[ 62%] Building C object CMakeFiles/ast-static.dir/src/stcobsdatalocation.c.o
+[ 62%] Building C object CMakeFiles/ast.dir/src/stccatalogentrylocation.c.o
+[ 63%] Building C object CMakeFiles/ast-static.dir/src/stcresourceprofile.c.o
+[ 64%] Building C object CMakeFiles/ast.dir/src/stcobsdatalocation.c.o
+[ 64%] Building C object CMakeFiles/ast-static.dir/src/stcschan.c.o
+[ 64%] Building C object CMakeFiles/ast.dir/src/stcresourceprofile.c.o
+[ 65%] Building C object CMakeFiles/ast.dir/src/stcschan.c.o
+[ 66%] Building C object CMakeFiles/ast-static.dir/src/stcsearchlocation.c.o
+[ 66%] Building C object CMakeFiles/ast-static.dir/src/switchmap.c.o
+[ 66%] Building C object CMakeFiles/ast.dir/src/stcsearchlocation.c.o
+[ 66%] Building C object CMakeFiles/ast.dir/src/switchmap.c.o
+[ 66%] Building C object CMakeFiles/ast-static.dir/src/table.c.o
+[ 67%] Building C object CMakeFiles/ast.dir/src/table.c.o
+[ 68%] Building C object CMakeFiles/ast-static.dir/src/timeframe.c.o
+[ 68%] Building C object CMakeFiles/ast.dir/src/timeframe.c.o
+[ 68%] Building C object CMakeFiles/ast-static.dir/src/timemap.c.o
+[ 69%] Building C object CMakeFiles/ast.dir/src/timemap.c.o
+[ 70%] Building C object CMakeFiles/ast-static.dir/src/tranmap.c.o
+[ 70%] Building C object CMakeFiles/ast-static.dir/src/unit.c.o
+[ 70%] Building C object CMakeFiles/ast.dir/src/tranmap.c.o
+[ 71%] Building C object CMakeFiles/ast.dir/src/unit.c.o
+[ 72%] Building C object CMakeFiles/ast-static.dir/src/unitmap.c.o
+[ 72%] Building C object CMakeFiles/ast-static.dir/src/unitnormmap.c.o
+[ 72%] Building C object CMakeFiles/ast.dir/src/unitmap.c.o
+[ 73%] Building C object CMakeFiles/ast-static.dir/src/wcsmap.c.o
+[ 74%] Building C object CMakeFiles/ast.dir/src/unitnormmap.c.o
+[ 74%] Building C object CMakeFiles/ast.dir/src/wcsmap.c.o
+[ 74%] Building C object CMakeFiles/ast-static.dir/src/winmap.c.o
+[ 74%] Building C object CMakeFiles/ast.dir/src/winmap.c.o
+[ 75%] Building C object CMakeFiles/ast-static.dir/src/xml.c.o
+[ 76%] Building C object CMakeFiles/ast.dir/src/xml.c.o
+[ 76%] Building C object CMakeFiles/ast-static.dir/src/xmlchan.c.o
+[ 76%] Building C object CMakeFiles/ast.dir/src/xmlchan.c.o
+[ 76%] Building C object CMakeFiles/ast-static.dir/src/xphmap.c.o
+[ 77%] Building C object CMakeFiles/ast-static.dir/src/zoommap.c.o
+[ 78%] Building C object CMakeFiles/ast.dir/src/xphmap.c.o
+[ 78%] Building C object CMakeFiles/ast.dir/src/zoommap.c.o
+[ 78%] Building C object CMakeFiles/ast-static.dir/wcslib/proj.c.o
+[ 79%] Building C object CMakeFiles/ast.dir/wcslib/proj.c.o
+[ 80%] Building C object CMakeFiles/ast-static.dir/wcslib/tpn.c.o
+[ 80%] Building C object CMakeFiles/ast-static.dir/wcslib/wcstrig.c.o
+[ 81%] Linking C static library libast.a
+[ 81%] Building C object CMakeFiles/ast.dir/wcslib/tpn.c.o
+[ 82%] Building C object CMakeFiles/ast.dir/wcslib/wcstrig.c.o
+[ 82%] Linking C shared library libast.so
+[ 82%] Built target ast
+[ 82%] Built target ast-static
+[ 83%] Building C object CMakeFiles/ast_err.dir/src/err_null.c.o
+[ 84%] Building C object CMakeFiles/ast_err-static.dir/src/err_null.c.o
+[ 84%] Linking C shared library libast_err.so
+[ 84%] Linking C static library libast_err.a
+[ 84%] Built target ast_err
+[ 84%] Building C object CMakeFiles/ast_ems.dir/src/err_ems.c.o
+[ 84%] Built target ast_err-static
+[ 84%] Linking C shared library libast_ems.so
+[ 85%] Building C object CMakeFiles/ast_ems-static.dir/src/err_ems.c.o
+[ 85%] Linking C static library libast_ems.a
+[ 85%] Built target ast_ems
+[ 85%] Building C object CMakeFiles/ast_drama.dir/src/err_drama.c.o
+[ 85%] Built target ast_ems-static
+[ 86%] Linking C shared library libast_drama.so
+[ 86%] Building C object CMakeFiles/ast_drama-static.dir/src/err_drama.c.o
+[ 87%] Linking C static library libast_drama.a
+[ 87%] Built target ast_drama
+[ 87%] Building C object CMakeFiles/ast_grf_2.0.dir/src/grf_2.0.c.o
+[ 88%] Linking C shared library libast_grf_2.0.so
+[ 88%] Built target ast_drama-static
+[ 88%] Building C object CMakeFiles/ast_grf_2.0-static.dir/src/grf_2.0.c.o
+[ 88%] Built target ast_grf_2.0
+[ 89%] Linking C static library libast_grf_2.0.a
+[ 89%] Building C object CMakeFiles/ast_grf_3.2.dir/src/grf_3.2.c.o
+[ 90%] Linking C shared library libast_grf_3.2.so
+[ 90%] Built target ast_grf_2.0-static
+[ 90%] Built target ast_grf_3.2
+[ 90%] Building C object CMakeFiles/ast_grf_3.2-static.dir/src/grf_3.2.c.o
+[ 90%] Building C object CMakeFiles/ast_grf_5.6.dir/src/grf_5.6.c.o
+[ 91%] Linking C static library libast_grf_3.2.a
+[ 91%] Linking C shared library libast_grf_5.6.so
+[ 91%] Built target ast_grf_5.6
+[ 91%] Built target ast_grf_3.2-static
+[ 92%] Building C object CMakeFiles/ast_grf_5.6-static.dir/src/grf_5.6.c.o
+[ 93%] Building C object CMakeFiles/ast_grf3d.dir/src/grf3d.c.o
+[ 93%] Linking C static library libast_grf_5.6.a
+[ 93%] Linking C shared library libast_grf3d.so
+[ 93%] Built target ast_grf3d
+[ 93%] Built target ast_grf_5.6-static
+[ 94%] Building C object CMakeFiles/ast_grf3d-static.dir/src/grf3d.c.o
+[ 95%] Building C object CMakeFiles/ast_grf_log.dir/src/grf_log.c.o
+[ 95%] Linking C static library libast_grf3d.a
+[ 95%] Linking C shared library libast_grf_log.so
+[ 95%] Built target ast_grf3d-static
+[ 96%] Building C object CMakeFiles/ast_grf_log-static.dir/src/grf_log.c.o
+[ 96%] Built target ast_grf_log
+[ 96%] Building C object CMakeFiles/ast_pgplot.dir/src/grf_5.6.c.o
+[ 96%] Linking C static library libast_grf_log.a
+[ 97%] Linking C shared library libast_pgplot.so
+[ 97%] Built target ast_pgplot
+[ 97%] Built target ast_grf_log-static
+[ 97%] Building C object CMakeFiles/ast_pgplot-static.dir/src/grf_5.6.c.o
+[ 97%] Building C object CMakeFiles/ast_pgplot3d.dir/src/grf3d.c.o
+[ 98%] Linking C static library libast_pgplot.a
+[ 99%] Linking C shared library libast_pgplot3d.so
+[ 99%] Built target ast_pgplot3d
+[ 99%] Built target ast_pgplot-static
+[ 99%] Building C object CMakeFiles/ast_pgplot3d-static.dir/src/grf3d.c.o
+[100%] Linking C static library libast_pgplot3d.a
+[100%] Built target ast_pgplot3d-static

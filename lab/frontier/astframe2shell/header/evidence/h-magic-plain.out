@@ -1,0 +1,4 @@
+!! AST: Error in routine main at line 50 in file gen-rt.c.
+!  astGetLabel(Frame): Axis index (1176530538) invalid - it should be in the range 1 to 3.
+READ obj=0x5f002 astOK=1 status=0
+WRITE result=0 astOK=0 status=233933178 path=../header/evidence/h-magic-plain-out.ast

@@ -1,15 +1,20 @@
 # Frontier brief — astframe2shell (CVE-2026-138373)
 
-Status 2026-11-30 W420: **ADMITTED**, real-library path replayed.
+Status 2026-11-30 W421: **ADMITTED**, allocator-header impact measured.
 `sh lab/frontier/astframe2shell/harness/run.sh` → `RUN_ALL_OK 47 PASS /
 0 FAIL`; GCC/Clang ASan show a 4-byte heap write at the byte-exact
 pinned sink `frame.c:14397`, and the released 9.6.0 validator rejects
-the same dumps. A separate public-API replay (`realpath/run.sh`) now
-drives a genuine `astWrite` dump, one patched `Prm1`, `astRead` and
-`astWrite` back through the real libraries: targeted ASan reports the
-same `WRITE of size 4` at the real `frame.c:14397`, and 9.6.0 rejects the
-patched dump at load. Grades R1/R2/R3 YES (slice and real-library),
-R4 LIMITED, R5 NO. Brief owner is frontier; pins and commands:
+the same dumps. A public-API replay (`realpath/run.sh`) drives a genuine
+`astWrite` dump, one patched `Prm1`, `astRead` and `astWrite` back
+through the real libraries; targeted ASan reports the same `WRITE of
+size 4` at the real `frame.c:14397`. The W421 impact sweep
+(`header/run.sh`) shows dump-chosen negative indices writing chosen
+axis-index values into the live AST `Memory` header (`size`, `magic`,
+`next`); with MEM_DEBUG + THREAD_SAFE the corrupted `next` pointer is
+dereferenced at `memory.c:5699` and the process dies SIGSEGV
+(`header/run-memdebug.sh`). Grades R1/R2/R3 YES, R4 YES conditional
+(axis-index values only; live-pointer dereference needs MEM_DEBUG),
+R5 NO, `established=false`. Brief owner is frontier; pins and commands:
 `lab/frontier/astframe2shell/PROVENANCE.md`.
 
 
@@ -71,11 +76,14 @@ R4 LIMITED, R5 NO. Brief owner is frontier; pins and commands:
   `WRITE of size 4` at the pinned sink, 20 bytes past the array; the
   real-library targeted-ASan replay reports the same store at the
   unmodified `frame.c:14397`.
-- R4 (demonstrated impact): LIMITED — the dump chooses write offsets
-  (bytes 32/4/8 in the observed case), but the written ints are axis
-  indices 0/1/2, not arbitrary attacker bytes; the real-path plain
-  build shows downstream garbage axis indices, not a live pointer or
-  control-flow target.
+- R4 (demonstrated impact): YES, conditional — a dump-chosen negative
+  index writes a chosen axis-index value into a chosen field of the
+  live AST allocator header (`size`, `magic`, `next`), read back with
+  GDB before and after `frame.c:14397`. In the supported MEM_DEBUG +
+  THREAD_SAFE build the corrupted `next` pointer is dereferenced at
+  `memory.c:5699` during `astFree` from `Dump` (`frame.c:14788`), with
+  an observed SIGSEGV. Values remain axis indices, not arbitrary bytes,
+  and no chosen target address is controlled.
 - R5 (remote command execution): NO. CVSS attack vector is local with
   user interaction; no server or wire listener is involved.
 
@@ -84,9 +92,11 @@ R4 LIMITED, R5 NO. Brief owner is frontier; pins and commands:
 
 Done: byte-exact slices from both vendor tarballs, dump-derived `Prm`
 values through the loader into the `Dump` inversion, ASan report at the
-pinned sink, released 9.6.0 rejection, GDB readback, and a real-library
-`astRead`/`astWrite` replay with targeted ASan. Remaining open question
-is impact: sweep the permutation-derived offsets against a live AST
-object layout for a useful field, or find a sink whose written value is
-dump-controlled rather than an axis index. Keep R4 LIMITED unless a
-chosen value or useful live target is measured.
+pinned sink, released 9.6.0 rejection, GDB readback, a real-library
+`astRead`/`astWrite` replay with targeted ASan, and the W421
+allocator-header sweep. Remaining open question is whether the written
+word can be made attacker-controlled beyond the axis counter (derived
+classes such as CmpFrame override `GetNaxes`/`GetPerm`), or whether the
+MEM_DEBUG `next` write can land on a valid chosen address under a known
+heap layout. Keep R5 NO and `established=false` until witness replay of
+the W420/W421 evidence.

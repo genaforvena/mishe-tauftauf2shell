@@ -1,0 +1,109 @@
+[  1%] Building C object CMakeFiles/ast_pal.dir/palwrap.c.o
+[  1%] Building C object CMakeFiles/messgen.dir/star_compat/messgen.c.o
+[  2%] Linking C executable messgen
+[  2%] Built target messgen
+[  3%] Building C object CMakeFiles/ast_pal-static.dir/palwrap.c.o
+[  3%] Linking C shared library libast_pal.so
+[  3%] Built target ast_pal
+[  3%] Building C object CMakeFiles/ast_cminpack.dir/cminpack/lmder1.c.o
+[  4%] Building C object CMakeFiles/ast_cminpack.dir/cminpack/lmder.c.o
+[  4%] Linking C static library libast_pal.a
+[  4%] Building C object CMakeFiles/ast_cminpack.dir/cminpack/dpmpar.c.o
+[  4%] Building C object CMakeFiles/ast_cminpack.dir/cminpack/enorm.c.o
+[  4%] Built target ast_pal-static
+[  5%] Building C object CMakeFiles/ast_cminpack.dir/cminpack/qrfac.c.o
+[  6%] Building C object CMakeFiles/ast_cminpack-static.dir/cminpack/lmder1.c.o
+[  6%] Building C object CMakeFiles/ast_cminpack-static.dir/cminpack/lmder.c.o
+[  6%] Building C object CMakeFiles/ast_cminpack.dir/cminpack/lmpar.c.o
+[  7%] Building C object CMakeFiles/ast_cminpack.dir/cminpack/qrsolv.c.o
+[  8%] Building C object CMakeFiles/ast_cminpack-static.dir/cminpack/dpmpar.c.o
+[  8%] Building C object CMakeFiles/ast_cminpack-static.dir/cminpack/enorm.c.o
+[  8%] Linking C shared library libast_cminpack.so
+[  9%] Building C object CMakeFiles/ast_cminpack-static.dir/cminpack/qrfac.c.o
+[  9%] Built target ast_cminpack
+[  9%] Building C object CMakeFiles/ast_cminpack-static.dir/cminpack/lmpar.c.o
+[ 10%] Generating ast_err.h from ast_err.msg
+TITLE		AST_ERR
+[ 10%] Generating ast.h
+[ 10%] Building C object CMakeFiles/ast_cminpack-static.dir/cminpack/qrsolv.c.o
+[ 11%] Linking C static library libast_cminpack.a
+[ 11%] Built target ast_cminpack-static
+[ 11%] Built target ast_codegen
+[ 11%] Building C object CMakeFiles/ast.dir/src/yamlchan.c.o
+[ 12%] Building C object CMakeFiles/ast-static.dir/src/yamlchan.c.o
+[ 12%] Building C object CMakeFiles/ast-static.dir/src/axis.c.o
+[ 12%] Building C object CMakeFiles/ast.dir/src/axis.c.o
+[ 13%] Building C object CMakeFiles/ast.dir/src/box.c.o
+[ 13%] Building C object CMakeFiles/ast-static.dir/src/box.c.o
+[ 14%] Building C object CMakeFiles/ast.dir/src/channel.c.o
+[ 14%] Building C object CMakeFiles/ast-static.dir/src/channel.c.o
+[ 15%] Building C object CMakeFiles/ast.dir/src/chebymap.c.o
+[ 15%] Building C object CMakeFiles/ast-static.dir/src/chebymap.c.o
+[ 15%] Building C object CMakeFiles/ast.dir/src/circle.c.o
+[ 16%] Building C object CMakeFiles/ast-static.dir/src/circle.c.o
+[ 17%] Building C object CMakeFiles/ast.dir/src/cmpframe.c.o
+[ 17%] Building C object CMakeFiles/ast-static.dir/src/cmpframe.c.o
+[ 17%] Building C object CMakeFiles/ast.dir/src/cmpmap.c.o
+[ 18%] Building C object CMakeFiles/ast-static.dir/src/cmpmap.c.o
+[ 19%] Building C object CMakeFiles/ast.dir/src/cmpregion.c.o
+[ 19%] Building C object CMakeFiles/ast-static.dir/src/cmpregion.c.o
+[ 19%] Building C object CMakeFiles/ast.dir/src/dsbspecframe.c.o
+[ 20%] Building C object CMakeFiles/ast-static.dir/src/dsbspecframe.c.o
+[ 20%] Building C object CMakeFiles/ast.dir/src/dssmap.c.o
+[ 20%] Building C object CMakeFiles/ast-static.dir/src/dssmap.c.o
+[ 21%] Building C object CMakeFiles/ast.dir/src/ellipse.c.o
+[ 21%] Building C object CMakeFiles/ast-static.dir/src/ellipse.c.o
+[ 21%] Building C object CMakeFiles/ast.dir/src/error.c.o
+[ 22%] Building C object CMakeFiles/ast-static.dir/src/error.c.o
+[ 23%] Building C object CMakeFiles/ast.dir/src/fitschan.c.o
+[ 23%] Building C object CMakeFiles/ast-static.dir/src/fitschan.c.o
+[ 23%] Building C object CMakeFiles/ast.dir/src/fitstable.c.o
+[ 24%] Building C object CMakeFiles/ast-static.dir/src/fitstable.c.o
+[ 25%] Building C object CMakeFiles/ast.dir/src/fluxframe.c.o
+[ 25%] Building C object CMakeFiles/ast-static.dir/src/fluxframe.c.o
+[ 25%] Building C object CMakeFiles/ast.dir/src/frame.c.o
+[ 26%] Building C object CMakeFiles/ast-static.dir/src/frame.c.o
+[ 27%] Building C object CMakeFiles/ast.dir/src/frameset.c.o
+[ 27%] Building C object CMakeFiles/ast-static.dir/src/frameset.c.o
+[ 28%] Building C object CMakeFiles/ast-static.dir/src/globals.c.o
+[ 28%] Building C object CMakeFiles/ast.dir/src/globals.c.o
+[ 28%] Building C object CMakeFiles/ast-static.dir/src/grismmap.c.o
+[ 29%] Building C object CMakeFiles/ast.dir/src/grismmap.c.o
+[ 29%] Building C object CMakeFiles/ast.dir/src/interval.c.o
+[ 30%] Building C object CMakeFiles/ast-static.dir/src/interval.c.o
+[ 30%] Building C object CMakeFiles/ast.dir/src/intramap.c.o
+[ 30%] Building C object CMakeFiles/ast-static.dir/src/intramap.c.o
+[ 31%] Building C object CMakeFiles/ast.dir/src/keymap.c.o
+[ 31%] Building C object CMakeFiles/ast-static.dir/src/keymap.c.o
+[ 31%] Building C object CMakeFiles/ast.dir/src/loader.c.o
+[ 32%] Building C object CMakeFiles/ast-static.dir/src/loader.c.o
+[ 32%] Building C object CMakeFiles/ast-static.dir/src/lutmap.c.o
+[ 33%] Building C object CMakeFiles/ast.dir/src/lutmap.c.o
+[ 33%] Building C object CMakeFiles/ast.dir/src/mapping.c.o
+[ 34%] Building C object CMakeFiles/ast-static.dir/src/mapping.c.o
+[ 35%] Building C object CMakeFiles/ast.dir/src/mathmap.c.o
+[ 35%] Building C object CMakeFiles/ast-static.dir/src/mathmap.c.o
+[ 35%] Building C object CMakeFiles/ast.dir/src/matrixmap.c.o
+[ 36%] Building C object CMakeFiles/ast-static.dir/src/matrixmap.c.o
+[ 37%] Building C object CMakeFiles/ast.dir/src/memory.c.o
+/home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/src/ast-9.5.0/src/memory.c: In function ‘Issue’:
+/home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/src/ast-9.5.0/src/memory.c:5592:8: error: ‘AST__GLOBALS’ undeclared (first use in this function); did you mean ‘AST__NOVAL’?
+ 5592 |    if( AST__GLOBALS && AST__GLOBALS->Error.Current_File ) {
+      |        ^~~~~~~~~~~~
+      |        AST__NOVAL
+/home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/src/ast-9.5.0/src/memory.c:5592:8: note: each undeclared identifier is reported only once for each function it appears in
+[ 37%] Building C object CMakeFiles/ast-static.dir/src/memory.c.o
+make[2]: *** [CMakeFiles/ast.dir/build.make:468: CMakeFiles/ast.dir/src/memory.c.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:294: CMakeFiles/ast.dir/all] Error 2
+make[1]: *** Waiting for unfinished jobs....
+[ 38%] Building C object CMakeFiles/ast-static.dir/src/moc.c.o
+/home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/src/ast-9.5.0/src/memory.c: In function ‘Issue’:
+/home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/src/ast-9.5.0/src/memory.c:5592:8: error: ‘AST__GLOBALS’ undeclared (first use in this function); did you mean ‘AST__NOVAL’?
+ 5592 |    if( AST__GLOBALS && AST__GLOBALS->Error.Current_File ) {
+      |        ^~~~~~~~~~~~
+      |        AST__NOVAL
+/home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/src/ast-9.5.0/src/memory.c:5592:8: note: each undeclared identifier is reported only once for each function it appears in
+make[2]: *** [CMakeFiles/ast-static.dir/build.make:468: CMakeFiles/ast-static.dir/src/memory.c.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+make[1]: *** [CMakeFiles/Makefile2:322: CMakeFiles/ast-static.dir/all] Error 2
+make: *** [Makefile:136: all] Error 2

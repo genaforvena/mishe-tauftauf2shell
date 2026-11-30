@@ -1,0 +1,2 @@
+# GDB breakpoint outputs write dumps here; evidence/*.out and *.txt are kept.
+/evidence/*.ast

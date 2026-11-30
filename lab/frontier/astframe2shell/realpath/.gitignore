@@ -2,13 +2,14 @@
 /build-plain/
 /build-fixed/
 /build-asan/
-/asanobj/
+/build-memdebug/
+/build-memdebug-ts/
 
 # Linked driver binaries (rebuild via run.sh).
 /gen-rt
 /gen-rt-plain
 /gen-rt-fixed
-/gen-rt-asan
+/gen-rt-memdebug
 
 # Transient console capture; evidence/*.out and evidence/*.log are kept.
 /run-console.out

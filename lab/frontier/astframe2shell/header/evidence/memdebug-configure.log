@@ -1,0 +1,54 @@
+-- The C compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Looking for stdarg.h
+-- Looking for stdarg.h - found
+-- Looking for execinfo.h
+-- Looking for execinfo.h - found
+-- Looking for isnan
+-- Looking for isnan - found
+-- Looking for isfinite
+-- Looking for isfinite - not found
+-- Looking for strerror_r
+-- Looking for strerror_r - found
+-- Looking for strtok_r
+-- Looking for strtok_r - found
+-- Looking for vsnprintf
+-- Looking for vsnprintf - found
+-- Looking for backtrace
+-- Looking for backtrace - found
+-- Looking for sys/types.h
+-- Looking for sys/types.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for stddef.h
+-- Looking for stddef.h - found
+-- Check size of long double
+-- Check size of long double - done
+-- Check size of int64_t
+-- Check size of int64_t - done
+-- Check size of uint64_t
+-- Check size of uint64_t - done
+-- Check size of long
+-- Check size of long - done
+-- Check size of long long
+-- Check size of long long - done
+-- Performing Test HAVE_DECL_ISNAN
+-- Performing Test HAVE_DECL_ISNAN - Success
+-- Performing Test HAVE_DECL_ISFINITE
+-- Performing Test HAVE_DECL_ISFINITE - Success
+-- Performing Test HAVE___FUNC__
+-- Performing Test HAVE___FUNC__ - Success
+-- Performing Test HAVE___FUNCTION__
+-- Performing Test HAVE___FUNCTION__ - Success
+-- Performing Test SSCANF_IS_ANSI
+-- Performing Test SSCANF_IS_ANSI - Success
+-- Performing Test HAVE_WNO_FORMAT_OVERFLOW
+-- Performing Test HAVE_WNO_FORMAT_OVERFLOW - Success
+-- PLplot not found - building without PLplot support
+-- Configuring done (1.7s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/realpath/build-memdebug

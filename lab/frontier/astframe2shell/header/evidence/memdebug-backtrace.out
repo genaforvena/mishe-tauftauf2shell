@@ -1,0 +1,12 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+!! AST: Error in routine main at line 50 in file gen-rt.c.
+!  astGetLabel(Frame): Axis index (1701603655) invalid - it should be in the range 1 to 3.
+
+Program received signal SIGSEGV, Segmentation fault.
+0x000055555593780e in DeIssue (mem=0x555555d700f0, status=0x7fffffffe078) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/src/ast-9.5.0/src/memory.c:5699
+5699	   if( next ) next->prev = prev;
+#0  0x000055555593780e in DeIssue (mem=0x555555d700f0, status=0x7fffffffe078) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/src/ast-9.5.0/src/memory.c:5699
+#1  0x0000555555932f35 in astFree_ (ptr=0x555555d70150, status=0x7fffffffe078) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/src/ast-9.5.0/src/memory.c:2586
+#2  0x0000555555579e5b in Dump (this_object=0x555555d6f830, channel=0x555555d6ee90, status=0x7fffffffe078) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/src/ast-9.5.0/src/frame.c:14788
+#3  0x00005555559752a7 in Dump (this=0x555555d6f830, channel=0x555555d6ee90, status=0x7fffffffe078) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/src/ast-9.5.0/src/object.c:1751

@@ -1,0 +1,9 @@
+HEADER_CONTROL_BEFORE=BEFORE invperm=0x555555d5df18 next=0 magic=ffffaaaaaa2a20f2 size=c
+HEADER_CONTROL_AFTER=AFTER  invperm=0x555555d5df18 next=0 magic=ffffaaaaaa2a20f2 size=c
+HEADER_SIZE_BEFORE=BEFORE invperm=0x555555d5e338 next=0 magic=ffffaaaaaa2a1cd2 size=c
+HEADER_SIZE_AFTER=AFTER  invperm=0x555555d5e338 next=0 magic=ffffaaaaaa2a1cd2 size=0
+HEADER_SIZE1_AFTER=AFTER  invperm=0x555555d5e408 next=0 magic=ffffaaaaaa2a1c02 size=1
+HEADER_MAGIC_AFTER=AFTER  invperm=0x555555d5e338 next=0 magic=ffffaaaa00000000 size=c
+HEADER_NEXT_AFTER=AFTER  invperm=0x555555d5e408 next=1 magic=ffffaaaaaa2a1c02 size=c
+ASAN_NEGATIVE=header writes stay inside the 36-byte malloc region; no AddressSanitizer report
+FIXED_MESSAGE=!  astLoadFrame(Frame): Invalid axis permutation array.

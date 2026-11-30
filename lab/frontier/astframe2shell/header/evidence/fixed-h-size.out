@@ -1,0 +1,5 @@
+!! AST: Error in routine main at line 42 in file gen-rt.c.
+!  astLoadFrame(Frame): Invalid axis permutation array.
+!  Each axis index should lie in the range 1 to 3 and should occur only once.
+!  Error while reading a Frame from a Channel.
+READ obj=(nil) astOK=0 status=233933626

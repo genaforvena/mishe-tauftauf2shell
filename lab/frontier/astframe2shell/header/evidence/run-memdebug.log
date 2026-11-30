@@ -1,0 +1,18 @@
+PASS memdebug-build-present
+PASS memdebug-configured-on
+PASS memdebug-library-built
+PASS memdebug-nonts-negative
+PASS pin-next-md
+PASS memdebug-next-before-valid
+PASS memdebug-next-low-word-one
+PASS memdebug-size-preserved
+PASS memdebug-attack-segfault
+PASS memdebug-attack-reaches-dump-loop
+PASS memdebug-crash-sigsegv
+PASS memdebug-crash-at-next-deref
+PASS memdebug-crash-in-astfree
+PASS memdebug-crash-from-dump-free
+PASS memdebug-control-clean
+PASS fixed-rejects-next-md
+PASS recorded-memdebug-observations
+RUN_MEMDEBUG_OK 17 PASS / 0 FAIL

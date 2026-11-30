@@ -79,3 +79,41 @@ sh run.sh
 by `evidence/dump-diff.txt`). The driver uses `astWatch`/`astBegin`,
 `astChannel` with `SourceFile`/`SinkFile`, `astRead` and `astWrite` only.
 Outputs are pinned by `run.sh` and kept in `realpath/evidence/`.
+
+## Allocator-header sweep (2026-11-30 W421)
+
+New directory `header/`, reusing the `realpath/` drivers. Dump digests:
+
+| artifact | SHA-256 |
+|---|---|
+| `header/dumps/h-control.ast` | `f44af65c16b2342a949d347e3db084e1683b80255979a4d7314036b6a3c3155d` |
+| `header/dumps/h-size.ast` | `81441e35f67cdcfd6c55941afa8c8747b210d5c2434ef43e37694725060911cd` |
+| `header/dumps/h-size1.ast` | `6dc8686496c2a5becd88680c2af5f9c1c71111ff23bcb57d6a4384bbfdac7e6c` |
+| `header/dumps/h-magic.ast` | `b764aeb5a0f1e71f4cae9ae4c6b031c27f821ac2b09cd333a9cabb42ca171864` |
+| `header/dumps/h-next.ast` | `f355fb621ecc82affb10a3ba18d6ae3585199fbaae128255bf2bb4f9686297dd` |
+| `header/dumps/h-next-md.ast` | `a182a5233ea392461d0af9df681d2861433e08f5ac8776dcc7a0055865dc97af` |
+
+Commands (all local; no network probe):
+
+```
+cd lab/frontier/astframe2shell/header
+sh run.sh            # 26 PASS / 0 FAIL; GDB header before/after, ASan negative, 9.6.0 rejection
+cd ../realpath
+mkdir -p build-memdebug-ts
+cd build-memdebug-ts
+cmake -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=OFF -DBUILD_SHARED_LIBS=OFF \
+  -DAST_WITH_YAML=OFF -DAST_WITH_PTHREADS=ON -DAST_WITH_MEMDEBUG=ON \
+  -DAST_ENABLE_WARNINGS=OFF ../../src/ast-9.5.0 && make -j2
+cd ..
+gcc -g -O0 -Ibuild-plain gen-rt.c -o gen-rt-memdebug build-memdebug-ts/libast.a \
+  -Lbuild-plain -l:libast_err.a -l:libast_grf_2.0.a -l:libast_grf_3.2.a \
+  -l:libast_grf_5.6.a -l:libast_grf_log.a -l:libast_grf3d.a -l:libast_pal.a \
+  -l:libast_cminpack.a -lm -lpthread
+cd ../header && sh run-memdebug.sh   # 17 PASS / 0 FAIL; SIGSEGV at memory.c:5699
+```
+
+`AST_WITH_MEMDEBUG=ON` without `AST_WITH_PTHREADS=ON` fails to compile in
+the pinned 9.5.0 source (`memory.c:5592` uses `AST__GLOBALS`, undefined
+without THREAD_SAFE); that build log is preserved as a negative in
+`header/evidence/memdebug-make.log`. All other support archives come from
+the W420 plain build; only `libast.a` is rebuilt with MEM_DEBUG.

@@ -85,30 +85,80 @@ The attack dump changes exactly one line — an inserted `Prm1 = 9`
   `lab/frontier/astframe2shell/PROVENANCE.md`.
 
 
+## Allocator-header impact sweep (W421, 2026-11-30)
+
+`astMalloc_` returns `header + 24`; the `Memory` header is
+`{next, magic, size}` (`memory.h:158-161`). Negative indices from the
+dump therefore reach the *live* header of `invperm` itself, not a
+neighbour allocation: `k=-1/-2` hit `size`, `k=-3/-4` hit `magic`,
+`k=-5/-6` hit `next` (`channel.c:3172-3175` decodes `PrmN` with `%d`, so
+negative values are accepted without complaint). New dumps and runners
+live under `lab/frontier/astframe2shell/header/`; all runners reuse the
+built drivers in `realpath/`.
+
+- `sh header/run.sh` → `RUN_HEADER_OK 26 PASS / 0 FAIL`, rc 0. GDB
+  breakpoints at `frame.c:14397` and `frame.c:14417` read the header
+  before and after the sink: control leaves `size=c` and `magic` intact;
+  `Prm1=-1` (`perm[0]=-2`) changes `size` from `0xc` to `0`; `Prm2=-1`
+  (`perm[1]=-2`) changes it to `1`; `Prm1=-3` zeroes the `magic` low
+  word; `Prm2=-5` (`perm[1]=-6`) changes the `next` low word from `0`
+  to `1`. Exact before/after lines:
+  `header/evidence/gdb-*-before.txt` and `-after.txt`.
+- ASan is blind here by construction: these writes stay inside the
+  36-byte malloc region (24-byte AST header + 12-byte payload), so
+  `header/evidence/asan-*.out` reports no AddressSanitizer error while
+  the real driver still fails downstream. Preserved as a negative, not
+  a pass.
+- Released 9.6.0 rejects all four attack dumps at load with
+  `Invalid axis permutation array`; the control dump round-trips cleanly.
+- A MEM_DEBUG build makes `next` a live doubly-linked list pointer.
+  Pinned 9.5.0 does not compile with `AST_WITH_MEMDEBUG=ON` alone
+  (`memory.c:5592` uses `AST__GLOBALS`, undefined without THREAD_SAFE);
+  adding `AST_WITH_PTHREADS=ON` builds (`header/evidence/memdebug-ts-*.log`).
+  With the 96-byte MEM_DEBUG header, `Prm2=-23` gives `perm[1]=-24`, so
+  `invperm[-24]=1` writes axis index 1 into the low word of `next`.
+  `sh header/run-memdebug.sh` → `RUN_MEMDEBUG_OK 17 PASS / 0 FAIL`: GDB
+  reads `next` changing from a valid pointer to `...00000001`; the
+  process then dies with SIGSEGV (rc 139) at
+  `DeIssue ... memory.c:5699` (`if (next) next->prev = prev;`), called
+  from `astFree_ ... memory.c:2586` from `Dump ... frame.c:14788`.
+  Control is clean; 9.6.0 rejects the same dump.
+
+Condition and limit: the written word is an axis index (0..naxes-1),
+not an arbitrary value; the live-pointer dereference requires the
+MEM_DEBUG build option. No chosen return address, chosen target address
+or command side effect was measured.
+
 ## Grades and limits
 
 R1/R2/R3 YES — true 4-byte store confirmed under two compilers in the
 verbatim slices **and** in the real-library `astRead`/`astWrite` path at
-the unmodified `frame.c:14397`. R4 LIMITED — the dump chooses write
-offsets (bytes 32/4/8 in the observed case), but the written ints are
-axis indices 0/1/2, not arbitrary bytes; the real-path plain build shows
-downstream garbage axis indices, not a live pointer slot, allocator
-header identity, saved return address or control-flow redirect. R5 NO,
-`established=false`. No command side effect was measured. CVSS attack
-vector is local with user interaction.
+the unmodified `frame.c:14397`. R4 YES, conditional — a dump-chosen
+negative index writes a chosen axis-index value into a chosen field of
+the *live* AST allocator header (`size`, `magic` or `next`); in the
+MEM_DEBUG + THREAD_SAFE build the corrupted `next` pointer is
+dereferenced at `memory.c:5699` during `astFree` from `frame.c:14788`,
+giving an observed SIGSEGV. The written value is still only an axis
+index (0..naxes-1), not an arbitrary byte, and the default build has no
+live `next` list, so this is not pointer control to a chosen address.
+R5 NO, `established=false`. No chosen return address, control-flow
+redirect or command side effect was measured. CVSS attack vector is
+local with user interaction.
 
 ## Next action
 
-Next experiment is impact, not reachability: sweep the
-permutation-derived write offsets against a live AST object layout for
-a useful field, or find a sink whose written value is dump-controlled
-rather than an axis index. Keep R4 LIMITED unless a chosen value or a
-live control target is observed. Operator admission discharged at
-22:2xZ; the witness verdict (#7879) is ESTABLISHED AS LABELED with no
-grade change, and a witness replay of the new `realpath/` evidence is
-owed. Do not create a second window — use the registered inner-socket
-window with top tail and bottom `plant_view --role astframe2shell`.
-Wake units, routes and full-flag sync are person-reserved.
+Next experiment, if any: find a way to make the written word
+attacker-controlled beyond the axis counter (e.g. a derived class whose
+`GetNaxes`/`GetPerm` returns dump-controlled values), or determine
+whether the MEM_DEBUG `next` write can target a valid chosen address
+under a known heap layout. Keep R5 NO and `established=false` until a
+witness replays the W420/W421 evidence. Operator admission discharged
+at 22:2xZ; the witness verdict (#7879) is ESTABLISHED AS LABELED with no
+grade change, and a witness replay of the `realpath/` and `header/`
+evidence is owed. Do not create a second window — use the registered
+inner-socket window with top tail and bottom `plant_view --role
+astframe2shell`. Wake units, routes and full-flag sync are
+person-reserved.
 
 ## Clean-tree replay (2026-11-29 22:17Z)
 

@@ -1,0 +1,2 @@
+READ obj=0x5f002 astOK=1 status=0
+WRITE result=1 astOK=1 status=0 path=../header/evidence/h-control-plain-out.ast

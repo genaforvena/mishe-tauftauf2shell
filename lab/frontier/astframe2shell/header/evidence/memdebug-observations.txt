@@ -1,0 +1,5 @@
+MEMDEBUG_BEFORE=BEFORE invperm=0x555555d70150 next=555555d6efb0 magic=ffffaaaaaa28ff02 size=c
+MEMDEBUG_AFTER=AFTER  invperm=0x555555d70150 next=555500000001 magic=ffffaaaaaa28ff02 size=c
+MEMDEBUG_CRASH=Program received signal SIGSEGV, Segmentation fault.
+MEMDEBUG_FRAME=#2  0x0000555555579e5b in Dump (this_object=0x555555d6f830, channel=0x555555d6ee90, status=0x7fffffffe078) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/src/ast-9.5.0/src/frame.c:14788
+MEMDEBUG_DEREF=0x000055555593780e in DeIssue (mem=0x555555d700f0, status=0x7fffffffe078) at /home/mesh-home/mishe-tauftauf2shell/lab/frontier/astframe2shell/src/ast-9.5.0/src/memory.c:5699
